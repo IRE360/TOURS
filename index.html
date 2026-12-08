@@ -279,42 +279,41 @@
     }
     .lot-hotspot:hover .lot-tooltip { display: block; }
 
-    /* RÓTULO DE UBICACIÓN ESTILO PIN MINIMALISTA (Lanube360 style) */
+    /* RÓTULO DE UBICACIÓN ESTILO ESQUINA SIN FONDO */
     .pin-rotulo {
       display: flex !important;
       flex-direction: column;
-      align-items: center;
+      align-items: flex-start;
       width: max-content !important;
-      transform: translate(-50%, -100%);
+      transform: translate(0, -100%);
       pointer-events: none;
       user-select: none;
     }
     .pin-rotulo-text {
-      background: rgba(30, 41, 59, 0.72);
-      backdrop-filter: blur(4px);
+      background: transparent;
       color: #FFFFFF;
-      padding: 4px 10px;
-      border-radius: 4px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.8px;
+      padding: 0 6px 3px 4px;
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.92);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.7px;
       text-transform: uppercase;
       white-space: nowrap;
-      border: 1px solid rgba(255,255,255,0.22);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.28);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.88), 0 0 8px rgba(0, 0, 0, 0.55);
     }
     .pin-rotulo-stem {
       width: 1.5px;
-      height: 24px;
-      background: rgba(255, 255, 255, 0.85);
-      box-shadow: 0 0 4px rgba(0,0,0,0.4);
+      height: 26px;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
     }
     .pin-rotulo-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
+      margin-left: -2.25px;
       border-radius: 50%;
       background: #FFFFFF;
-      box-shadow: 0 0 0 3px rgba(255,255,255,0.28), 0 2px 6px rgba(0,0,0,0.5);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
     }
 
     /* BOTÓN DE SALTO DE VISTA CON LUPITA MINIMALISTA */

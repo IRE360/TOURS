@@ -279,41 +279,43 @@
     }
     .lot-hotspot:hover .lot-tooltip { display: block; }
 
-    /* RÓTULO DE UBICACIÓN ESTILO ESQUINA SIN FONDO */
+    /* RÓTULO DE UBICACIÓN ESTILO PIN CELESTE + ALTURA PERSONALIZABLE */
     .pin-rotulo {
       display: flex !important;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
       width: max-content !important;
-      transform: translate(0, -100%);
+      transform: translate(-50%, -100%);
       pointer-events: none;
       user-select: none;
     }
     .pin-rotulo-text {
-      background: transparent;
+      background: rgba(14, 165, 233, 0.92);
+      backdrop-filter: blur(4px);
       color: #FFFFFF;
-      padding: 0 6px 3px 4px;
-      border-bottom: 1.5px solid rgba(255, 255, 255, 0.92);
+      padding: 5px 12px;
+      border-radius: 6px;
       font-size: 0.72rem;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.7px;
       text-transform: uppercase;
       white-space: nowrap;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.88), 0 0 8px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255,255,255,0.45);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.35);
     }
     .pin-rotulo-stem {
-      width: 1.5px;
-      height: 26px;
-      background: rgba(255, 255, 255, 0.92);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+      width: 2px;
+      height: 28px;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.4);
     }
     .pin-rotulo-dot {
-      width: 6px;
-      height: 6px;
-      margin-left: -2.25px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: #FFFFFF;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+      background: #0EA5E9;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.5);
     }
 
     /* BOTÓN DE SALTO DE VISTA CON LUPITA MINIMALISTA */
@@ -755,10 +757,11 @@
               div.innerHTML = `${ICONS.search}<span class="lupita-tooltip">${rot.Texto}</span>`;
               div.onclick = () => viewerInstance.loadScene(destScene);
             } else {
+              const stemH = Number(rot.Altura || (rot._raw && rot._raw[6]) || 28);
               div.className = 'pin-rotulo';
               div.innerHTML = `
                 <div class="pin-rotulo-text">${rot.Texto}</div>
-                <div class="pin-rotulo-stem"></div>
+                <div class="pin-rotulo-stem" style="height:${stemH}px;"></div>
                 <div class="pin-rotulo-dot"></div>
               `;
             }

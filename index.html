@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>IRE | Innovations in Real Estate — Plataforma de Masterplans y Tours 360°</title>
+  <title>IRE | Innovations in Real Estate — Masterplans y Tours 360°</title>
   <meta name="description" content="Explora lotificaciones y proyectos inmobiliarios en 360°. Alojamiento y desarrollo de Masterplans interactivos por IRE (Innovations in Real Estate) para toda Latinoamérica." />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
   <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
@@ -19,6 +19,7 @@
       --slate-50: #F8FAFC;
       --slate-100: #F1F5F9;
       --slate-200: #E2E8F0;
+      --slate-500: #64748B;
       --slate-600: #475569;
       --slate-800: #1E293B;
     }
@@ -30,7 +31,7 @@
     .navbar {
       background: var(--navy);
       color: #fff;
-      padding: 14px 24px;
+      padding: 14px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -39,63 +40,54 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      box-shadow: 0 2px 16px rgba(0,0,0,0.18);
     }
     .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; text-decoration: none; color: #fff; }
     .brand img { height: 38px; width: auto; border-radius: 6px; background: #fff; padding: 2px; }
-    .brand-text h1 { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.8px; }
-    .brand-text span { font-size: 0.72rem; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; display: block; }
+    .brand-text h1 { font-size: 1.2rem; font-weight: 800; letter-spacing: 1px; }
+    .brand-text span { font-size: 0.7rem; color: var(--gold); text-transform: uppercase; letter-spacing: 1.2px; display: block; }
 
     .btn-cta-wa {
       background: var(--emerald);
       color: #fff;
       text-decoration: none;
-      padding: 10px 18px;
+      padding: 10px 20px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       display: inline-flex;
       align-items: center;
       gap: 8px;
       transition: transform 0.2s, background 0.2s;
-      box-shadow: 0 4px 12px rgba(16,185,129,0.35);
+      box-shadow: 0 4px 12px rgba(16,185,129,0.28);
     }
     .btn-cta-wa:hover { background: var(--emerald-dark); transform: translateY(-1px); }
 
-    /* ================= HERO B2B ================= */
+    /* ================= HERO MINIMALISTA ================= */
     .hero {
       background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
       color: #fff;
-      padding: 44px 24px 52px;
+      padding: 52px 24px 58px;
       text-align: center;
     }
     .hero-badge {
       display: inline-block;
-      background: rgba(212, 175, 55, 0.16);
+      background: rgba(212, 175, 55, 0.14);
       color: var(--gold);
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      padding: 6px 14px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 6px 16px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
-    .hero h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 800; max-width: 780px; margin: 0 auto 14px; line-height: 1.2; }
-    .hero p { color: #CBD5E1; max-width: 680px; margin: 0 auto 24px; font-size: 1rem; line-height: 1.55; }
-    .hero-pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; max-width: 760px; margin: 0 auto; }
-    .pill {
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.14);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      color: #F1F5F9;
-    }
+    .hero h2 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); font-weight: 800; max-width: 780px; margin: 0 auto 14px; line-height: 1.18; letter-spacing: -0.02em; }
+    .hero p { color: #CBD5E1; max-width: 660px; margin: 0 auto; font-size: 1rem; line-height: 1.6; }
 
     /* ================= CATALOG GRID ================= */
-    .container { max-width: 1200px; margin: 0 auto; padding: 32px 20px 60px; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 36px 20px 64px; }
     .section-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
     .section-header h3 { font-size: 1.35rem; font-weight: 800; color: var(--navy); }
     .filter-select {
@@ -103,9 +95,10 @@
       border-radius: 10px;
       border: 1px solid var(--slate-200);
       background: #fff;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--slate-800);
       font-weight: 600;
+      outline: none;
     }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 24px; }
@@ -114,128 +107,151 @@
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid var(--slate-200);
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
       transition: transform 0.25s, box-shadow 0.25s;
       display: flex;
       flex-direction: column;
     }
-    .card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12); }
-    .card-img-wrap { position: relative; height: 200px; background: var(--navy); overflow: hidden; }
-    .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
-    .card:hover .card-img-wrap img { transform: scale(1.05); }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(15, 23, 42, 0.1); }
+    .card-img-wrap { position: relative; height: 205px; background: var(--navy); overflow: hidden; }
+    .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s; }
+    .card:hover .card-img-wrap img { transform: scale(1.04); }
     .badge-360 {
       position: absolute; top: 12px; right: 12px;
       background: rgba(11,25,44,0.85); color: var(--gold);
-      padding: 5px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 800;
-      backdrop-filter: blur(4px);
+      padding: 5px 10px; border-radius: 8px; font-size: 0.72rem; font-weight: 800;
+      letter-spacing: 0.6px; backdrop-filter: blur(4px);
     }
     .card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
-    .card-zone { font-size: 0.78rem; font-weight: 700; color: var(--emerald-dark); text-transform: uppercase; margin-bottom: 4px; }
+    .card-zone { font-size: 0.75rem; font-weight: 700; color: var(--emerald-dark); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
     .card-title { font-size: 1.2rem; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
-    .card-loc { font-size: 0.88rem; color: var(--slate-600); margin-bottom: 16px; }
+    .card-loc { font-size: 0.86rem; color: var(--slate-600); margin-bottom: 16px; display: flex; align-items: center; gap: 5px; }
     .card-stats { display: flex; gap: 10px; margin-bottom: 18px; margin-top: auto; }
-    .stat-box { flex: 1; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 10px; padding: 8px; text-align: center; }
+    .stat-box { flex: 1; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 10px; padding: 9px; text-align: center; }
     .stat-num { font-size: 1.05rem; font-weight: 800; color: var(--navy); }
-    .stat-lbl { font-size: 0.72rem; color: var(--slate-600); }
+    .stat-lbl { font-size: 0.72rem; color: var(--slate-500); }
     .btn-open-tour {
       width: 100%; background: var(--navy); color: #fff; border: none; padding: 12px;
-      border-radius: 10px; font-weight: 700; font-size: 0.92rem; cursor: pointer;
+      border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer;
       transition: background 0.2s;
     }
     .btn-open-tour:hover { background: var(--navy-light); }
 
     /* ================= FOOTER ================= */
     footer {
-      background: var(--navy); color: #94A3B8; text-align: center; padding: 32px 20px; font-size: 0.85rem; line-height: 1.6;
+      background: var(--navy); color: #94A3B8; text-align: center; padding: 34px 20px; font-size: 0.85rem; line-height: 1.6;
     }
     footer strong { color: #fff; }
     .footer-socials {
-      display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 14px;
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 16px;
     }
     .social-chip {
-      background: rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.07);
       color: #F8FAFC;
       text-decoration: none;
-      padding: 7px 14px;
+      padding: 8px 15px;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 600;
       border: 1px solid rgba(255,255,255,0.14);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       transition: background 0.2s, border-color 0.2s;
     }
-    .social-chip:hover { background: rgba(212,175,55,0.2); border-color: var(--gold); color: #fff; }
+    .social-chip:hover { background: rgba(212,175,55,0.18); border-color: var(--gold); color: #fff; }
+    .social-chip svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
 
     /* ================= 360 VIEWER ================= */
     #viewer-screen { display: none; position: fixed; inset: 0; background: #000; z-index: 200; }
     #panorama { width: 100%; height: 100%; }
 
     .viewer-topbar {
-      position: absolute; top: 14px; left: 14px; right: 14px; z-index: 210;
+      position: absolute; top: 14px; left: 54px; right: 14px; z-index: 210;
       display: flex; justify-content: space-between; align-items: center; gap: 10px; pointer-events: none;
     }
     .viewer-topbar > * { pointer-events: auto; }
     .btn-back {
-      background: rgba(11, 25, 44, 0.88); color: #fff; border: 1px solid rgba(255,255,255,0.2);
-      padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 0.88rem; cursor: pointer;
-      backdrop-filter: blur(6px);
+      background: rgba(11, 25, 44, 0.86); color: #fff; border: 1px solid rgba(255,255,255,0.2);
+      padding: 9px 15px; border-radius: 10px; font-weight: 700; font-size: 0.84rem; cursor: pointer;
+      backdrop-filter: blur(6px); display: inline-flex; align-items: center; gap: 6px;
     }
+    .btn-back:hover { background: rgba(11, 25, 44, 0.98); }
+
+    /* Simbología centrada arriba sin tapar controles de zoom */
+    .legend-bar {
+      background: rgba(11,25,44,0.84); color: #fff; padding: 8px 14px; border-radius: 999px;
+      display: flex; gap: 14px; font-size: 0.76rem; font-weight: 600; backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
     .project-pill-header {
-      background: rgba(11, 25, 44, 0.88); color: #fff; padding: 8px 16px; border-radius: 12px;
+      background: rgba(11, 25, 44, 0.86); color: #fff; padding: 8px 15px; border-radius: 10px;
       backdrop-filter: blur(6px); text-align: right; border: 1px solid rgba(255,255,255,0.15);
     }
-    .project-pill-header h4 { font-size: 0.95rem; font-weight: 800; }
-    .project-pill-header p { font-size: 0.75rem; color: var(--gold); }
+    .project-pill-header h4 { font-size: 0.92rem; font-weight: 800; }
+    .project-pill-header p { font-size: 0.72rem; color: var(--gold); }
 
-    .legend-bar {
-      position: absolute; top: 70px; left: 14px; z-index: 210;
-      background: rgba(11,25,44,0.82); color: #fff; padding: 8px 12px; border-radius: 10px;
-      display: flex; gap: 12px; font-size: 0.78rem; font-weight: 600; backdrop-filter: blur(6px);
+    /* CARRUSEL INFERIOR DE VISTAS CON MINIATURAS */
+    .scenes-strip {
+      position: absolute; bottom: 52px; left: 50%; transform: translateX(-50%); z-index: 210;
+      display: flex; gap: 8px; padding: 6px; border-radius: 12px;
+      background: rgba(11, 25, 44, 0.72); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.15); max-width: 92vw; overflow-x: auto;
     }
-    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+    .scene-thumb-card {
+      position: relative; width: 96px; height: 54px; border-radius: 8px; overflow: hidden;
+      border: 2px solid transparent; cursor: pointer; flex-shrink: 0; transition: transform 0.2s, border-color 0.2s;
+      background: #0f172a;
+    }
+    .scene-thumb-card:hover { transform: translateY(-2px); }
+    .scene-thumb-card.active { border-color: var(--gold); box-shadow: 0 0 12px rgba(212,175,55,0.45); }
+    .scene-thumb-card img { width: 100%; height: 100%; object-fit: cover; opacity: 0.82; }
+    .scene-thumb-card.active img { opacity: 1; }
+    .scene-thumb-label {
+      position: absolute; inset: auto 0 0 0; background: linear-gradient(transparent, rgba(0,0,0,0.85));
+      color: #fff; font-size: 0.68rem; font-weight: 700; text-align: center; padding: 4px 4px 3px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
 
-    .scenes-bar {
-      position: absolute; bottom: 54px; left: 50%; transform: translateX(-50%); z-index: 210;
-      display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; max-width: 92vw;
-    }
-    .scene-btn {
-      background: rgba(11, 25, 44, 0.88); color: #fff; border: 1px solid rgba(255,255,255,0.25);
-      padding: 9px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; cursor: pointer;
-      backdrop-filter: blur(6px); transition: all 0.2s;
-    }
-    .scene-btn.active { background: var(--gold); color: var(--navy); border-color: var(--gold); }
-
-    /* FIRMA SUTIL DE IRE EN EL VISOR 360 */
+    /* FIRMA MINIMALISTA DE IRE EN EL VISOR 360 */
     .ire-watermark {
       position: absolute;
-      bottom: 12px;
+      bottom: 10px;
       right: 12px;
       z-index: 215;
       background: rgba(11, 25, 44, 0.78);
       color: #E2E8F0;
-      padding: 6px 12px;
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 7px;
+      gap: 8px;
       backdrop-filter: blur(6px);
       border: 1px solid rgba(255,255,255,0.14);
       max-width: calc(100vw - 24px);
     }
     .ire-watermark strong { color: var(--gold); font-weight: 800; }
+    .ire-watermark .wm-icons { display: inline-flex; align-items: center; gap: 5px; }
     .ire-watermark a {
       color: #fff;
       text-decoration: none;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
       background: rgba(255,255,255,0.1);
-      transition: background 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.2s;
     }
-    .ire-watermark a:hover { background: var(--emerald); }
+    .ire-watermark a:hover { background: var(--emerald); transform: scale(1.1); }
+    .ire-watermark a svg { width: 13px; height: 13px; fill: currentColor; }
 
-    /* FIX ANCHO PANNELLUM */
+    /* FIX ANCHO Y CENTRADO PANNELLUM */
     .pnlm-hotspot-base {
       width: auto !important;
       max-width: max-content !important;
@@ -243,51 +259,106 @@
 
     /* ================= HOTSPOTS ================= */
     .lot-hotspot {
-      width: 30px !important; height: 30px !important; border-radius: 50%;
-      color: #fff; font-weight: 800; font-size: 0.78rem;
+      width: 28px !important; height: 28px !important; border-radius: 50%;
+      color: #fff; font-weight: 800; font-size: 0.75rem;
       display: flex; align-items: center; justify-content: center;
       border: 2px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.45);
       cursor: pointer; transition: transform 0.15s; position: relative;
+      transform: translate(-50%, -50%);
     }
-    .lot-hotspot:hover { transform: scale(1.2); z-index: 50; }
+    .lot-hotspot:hover { transform: translate(-50%, -50%) scale(1.22); z-index: 50; }
     .lot-disponible { background: var(--emerald); }
     .lot-reservado { background: var(--amber); color: #111; }
     .lot-vendido { background: var(--rose); }
 
     .lot-tooltip {
-      display: none; position: absolute; bottom: 38px; left: 50%; transform: translateX(-50%);
+      display: none; position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
       background: rgba(11,25,44,0.95); color: #fff; padding: 6px 10px; border-radius: 8px;
-      font-size: 0.75rem; white-space: nowrap; pointer-events: none;
+      font-size: 0.74rem; white-space: nowrap; pointer-events: none;
       box-shadow: 0 4px 12px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.15);
     }
     .lot-hotspot:hover .lot-tooltip { display: block; }
 
-    /* Rótulo informativo estático */
-    .rotulo-label {
-      display: inline-block;
+    /* RÓTULO DE UBICACIÓN ESTILO PIN MINIMALISTA (Lanube360 style) */
+    .pin-rotulo {
+      display: flex !important;
+      flex-direction: column;
+      align-items: center;
       width: max-content !important;
-      background: rgba(11, 25, 44, 0.82); color: #E2E8F0; padding: 4px 10px; border-radius: 6px;
-      font-size: 0.74rem; font-weight: 700; letter-spacing: 0.4px; white-space: nowrap;
-      border: 1px solid rgba(255,255,255,0.22); box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+      transform: translate(-50%, -100%);
       pointer-events: none;
+      user-select: none;
+    }
+    .pin-rotulo-text {
+      background: rgba(30, 41, 59, 0.72);
+      backdrop-filter: blur(4px);
+      color: #FFFFFF;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      border: 1px solid rgba(255,255,255,0.22);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.28);
+    }
+    .pin-rotulo-stem {
+      width: 1.5px;
+      height: 24px;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 4px rgba(0,0,0,0.4);
+    }
+    .pin-rotulo-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(255,255,255,0.28), 0 2px 6px rgba(0,0,0,0.5);
     }
 
-    /* Botón interactivo de salto de vista (Ver calle, Ver terreno, Vista aérea) */
-    .scene-jump-btn {
-      display: inline-flex !important;
+    /* BOTÓN DE SALTO DE VISTA CON LUPITA MINIMALISTA */
+    .lupita-jump {
+      position: relative;
+      width: 34px !important;
+      height: 34px !important;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--navy);
+      border: 2px solid rgba(11, 25, 44, 0.15);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
+      display: flex !important;
       align-items: center;
-      gap: 6px;
-      width: max-content !important;
-      background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
-      color: #fff; padding: 8px 16px; border-radius: 999px;
-      font-size: 0.82rem; font-weight: 800; white-space: nowrap;
-      border: 2px solid #fff; box-shadow: 0 4px 16px rgba(2, 132, 199, 0.55);
-      cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+      justify-content: center;
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
     }
-    .scene-jump-btn:hover {
-      transform: scale(1.08);
-      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.75);
+    .lupita-jump:hover {
+      transform: translate(-50%, -50%) scale(1.16);
+      background: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+      z-index: 60;
     }
+    .lupita-jump svg { width: 16px; height: 16px; stroke: var(--navy); stroke-width: 2.4; fill: none; }
+    .lupita-tooltip {
+      display: none;
+      position: absolute;
+      bottom: 42px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(11, 25, 44, 0.94);
+      color: #FFFFFF;
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+    .lupita-jump:hover .lupita-tooltip { display: block; }
 
     /* ================= MODAL LOTE ================= */
     .modal-backdrop {
@@ -303,7 +374,7 @@
       width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; font-weight: 700;
     }
     .modal-badge {
-      display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.78rem;
+      display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.76rem;
       font-weight: 800; text-transform: uppercase; margin-bottom: 10px;
     }
     .modal-title { font-size: 1.4rem; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
@@ -319,11 +390,19 @@
     .btn-wa-lot {
       display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
       background: var(--emerald); color: #fff; text-decoration: none; padding: 14px;
-      border-radius: 12px; font-weight: 800; font-size: 0.95rem;
+      border-radius: 12px; font-weight: 800; font-size: 0.94rem;
     }
     .btn-wa-lot:hover { background: var(--emerald-dark); }
+    .btn-wa-lot svg { width: 18px; height: 18px; fill: currentColor; }
 
     .loader { text-align: center; padding: 60px 20px; font-weight: 700; color: var(--slate-600); }
+
+    @media (max-width: 680px) {
+      .viewer-topbar { left: 48px; right: 10px; top: 10px; flex-wrap: wrap; }
+      .legend-bar { order: 3; margin: 0 auto; font-size: 0.7rem; padding: 6px 10px; }
+      .project-pill-header { display: none; }
+      .ire-watermark span { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -338,7 +417,7 @@
       </div>
     </a>
     <a id="nav-wa-btn" class="btn-cta-wa" target="_blank" href="#">
-      📲 Solicitar mi Tour 360°
+      Solicitar mi Tour 360°
     </a>
   </header>
 
@@ -348,14 +427,9 @@
       <div class="hero-badge">Plataforma de Alojamiento & Masterplans 360°</div>
       <h2>Digitaliza, presenta y vende tu lotificación en 360°</h2>
       <p>
-        Alojamos tu proyecto inmobiliario con inventario interactivo en tiempo real y contacto directo a tus agentes.
+        Alojamos tu proyecto inmobiliario con inventario interactivo en tiempo real y contacto directo a tus asesores.
         Servicio integral con vuelo de dron o modalidad remota para desarrolladores en <strong>Honduras, Centroamérica y toda Latinoamérica</strong>.
       </p>
-      <div class="hero-pills">
-        <div class="pill">🚁 Vuelo 360° o envío remoto de tu captura</div>
-        <div class="pill">📍 Lotes interactivos con precios y estado</div>
-        <div class="pill">📲 Cotización directa al WhatsApp de tu asesor</div>
-      </div>
     </section>
 
     <main class="container">
@@ -381,20 +455,21 @@
   <div id="viewer-screen">
     <div class="viewer-topbar">
       <button class="btn-back" onclick="exitViewer()">← Catálogo</button>
+
+      <div class="legend-bar">
+        <span class="legend-item"><i class="dot" style="background:var(--emerald)"></i>Disponible</span>
+        <span class="legend-item"><i class="dot" style="background:var(--amber)"></i>Reservado</span>
+        <span class="legend-item"><i class="dot" style="background:var(--rose)"></i>Vendido</span>
+      </div>
+
       <div class="project-pill-header">
         <h4 id="v-project-name">Proyecto</h4>
         <p id="v-project-loc">Ubicación</p>
       </div>
     </div>
 
-    <div class="legend-bar">
-      <span><i class="dot" style="background:var(--emerald)"></i>Disponible</span>
-      <span><i class="dot" style="background:var(--amber)"></i>Reservado</span>
-      <span><i class="dot" style="background:var(--rose)"></i>Vendido</span>
-    </div>
-
     <div id="panorama"></div>
-    <div id="scenes-bar" class="scenes-bar"></div>
+    <div id="scenes-strip" class="scenes-strip"></div>
 
     <!-- FIRMA DISCRETA DE IRE DENTRO DEL TOUR -->
     <div id="ire-watermark" class="ire-watermark"></div>
@@ -422,7 +497,8 @@
       <div id="m-desc" class="modal-desc" style="display:none;"></div>
 
       <a id="m-wa-btn" class="btn-wa-lot" href="#" target="_blank">
-        💬 Cotizar este lote por WhatsApp
+        <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.405A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+        Cotizar este lote por WhatsApp
       </a>
     </div>
   </div>
@@ -435,6 +511,14 @@
     const ADMIN_EMAIL = 'innovations.ire@gmail.com';
     const INSTAGRAM_URL = 'https://www.instagram.com/innovationsinrealestate';
     const FACEBOOK_URL = 'https://www.facebook.com/share/1QY3x57hW3/?mibextid=wwXIfr';
+
+    const ICONS = {
+      whatsapp: '<svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.405A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>',
+      instagram: '<svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>',
+      facebook: '<svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>',
+      mail: '<svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>',
+      search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>'
+    };
 
     let ALL_PROJECTS = [];
     let ALL_LOTES = [];
@@ -450,20 +534,21 @@
 
       document.getElementById('nav-wa-btn').href = waHref;
 
-      const linksHtml = `
-        <a class="social-chip" href="${waHref}" target="_blank">💬 WhatsApp</a>
-        <a class="social-chip" href="${INSTAGRAM_URL}" target="_blank">📸 Instagram</a>
-        <a class="social-chip" href="${FACEBOOK_URL}" target="_blank">📘 Facebook</a>
-        <a class="social-chip" href="${mailHref}">✉️ ${ADMIN_EMAIL}</a>
+      document.getElementById('footer-links').innerHTML = `
+        <a class="social-chip" href="${waHref}" target="_blank">${ICONS.whatsapp} WhatsApp</a>
+        <a class="social-chip" href="${INSTAGRAM_URL}" target="_blank">${ICONS.instagram} Instagram</a>
+        <a class="social-chip" href="${FACEBOOK_URL}" target="_blank">${ICONS.facebook} Facebook</a>
+        <a class="social-chip" href="${mailHref}">${ICONS.mail} ${ADMIN_EMAIL}</a>
       `;
-      document.getElementById('footer-links').innerHTML = linksHtml;
 
       document.getElementById('ire-watermark').innerHTML = `
-        <span>Tour 360° creado por <strong>IRE</strong> (Innovations in Real Estate) • Contáctanos:</span>
-        <a href="${waHref}" target="_blank">💬 WhatsApp</a>
-        <a href="${INSTAGRAM_URL}" target="_blank">📸 IG</a>
-        <a href="${FACEBOOK_URL}" target="_blank">📘 FB</a>
-        <a href="${mailHref}">✉️ Correo</a>
+        <span>Tour 360° creado por <strong>IRE</strong> (Innovations in Real Estate)</span>
+        <div class="wm-icons">
+          <a href="${waHref}" target="_blank" title="WhatsApp">${ICONS.whatsapp}</a>
+          <a href="${INSTAGRAM_URL}" target="_blank" title="Instagram">${ICONS.instagram}</a>
+          <a href="${FACEBOOK_URL}" target="_blank" title="Facebook">${ICONS.facebook}</a>
+          <a href="${mailHref}" title="Correo">${ICONS.mail}</a>
+        </div>
       `;
     }
 
@@ -557,7 +642,7 @@
             <div class="card-body">
               <div class="card-zone">${p.Zona || 'Proyecto Inmobiliario'}</div>
               <h4 class="card-title">${p.Nombre}</h4>
-              <div class="card-loc">📍 ${p.Ubicacion || ''}</div>
+              <div class="card-loc">${p.Ubicacion || ''}</div>
               <div class="card-stats">
                 <div class="stat-box">
                   <div class="stat-num">${pLots.length}</div>
@@ -568,7 +653,7 @@
                   <div class="stat-lbl">Disponibles</div>
                 </div>
               </div>
-              <button class="btn-open-tour" onclick="openProject('${p.ID}')">Explorar Masterplan 360° →</button>
+              <button class="btn-open-tour" onclick="openProject('${p.ID}')">Explorar Masterplan 360°</button>
             </div>
           </article>
         `;
@@ -614,8 +699,8 @@
         scenes: scenesConfig
       });
 
-      renderSceneButtons(scenesConfig, 'principal');
-      viewerInstance.on('scenechange', scId => renderSceneButtons(scenesConfig, scId));
+      renderSceneStrip(scenesConfig, 'principal');
+      viewerInstance.on('scenechange', scId => renderSceneStrip(scenesConfig, scId));
     }
 
     function buildSceneConfig(proj, sceneId, title, imgUrl, pitch, yaw) {
@@ -660,7 +745,6 @@
       });
 
       sceneRotulos.forEach(rot => {
-        // Lee Destino_Escena_ID por encabezado o por columna F (índice 5) como respaldo
         const destScene = String(rot.Destino_Escena_ID || (rot._raw && rot._raw[5]) || '').trim();
         hotSpots.push({
           pitch: Number(rot.Pitch || 0),
@@ -668,12 +752,16 @@
           createTooltipFunc: (div) => {
             div.innerHTML = '';
             if (destScene) {
-              div.className = 'scene-jump-btn';
-              div.textContent = `📷 ${rot.Texto}`;
+              div.className = 'lupita-jump';
+              div.innerHTML = `${ICONS.search}<span class="lupita-tooltip">${rot.Texto}</span>`;
               div.onclick = () => viewerInstance.loadScene(destScene);
             } else {
-              div.className = 'rotulo-label';
-              div.textContent = rot.Texto;
+              div.className = 'pin-rotulo';
+              div.innerHTML = `
+                <div class="pin-rotulo-text">${rot.Texto}</div>
+                <div class="pin-rotulo-stem"></div>
+                <div class="pin-rotulo-dot"></div>
+              `;
             }
           }
         });
@@ -690,17 +778,19 @@
       };
     }
 
-    function renderSceneButtons(scenesConfig, activeId) {
-      const bar = document.getElementById('scenes-bar');
+    function renderSceneStrip(scenesConfig, activeId) {
+      const strip = document.getElementById('scenes-strip');
       const ids = Object.keys(scenesConfig);
       if (ids.length <= 1) {
-        bar.innerHTML = '';
+        strip.style.display = 'none';
         return;
       }
-      bar.innerHTML = ids.map(id => `
-        <button class="scene-btn ${id === activeId ? 'active' : ''}" onclick="viewerInstance.loadScene('${id}')">
-          ${scenesConfig[id].title}
-        </button>
+      strip.style.display = 'flex';
+      strip.innerHTML = ids.map(id => `
+        <div class="scene-thumb-card ${id === activeId ? 'active' : ''}" onclick="viewerInstance.loadScene('${id}')">
+          <img src="${scenesConfig[id].panorama}" alt="${scenesConfig[id].title}">
+          <div class="scene-thumb-label">${scenesConfig[id].title}</div>
+        </div>
       `).join('');
     }
 

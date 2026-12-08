@@ -1,410 +1,754 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>IRE | Tours 360° Inmobiliarios</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>IRE | Innovations in Real Estate — Plataforma de Masterplans y Tours 360°</title>
+  <meta name="description" content="Explora lotificaciones y proyectos inmobiliarios en 360°. Alojamiento y desarrollo de Masterplans interactivos por IRE (Innovations in Real Estate) para toda Latinoamérica." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
   <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
     :root {
       --navy: #0B192C;
-      --navy-light: #152A47;
-      --accent: #0EA5E9;
-      --bg: #F8FAFC;
-      --card: #FFFFFF;
-      --text: #0F172A;
-      --muted: #64748B;
-      --border: #E2E8F0;
+      --navy-light: #152842;
+      --gold: #D4AF37;
+      --emerald: #10B981;
+      --emerald-dark: #059669;
+      --amber: #F59E0B;
+      --rose: #EF4444;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-600: #475569;
+      --slate-800: #1E293B;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
-    body { background: var(--bg); color: var(--text); overflow-x: hidden; }
-    header {
-      background: #FFFFFF; color: var(--navy); padding: 10px 28px; display: flex;
-      justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100;
-      border-bottom: 1px solid var(--border); box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--slate-50); color: var(--slate-800); overflow-x: hidden; }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
     }
-    .brand { display: flex; align-items: center; gap: 14px; cursor: pointer; text-decoration: none; color: var(--navy); }
-    .brand-img { height: 52px; width: auto; object-fit: contain; }
-    .brand-title { font-size: 16px; font-weight: 800; color: var(--navy); display: block; }
-    .brand-sub { font-size: 12px; color: var(--muted); display: block; font-weight: 500; }
-    .btn-wa-top {
-      background: #25D366; color: #fff; padding: 10px 16px; border-radius: 10px;
-      text-decoration: none; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px;
+    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; text-decoration: none; color: #fff; }
+    .brand img { height: 38px; width: auto; border-radius: 6px; background: #fff; padding: 2px; }
+    .brand-text h1 { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.8px; }
+    .brand-text span { font-size: 0.72rem; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; display: block; }
+
+    .btn-cta-wa {
+      background: var(--emerald);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s, background 0.2s;
+      box-shadow: 0 4px 12px rgba(16,185,129,0.35);
     }
-    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%); color: #fff; padding: 42px 20px 50px; text-align: center; }
-    .hero h1 { font-size: 28px; font-weight: 800; margin-bottom: 10px; }
-    .hero p { color: #CBD5E1; max-width: 600px; margin: 0 auto 22px; font-size: 14px; }
-    .search-bar { max-width: 680px; margin: 0 auto; background: #fff; padding: 8px; border-radius: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
-    .search-bar input, .search-bar select { border: 1px solid var(--border); padding: 10px 14px; border-radius: 8px; font-size: 14px; outline: none; }
-    .search-bar input { flex: 1; min-width: 200px; }
-    .container { max-width: 1180px; margin: 0 auto; padding: 32px 20px; }
+    .btn-cta-wa:hover { background: var(--emerald-dark); transform: translateY(-1px); }
+
+    /* ================= HERO B2B ================= */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 44px 24px 52px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .hero h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 800; max-width: 780px; margin: 0 auto 14px; line-height: 1.2; }
+    .hero p { color: #CBD5E1; max-width: 680px; margin: 0 auto 24px; font-size: 1rem; line-height: 1.55; }
+    .hero-pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; max-width: 760px; margin: 0 auto; }
+    .pill {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      color: #F1F5F9;
+    }
+
+    /* ================= CATALOG GRID ================= */
+    .container { max-width: 1200px; margin: 0 auto; padding: 32px 20px 60px; }
+    .section-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .section-header h3 { font-size: 1.35rem; font-weight: 800; color: var(--navy); }
+    .filter-select {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--slate-200);
+      background: #fff;
+      font-size: 0.9rem;
+      color: var(--slate-800);
+      font-weight: 600;
+    }
+
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 24px; }
-    .card { background: var(--card); border-radius: 16px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04); cursor: pointer; }
-    .card-thumb { height: 200px; background-size: cover; background-position: center; position: relative; background-color: #1E293B; }
-    .badge-360 { position: absolute; top: 12px; left: 12px; background: rgba(11, 25, 44, 0.85); color: #fff; padding: 5px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
-    .card-body { padding: 20px; }
-    .card-zone { font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; }
-    .card-title { font-size: 20px; font-weight: 700; margin: 4px 0; color: var(--navy); }
-    .card-loc { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
-    .card-stats { display: flex; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--border); font-size: 13px; }
-    .stat-box span { display: block; color: var(--muted); font-size: 11px; }
-    .stat-box strong { color: var(--navy); font-size: 15px; }
-
-    #viewer-section { display: none; position: fixed; inset: 0; background: #000; z-index: 200; flex-direction: column; }
-    #panorama { width: 100%; height: 100%; flex: 1; }
-    .viewer-top-bar { position: absolute; top: 16px; left: 16px; right: 16px; z-index: 210; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
-    .viewer-top-bar > * { pointer-events: auto; }
-    .project-pill { background: rgba(11, 25, 44, 0.88); color: #fff; padding: 10px 16px; border-radius: 12px; backdrop-filter: blur(8px); display: flex; align-items: center; gap: 12px; }
-    .btn-back { background: rgba(255,255,255,0.15); border: none; color: #fff; width: 34px; height: 34px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-    .scenes-bar { position: absolute; bottom: 24px; left: 16px; z-index: 210; display: flex; flex-wrap: wrap; gap: 8px; }
-    .scene-chip { background: rgba(11, 25, 44, 0.85); color: #fff; border: 1px solid rgba(255,255,255,0.25); padding: 8px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .scene-chip.active { background: #0EA5E9; border-color: #fff; }
-    .legend-box { position: absolute; bottom: 24px; right: 16px; z-index: 210; background: rgba(11, 25, 44, 0.88); color: #fff; padding: 12px 16px; border-radius: 12px; font-size: 12px; display: flex; flex-direction: column; gap: 8px; }
-    .legend-item { display: flex; align-items: center; gap: 8px; font-weight: 600; }
-    .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 1.5px solid #fff; }
-    .dot.disponible { background: #FFFFFF; }
-    .dot.reservado { background: #F59E0B; }
-    .dot.vendido { background: #EF4444; }
-
-    .lote-hotspot {
-      width: 30px; height: 30px; margin-left: -15px; margin-top: -15px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px;
-      cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.5); border: 2px solid #0B192C;
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--slate-200);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      transition: transform 0.25s, box-shadow 0.25s;
+      display: flex;
+      flex-direction: column;
     }
-    .lote-hotspot.disponible { background: #FFFFFF; color: #0B192C; }
-    .lote-hotspot.reservado { background: #F59E0B; color: #FFFFFF; border-color: #FFF; }
-    .lote-hotspot.vendido { background: #EF4444; color: #FFFFFF; border-color: #FFF; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12); }
+    .card-img-wrap { position: relative; height: 200px; background: var(--navy); overflow: hidden; }
+    .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .card:hover .card-img-wrap img { transform: scale(1.05); }
+    .badge-360 {
+      position: absolute; top: 12px; right: 12px;
+      background: rgba(11,25,44,0.85); color: var(--gold);
+      padding: 5px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 800;
+      backdrop-filter: blur(4px);
+    }
+    .card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+    .card-zone { font-size: 0.78rem; font-weight: 700; color: var(--emerald-dark); text-transform: uppercase; margin-bottom: 4px; }
+    .card-title { font-size: 1.2rem; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+    .card-loc { font-size: 0.88rem; color: var(--slate-600); margin-bottom: 16px; }
+    .card-stats { display: flex; gap: 10px; margin-bottom: 18px; margin-top: auto; }
+    .stat-box { flex: 1; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 10px; padding: 8px; text-align: center; }
+    .stat-num { font-size: 1.05rem; font-weight: 800; color: var(--navy); }
+    .stat-lbl { font-size: 0.72rem; color: var(--slate-600); }
+    .btn-open-tour {
+      width: 100%; background: var(--navy); color: #fff; border: none; padding: 12px;
+      border-radius: 10px; font-weight: 700; font-size: 0.92rem; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-open-tour:hover { background: var(--navy-light); }
 
-    .rotulo-hotspot { transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; pointer-events: none; }
-    .rotulo-badge { background: rgba(11, 25, 44, 0.9); color: #FFFFFF; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; white-space: nowrap; border: 1.5px solid rgba(255,255,255,0.6); }
-    .rotulo-line { width: 2px; height: 22px; background: #FFFFFF; }
-    .rotulo-dot { width: 8px; height: 8px; border-radius: 50%; background: #0EA5E9; border: 2px solid #FFFFFF; }
+    /* ================= FOOTER ================= */
+    footer {
+      background: var(--navy); color: #94A3B8; text-align: center; padding: 32px 20px; font-size: 0.85rem; line-height: 1.6;
+    }
+    footer strong { color: #fff; }
+    .footer-socials {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 14px;
+    }
+    .social-chip {
+      background: rgba(255,255,255,0.08);
+      color: #F8FAFC;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.14);
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .social-chip:hover { background: rgba(212,175,55,0.2); border-color: var(--gold); color: #fff; }
 
-    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(11, 25, 44, 0.65); z-index: 300; align-items: center; justify-content: center; padding: 16px; }
-    .modal-card { background: #fff; width: 100%; max-width: 400px; border-radius: 16px; padding: 24px; position: relative; }
-    .modal-close { position: absolute; top: 16px; right: 16px; background: #F1F5F9; border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-weight: 700; }
-    .status-pill { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
-    .status-pill.disponible { background: #DCFCE7; color: #166534; }
-    .status-pill.reservado { background: #FEF3C7; color: #92400E; }
-    .status-pill.vendido { background: #FEE2E2; color: #991B1B; }
-    .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background: #F8FAFC; padding: 14px; border-radius: 12px; margin: 16px 0; border: 1px solid var(--border); }
-    .spec-item span { font-size: 11px; color: var(--muted); display: block; }
-    .spec-item strong { font-size: 15px; color: var(--navy); }
-    .btn-primary { width: 100%; background: #25D366; color: #fff; border: none; padding: 13px; border-radius: 10px; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+    /* ================= 360 VIEWER ================= */
+    #viewer-screen { display: none; position: fixed; inset: 0; background: #000; z-index: 200; }
+    #panorama { width: 100%; height: 100%; }
 
-    footer { background: #FFFFFF; color: var(--muted); padding: 36px 20px; text-align: center; font-size: 13px; margin-top: 40px; border-top: 1px solid var(--border); }
-    .footer-logo { height: 75px; width: auto; margin-bottom: 10px; object-fit: contain; }
-    .social-links { display: flex; justify-content: center; gap: 18px; margin: 16px 0; }
-    .social-links a { color: var(--navy); font-size: 20px; }
-    #loader { position: fixed; inset: 0; background: #FFFFFF; color: var(--navy); z-index: 999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 20px; }
-    .loader-logo { height: 110px; width: auto; object-fit: contain; }
+    .viewer-topbar {
+      position: absolute; top: 14px; left: 14px; right: 14px; z-index: 210;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; pointer-events: none;
+    }
+    .viewer-topbar > * { pointer-events: auto; }
+    .btn-back {
+      background: rgba(11, 25, 44, 0.88); color: #fff; border: 1px solid rgba(255,255,255,0.2);
+      padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+    .project-pill-header {
+      background: rgba(11, 25, 44, 0.88); color: #fff; padding: 8px 16px; border-radius: 12px;
+      backdrop-filter: blur(6px); text-align: right; border: 1px solid rgba(255,255,255,0.15);
+    }
+    .project-pill-header h4 { font-size: 0.95rem; font-weight: 800; }
+    .project-pill-header p { font-size: 0.75rem; color: var(--gold); }
+
+    .legend-bar {
+      position: absolute; top: 70px; left: 14px; z-index: 210;
+      background: rgba(11,25,44,0.82); color: #fff; padding: 8px 12px; border-radius: 10px;
+      display: flex; gap: 12px; font-size: 0.78rem; font-weight: 600; backdrop-filter: blur(6px);
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+
+    .scenes-bar {
+      position: absolute; bottom: 54px; left: 50%; transform: translateX(-50%); z-index: 210;
+      display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; max-width: 92vw;
+    }
+    .scene-btn {
+      background: rgba(11, 25, 44, 0.88); color: #fff; border: 1px solid rgba(255,255,255,0.25);
+      padding: 9px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+      backdrop-filter: blur(6px); transition: all 0.2s;
+    }
+    .scene-btn.active { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+
+    /* FIRMA SUTIL DE IRE EN EL VISOR 360 */
+    .ire-watermark {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      z-index: 215;
+      background: rgba(11, 25, 44, 0.78);
+      color: #E2E8F0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.14);
+      max-width: calc(100vw - 24px);
+    }
+    .ire-watermark strong { color: var(--gold); font-weight: 800; }
+    .ire-watermark a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.1);
+      transition: background 0.2s;
+    }
+    .ire-watermark a:hover { background: var(--emerald); }
+
+    /* FIX ANCHO PANNELLUM */
+    .pnlm-hotspot-base {
+      width: auto !important;
+      max-width: max-content !important;
+    }
+
+    /* ================= HOTSPOTS ================= */
+    .lot-hotspot {
+      width: 30px !important; height: 30px !important; border-radius: 50%;
+      color: #fff; font-weight: 800; font-size: 0.78rem;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.45);
+      cursor: pointer; transition: transform 0.15s; position: relative;
+    }
+    .lot-hotspot:hover { transform: scale(1.2); z-index: 50; }
+    .lot-disponible { background: var(--emerald); }
+    .lot-reservado { background: var(--amber); color: #111; }
+    .lot-vendido { background: var(--rose); }
+
+    .lot-tooltip {
+      display: none; position: absolute; bottom: 38px; left: 50%; transform: translateX(-50%);
+      background: rgba(11,25,44,0.95); color: #fff; padding: 6px 10px; border-radius: 8px;
+      font-size: 0.75rem; white-space: nowrap; pointer-events: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.15);
+    }
+    .lot-hotspot:hover .lot-tooltip { display: block; }
+
+    /* Rótulo informativo estático */
+    .rotulo-label {
+      display: inline-block;
+      width: max-content !important;
+      background: rgba(11, 25, 44, 0.82); color: #E2E8F0; padding: 4px 10px; border-radius: 6px;
+      font-size: 0.74rem; font-weight: 700; letter-spacing: 0.4px; white-space: nowrap;
+      border: 1px solid rgba(255,255,255,0.22); box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+      pointer-events: none;
+    }
+
+    /* Botón interactivo de salto de vista (Ver calle, Ver terreno, Vista aérea) */
+    .scene-jump-btn {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 6px;
+      width: max-content !important;
+      background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%);
+      color: #fff; padding: 8px 16px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 800; white-space: nowrap;
+      border: 2px solid #fff; box-shadow: 0 4px 16px rgba(2, 132, 199, 0.55);
+      cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .scene-jump-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.75);
+    }
+
+    /* ================= MODAL LOTE ================= */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 300;
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-card {
+      background: #fff; width: 100%; max-width: 420px; border-radius: 18px; padding: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3); position: relative;
+    }
+    .modal-close {
+      position: absolute; top: 14px; right: 16px; background: var(--slate-100); border: none;
+      width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; font-weight: 700;
+    }
+    .modal-badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.78rem;
+      font-weight: 800; text-transform: uppercase; margin-bottom: 10px;
+    }
+    .modal-title { font-size: 1.4rem; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .modal-sub { font-size: 0.86rem; color: var(--slate-600); margin-bottom: 16px; }
+    .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .m-box { background: var(--slate-50); border: 1px solid var(--slate-200); padding: 12px; border-radius: 12px; }
+    .m-box span { font-size: 0.75rem; color: var(--slate-600); display: block; }
+    .m-box strong { font-size: 1.05rem; color: var(--navy); }
+    .modal-desc {
+      background: #F8FAFC; border-left: 3px solid var(--gold); padding: 10px 12px;
+      font-size: 0.86rem; color: var(--slate-800); margin-bottom: 18px; border-radius: 0 8px 8px 0;
+    }
+    .btn-wa-lot {
+      display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+      background: var(--emerald); color: #fff; text-decoration: none; padding: 14px;
+      border-radius: 12px; font-weight: 800; font-size: 0.95rem;
+    }
+    .btn-wa-lot:hover { background: var(--emerald-dark); }
+
+    .loader { text-align: center; padding: 60px 20px; font-weight: 700; color: var(--slate-600); }
   </style>
 </head>
 <body>
 
-  <div id="loader">
-    <img src="https://raw.githubusercontent.com/stevensbrocato/IRE-PANORAMA/main/Logo_IRE.png.png" alt="IRE" class="loader-logo">
-    <p id="loader-msg" style="font-size:15px; color:#64748B; font-weight:600;">Cargando recorridos 360°...</p>
-  </div>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a class="brand" href="?">
+      <img src="https://raw.githubusercontent.com/IRE360/TOURS/main/Logo_IRE.png.png" alt="IRE" onerror="this.style.display='none'">
+      <div class="brand-text">
+        <h1>IRE</h1>
+        <span>Innovations in Real Estate</span>
+      </div>
+    </a>
+    <a id="nav-wa-btn" class="btn-cta-wa" target="_blank" href="#">
+      📲 Solicitar mi Tour 360°
+    </a>
+  </header>
 
+  <!-- CATÁLOGO PRINCIPAL -->
   <div id="catalog-view">
-    <header>
-      <a class="brand" onclick="closeViewer()">
-        <img src="https://raw.githubusercontent.com/stevensbrocato/IRE-PANORAMA/main/Logo_IRE.png.png" alt="IRE Logo" class="brand-img">
-        <div>
-          <span class="brand-title">Innovations in Real Estate</span>
-          <span class="brand-sub">Visualización Aérea 360° • Honduras</span>
-        </div>
-      </a>
-      <a href="https://wa.me/50499209833" target="_blank" class="btn-wa-top"><i class="fa-brands fa-whatsapp"></i> +504 9920-9833</a>
-    </header>
-
     <section class="hero">
-      <h1>Explora lotificaciones en 360°</h1>
-      <p>Recorre terrenos desde el aire, verifica disponibilidad en tiempo real y cotiza tu lote directamente.</p>
-      <div class="search-bar">
-        <input type="text" id="searchInput" placeholder="Buscar por nombre o ciudad..." oninput="renderCatalog()">
-        <select id="zoneFilter" onchange="renderCatalog()"><option value="">Todas las zonas</option></select>
+      <div class="hero-badge">Plataforma de Alojamiento & Masterplans 360°</div>
+      <h2>Digitaliza, presenta y vende tu lotificación en 360°</h2>
+      <p>
+        Alojamos tu proyecto inmobiliario con inventario interactivo en tiempo real y contacto directo a tus agentes.
+        Servicio integral con vuelo de dron o modalidad remota para desarrolladores en <strong>Honduras, Centroamérica y toda Latinoamérica</strong>.
+      </p>
+      <div class="hero-pills">
+        <div class="pill">🚁 Vuelo 360° o envío remoto de tu captura</div>
+        <div class="pill">📍 Lotes interactivos con precios y estado</div>
+        <div class="pill">📲 Cotización directa al WhatsApp de tu asesor</div>
       </div>
     </section>
 
-    <div class="container"><div id="projects-grid" class="grid"></div></div>
+    <main class="container">
+      <div class="section-header">
+        <h3>Proyectos Activos en Plataforma</h3>
+        <select id="zone-filter" class="filter-select">
+          <option value="ALL">Todas las ubicaciones</option>
+        </select>
+      </div>
+      <div id="projects-grid" class="grid">
+        <div class="loader">Cargando proyectos inmobiliarios...</div>
+      </div>
+    </main>
 
     <footer>
-      <img src="https://raw.githubusercontent.com/stevensbrocato/IRE-PANORAMA/main/Logo_IRE.png.png" alt="IRE Logo" class="footer-logo">
-      <p style="font-weight:600; color:var(--navy);">Innovations in Real Estate • El Progreso • Puerto Cortés • San Pedro Sula</p>
-      <div class="social-links">
-        <a href="https://www.instagram.com/innovationsinrealestate" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-        <a href="https://www.facebook.com/share/1FZwsDyNCV/?mibextid=wwXIfr" target="_blank"><i class="fa-brands fa-facebook"></i></a>
-        <a href="https://wa.me/50499209833" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
-        <a href="mailto:innovations.ire@gmail.com"><i class="fa-solid fa-envelope"></i></a>
-      </div>
-      <p style="font-size:11px; margin-top:8px;">© 2026 IRE Honduras. Todos los derechos reservados.</p>
+      <strong>IRE — Innovations in Real Estate</strong><br>
+      Plataforma de Masterplans y Recorridos Virtuales 360° para Desarrolladores Inmobiliarios en Honduras, Centroamérica y Latinoamérica.
+      <div id="footer-links" class="footer-socials"></div>
     </footer>
   </div>
 
-  <div id="viewer-section">
-    <div class="viewer-top-bar">
-      <div class="project-pill">
-        <button class="btn-back" onclick="closeViewer()"><i class="fa-solid fa-arrow-left"></i></button>
-        <div>
-          <div id="v-title" style="font-weight:700; font-size:15px;">Proyecto</div>
-          <div id="v-stats" style="font-size:11px; color:#94A3B8;">0 de 0 disponibles</div>
-        </div>
+  <!-- VISOR 360 -->
+  <div id="viewer-screen">
+    <div class="viewer-topbar">
+      <button class="btn-back" onclick="exitViewer()">← Catálogo</button>
+      <div class="project-pill-header">
+        <h4 id="v-project-name">Proyecto</h4>
+        <p id="v-project-loc">Ubicación</p>
       </div>
     </div>
+
+    <div class="legend-bar">
+      <span><i class="dot" style="background:var(--emerald)"></i>Disponible</span>
+      <span><i class="dot" style="background:var(--amber)"></i>Reservado</span>
+      <span><i class="dot" style="background:var(--rose)"></i>Vendido</span>
+    </div>
+
     <div id="panorama"></div>
     <div id="scenes-bar" class="scenes-bar"></div>
-    <div class="legend-box">
-      <div class="legend-item"><span class="dot disponible"></span> Disponible</div>
-      <div class="legend-item"><span class="dot reservado"></span> Reservado</div>
-      <div class="legend-item"><span class="dot vendido"></span> Vendido</div>
-    </div>
+
+    <!-- FIRMA DISCRETA DE IRE DENTRO DEL TOUR -->
+    <div id="ire-watermark" class="ire-watermark"></div>
   </div>
 
-  <div id="lote-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+  <!-- MODAL DETALLE DE LOTE -->
+  <div id="lot-modal" class="modal-backdrop" onclick="if(event.target===this) closeLotModal()">
     <div class="modal-card">
-      <button class="modal-close" onclick="closeModal()">✕</button>
-      <div id="modal-content"></div>
+      <button class="modal-close" onclick="closeLotModal()">×</button>
+      <span id="m-status" class="modal-badge">Disponible</span>
+      <h3 id="m-title" class="modal-title">Lote 1 • Bloque A</h3>
+      <p id="m-location" class="modal-sub">Proyecto • Ciudad, País</p>
+
+      <div class="modal-grid">
+        <div class="m-box">
+          <span>Área Total</span>
+          <strong id="m-area">120 m² / 172.10 v²</strong>
+        </div>
+        <div class="m-box">
+          <span>Inversión</span>
+          <strong id="m-price">$6,000 USD</strong>
+        </div>
+      </div>
+
+      <div id="m-desc" class="modal-desc" style="display:none;"></div>
+
+      <a id="m-wa-btn" class="btn-wa-lot" href="#" target="_blank">
+        💬 Cotizar este lote por WhatsApp
+      </a>
     </div>
   </div>
 
   <script>
-    const SHEET_ID = "1RBBVOxCyLuth3ged_yfVK6Pu7GfBilm0jaTpCEeHIeQ";
-    let APP_DATA = { proyectos: [], lotes: [], rotulos: [], escenas: [] };
-    let currentProject = null;
-    let currentEscenaId = "principal";
-    let viewer = null;
+    const SHEET_ID = '1RBBVOxCyLuth3ged_yfVK6Pu7GfBilm0jaTpCEeHIeQ';
 
-    function fixGitHubUrl(url) {
-      let clean = String(url || "").trim();
-      if (clean.includes("github.com/") && clean.includes("/blob/")) {
-        clean = clean.replace("https://github.com/", "https://raw.githubusercontent.com/").replace("/blob/", "/");
-      }
-      return clean;
+    // DATOS DE CONTACTO DE IRE (Innovations in Real Estate)
+    const ADMIN_WA = '50499209833';
+    const ADMIN_EMAIL = 'innovations.ire@gmail.com';
+    const INSTAGRAM_URL = 'https://www.instagram.com/innovationsinrealestate';
+    const FACEBOOK_URL = 'https://www.facebook.com/share/1QY3x57hW3/?mibextid=wwXIfr';
+
+    let ALL_PROJECTS = [];
+    let ALL_LOTES = [];
+    let ALL_ROTULOS = [];
+    let ALL_ESCENAS = [];
+    let viewerInstance = null;
+    let currentProject = null;
+
+    function setupBrandLinks() {
+      const waMsg = encodeURIComponent('Hola buenas tardes, soy asesor/desarrollador inmobiliario. Vi su plataforma y me gustaría agendar una reunión para crear un Tour 360° de mi proyecto.');
+      const waHref = `https://wa.me/${ADMIN_WA}?text=${waMsg}`;
+      const mailHref = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent('Solicitud de Tour 360° - IRE')}`;
+
+      document.getElementById('nav-wa-btn').href = waHref;
+
+      const linksHtml = `
+        <a class="social-chip" href="${waHref}" target="_blank">💬 WhatsApp</a>
+        <a class="social-chip" href="${INSTAGRAM_URL}" target="_blank">📸 Instagram</a>
+        <a class="social-chip" href="${FACEBOOK_URL}" target="_blank">📘 Facebook</a>
+        <a class="social-chip" href="${mailHref}">✉️ ${ADMIN_EMAIL}</a>
+      `;
+      document.getElementById('footer-links').innerHTML = linksHtml;
+
+      document.getElementById('ire-watermark').innerHTML = `
+        <span>Tour 360° creado por <strong>IRE</strong> (Innovations in Real Estate) • Contáctanos:</span>
+        <a href="${waHref}" target="_blank">💬 WhatsApp</a>
+        <a href="${INSTAGRAM_URL}" target="_blank">📸 IG</a>
+        <a href="${FACEBOOK_URL}" target="_blank">📘 FB</a>
+        <a href="${mailHref}">✉️ Correo</a>
+      `;
     }
 
-    async function fetchSheetTab(sheetName) {
-      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}`;
+    function normalizeGitHubUrl(url) {
+      if (!url) return '';
+      let u = String(url).trim();
+      if (u.includes('github.com') && u.includes('/blob/')) {
+        u = u.replace('https://github.com/', 'https://raw.githubusercontent.com/').replace('/blob/', '/');
+      }
+      return u;
+    }
+
+    async function fetchSheet(tabName) {
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=1&sheet=${encodeURIComponent(tabName)}`;
       const res = await fetch(url);
       const text = await res.text();
-      const jsonStr = text.substring(text.indexOf("{"), text.lastIndexOf("}") + 1);
-      const data = JSON.parse(jsonStr);
-      return (data.table && data.table.rows) ? data.table.rows.map(r => (r.c || []).map(c => c ? (c.v !== null ? c.v : "") : "")) : [];
+      const json = JSON.parse(text.substring(47, text.length - 2));
+      const cols = json.table.cols.map(c => (c.label || '').trim());
+      return (json.table.rows || []).map(r => {
+        const obj = { _raw: (r.c || []).map(c => (c && c.v !== null) ? c.v : '') };
+        (r.c || []).forEach((cell, idx) => {
+          if (cols[idx]) obj[cols[idx]] = cell ? (cell.v !== null ? cell.v : '') : '';
+        });
+        return obj;
+      });
     }
 
     async function init() {
+      setupBrandLinks();
       try {
-        const [rowsP, rowsL] = await Promise.all([
-          fetchSheetTab("Proyectos"),
-          fetchSheetTab("Lotes")
+        const [projs, lotes, rotulos, escenas] = await Promise.all([
+          fetchSheet('Proyectos'),
+          fetchSheet('Lotes'),
+          fetchSheet('Rotulos'),
+          fetchSheet('Escenas').catch(() => [])
         ]);
 
-        let rowsR = [], rowsE = [];
-        try { rowsR = await fetchSheetTab("Rotulos"); } catch(e) {}
-        try { rowsE = await fetchSheetTab("Escenas"); } catch(e) {}
-
-        APP_DATA.proyectos = rowsP.filter(r => r[0] && String(r[0]).toLowerCase() !== "proyecto_id" && String(r[8] || "Activo").toLowerCase() === "activo").map(r => ({
-          id: String(r[0]).trim(),
-          nombre: String(r[1]).trim(),
-          ubicacion: String(r[2]).trim(),
-          zona: String(r[3]).trim(),
-          imagen360: fixGitHubUrl(r[4]),
-          whatsapp: String(r[6] || "").replace(/[^0-9]/g, ""),
-          moneda: String(r[7] || "USD").trim(),
-          initPitch: r[9] !== "" ? Number(r[9]) : -55,
-          initYaw: r[10] !== "" ? Number(r[10]) : 155,
-          miniatura2D: fixGitHubUrl(r[11]) || fixGitHubUrl(r[4])
-        }));
-
-        APP_DATA.lotes = rowsL.filter(r => r[0] && String(r[0]).toLowerCase() !== "proyecto_id" && r[1] !== "").map(r => ({
-          proyectoId: String(r[0]).trim(),
-          lote: String(r[1]).trim(),
-          bloque: String(r[2] || "").trim(),
-          areaM2: Number(r[3]) || 0,
-          areaV2: Number(r[4]) || 0,
-          precio: Number(r[5]) || 0,
-          estado: String(r[6] || "Disponible").trim(),
-          pitch: Number(r[7]) || -55,
-          yaw: Number(r[8]) || 155,
-          escenaId: String(r[9] || "principal").trim() || "principal"
-        }));
-
-        APP_DATA.rotulos = rowsR.filter(r => r[0] && String(r[0]).toLowerCase() !== "proyecto_id" && r[2]).map(r => ({
-          proyectoId: String(r[0]).trim(),
-          escenaId: String(r[1] || "principal").trim() || "principal",
-          texto: String(r[2]).trim(),
-          pitch: Number(r[3]) || 0,
-          yaw: Number(r[4]) || 0
-        }));
-
-        APP_DATA.escenas = rowsE.filter(r => r[0] && String(r[0]).toLowerCase() !== "proyecto_id" && r[1]).map(r => ({
-          proyectoId: String(r[0]).trim(),
-          escenaId: String(r[1]).trim(),
-          nombre: String(r[2] || r[1]).trim(),
-          imagen360: fixGitHubUrl(r[3]),
-          initPitch: r[4] !== "" ? Number(r[4]) : -20,
-          initYaw: r[5] !== "" ? Number(r[5]) : 0
-        }));
+        ALL_PROJECTS = projs.filter(p => String(p.Estado || '').trim().toLowerCase() === 'activo' && (p.ID || p.Proyecto_ID));
+        ALL_PROJECTS.forEach(p => p.ID = String(p.ID || p.Proyecto_ID).trim());
+        ALL_LOTES = lotes;
+        ALL_ROTULOS = rotulos;
+        ALL_ESCENAS = escenas;
 
         populateZones();
-        renderCatalog();
-        document.getElementById("loader").style.display = "none";
+        renderCatalog('ALL');
 
         const params = new URLSearchParams(window.location.search);
-        const initProj = params.get("proyecto");
-        if (initProj) {
-          const found = APP_DATA.proyectos.find(p => p.id === initProj);
-          if (found) openProject(found.id);
+        const targetId = params.get('proyecto');
+        if (targetId) {
+          const found = ALL_PROJECTS.find(p => p.ID.toLowerCase() === targetId.trim().toLowerCase());
+          if (found) openProject(found.ID);
         }
       } catch (err) {
-        document.getElementById("loader-msg").innerHTML = "Verifica que el Google Sheet esté compartido como <b>Cualquier persona con el enlace (Lector)</b>.<br><br><button onclick='location.reload()' style='padding:10px 20px; border-radius:8px; border:none; background:#0B192C; color:#fff; font-weight:700;'>Reintentar</button>";
+        document.getElementById('projects-grid').innerHTML =
+          '<div class="loader">Error al conectar con la base de datos. Verifica que el Google Sheet esté compartido como Lector público.</div>';
       }
     }
 
     function populateZones() {
-      const select = document.getElementById("zoneFilter");
-      const zones = [...new Set(APP_DATA.proyectos.map(p => p.zona).filter(Boolean))];
+      const sel = document.getElementById('zone-filter');
+      const zones = [...new Set(ALL_PROJECTS.map(p => String(p.Zona || '').trim()).filter(Boolean))];
       zones.forEach(z => {
-        const opt = document.createElement("option");
-        opt.value = z; opt.textContent = z;
-        select.appendChild(opt);
+        const opt = document.createElement('option');
+        opt.value = z;
+        opt.textContent = z;
+        sel.appendChild(opt);
       });
+      sel.addEventListener('change', e => renderCatalog(e.target.value));
     }
 
-    function renderCatalog() {
-      const grid = document.getElementById("projects-grid");
-      const q = document.getElementById("searchInput").value.toLowerCase();
-      const z = document.getElementById("zoneFilter").value;
-      grid.innerHTML = "";
+    function renderCatalog(zone) {
+      const grid = document.getElementById('projects-grid');
+      const filtered = zone === 'ALL' ? ALL_PROJECTS : ALL_PROJECTS.filter(p => String(p.Zona || '').trim() === zone);
 
-      const filtered = APP_DATA.proyectos.filter(p => (p.nombre.toLowerCase().includes(q) || p.ubicacion.toLowerCase().includes(q)) && (!z || p.zona === z));
-      filtered.forEach(p => {
-        const pLotes = APP_DATA.lotes.filter(l => l.proyectoId === p.id);
-        const disp = pLotes.filter(l => l.estado.toLowerCase() === "disponible").length;
-        const minM2 = pLotes.length ? Math.min(...pLotes.map(l => l.areaM2)) : 0;
-        const minPrecio = pLotes.length ? Math.min(...pLotes.map(l => l.precio)) : 0;
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="loader">No hay proyectos activos en esta ubicación todavía.</div>';
+        return;
+      }
 
-        const card = document.createElement("div");
-        card.className = "card";
-        card.onclick = () => openProject(p.id);
-        card.innerHTML = `
-          <div class="card-thumb" style="background-image: url('${p.miniatura2D}');">
-            <span class="badge-360"><i class="fa-solid fa-vr-cardboard"></i> MASTERPLAN 360°</span>
-          </div>
-          <div class="card-body">
-            <div class="card-zone">${p.zona}</div>
-            <div class="card-title">${p.nombre}</div>
-            <div class="card-loc"><i class="fa-solid fa-location-dot"></i> ${p.ubicacion}</div>
-            <div class="card-stats">
-              <div class="stat-box"><span>Disponibilidad</span><strong>${disp} de ${pLotes.length} lotes</strong></div>
-              <div class="stat-box"><span>Desde</span><strong>${minM2} m² • $${minPrecio.toLocaleString()}</strong></div>
+      grid.innerHTML = filtered.map(p => {
+        const pLots = ALL_LOTES.filter(l => String(l.Proyecto_ID || '').trim() === p.ID);
+        const disp = pLots.filter(l => String(l.Estado || '').toLowerCase() === 'disponible').length;
+        const thumb = normalizeGitHubUrl(p.Miniatura_2D || p.Imagen_360);
+
+        return `
+          <article class="card">
+            <div class="card-img-wrap">
+              <img src="${thumb}" alt="${p.Nombre}">
+              <span class="badge-360">TOUR 360°</span>
             </div>
-          </div>
+            <div class="card-body">
+              <div class="card-zone">${p.Zona || 'Proyecto Inmobiliario'}</div>
+              <h4 class="card-title">${p.Nombre}</h4>
+              <div class="card-loc">📍 ${p.Ubicacion || ''}</div>
+              <div class="card-stats">
+                <div class="stat-box">
+                  <div class="stat-num">${pLots.length}</div>
+                  <div class="stat-lbl">Lotes Totales</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-num" style="color:var(--emerald-dark)">${disp}</div>
+                  <div class="stat-lbl">Disponibles</div>
+                </div>
+              </div>
+              <button class="btn-open-tour" onclick="openProject('${p.ID}')">Explorar Masterplan 360° →</button>
+            </div>
+          </article>
         `;
-        grid.appendChild(card);
-      });
+      }).join('');
     }
 
     function openProject(projectId) {
-      currentProject = APP_DATA.proyectos.find(p => p.id === projectId);
-      if (!currentProject) return;
-      currentEscenaId = "principal";
-      document.getElementById("viewer-section").style.display = "flex";
-      document.getElementById("v-title").textContent = currentProject.nombre;
-      const pLotes = APP_DATA.lotes.filter(l => l.proyectoId === currentProject.id);
-      const disp = pLotes.filter(l => l.estado.toLowerCase() === "disponible").length;
-      document.getElementById("v-stats").textContent = `${disp} de ${pLotes.length} lotes disponibles • ${currentProject.ubicacion}`;
-      renderScenesBar();
-      buildViewer();
-    }
+      const proj = ALL_PROJECTS.find(p => p.ID === projectId);
+      if (!proj) return;
+      currentProject = proj;
 
-    function renderScenesBar() {
-      const bar = document.getElementById("scenes-bar");
-      bar.innerHTML = "";
-      const extraEscenas = APP_DATA.escenas.filter(e => e.proyectoId === currentProject.id);
-      if (extraEscenas.length === 0) return;
+      document.getElementById('v-project-name').textContent = proj.Nombre;
+      document.getElementById('v-project-loc').textContent = proj.Ubicacion || '';
+      document.getElementById('viewer-screen').style.display = 'block';
 
-      const btnMain = document.createElement("button");
-      btnMain.className = `scene-chip ${currentEscenaId === "principal" ? "active" : ""}`;
-      btnMain.innerHTML = `<i class="fa-solid fa-eye"></i> Vista Principal`;
-      btnMain.onclick = () => { currentEscenaId = "principal"; renderScenesBar(); buildViewer(); };
-      bar.appendChild(btnMain);
+      const url = new URL(window.location);
+      url.searchParams.set('proyecto', proj.ID);
+      window.history.replaceState({}, '', url);
 
-      extraEscenas.forEach(esc => {
-        const btn = document.createElement("button");
-        btn.className = `scene-chip ${currentEscenaId === esc.escenaId ? "active" : ""}`;
-        btn.innerHTML = `<i class="fa-solid fa-location-arrow"></i> ${esc.nombre}`;
-        btn.onclick = () => { currentEscenaId = esc.escenaId; renderScenesBar(); buildViewer(); };
-        bar.appendChild(btn);
+      const scenesConfig = {};
+      const extraScenes = ALL_ESCENAS.filter(e => String(e.Proyecto_ID || '').trim() === proj.ID);
+
+      scenesConfig['principal'] = buildSceneConfig(proj, 'principal', 'Vista Aérea', proj.Imagen_360, proj.Init_Pitch, proj.Init_Yaw);
+
+      extraScenes.forEach(sc => {
+        const scId = String(sc.Escena_ID || '').trim();
+        if (scId) {
+          scenesConfig[scId] = buildSceneConfig(proj, scId, sc.Nombre || scId, sc.Imagen_360, sc.Init_Pitch, sc.Init_Yaw);
+        }
       });
+
+      if (viewerInstance) {
+        try { viewerInstance.destroy(); } catch (e) {}
+      }
+
+      viewerInstance = pannellum.viewer('panorama', {
+        default: {
+          firstScene: 'principal',
+          sceneFadeDuration: 800,
+          autoLoad: true,
+          showControls: true
+        },
+        scenes: scenesConfig
+      });
+
+      renderSceneButtons(scenesConfig, 'principal');
+      viewerInstance.on('scenechange', scId => renderSceneButtons(scenesConfig, scId));
     }
 
-    function buildViewer() {
-      let activeImg = currentProject.imagen360;
-      let defaultPitch = currentProject.initPitch;
-      let defaultYaw = currentProject.initYaw;
+    function buildSceneConfig(proj, sceneId, title, imgUrl, pitch, yaw) {
+      const hotSpots = [];
 
-      if (currentEscenaId !== "principal") {
-        const esc = APP_DATA.escenas.find(e => e.proyectoId === currentProject.id && e.escenaId === currentEscenaId);
-        if (esc) { activeImg = esc.imagen360; defaultPitch = esc.initPitch; defaultYaw = esc.initYaw; }
-      }
-      if (viewer) viewer.destroy();
+      const sceneLots = ALL_LOTES.filter(l => {
+        if (String(l.Proyecto_ID || '').trim() !== proj.ID) return false;
+        const lSc = String(l.Escena_ID || 'principal').trim() || 'principal';
+        return lSc === sceneId;
+      });
 
-      const pLotes = APP_DATA.lotes.filter(l => l.proyectoId === currentProject.id && l.escenaId === currentEscenaId);
-      const hotspots = pLotes.map(l => ({
-        pitch: l.pitch, yaw: l.yaw,
-        cssClass: `lote-hotspot ${l.estado.toLowerCase()}`,
-        createTooltipFunc: (div, lote) => { div.textContent = lote.lote; div.onclick = () => openLoteModal(lote); },
-        createTooltipArgs: l
-      }));
+      sceneLots.forEach(lot => {
+        hotSpots.push({
+          pitch: Number(lot.Pitch || 0),
+          yaw: Number(lot.Yaw || 0),
+          createTooltipFunc: (div) => {
+            div.innerHTML = '';
+            const st = String(lot.Estado || 'Disponible').trim().toLowerCase();
+            div.classList.add('lot-hotspot');
+            if (st === 'vendido') div.classList.add('lot-vendido');
+            else if (st === 'reservado') div.classList.add('lot-reservado');
+            else div.classList.add('lot-disponible');
 
-      const pRotulos = APP_DATA.rotulos.filter(r => r.proyectoId === currentProject.id && r.escenaId === currentEscenaId);
-      pRotulos.forEach(r => {
-        hotspots.push({
-          pitch: r.pitch, yaw: r.yaw,
-          cssClass: "rotulo-hotspot",
-          createTooltipFunc: (div, rot) => { div.innerHTML = `<div class="rotulo-badge">${rot.texto}</div><div class="rotulo-line"></div><div class="rotulo-dot"></div>`; },
-          createTooltipArgs: r
+            div.textContent = lot.Lote;
+
+            const currency = proj.Moneda || 'USD';
+            const price = Number(lot.Precio_USD || lot.Precio || 0).toLocaleString();
+            const tip = document.createElement('div');
+            tip.className = 'lot-tooltip';
+            tip.textContent = `Lote ${lot.Lote} • ${lot.Estado} • ${currency === 'HNL' ? 'L ' : '$'}${price}`;
+            div.appendChild(tip);
+
+            div.onclick = () => openLotModal(lot, proj);
+          }
         });
       });
 
-      viewer = pannellum.viewer("panorama", {
-        type: "equirectangular", panorama: activeImg, autoLoad: true,
-        pitch: defaultPitch, yaw: defaultYaw, hfov: 90, minHfov: 30, maxHfov: 110,
-        showControls: true, hotSpots: hotspots
+      const sceneRotulos = ALL_ROTULOS.filter(r => {
+        if (String(r.Proyecto_ID || '').trim() !== proj.ID) return false;
+        const rSc = String(r.Escena_ID || 'principal').trim() || 'principal';
+        return rSc === sceneId;
       });
+
+      sceneRotulos.forEach(rot => {
+        // Lee Destino_Escena_ID por encabezado o por columna F (índice 5) como respaldo
+        const destScene = String(rot.Destino_Escena_ID || (rot._raw && rot._raw[5]) || '').trim();
+        hotSpots.push({
+          pitch: Number(rot.Pitch || 0),
+          yaw: Number(rot.Yaw || 0),
+          createTooltipFunc: (div) => {
+            div.innerHTML = '';
+            if (destScene) {
+              div.className = 'scene-jump-btn';
+              div.textContent = `📷 ${rot.Texto}`;
+              div.onclick = () => viewerInstance.loadScene(destScene);
+            } else {
+              div.className = 'rotulo-label';
+              div.textContent = rot.Texto;
+            }
+          }
+        });
+      });
+
+      return {
+        title: title,
+        type: 'equirectangular',
+        panorama: normalizeGitHubUrl(imgUrl),
+        pitch: Number(pitch || -25),
+        yaw: Number(yaw || 0),
+        hfov: 110,
+        hotSpots: hotSpots
+      };
     }
 
-    function openLoteModal(lote) {
-      const modal = document.getElementById("lote-modal");
-      const content = document.getElementById("modal-content");
-      const stClass = lote.estado.toLowerCase();
-      const waMsg = encodeURIComponent(`Hola, me interesa información sobre el Lote ${lote.lote} ${lote.bloque ? '(Bloque ' + lote.bloque + ')' : ''} del proyecto ${currentProject.nombre}.`);
-      const waLink = `https://wa.me/${currentProject.whatsapp}?text=${waMsg}`;
-
-      content.innerHTML = `
-        <span class="status-pill ${stClass}">${lote.estado.toUpperCase()}</span>
-        <h2 style="color:var(--navy); font-size:22px;">Lote ${lote.lote} ${lote.bloque ? '• Bloque ' + lote.bloque : ''}</h2>
-        <p style="color:var(--muted); font-size:13px;">${currentProject.nombre}</p>
-        <div class="spec-grid">
-          <div class="spec-item"><span>Área en Metros</span><strong>${lote.areaM2} m²</strong></div>
-          <div class="spec-item"><span>Área en Varas</span><strong>${lote.areaV2} v²</strong></div>
-          <div class="spec-item" style="grid-column: span 2;">
-            <span>Valor de Inversión</span>
-            <strong style="font-size:20px; color:#0284C7;">$${lote.precio.toLocaleString()} ${currentProject.moneda}</strong>
-          </div>
-        </div>
-        ${stClass !== 'vendido' ? `<a href="${waLink}" target="_blank" class="btn-primary"><i class="fa-brands fa-whatsapp"></i> Cotizar este lote por WhatsApp</a>` : `<button disabled style="width:100%; padding:12px; border-radius:10px; border:none; background:#E2E8F0; color:#64748B; font-weight:700;">Lote No Disponible</button>`}
-      `;
-      modal.style.display = "flex";
+    function renderSceneButtons(scenesConfig, activeId) {
+      const bar = document.getElementById('scenes-bar');
+      const ids = Object.keys(scenesConfig);
+      if (ids.length <= 1) {
+        bar.innerHTML = '';
+        return;
+      }
+      bar.innerHTML = ids.map(id => `
+        <button class="scene-btn ${id === activeId ? 'active' : ''}" onclick="viewerInstance.loadScene('${id}')">
+          ${scenesConfig[id].title}
+        </button>
+      `).join('');
     }
 
-    function closeModal() { document.getElementById("lote-modal").style.display = "none"; }
-    function closeViewer() { document.getElementById("viewer-section").style.display = "none"; if (viewer) viewer.destroy(); viewer = null; }
+    function openLotModal(lot, proj) {
+      const st = String(lot.Estado || 'Disponible').trim();
+      const badge = document.getElementById('m-status');
+      badge.textContent = st;
+      badge.style.background = st.toLowerCase() === 'vendido' ? '#FEE2E2' : (st.toLowerCase() === 'reservado' ? '#FEF3C7' : '#DCFCE7');
+      badge.style.color = st.toLowerCase() === 'vendido' ? '#991B1B' : (st.toLowerCase() === 'reservado' ? '#92400E' : '#166534');
+
+      const bloqueTxt = lot.Bloque ? ` • Bloque ${lot.Bloque}` : '';
+      document.getElementById('m-title').textContent = `Lote ${lot.Lote}${bloqueTxt}`;
+      document.getElementById('m-location').textContent = `${proj.Nombre} • ${proj.Ubicacion || ''}`;
+
+      const m2 = lot.Area_m2 || lot.Area_M2 || 0;
+      const v2 = lot.Area_v2 || lot.Area_V2 || (Number(m2) * 1.4342).toFixed(2);
+      document.getElementById('m-area').textContent = `${m2} m² / ${v2} v²`;
+
+      const currency = proj.Moneda || 'USD';
+      const priceVal = Number(lot.Precio_USD || lot.Precio || 0).toLocaleString();
+      document.getElementById('m-price').textContent = `${currency === 'HNL' ? 'L ' : '$'}${priceVal} ${currency}`;
+
+      const descBox = document.getElementById('m-desc');
+      if (lot.Descripcion && String(lot.Descripcion).trim() !== '') {
+        descBox.textContent = lot.Descripcion;
+        descBox.style.display = 'block';
+      } else {
+        descBox.style.display = 'none';
+      }
+
+      const agentPhone = String(proj.WhatsApp || ADMIN_WA).replace(/\D/g, '');
+      const msg = `Buenas tardes, me gustaría recibir información sobre el *Lote ${lot.Lote}*${lot.Bloque ? ` (Bloque ${lot.Bloque})` : ''}, ubicado en *${proj.Ubicacion || proj.Zona}*, correspondiente al proyecto *${proj.Nombre}* (Área: ${m2} m² / ${v2} v², Valor: ${currency === 'HNL' ? 'L ' : '$'}${priceVal} ${currency}).`;
+
+      document.getElementById('m-wa-btn').href = `https://wa.me/${agentPhone}?text=${encodeURIComponent(msg)}`;
+      document.getElementById('lot-modal').style.display = 'flex';
+    }
+
+    function closeLotModal() {
+      document.getElementById('lot-modal').style.display = 'none';
+    }
+
+    function exitViewer() {
+      document.getElementById('viewer-screen').style.display = 'none';
+      const url = new URL(window.location);
+      url.searchParams.delete('proyecto');
+      window.history.replaceState({}, '', url);
+    }
+
     init();
   </script>
 </body>

@@ -251,40 +251,52 @@
     .ire-watermark a:hover { background: var(--emerald); transform: scale(1.1); }
     .ire-watermark a svg { width: 13px; height: 13px; fill: currentColor; }
 
-    /* FIX ANCHO Y CENTRADO PANNELLUM */
-    .pnlm-hotspot-base {
+    /* ELIMINA LA CRUZ NEGRA Y PROTEGE EL TRANSFORM NATIVO DE PANNELLUM */
+    .pnlm-hotspot-base, .pnlm-hotspot, .pnlm-sprite {
+      background-image: none !important;
       width: auto !important;
       max-width: max-content !important;
     }
 
-    /* ================= HOTSPOTS ================= */
-    .lot-hotspot {
-      width: 22px !important; height: 22px !important; border-radius: 50%;
-      color: #fff; font-weight: 800; font-size: 0.68rem;
-      display: flex; align-items: center; justify-content: center;
-      border: none; box-shadow: 0 2px 6px rgba(0,0,0,0.65);
-      cursor: pointer; transition: transform 0.15s; position: relative;
-      transform: translate(-50%, -50%);
+    /* ================= HOTSPOTS (ARQUITECTURA DE CONTENEDOR HIJO IDÉNTICA AL EDITOR) ================= */
+    .hs-lot-inner {
+      width: 22px;
+      height: 22px;
+      margin-left: -11px;
+      margin-top: -11px;
+      border-radius: 50%;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.68rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.65);
+      cursor: pointer;
+      transition: transform 0.15s;
+      position: relative;
+      user-select: none;
     }
-    .lot-hotspot:hover { transform: translate(-50%, -50%) scale(1.24); z-index: 50; }
+    .hs-lot-inner:hover { transform: scale(1.24); z-index: 50; }
     .lot-disponible { background: #4EB828; color: #FFFFFF; }
     .lot-reservado { background: #FFFFFF; color: #111827; }
     .lot-vendido { background: #F21B1B; color: #FFFFFF; }
 
     .lot-tooltip {
-      display: none; position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      display: none; position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
       background: rgba(11,25,44,0.95); color: #fff; padding: 6px 10px; border-radius: 8px;
       font-size: 0.74rem; white-space: nowrap; pointer-events: none;
       box-shadow: 0 4px 12px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.15);
     }
-    .lot-hotspot:hover .lot-tooltip { display: block; }
+    .hs-lot-inner:hover .lot-tooltip { display: block; }
 
     /* RÓTULO DE UBICACIÓN ESTILO BORDE BLANCO + FONDO GRIS TRANSLÚCIDO + ALTURA */
-    .pin-rotulo {
-      display: flex !important;
+    .hs-pin-inner {
+      display: flex;
       flex-direction: column;
       align-items: center;
-      width: max-content !important;
+      width: max-content;
       transform: translate(-50%, -100%);
       pointer-events: none;
       user-select: none;
@@ -320,29 +332,30 @@
     }
 
     /* BOTÓN DE SALTO DE VISTA CON LUPITA MINIMALISTA */
-    .lupita-jump {
+    .hs-lupita-inner {
       position: relative;
-      width: 34px !important;
-      height: 34px !important;
+      width: 34px;
+      height: 34px;
+      margin-left: -17px;
+      margin-top: -17px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       color: var(--navy);
-      border: 2px solid rgba(11, 25, 44, 0.15);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
-      display: flex !important;
+      border: 2px solid rgba(11, 25, 44, 0.22);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transform: translate(-50%, -50%);
       transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
     }
-    .lupita-jump:hover {
-      transform: translate(-50%, -50%) scale(1.16);
+    .hs-lupita-inner:hover {
+      transform: scale(1.16);
       background: #FFFFFF;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
       z-index: 60;
     }
-    .lupita-jump svg { width: 16px; height: 16px; stroke: var(--navy); stroke-width: 2.4; fill: none; }
+    .hs-lupita-inner svg { width: 16px; height: 16px; stroke: var(--navy); stroke-width: 2.4; fill: none; }
     .lupita-tooltip {
       display: none;
       position: absolute;
@@ -360,7 +373,7 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.35);
       border: 1px solid rgba(255,255,255,0.16);
     }
-    .lupita-jump:hover .lupita-tooltip { display: block; }
+    .hs-lupita-inner:hover .lupita-tooltip { display: block; }
 
     /* ================= MODAL LOTE ================= */
     .modal-backdrop {
@@ -529,6 +542,11 @@
     let viewerInstance = null;
     let currentProject = null;
 
+    function getSceneId(item) {
+      const s = String(item.Escena_ID || '').trim();
+      return s === '' ? 'principal' : s;
+    }
+
     function setupBrandLinks() {
       const waMsg = encodeURIComponent('Hola buenas tardes, soy asesor/desarrollador inmobiliario. Vi su plataforma y me gustaría agendar una reunión para crear un Tour 360° de mi proyecto.');
       const waHref = `https://wa.me/${ADMIN_WA}?text=${waMsg}`;
@@ -564,7 +582,7 @@
     }
 
     async function fetchSheet(tabName) {
-      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=1&sheet=${encodeURIComponent(tabName)}`;
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=1&sheet=${encodeURIComponent(tabName)}&_t=${Date.now()}`;
       const res = await fetch(url);
       const text = await res.text();
       const json = JSON.parse(text.substring(47, text.length - 2));
@@ -710,8 +728,7 @@
 
       const sceneLots = ALL_LOTES.filter(l => {
         if (String(l.Proyecto_ID || '').trim() !== proj.ID) return false;
-        const lSc = String(l.Escena_ID || 'principal').trim() || 'principal';
-        return lSc === sceneId;
+        return getSceneId(l) === sceneId;
       });
 
       sceneLots.forEach(lot => {
@@ -720,30 +737,27 @@
           yaw: Number(lot.Yaw || 0),
           createTooltipFunc: (div) => {
             div.innerHTML = '';
+            const inner = document.createElement('div');
             const st = String(lot.Estado || 'Disponible').trim().toLowerCase();
-            div.classList.add('lot-hotspot');
-            if (st === 'vendido') div.classList.add('lot-vendido');
-            else if (st === 'reservado') div.classList.add('lot-reservado');
-            else div.classList.add('lot-disponible');
-
-            div.textContent = lot.Lote;
+            inner.className = 'hs-lot-inner ' + (st === 'vendido' ? 'lot-vendido' : (st === 'reservado' ? 'lot-reservado' : 'lot-disponible'));
+            inner.textContent = lot.Lote;
 
             const currency = proj.Moneda || 'USD';
             const price = Number(lot.Precio_USD || lot.Precio || 0).toLocaleString();
             const tip = document.createElement('div');
             tip.className = 'lot-tooltip';
             tip.textContent = `Lote ${lot.Lote} • ${lot.Estado} • ${currency === 'HNL' ? 'L ' : '$'}${price}`;
-            div.appendChild(tip);
+            inner.appendChild(tip);
 
-            div.onclick = () => openLotModal(lot, proj);
+            inner.onclick = () => openLotModal(lot, proj);
+            div.appendChild(inner);
           }
         });
       });
 
       const sceneRotulos = ALL_ROTULOS.filter(r => {
         if (String(r.Proyecto_ID || '').trim() !== proj.ID) return false;
-        const rSc = String(r.Escena_ID || 'principal').trim() || 'principal';
-        return rSc === sceneId;
+        return getSceneId(r) === sceneId;
       });
 
       sceneRotulos.forEach(rot => {
@@ -753,19 +767,21 @@
           yaw: Number(rot.Yaw || 0),
           createTooltipFunc: (div) => {
             div.innerHTML = '';
+            const inner = document.createElement('div');
             if (destScene) {
-              div.className = 'lupita-jump';
-              div.innerHTML = `${ICONS.search}<span class="lupita-tooltip">${rot.Texto}</span>`;
-              div.onclick = () => viewerInstance.loadScene(destScene);
+              inner.className = 'hs-lupita-inner';
+              inner.innerHTML = `${ICONS.search}<span class="lupita-tooltip">${rot.Texto}</span>`;
+              inner.onclick = () => viewerInstance.loadScene(destScene);
             } else {
               const stemH = Number(rot.Altura || (rot._raw && rot._raw[6]) || 28);
-              div.className = 'pin-rotulo';
-              div.innerHTML = `
+              inner.className = 'hs-pin-inner';
+              inner.innerHTML = `
                 <div class="pin-rotulo-text">${rot.Texto}</div>
                 <div class="pin-rotulo-stem" style="height:${stemH}px;"></div>
                 <div class="pin-rotulo-dot"></div>
               `;
             }
+            div.appendChild(inner);
           }
         });
       });

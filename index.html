@@ -581,36 +581,83 @@
       return u;
     }
 
-    async function fetchSheet(tabName) {
-      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=1&sheet=${encodeURIComponent(tabName)}&_t=${Date.now()}`;
+    async function fetchRawRows(tabName) {
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=0&sheet=${encodeURIComponent(tabName)}&_t=${Date.now()}`;
       const res = await fetch(url);
       const text = await res.text();
       const json = JSON.parse(text.substring(47, text.length - 2));
-      const cols = json.table.cols.map(c => (c.label || '').trim());
-      return (json.table.rows || []).map(r => {
-        const obj = { _raw: (r.c || []).map(c => (c && c.v !== null) ? c.v : '') };
-        (r.c || []).forEach((cell, idx) => {
-          if (cols[idx]) obj[cols[idx]] = cell ? (cell.v !== null ? cell.v : '') : '';
-        });
-        return obj;
-      });
+      return (json.table.rows || []).map(r =>
+        (r.c || []).map(cell => (cell && cell.v !== null && cell.v !== undefined) ? cell.v : '')
+      );
     }
 
     async function init() {
       setupBrandLinks();
       try {
-        const [projs, lotes, rotulos, escenas] = await Promise.all([
-          fetchSheet('Proyectos'),
-          fetchSheet('Lotes'),
-          fetchSheet('Rotulos'),
-          fetchSheet('Escenas').catch(() => [])
+        const [rawProjs, rawLotes, rawRotulos, rawEscenas] = await Promise.all([
+          fetchRawRows('Proyectos'),
+          fetchRawRows('Lotes'),
+          fetchRawRows('Rotulos'),
+          fetchRawRows('Escenas').catch(() => [])
         ]);
 
-        ALL_PROJECTS = projs.filter(p => String(p.Estado || '').trim().toLowerCase() === 'activo' && (p.ID || p.Proyecto_ID));
-        ALL_PROJECTS.forEach(p => p.ID = String(p.ID || p.Proyecto_ID).trim());
-        ALL_LOTES = lotes;
-        ALL_ROTULOS = rotulos;
-        ALL_ESCENAS = escenas;
+        // Mapeo por índice exacto de columna (A=0, B=1, C=2...) igual que Código.gs
+        ALL_PROJECTS = rawProjs
+          .filter(r => r[0] && String(r[0]).trim().toLowerCase() !== 'id' && String(r[0]).trim().toLowerCase() !== 'proyecto_id')
+          .map(r => ({
+            ID: String(r[0] || '').trim(),
+            Nombre: String(r[1] || '').trim(),
+            Ubicacion: String(r[2] || '').trim(),
+            Zona: String(r[3] || '').trim(),
+            Imagen_360: String(r[4] || '').trim(),
+            Editor_Email: String(r[5] || '').trim(),
+            WhatsApp: String(r[6] || '').trim(),
+            Moneda: String(r[7] || 'USD').trim(),
+            Estado: String(r[8] || '').trim(),
+            Init_Pitch: r[9] !== '' ? Number(r[9]) : -25,
+            Init_Yaw: r[10] !== '' ? Number(r[10]) : 0,
+            Miniatura_2D: String(r[11] || '').trim()
+          }))
+          .filter(p => p.Estado.toLowerCase() === 'activo' && p.ID);
+
+        ALL_LOTES = rawLotes
+          .filter(r => r[0] && String(r[0]).trim().toLowerCase() !== 'proyecto_id')
+          .map(r => ({
+            Proyecto_ID: String(r[0] || '').trim(),
+            Lote: String(r[1] || '').trim(),
+            Bloque: String(r[2] || '').trim(),
+            Area_m2: r[3] !== '' ? Number(r[3]) : 0,
+            Area_v2: r[4] !== '' ? Number(r[4]) : 0,
+            Precio_USD: r[5] !== '' ? Number(r[5]) : 0,
+            Estado: String(r[6] || 'Disponible').trim(),
+            Pitch: r[7] !== '' ? Number(r[7]) : 0,
+            Yaw: r[8] !== '' ? Number(r[8]) : 0,
+            Escena_ID: String(r[9] || 'principal').trim() || 'principal',
+            Descripcion: String(r[10] || '').trim()
+          }));
+
+        ALL_ROTULOS = rawRotulos
+          .filter(r => r[0] && String(r[0]).trim().toLowerCase() !== 'proyecto_id')
+          .map(r => ({
+            Proyecto_ID: String(r[0] || '').trim(),
+            Escena_ID: String(r[1] || 'principal').trim() || 'principal',
+            Texto: String(r[2] || '').trim(),
+            Pitch: r[3] !== '' ? Number(r[3]) : 0,
+            Yaw: r[4] !== '' ? Number(r[4]) : 0,
+            Destino_Escena_ID: String(r[5] || '').trim(),
+            Altura: r[6] !== '' ? Number(r[6]) : 28
+          }));
+
+        ALL_ESCENAS = rawEscenas
+          .filter(r => r[0] && String(r[0]).trim().toLowerCase() !== 'proyecto_id')
+          .map(r => ({
+            Proyecto_ID: String(r[0] || '').trim(),
+            Escena_ID: String(r[1] || '').trim(),
+            Nombre: String(r[2] || '').trim(),
+            Imagen_360: String(r[3] || '').trim(),
+            Init_Pitch: r[4] !== '' ? Number(r[4]) : -10,
+            Init_Yaw: r[5] !== '' ? Number(r[5]) : 0
+          }));
 
         populateZones();
         renderCatalog('ALL');

@@ -140,11 +140,8 @@
   </main>
 
   <script>
-    // =========================================================================
-    // CONFIGURACIÓN (Rellenar con tus 2 valores en el siguiente paso)
-    // =========================================================================
-    const GOOGLE_CLIENT_ID = 'PEGA_AQUI_TU_CLIENT_ID_DE_GOOGLE_CLOUD.apps.googleusercontent.com';
-    const APPS_SCRIPT_API_URL = 'PEGA_AQUI_TU_URL_EXEC_DE_APPS_SCRIPT';
+    const GOOGLE_CLIENT_ID = '23416448959-55ga0bblrmhgbq8v7is6g4137fdllse7.apps.googleusercontent.com';
+    const APPS_SCRIPT_API_URL = 'https://script.google.com/macros/s/AKfycbzNMHrTkvPOqkWwbK3smKtRLVKmXnHglu-39dRo--X1pvvkbipBi6_-_Vc5Qr2QLviUBg/exec';
 
     let SESSION_TOKEN = null;
 
@@ -163,7 +160,6 @@
       return u;
     }
 
-    // Llamada JSONP sin problemas de CORS ni cookies de terceros
     function callApi(action, params = {}) {
       return new Promise((resolve, reject) => {
         const cbName = 'ire_cb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
@@ -188,7 +184,6 @@
       });
     }
 
-    // Callback que ejecuta Google al elegir una cuenta
     async function handleCredentialResponse(response) {
       try {
         SESSION_TOKEN = response.credential;
@@ -254,8 +249,8 @@
     }
 
     window.onload = async () => {
-      if (GOOGLE_CLIENT_ID.startsWith('PEGA_AQUI') || APPS_SCRIPT_API_URL.startsWith('PEGA_AQUI')) {
-        showStatus('Falta pegar tu GOOGLE_CLIENT_ID y APPS_SCRIPT_API_URL en admin.html.', 'error');
+      if (APPS_SCRIPT_API_URL.startsWith('PEGA_AQUI')) {
+        showStatus('Falta pegar tu APPS_SCRIPT_API_URL en admin.html.', 'error');
         return;
       }
 
@@ -270,7 +265,6 @@
         { theme: 'outline', size: 'large', text: 'continue_with', shape: 'pill', width: 290 }
       );
 
-      // Si ya había iniciado sesión antes y el token sigue vigente
       const savedToken = localStorage.getItem('ire_id_token');
       if (savedToken) {
         try {

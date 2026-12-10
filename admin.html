@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRE | Acceso Administrativo y Editor 360°</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    :root {
+      --navy: #0B192C;
+      --navy-light: #152842;
+      --gold: #D4AF37;
+      --emerald: #10B981;
+      --emerald-dark: #059669;
+      --rose: #EF4444;
+      --slate-50: #F8FAFC;
+      --slate-200: #E2E8F0;
+      --slate-500: #64748B;
+      --slate-800: #1E293B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--slate-50); color: var(--slate-800); min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* NAVBAR */
+    .navbar {
+      background: var(--navy); color: #fff; padding: 14px 24px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { height: 36px; width: auto; border-radius: 6px; background: #fff; padding: 2px; }
+    .brand h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.6px; }
+    .brand span { font-size: 0.7rem; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; display: block; }
+
+    .user-area { display: none; align-items: center; gap: 10px; }
+    .user-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.1); padding: 5px 12px 5px 6px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 600;
+    }
+    .user-chip img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
+    .role-badge {
+      background: var(--gold); color: var(--navy); font-size: 0.68rem; font-weight: 800;
+      padding: 2px 7px; border-radius: 999px; text-transform: uppercase;
+    }
+    .btn-logout {
+      background: rgba(239, 68, 68, 0.18); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 7px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-logout:hover { background: var(--rose); color: #fff; }
+
+    /* LOGIN SCREEN */
+    #login-screen {
+      flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    }
+    .login-card {
+      background: #fff; width: 100%; max-width: 420px; border-radius: 20px; padding: 36px 28px;
+      text-align: center; box-shadow: 0 24px 48px rgba(0,0,0,0.35);
+    }
+    .login-logo { width: 64px; height: 64px; object-fit: contain; margin-bottom: 14px; }
+    .login-card h2 { font-size: 1.45rem; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+    .login-card p { font-size: 0.9rem; color: var(--slate-500); line-height: 1.5; margin-bottom: 24px; }
+
+    .google-btn-wrap { display: flex; justify-content: center; min-height: 44px; margin-bottom: 16px; }
+    .status-msg {
+      font-size: 0.84rem; padding: 10px 14px; border-radius: 10px; display: none; margin-top: 12px; line-height: 1.45;
+    }
+    .status-loading { display: block; background: #EFF6FF; color: #1D4ED8; font-weight: 600; }
+    .status-error { display: block; background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+
+    /* DASHBOARD (TEST VIEW AFTER LOGIN) */
+    #dashboard-screen { display: none; max-width: 1100px; width: 100%; margin: 32px auto; padding: 0 20px; }
+    .dash-header { margin-bottom: 24px; }
+    .dash-header h2 { font-size: 1.4rem; color: var(--navy); font-weight: 800; }
+    .dash-header p { font-size: 0.9rem; color: var(--slate-500); margin-top: 4px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+    .card {
+      background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid var(--slate-200);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.05); display: flex; flex-direction: column;
+    }
+    .card img { width: 100%; height: 175px; object-fit: cover; background: var(--navy); }
+    .card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
+    .card-title { font-size: 1.15rem; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .card-sub { font-size: 0.84rem; color: var(--slate-500); margin-bottom: 14px; }
+    .perm-pill {
+      display: inline-block; align-self: flex-start; font-size: 0.74rem; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .perm-super { background: #FEF3C7; color: #92400E; }
+    .perm-agent { background: #DCFCE7; color: #166534; }
+    .btn-dark {
+      margin-top: auto; width: 100%; background: var(--navy); color: #fff; border: none;
+      padding: 11px; border-radius: 9px; font-weight: 700; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="brand">
+      <img src="https://raw.githubusercontent.com/IRE360/TOURS/main/Logo_IRE.png.png" alt="IRE" onerror="this.style.display='none'">
+      <div>
+        <h1>IRE • Panel Administrativo</h1>
+        <span>Innovations in Real Estate</span>
+      </div>
+    </div>
+
+    <div id="user-area" class="user-area">
+      <div class="user-chip">
+        <img id="u-avatar" src="" alt="">
+        <span id="u-email">usuario@gmail.com</span>
+        <span id="u-role" class="role-badge">Editor</span>
+      </div>
+      <button class="btn-logout" onclick="logout()">Cambiar cuenta</button>
+    </div>
+  </header>
+
+  <!-- PANTALLA DE LOGIN CON GOOGLE -->
+  <section id="login-screen">
+    <div class="login-card">
+      <img class="login-logo" src="https://raw.githubusercontent.com/IRE360/TOURS/main/Logo_IRE.png.png" alt="IRE" onerror="this.style.display='none'">
+      <h2>Acceso a Gestores</h2>
+      <p>Inicia sesión con tu cuenta de Google autorizada para administrar la disponibilidad de tu proyecto inmobiliario.</p>
+
+      <div id="g-btn-container" class="google-btn-wrap"></div>
+      <div id="login-status" class="status-msg"></div>
+    </div>
+  </section>
+
+  <!-- PANTALLA DE PROYECTOS AUTORIZADOS (PRUEBA DE LOGIN) -->
+  <main id="dashboard-screen">
+    <div class="dash-header">
+      <h2 id="dash-welcome">Bienvenido</h2>
+      <p id="dash-subtitle">Estos son los proyectos asignados a tu cuenta:</p>
+    </div>
+    <div id="projects-grid" class="grid"></div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN (Rellenar con tus 2 valores en el siguiente paso)
+    // =========================================================================
+    const GOOGLE_CLIENT_ID = 'PEGA_AQUI_TU_CLIENT_ID_DE_GOOGLE_CLOUD.apps.googleusercontent.com';
+    const APPS_SCRIPT_API_URL = 'PEGA_AQUI_TU_URL_EXEC_DE_APPS_SCRIPT';
+
+    let SESSION_TOKEN = null;
+
+    function showStatus(msg, type) {
+      const box = document.getElementById('login-status');
+      box.textContent = msg;
+      box.className = 'status-msg ' + (type === 'error' ? 'status-error' : 'status-loading');
+    }
+
+    function normalizeUrl(url) {
+      if (!url) return '';
+      let u = String(url).trim();
+      if (u.includes('github.com') && u.includes('/blob/')) {
+        u = u.replace('https://github.com/', 'https://raw.githubusercontent.com/').replace('/blob/', '/');
+      }
+      return u;
+    }
+
+    // Llamada JSONP sin problemas de CORS ni cookies de terceros
+    function callApi(action, params = {}) {
+      return new Promise((resolve, reject) => {
+        const cbName = 'ire_cb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+        const query = new URLSearchParams({ action, callback: cbName, ...params });
+        const script = document.createElement('script');
+
+        window[cbName] = (data) => {
+          delete window[cbName];
+          script.remove();
+          if (data && data.error) reject(new Error(data.error));
+          else resolve(data);
+        };
+
+        script.onerror = () => {
+          delete window[cbName];
+          script.remove();
+          reject(new Error('No se pudo conectar con el servidor de Apps Script. Verifica la URL /exec.'));
+        };
+
+        script.src = `${APPS_SCRIPT_API_URL}?${query.toString()}`;
+        document.body.appendChild(script);
+      });
+    }
+
+    // Callback que ejecuta Google al elegir una cuenta
+    async function handleCredentialResponse(response) {
+      try {
+        SESSION_TOKEN = response.credential;
+        showStatus('Verificando permisos de tu cuenta en IRE...', 'loading');
+
+        const authData = await callApi('verifyLogin', { id_token: SESSION_TOKEN });
+        localStorage.setItem('ire_id_token', SESSION_TOKEN);
+        renderAuthorizedDashboard(authData);
+      } catch (err) {
+        localStorage.removeItem('ire_id_token');
+        showStatus(err.message, 'error');
+      }
+    }
+
+    function renderAuthorizedDashboard(data) {
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('dashboard-screen').style.display = 'block';
+      document.getElementById('user-area').style.display = 'flex';
+
+      document.getElementById('u-email').textContent = data.email;
+      document.getElementById('u-avatar').src = data.picture || '';
+      document.getElementById('u-avatar').style.display = data.picture ? 'block' : 'none';
+      document.getElementById('u-role').textContent = data.isSuperAdmin ? 'Super Admin' : 'Gestor';
+
+      document.getElementById('dash-welcome').textContent = `Hola, ${data.name || data.email}`;
+      document.getElementById('dash-subtitle').textContent = data.isSuperAdmin
+        ? 'Tienes acceso total de administrador a todos los proyectos.'
+        : 'Tienes permiso exclusivo para actualizar la disponibilidad (Disponible / Reservado / Vendido) en:';
+
+      const grid = document.getElementById('projects-grid');
+      if (!data.proyectos || !data.proyectos.length) {
+        grid.innerHTML = '<p style="color:#B91C1C;font-weight:700;">Tu correo no tiene proyectos asignados todavía.</p>';
+        return;
+      }
+
+      grid.innerHTML = data.proyectos.map(p => `
+        <article class="card">
+          <img src="${normalizeUrl(p.Miniatura_2D || p.Imagen_360)}" alt="${p.Nombre}">
+          <div class="card-body">
+            <div class="card-title">${p.Nombre}</div>
+            <div class="card-sub">${p.Ubicacion || ''}</div>
+            <span class="perm-pill ${data.isSuperAdmin ? 'perm-super' : 'perm-agent'}">
+              ${data.isSuperAdmin ? 'Edición Completa (Admin)' : 'Solo Disponibilidad (Colores)'}
+            </span>
+            <button class="btn-dark" onclick="alert('Login exitoso para: ${p.Nombre}. Mañana conectamos aquí el visor 360° completo.')">
+              Abrir Proyecto
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function logout() {
+      localStorage.removeItem('ire_id_token');
+      SESSION_TOKEN = null;
+      if (window.google && google.accounts && google.accounts.id) {
+        google.accounts.id.disableAutoSelect();
+      }
+      document.getElementById('dashboard-screen').style.display = 'none';
+      document.getElementById('user-area').style.display = 'none';
+      document.getElementById('login-screen').style.display = 'flex';
+      document.getElementById('login-status').style.display = 'none';
+    }
+
+    window.onload = async () => {
+      if (GOOGLE_CLIENT_ID.startsWith('PEGA_AQUI') || APPS_SCRIPT_API_URL.startsWith('PEGA_AQUI')) {
+        showStatus('Falta pegar tu GOOGLE_CLIENT_ID y APPS_SCRIPT_API_URL en admin.html.', 'error');
+        return;
+      }
+
+      google.accounts.id.initialize({
+        client_id: GOOGLE_CLIENT_ID,
+        callback: handleCredentialResponse,
+        auto_select: false
+      });
+
+      google.accounts.id.renderButton(
+        document.getElementById('g-btn-container'),
+        { theme: 'outline', size: 'large', text: 'continue_with', shape: 'pill', width: 290 }
+      );
+
+      // Si ya había iniciado sesión antes y el token sigue vigente
+      const savedToken = localStorage.getItem('ire_id_token');
+      if (savedToken) {
+        try {
+          showStatus('Restaurando sesión...', 'loading');
+          const authData = await callApi('verifyLogin', { id_token: savedToken });
+          SESSION_TOKEN = savedToken;
+          renderAuthorizedDashboard(authData);
+        } catch (e) {
+          localStorage.removeItem('ire_id_token');
+          document.getElementById('login-status').style.display = 'none';
+        }
+      }
+    };
+  </script>
+</body>
+</html>

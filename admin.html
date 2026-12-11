@@ -3,628 +3,374 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>IRE | Panel Administrativo y Editor 360°</title>
+  <title>IRE | Panel de Gestores y Administración</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
   <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
   <style>
     :root {
-      --navy: #0B192C;
-      --navy-light: #152842;
-      --gold: #D4AF37;
+      --navy: #0A1931;
+      --navy-light: #152C52;
+      --cobalt: #1D4ED8;
+      --cobalt-hover: #1E40AF;
+      --sky: #38BDF8;
       --emerald: #10B981;
       --emerald-dark: #059669;
-      --rose: #EF4444;
       --slate-50: #F8FAFC;
       --slate-100: #F1F5F9;
       --slate-200: #E2E8F0;
+      --slate-400: #94A3B8;
       --slate-500: #64748B;
       --slate-600: #475569;
       --slate-800: #1E293B;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--slate-50); color: var(--slate-800); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+    body { background: var(--slate-50); color: var(--slate-800); min-height: 100vh; }
 
-    /* NAVBAR */
-    .navbar {
+    .topbar {
       background: var(--navy); color: #fff; padding: 14px 24px;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.18); z-index: 50;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand img { height: 36px; width: auto; border-radius: 6px; background: #fff; padding: 2px; }
-    .brand h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.6px; }
-    .brand span { font-size: 0.7rem; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; display: block; }
+    .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; }
+    .brand img { height: 34px; background: #fff; border-radius: 6px; padding: 2px; }
+    .brand h1 { font-size: 1.05rem; font-weight: 800; }
+    .brand span { font-size: 0.65rem; color: var(--sky); text-transform: uppercase; letter-spacing: 1px; display: block; }
 
-    .user-area { display: none; align-items: center; gap: 10px; }
     .user-chip {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(255,255,255,0.1); padding: 5px 12px 5px 6px; border-radius: 999px;
-      font-size: 0.82rem; font-weight: 600;
+      display: flex; align-items: center; gap: 10px; font-size: 0.82rem;
     }
-    .user-chip img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
     .role-badge {
-      background: var(--gold); color: var(--navy); font-size: 0.68rem; font-weight: 800;
-      padding: 2px 7px; border-radius: 999px; text-transform: uppercase;
+      background: rgba(56, 189, 248, 0.2); color: var(--sky); padding: 4px 10px;
+      border-radius: 999px; font-weight: 700; font-size: 0.72rem; text-transform: uppercase;
     }
     .btn-logout {
-      background: rgba(239, 68, 68, 0.18); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.4);
-      padding: 7px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2);
+      padding: 6px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
     }
-    .btn-logout:hover { background: var(--rose); color: #fff; }
 
-    /* LOGIN SCREEN */
-    #login-screen {
-      flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px;
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    /* LOGIN CARD COMPATIBLE CON ANDROID / iOS / PC */
+    .login-wrap {
+      min-height: calc(100vh - 64px);
+      background: linear-gradient(180deg, var(--navy) 0%, #0F2347 100%);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
     }
     .login-card {
-      background: #fff; width: 100%; max-width: 420px; border-radius: 20px; padding: 36px 28px;
-      text-align: center; box-shadow: 0 24px 48px rgba(0,0,0,0.35);
+      background: #fff; width: 100%; max-width: 420px; border-radius: 20px; padding: 34px 28px;
+      text-align: center; box-shadow: 0 24px 50px rgba(0,0,0,0.4);
     }
-    .login-logo { width: 64px; height: 64px; object-fit: contain; margin-bottom: 14px; }
+    .login-card img { height: 42px; margin-bottom: 14px; }
     .login-card h2 { font-size: 1.45rem; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
-    .login-card p { font-size: 0.9rem; color: var(--slate-500); line-height: 1.5; margin-bottom: 24px; }
-
-    .btn-google {
-      display: inline-flex; align-items: center; justify-content: center; gap: 12px;
-      width: 100%; max-width: 300px; background: #fff; color: #1E293B;
-      border: 1.5px solid #CBD5E1; border-radius: 999px; padding: 13px 22px;
-      font-size: 0.95rem; font-weight: 700; cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: all 0.15s ease;
+    .login-card p { font-size: 0.88rem; color: var(--slate-600); line-height: 1.5; margin-bottom: 22px; }
+    .login-input {
+      width: 100%; padding: 13px 14px; border-radius: 11px; border: 1.5px solid var(--slate-200);
+      font-size: 0.95rem; margin-bottom: 12px; outline: none; text-align: center;
     }
-    .btn-google:hover { background: #F8FAFC; border-color: #94A3B8; transform: translateY(-1px); }
-
-    .status-msg {
-      font-size: 0.84rem; padding: 10px 14px; border-radius: 10px; display: none; margin-top: 16px; line-height: 1.45;
+    .login-input:focus { border-color: var(--cobalt); }
+    .btn-login-primary {
+      width: 100%; background: var(--cobalt); color: #fff; border: none; padding: 13px;
+      border-radius: 11px; font-weight: 700; font-size: 0.94rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
     }
-    .status-loading { display: block; background: #EFF6FF; color: #1D4ED8; font-weight: 600; }
-    .status-error { display: block; background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
-
-    /* DASHBOARD */
-    #dashboard-screen { display: none; max-width: 1100px; width: 100%; margin: 32px auto; padding: 0 20px; }
-    .dash-header {
-      margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
-    }
-    .dash-header h2 { font-size: 1.4rem; color: var(--navy); font-weight: 800; }
-    .dash-header p { font-size: 0.9rem; color: var(--slate-500); margin-top: 4px; }
-
-    .btn-new-project {
-      display: none; background: var(--gold); color: var(--navy); border: none;
-      padding: 12px 20px; border-radius: 11px; font-weight: 800; font-size: 0.92rem;
-      cursor: pointer; box-shadow: 0 6px 16px rgba(212, 175, 55, 0.35); transition: transform 0.15s;
-    }
-    .btn-new-project:hover { transform: translateY(-1px); }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
-    .card {
-      background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid var(--slate-200);
-      box-shadow: 0 6px 18px rgba(0,0,0,0.05); display: flex; flex-direction: column;
-    }
-    .card img { width: 100%; height: 175px; object-fit: cover; background: var(--navy); }
-    .card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
-    .card-title { font-size: 1.15rem; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
-    .card-sub { font-size: 0.84rem; color: var(--slate-500); margin-bottom: 14px; }
-    .perm-pill {
-      display: inline-block; align-self: flex-start; font-size: 0.74rem; font-weight: 700;
-      padding: 4px 10px; border-radius: 999px; margin-bottom: 14px;
-    }
-    .perm-super { background: #FEF3C7; color: #92400E; }
-    .perm-agent { background: #DCFCE7; color: #166534; }
-    .btn-dark {
-      margin-top: auto; width: 100%; background: var(--navy); color: #fff; border: none;
-      padding: 12px; border-radius: 9px; font-weight: 700; cursor: pointer; font-size: 0.9rem;
-    }
-    .btn-dark:hover { background: var(--navy-light); }
-
-    /* ================= EDITOR VISOR 360° ================= */
-    #editor-screen { display: none; position: fixed; inset: 0; background: #000; z-index: 200; }
-    #panorama { width: 100%; height: 100%; }
-
-    .editor-topbar {
-      position: absolute; top: 14px; left: 54px; right: 14px; z-index: 210;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px; pointer-events: none;
-    }
-    .editor-topbar > * { pointer-events: auto; }
-    .btn-back-dash {
-      background: rgba(11, 25, 44, 0.9); color: #fff; border: 1px solid rgba(255,255,255,0.22);
-      padding: 9px 15px; border-radius: 10px; font-weight: 700; font-size: 0.84rem; cursor: pointer;
-      backdrop-filter: blur(6px);
-    }
-    .legend-bar {
-      background: rgba(11,25,44,0.88); color: #fff; padding: 8px 14px; border-radius: 999px;
-      display: flex; gap: 14px; font-size: 0.76rem; font-weight: 600; backdrop-filter: blur(6px);
-      border: 1px solid rgba(255,255,255,0.15);
-    }
-    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
-    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-
-    .editor-badge-top {
-      background: rgba(11, 25, 44, 0.9); color: #fff; padding: 8px 14px; border-radius: 10px;
-      backdrop-filter: blur(6px); text-align: right; border: 1px solid rgba(212,175,55,0.4);
-    }
-    .editor-badge-top h4 { font-size: 0.9rem; font-weight: 800; }
-    .editor-badge-top p { font-size: 0.7rem; color: var(--gold); font-weight: 700; }
-
-    /* BARRA DE HERRAMIENTAS SUPER ADMIN */
-    .super-toolbar {
-      display: none; position: absolute; bottom: 84px; left: 50%; transform: translateX(-50%); z-index: 220;
-      background: rgba(11, 25, 44, 0.94); border: 1px solid rgba(212, 175, 55, 0.5);
-      padding: 8px 12px; border-radius: 14px; gap: 7px; flex-wrap: wrap; justify-content: center;
-      backdrop-filter: blur(8px); box-shadow: 0 10px 28px rgba(0,0,0,0.45); max-width: 96vw;
-    }
-    .tool-btn {
-      background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.18);
-      padding: 7px 11px; border-radius: 9px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 5px; transition: background 0.15s;
-    }
-    .tool-btn:hover { background: rgba(255,255,255,0.22); }
-    .tool-btn.gold { background: var(--gold); color: var(--navy); border-color: var(--gold); }
-    .tool-btn.gold:hover { opacity: 0.92; }
-
-    .drag-toast {
-      position: absolute; top: 64px; left: 50%; transform: translateX(-50%); z-index: 250;
-      background: rgba(11, 25, 44, 0.95); color: var(--gold); border: 1px solid var(--gold);
-      padding: 7px 16px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
-      display: none; box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    .btn-login-primary:hover { background: var(--cobalt-hover); }
+    .login-error {
+      display: none; margin-top: 14px; background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA;
+      padding: 10px 12px; border-radius: 10px; font-size: 0.82rem; font-weight: 600;
     }
 
-    /* CARRUSEL DE ESCENAS */
-    .scenes-strip {
-      position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 210;
-      display: flex; gap: 8px; padding: 6px; border-radius: 12px;
-      background: rgba(11, 25, 44, 0.78); backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.16); max-width: 92vw; overflow-x: auto;
+    /* WORKSPACE */
+    .workspace { display: none; max-width: 1240px; margin: 0 auto; padding: 26px 18px; }
+    .proj-bar {
+      background: #fff; border: 1px solid var(--slate-200); border-radius: 14px; padding: 16px 20px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+      margin-bottom: 22px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
-    .scene-thumb-card {
-      position: relative; width: 96px; height: 54px; border-radius: 8px; overflow: hidden;
-      border: 2px solid transparent; cursor: pointer; flex-shrink: 0; background: #0f172a;
+    .proj-select {
+      padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--slate-200);
+      font-size: 0.92rem; font-weight: 700; color: var(--navy); min-width: 240px;
     }
-    .scene-thumb-card.active { border-color: var(--gold); }
-    .scene-thumb-card img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
-    .scene-thumb-label {
-      position: absolute; inset: auto 0 0 0; background: linear-gradient(transparent, rgba(0,0,0,0.85));
-      color: #fff; font-size: 0.68rem; font-weight: 700; text-align: center; padding: 4px 4px 3px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 9px 16px; border-radius: 10px; border: 1px solid var(--slate-200);
+      background: var(--slate-50); color: var(--slate-600); font-weight: 700; font-size: 0.84rem; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    /* PANEL LOTES */
+    .panel-box {
+      background: #fff; border: 1px solid var(--slate-200); border-radius: 16px; padding: 22px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+    .panel-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .panel-header h3 { font-size: 1.15rem; font-weight: 800; color: var(--navy); }
+
+    .lots-table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th { background: var(--slate-50); text-align: left; padding: 11px 12px; color: var(--slate-600); font-weight: 700; border-bottom: 1px solid var(--slate-200); }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--slate-100); vertical-align: middle; }
+    .status-select {
+      padding: 7px 10px; border-radius: 8px; font-weight: 700; font-size: 0.82rem; border: 1.5px solid var(--slate-200);
+    }
+    .st-disponible { background: #DCFCE7; color: #166534; border-color: #86EFAC; }
+    .st-reservado { background: #FEF3C7; color: #92400E; border-color: #FDE68A; }
+    .st-vendido { background: #FEE2E2; color: #991B1B; border-color: #FCA5A5; }
+
+    .cell-input {
+      padding: 7px 9px; border-radius: 8px; border: 1px solid var(--slate-200); font-size: 0.84rem; width: 100%;
+    }
+    .btn-save-row {
+      background: var(--cobalt); color: #fff; border: none; padding: 7px 13px; border-radius: 8px;
+      font-weight: 700; font-size: 0.78rem; cursor: pointer; white-space: nowrap;
+    }
+    .btn-save-row:hover { background: var(--cobalt-hover); }
+
+    /* PANEL VISUAL 360 (GALERÍA DE FOTOS Y RÓTULOS) */
+    .editor-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 20px; }
+    #admin-pano { width: 100%; height: 480px; border-radius: 14px; overflow: hidden; background: #000; position: relative; }
+    .scene-switcher-bar { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .sc-pill {
+      padding: 7px 13px; border-radius: 8px; border: 1px solid var(--slate-200); background: #fff;
+      font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .sc-pill.active { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+
+    .side-form { display: flex; flex-direction: column; gap: 12px; }
+    .field-lbl { font-size: 0.78rem; font-weight: 700; color: var(--slate-600); margin-bottom: 4px; display: block; }
+    .form-ctrl {
+      width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--slate-200); font-size: 0.86rem;
+    }
+    .coord-pill {
+      background: var(--slate-100); padding: 8px 12px; border-radius: 8px; font-size: 0.78rem;
+      font-weight: 700; color: var(--navy); text-align: center;
+    }
+    .upload-zone {
+      border: 2px dashed var(--cobalt); background: rgba(29, 78, 216, 0.04); border-radius: 12px;
+      padding: 14px; text-align: center; cursor: pointer; font-size: 0.82rem; font-weight: 700; color: var(--cobalt);
+    }
+    .thumbs-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .thumb-item {
+      position: relative; width: 64px; height: 64px; border-radius: 8px; overflow: hidden; border: 1px solid var(--slate-200);
+    }
+    .thumb-item img { width: 100%; height: 100%; object-fit: cover; }
+    .thumb-del {
+      position: absolute; top: 2px; right: 2px; background: rgba(220,38,38,0.9); color: #fff; border: none;
+      width: 18px; height: 18px; border-radius: 50%; font-size: 0.7rem; cursor: pointer; font-weight: 800;
     }
 
-    /* HOTSPOTS */
-    .pnlm-hotspot-base, .pnlm-hotspot, .pnlm-sprite {
-      background-image: none !important;
-      width: auto !important;
-      max-width: max-content !important;
+    .hotspot-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; max-height: 220px; overflow-y: auto; }
+    .hs-card-item {
+      background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 10px; padding: 10px 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.82rem;
     }
-    .hs-lot-inner {
-      width: 24px; height: 24px; margin-left: -12px; margin-top: -12px; border-radius: 50%;
-      font-weight: 800; font-size: 0.7rem; display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.65); cursor: pointer; transition: transform 0.15s; user-select: none;
-    }
-    .hs-lot-inner:hover { transform: scale(1.25); z-index: 50; }
-    .lot-disponible { background: #4EB828; color: #FFFFFF; }
-    .lot-reservado { background: #FFFFFF; color: #111827; }
-    .lot-vendido { background: #F21B1B; color: #FFFFFF; }
-
-    .hs-pin-inner {
-      display: flex; flex-direction: column; align-items: center; width: max-content;
-      transform: translate(-50%, -100%); user-select: none;
-    }
-    .hs-pin-inner.draggable { pointer-events: auto; cursor: grab; }
-    .hs-pin-inner.readonly  { pointer-events: none; }
-    .pin-rotulo-text {
-      background: rgba(15, 23, 42, 0.36); backdrop-filter: blur(3px); color: #FFFFFF;
-      padding: 4px 11px; border-radius: 2px; font-size: 0.7rem; font-weight: 700;
-      letter-spacing: 0.8px; text-transform: uppercase; white-space: nowrap;
-      border: 1.5px solid rgba(255, 255, 255, 0.88);
-    }
-    .pin-rotulo-stem { width: 1.5px; height: 28px; background: rgba(255, 255, 255, 0.92); }
-    .pin-rotulo-dot { width: 8px; height: 8px; border-radius: 50%; background: #FFFFFF; }
-
-    .hs-lupita-inner, .hs-camera-inner {
-      width: 34px; height: 34px; margin-left: -17px; margin-top: -17px; border-radius: 50%;
-      background: rgba(255, 255, 255, 0.96); color: var(--navy); border: 2px solid rgba(11, 25, 44, 0.25);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45); display: flex; align-items: center; justify-content: center; cursor: pointer;
-      user-select: none;
-    }
-    .hs-camera-inner { background: var(--navy); border-color: var(--gold); }
-    .hs-lupita-inner svg { width: 16px; height: 16px; stroke: var(--navy); stroke-width: 2.4; fill: none; pointer-events: none; }
-    .hs-camera-inner svg { width: 17px; height: 17px; stroke: var(--gold); stroke-width: 2.2; fill: none; pointer-events: none; }
-
-    /* MODALES */
-    .modal-backdrop {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 300;
-      align-items: center; justify-content: center; padding: 16px;
-    }
-    .modal-card {
-      background: #fff; width: 100%; max-width: 460px; border-radius: 18px; padding: 24px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.35); position: relative; max-height: 92vh; overflow-y: auto;
-    }
-    .modal-close {
-      position: absolute; top: 14px; right: 16px; background: var(--slate-100); border: none;
-      width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; font-weight: 700;
-    }
-    .modal-title { font-size: 1.3rem; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
-    .modal-sub { font-size: 0.84rem; color: var(--slate-600); margin-bottom: 14px; }
-    .modal-info {
-      background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 12px;
-      padding: 11px 14px; margin-bottom: 16px; font-size: 0.88rem; display: flex; justify-content: space-between;
-    }
-    .status-buttons { display: flex; flex-direction: column; gap: 9px; }
-    .btn-st {
-      width: 100%; padding: 12px; border-radius: 11px; font-weight: 800; font-size: 0.92rem;
-      cursor: pointer; border: 2px solid transparent; display: flex; align-items: center; justify-content: center; gap: 8px;
-    }
-    .btn-st:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-st-disp { background: #DCFCE7; color: #166534; border-color: #4EB828; }
-    .btn-st-res  { background: #FEF3C7; color: #92400E; border-color: #F59E0B; }
-    .btn-st-vend { background: #FEE2E2; color: #991B1B; border-color: #F21B1B; }
-
-    /* FORMULARIO SUPER ADMIN */
-    .admin-divider { border: 0; border-top: 1px solid var(--slate-200); margin: 16px 0; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-    .form-group { display: flex; flex-direction: column; gap: 4px; }
-    .form-group.full { grid-column: 1 / -1; }
-    .form-group label { font-size: 0.74rem; font-weight: 700; color: var(--slate-600); text-transform: uppercase; }
-    .form-group input, .form-group select, .form-group textarea {
-      padding: 9px 11px; border: 1px solid var(--slate-200); border-radius: 8px; font-size: 0.88rem; outline: none; font-family: inherit;
-    }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--navy); }
-    .btn-save-admin {
-      width: 100%; background: var(--navy); color: #fff; border: none; padding: 12px;
-      border-radius: 10px; font-weight: 800; font-size: 0.9rem; cursor: pointer; margin-top: 4px;
-    }
-    .btn-save-admin:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-delete-admin {
-      width: 100%; background: #FEE2E2; color: #B91C1C; border: 1px solid #FECACA; padding: 10px;
-      border-radius: 10px; font-weight: 700; font-size: 0.84rem; cursor: pointer; margin-top: 8px;
-    }
-    .save-feedback { margin-top: 10px; text-align: center; font-size: 0.84rem; font-weight: 700; min-height: 18px; }
-
-    .upload-box {
-      border: 1.5px dashed #94A3B8; background: var(--slate-50); border-radius: 10px;
-      padding: 12px; text-align: center; font-size: 0.82rem; color: var(--slate-600);
+    .btn-mini {
+      padding: 5px 9px; border-radius: 6px; border: none; font-size: 0.74rem; font-weight: 700; cursor: pointer;
     }
 
-    /* GALERÍA MULTIMEDIA PREVIEW */
-    .media-gallery-wrap { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
-    .media-gallery-wrap img { width: 100%; border-radius: 10px; object-fit: cover; max-height: 320px; border: 1px solid var(--slate-200); }
-    .media-gallery-wrap iframe, .media-gallery-wrap video { width: 100%; height: 260px; border-radius: 10px; border: none; background: #000; }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: var(--navy); color: #fff;
+      padding: 12px 18px; border-radius: 10px; font-size: 0.85rem; font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3); z-index: 500; display: none;
+    }
 
-    @media (max-width: 680px) {
-      .editor-topbar { left: 48px; right: 10px; top: 10px; flex-wrap: wrap; }
-      .legend-bar { order: 3; margin: 0 auto; font-size: 0.7rem; padding: 6px 10px; }
-      .editor-badge-top { display: none; }
-      .super-toolbar { bottom: 78px; padding: 6px 8px; }
-      .tool-btn { font-size: 0.7rem; padding: 6px 8px; }
+    @media (max-width: 860px) {
+      .editor-grid { grid-template-columns: 1fr; }
+      #admin-pano { height: 340px; }
     }
   </style>
 </head>
 <body>
 
-  <header class="navbar">
-    <div class="brand">
+  <header class="topbar">
+    <a class="brand" href="index.html">
       <img src="https://raw.githubusercontent.com/IRE360/TOURS/main/Logo_IRE.png.png" alt="IRE" onerror="this.style.display='none'">
       <div>
         <h1>IRE • Panel Administrativo</h1>
         <span>Innovations in Real Estate</span>
       </div>
-    </div>
-
-    <div id="user-area" class="user-area">
-      <div class="user-chip">
-        <img id="u-avatar" src="" alt="">
-        <span id="u-email">usuario@gmail.com</span>
-        <span id="u-role" class="role-badge">Gestor</span>
-      </div>
-      <button class="btn-logout" onclick="logout()">Cambiar cuenta</button>
+    </a>
+    <div id="user-chip" class="user-chip" style="display:none;">
+      <span id="role-badge" class="role-badge">Gestor</span>
+      <span id="user-email-lbl"></span>
+      <button class="btn-logout" onclick="logout()">Cerrar sesión</button>
     </div>
   </header>
 
-  <!-- PANTALLA DE LOGIN -->
-  <section id="login-screen">
+  <!-- PANTALLA DE ACCESO (SIN BLOQUEO DE COOKIES DE MÚLTIPLES CUENTAS EN ANDROID) -->
+  <div id="login-screen" class="login-wrap">
     <div class="login-card">
-      <img class="login-logo" src="https://raw.githubusercontent.com/IRE360/TOURS/main/Logo_IRE.png.png" alt="IRE" onerror="this.style.display='none'">
+      <img src="https://raw.githubusercontent.com/IRE360/TOURS/main/Logo_IRE.png.png" alt="IRE" onerror="this.style.display='none'">
       <h2>Acceso a Gestores</h2>
-      <p>Inicia sesión con tu cuenta de Google autorizada para administrar tu proyecto inmobiliario.</p>
-
-      <button class="btn-google" onclick="loginWithGoogle()">
-        <svg width="20" height="20" viewBox="0 0 48 48">
-          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-        </svg>
-        <span>Continuar con Google</span>
-      </button>
-
-      <div id="login-status" class="status-msg"></div>
-    </div>
-  </section>
-
-  <!-- DASHBOARD DE PROYECTOS -->
-  <main id="dashboard-screen">
-    <div class="dash-header">
-      <div>
-        <h2 id="dash-welcome">Bienvenido</h2>
-        <p id="dash-subtitle">Selecciona un proyecto para continuar:</p>
-      </div>
-      <button id="btn-create-project" class="btn-new-project" onclick="openCreateProjectModal()">
-        + Crear Nuevo Proyecto
-      </button>
-    </div>
-    <div id="projects-grid" class="grid"></div>
-  </main>
-
-  <!-- MODAL CREAR NUEVO PROYECTO (EXCLUSIVO SUPER ADMIN) -->
-  <div id="new-project-modal" class="modal-backdrop" onclick="if(event.target===this) closeCreateProjectModal()">
-    <div class="modal-card">
-      <button class="modal-close" onclick="closeCreateProjectModal()">×</button>
-      <h3 class="modal-title">Crear Nuevo Proyecto</h3>
-      <p class="modal-sub">Se agregará automáticamente a tu hoja Proyectos en Excel</p>
-
-      <div class="form-grid">
-        <div class="form-group">
-          <label>Nombre del Proyecto *</label>
-          <input type="text" id="np-nombre" placeholder="Ej: Residencial Vista Mar" oninput="autoSlugProjectId()">
-        </div>
-        <div class="form-group">
-          <label>ID Único *</label>
-          <input type="text" id="np-id" placeholder="Ej: VISTA-MAR">
-        </div>
-        <div class="form-group">
-          <label>Ubicación</label>
-          <input type="text" id="np-ubicacion" placeholder="Ej: Puerto Cortés">
-        </div>
-        <div class="form-group">
-          <label>Zona / Sector</label>
-          <input type="text" id="np-zona" placeholder="Ej: Sector 1">
-        </div>
-
-        <div class="form-group full">
-          <label>Foto 360° Principal (Sube archivo o pega enlace) *</label>
-          <div class="upload-box">
-            <input type="file" id="np-file" accept="image/jpeg,image/png" style="width:100%;margin-bottom:8px;">
-            <div style="font-size:0.74rem;color:#64748B;margin-bottom:6px;">— O pega un enlace directo (GitHub / Drive) —</div>
-            <input type="text" id="np-url" placeholder="https://raw.githubusercontent.com/..." style="width:100%;">
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label>WhatsApp Ventas</label>
-          <input type="text" id="np-whatsapp" placeholder="Ej: 50499998888">
-        </div>
-        <div class="form-group">
-          <label>Moneda</label>
-          <select id="np-moneda">
-            <option value="USD">USD ($)</option>
-            <option value="HNL">HNL (L)</option>
-          </select>
-        </div>
-        <div class="form-group full">
-          <label>Correo(s) Gestor / Vendedor (Opcional)</label>
-          <input type="text" id="np-editores" placeholder="Ej: paulette@gmail.com">
-        </div>
-      </div>
-
-      <button id="btn-save-np" class="btn-save-admin" onclick="submitNewProject()">🚀 Crear Proyecto Ahora</button>
-      <div id="np-feedback" class="save-feedback"></div>
+      <p>Ingresa tu correo electrónico autorizado para administrar la disponibilidad de lotes y avances de obra de tu proyecto.</p>
+      <input type="email" id="email-input" class="login-input" placeholder="ejemplo@correo.com" autocomplete="email" />
+      <button id="btn-login" class="btn-login-primary" onclick="doLogin()">Continuar al Panel</button>
+      <div id="login-error" class="login-error"></div>
     </div>
   </div>
 
-  <!-- EDITOR VISOR 360° -->
-  <div id="editor-screen">
-    <div class="editor-topbar">
-      <button class="btn-back-dash" onclick="closeEditor()">← Mis Proyectos</button>
-
-      <div class="legend-bar">
-        <span class="legend-item"><i class="dot" style="background:#4EB828"></i>Disponible</span>
-        <span class="legend-item"><i class="dot" style="background:#FFFFFF"></i>Reservado</span>
-        <span class="legend-item"><i class="dot" style="background:#F21B1B"></i>Vendido</span>
+  <!-- ESPACIO DE TRABAJO -->
+  <div id="workspace" class="workspace">
+    <div class="proj-bar">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <span style="font-size:0.82rem;font-weight:700;color:var(--slate-500);">PROYECTO ACTIVO:</span>
+        <select id="proj-select" class="proj-select" onchange="selectProject(this.value)"></select>
       </div>
-
-      <div class="editor-badge-top">
-        <h4 id="ed-proj-name">Proyecto</h4>
-        <p id="ed-mode-hint">Toca un lote para cambiar su estado</p>
+      <div class="tabs">
+        <button id="tab-lotes" class="tab-btn active" onclick="switchTab('lotes')">Disponibilidad de Lotes</button>
+        <button id="tab-galeria" class="tab-btn" onclick="switchTab('galeria')">Galería y Avances de Obra 360°</button>
+        <button id="tab-rotulos" class="tab-btn" style="display:none;" onclick="switchTab('rotulos')">Puntos de Interés (Admin)</button>
       </div>
     </div>
 
-    <div id="drag-toast" class="drag-toast">Guardando nueva posición...</div>
-    <div id="panorama"></div>
-
-    <!-- BARRA EXCLUSIVA PARA SUPER ADMIN -->
-    <div id="super-toolbar" class="super-toolbar">
-      <button class="tool-btn gold" onclick="openCreateLotModal()">+ Lote</button>
-      <button class="tool-btn" onclick="openCreateRotuloModal('rotulo')">+ Rótulo</button>
-      <button class="tool-btn" onclick="openCreateRotuloModal('lupita')">+ Lupita (Salto)</button>
-      <button class="tool-btn" onclick="openCreateRotuloModal('camera')">📷 Foto/Video</button>
-      <button class="tool-btn" onclick="openNewSceneModal()">🌐 + Vista 360°</button>
-      <button class="tool-btn" onclick="saveCurrentInitView()">🎯 Vista Inicial</button>
+    <!-- PESTAÑA 1: DISPONIBILIDAD DE LOTES -->
+    <div id="view-lotes" class="panel-box">
+      <div class="panel-header">
+        <div>
+          <h3>Gestión de Lotes en Tiempo Real</h3>
+          <p style="font-size:0.82rem;color:var(--slate-500);">Los cambios que guardes aquí se reflejan al instante en el recorrido virtual público.</p>
+        </div>
+      </div>
+      <div class="lots-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Lote</th>
+              <th>Bloque</th>
+              <th>Área</th>
+              <th>Precio</th>
+              <th>Estado</th>
+              <th>Notas / Descripción</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="lots-tbody"></tbody>
+        </table>
+      </div>
     </div>
 
-    <div id="scenes-strip" class="scenes-strip"></div>
-  </div>
-
-  <!-- MODAL NUEVA VISTA 360° (CASA MODELO, SALA, ETC.) -->
-  <div id="new-scene-modal" class="modal-backdrop" onclick="if(event.target===this) closeNewSceneModal()">
-    <div class="modal-card">
-      <button class="modal-close" onclick="closeNewSceneModal()">×</button>
-      <h3 class="modal-title">Agregar Nueva Vista 360°</h3>
-      <p class="modal-sub">Ideal para interiores de Casa Modelo, habitaciones o vistas a nivel de calle</p>
-
-      <div class="form-grid">
-        <div class="form-group">
-          <label>Nombre de la Vista *</label>
-          <input type="text" id="ns-nombre" placeholder="Ej: Casa Modelo - Sala" oninput="autoSlugSceneId()">
-        </div>
-        <div class="form-group">
-          <label>ID de Vista *</label>
-          <input type="text" id="ns-id" placeholder="Ej: casa_sala">
-        </div>
-        <div class="form-group full">
-          <label>Foto 360° (Sube archivo o pega enlace) *</label>
-          <div class="upload-box">
-            <input type="file" id="ns-file" accept="image/jpeg,image/png" style="width:100%;margin-bottom:8px;">
-            <div style="font-size:0.74rem;color:#64748B;margin-bottom:6px;">— O pega enlace directo —</div>
-            <input type="text" id="ns-url" placeholder="https://raw.githubusercontent.com/..." style="width:100%;">
-          </div>
+    <!-- PESTAÑA 2: GALERÍA Y AVANCES DE OBRA (GESTOR Y SUPER-ADMIN) -->
+    <div id="view-galeria" class="panel-box" style="display:none;">
+      <div class="panel-header">
+        <div>
+          <h3>Puntos de Galería y Avances de Obra</h3>
+          <p style="font-size:0.82rem;color:var(--slate-500);">Haz clic sobre cualquier lugar del panorama 360° para colocar un punto de cámara y subir fotos 2D o videos.</p>
         </div>
       </div>
 
-      <button id="btn-save-ns" class="btn-save-admin" onclick="submitNewScene()">🌐 Agregar Vista 360°</button>
-      <div id="ns-feedback" class="save-feedback"></div>
+      <div id="gal-scenes-bar" class="scene-switcher-bar"></div>
+
+      <div class="editor-grid">
+        <div id="admin-pano"></div>
+
+        <div class="side-form">
+          <div class="coord-pill" id="gal-coord-lbl">Toca el mapa 360° para fijar posición</div>
+          <input type="hidden" id="gal-row-index" value="-1">
+          <input type="hidden" id="gal-pitch" value="-15">
+          <input type="hidden" id="gal-yaw" value="0">
+
+          <div>
+            <label class="field-lbl">Título del Punto (ej. Avance Calle Principal / Obra Gris)</label>
+            <input type="text" id="gal-title" class="form-ctrl" placeholder="Avance de Obra">
+          </div>
+
+          <div>
+            <label class="field-lbl">Subir fotografías desde tu teléfono o PC</label>
+            <label class="upload-zone">
+              Seleccionar fotos 2D (JPG / PNG)
+              <input type="file" id="gal-file-input" accept="image/*" multiple style="display:none;" onchange="handleMediaFilesUpload(this)">
+            </label>
+            <div id="gal-thumbs" class="thumbs-list"></div>
+          </div>
+
+          <div>
+            <label class="field-lbl">Enlaces de fotos o videos de YouTube (separados por coma)</label>
+            <textarea id="gal-urls" class="form-ctrl" rows="2" placeholder="https://..."></textarea>
+          </div>
+
+          <div style="display:flex;gap:8px;">
+            <button class="btn-login-primary" style="padding:10px;font-size:0.84rem;" onclick="saveGalleryPoint()">Guardar Punto de Galería</button>
+            <button class="btn-logout" style="background:var(--slate-200);color:var(--slate-800);border:none;" onclick="resetGalleryForm()">Nuevo</button>
+          </div>
+
+          <div>
+            <label class="field-lbl">Puntos de galería activos en este proyecto:</label>
+            <div id="gal-existing-list" class="hotspot-list"></div>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
 
-  <!-- MODAL LOTE -->
-  <div id="edit-lot-modal" class="modal-backdrop" onclick="if(event.target===this) closeEditModal()">
-    <div class="modal-card">
-      <button class="modal-close" onclick="closeEditModal()">×</button>
-      <h3 id="em-title" class="modal-title">Lote 1</h3>
-      <p id="em-sub" class="modal-sub">Proyecto</p>
-
-      <div id="em-quick-status">
-        <div class="modal-info">
-          <span>Área: <strong id="em-area">0 m²</strong></span>
-          <span>Precio: <strong id="em-price">$0</strong></span>
-        </div>
-
-        <div class="status-buttons">
-          <button class="btn-st btn-st-disp" onclick="saveLotStatus('Disponible')">🟢 Marcar Disponible</button>
-          <button class="btn-st btn-st-res"  onclick="saveLotStatus('Reservado')">🟡 Marcar Reservado</button>
-          <button class="btn-st btn-st-vend" onclick="saveLotStatus('Vendido')">🔴 Marcar Vendido</button>
+    <!-- PESTAÑA 3: RÓTULOS Y DISTANCIAS (EXCLUSIVO SUPER-ADMIN) -->
+    <div id="view-rotulos" class="panel-box" style="display:none;">
+      <div class="panel-header">
+        <div>
+          <h3>Rótulos de Entorno y Distancias (Exclusivo IRE)</h3>
+          <p style="font-size:0.82rem;color:var(--slate-500);">Coloca lugares cercanos con su distancia minimalista (ej. 150 m, A 2 min).</p>
         </div>
       </div>
 
-      <div id="em-super-fields" style="display:none;">
-        <hr class="admin-divider">
-        <p style="font-size:0.78rem;font-weight:800;color:var(--navy);margin-bottom:10px;text-transform:uppercase;">Datos del Lote (Super Admin)</p>
-        <div class="form-grid">
-          <div class="form-group">
-            <label>Número de Lote</label>
-            <input type="text" id="f-lote-num" placeholder="Ej: 12">
-          </div>
-          <div class="form-group">
-            <label>Bloque (Opcional)</label>
-            <input type="text" id="f-lote-bloque" placeholder="Ej: A">
-          </div>
-          <div class="form-group">
-            <label>Área (m²)</label>
-            <input type="number" step="0.01" id="f-lote-m2">
-          </div>
-          <div class="form-group">
-            <label>Precio</label>
-            <input type="number" step="0.01" id="f-lote-precio">
-          </div>
-          <div class="form-group">
-            <label>Estado</label>
-            <select id="f-lote-estado">
-              <option value="Disponible">Disponible</option>
-              <option value="Reservado">Reservado</option>
-              <option value="Vendido">Vendido</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Pitch / Yaw</label>
-            <input type="text" id="f-lote-coords" readonly style="background:#F1F5F9;color:#64748B;">
-          </div>
-          <div class="form-group full">
-            <label>Descripción / Nota (Opcional)</label>
-            <input type="text" id="f-lote-desc" placeholder="Ej: Esquina frente a calle principal">
-          </div>
-        </div>
-        <button class="btn-save-admin" onclick="saveFullLot()">💾 Guardar Datos del Lote</button>
-        <button id="btn-del-lot" class="btn-delete-admin" onclick="deleteCurrentLot()">🗑️ Eliminar Lote</button>
-      </div>
+      <div class="editor-grid">
+        <div id="admin-pano-rot"></div>
 
-      <div id="em-feedback" class="save-feedback"></div>
-    </div>
-  </div>
+        <div class="side-form">
+          <div class="coord-pill" id="rot-coord-lbl">Toca el mapa 360° para fijar posición del rótulo</div>
+          <input type="hidden" id="rot-row-index" value="-1">
+          <input type="hidden" id="rot-pitch" value="0">
+          <input type="hidden" id="rot-yaw" value="0">
 
-  <!-- MODAL RÓTULO / LUPITA / PUNTO FOTO-VIDEO -->
-  <div id="rotulo-modal" class="modal-backdrop" onclick="if(event.target===this) closeRotuloModal()">
-    <div class="modal-card">
-      <button class="modal-close" onclick="closeRotuloModal()">×</button>
-      <h3 id="rm-title" class="modal-title">Editar Marcador</h3>
-      <p class="modal-sub">Arrastra el punto en el visor 360° para moverlo de lugar</p>
-
-      <div class="form-grid">
-        <div class="form-group full">
-          <label>Título / Texto visible *</label>
-          <input type="text" id="f-rot-texto" placeholder="Ej: RENDER CASA MODELO o ENTRAR A SALA">
-        </div>
-        <div class="form-group" id="grp-rot-altura">
-          <label>Altura del palito (px)</label>
-          <input type="number" id="f-rot-altura" value="28">
-        </div>
-        <div class="form-group" id="grp-rot-destino">
-          <label>Salto a Escena 360° (Lupita)</label>
-          <select id="f-rot-destino">
-            <option value="">Ninguno</option>
-          </select>
-        </div>
-
-        <div class="form-group full" id="grp-rot-media">
-          <label>Fotos / Renders o Video (Sube imagen o pega enlaces separados por coma)</label>
-          <div class="upload-box" style="margin-bottom:6px;">
-            <input type="file" id="f-rot-media-file" accept="image/jpeg,image/png,video/mp4" onchange="uploadRotuloMediaFile()" style="width:100%;">
-            <div style="font-size:0.72rem;color:#64748B;margin-top:4px;">Sube una foto/render desde tu equipo para agregar su enlace abajo</div>
+          <div>
+            <label class="field-lbl">Nombre del Lugar (ej. CANCHA SAN ISIDRO)</label>
+            <input type="text" id="rot-texto" class="form-ctrl" placeholder="CANCHA SAN ISIDRO">
           </div>
-          <textarea id="f-rot-media" rows="2" placeholder="https://...foto1.jpg, https://...foto2.jpg o link de YouTube"></textarea>
+
+          <div>
+            <label class="field-lbl">Distancia / Tiempo (Opcional — ej. 120 m • A 2 min)</label>
+            <input type="text" id="rot-distancia" class="form-ctrl" placeholder="120 m">
+          </div>
+
+          <div>
+            <label class="field-lbl">Altura del palito (px)</label>
+            <input type="number" id="rot-altura" class="form-ctrl" value="28">
+          </div>
+
+          <div style="display:flex;gap:8px;">
+            <button class="btn-login-primary" style="padding:10px;font-size:0.84rem;" onclick="saveRotuloAdmin()">Guardar Rótulo</button>
+            <button class="btn-logout" style="background:var(--slate-200);color:var(--slate-800);border:none;" onclick="resetRotuloForm()">Nuevo</button>
+          </div>
+
+          <div>
+            <label class="field-lbl">Rótulos en este proyecto:</label>
+            <div id="rot-existing-list" class="hotspot-list"></div>
+          </div>
         </div>
       </div>
-
-      <button id="btn-preview-media" class="tool-btn" style="width:100%;justify-content:center;background:#EFF6FF;color:#1D4ED8;border-color:#BFDBFE;margin-bottom:8px;display:none;" onclick="previewCurrentMedia()">
-        👁️ Vista previa de Fotos / Video
-      </button>
-
-      <button class="btn-save-admin" onclick="saveRotuloForm()">💾 Guardar Cambios</button>
-      <button id="btn-del-rot" class="btn-delete-admin" onclick="deleteCurrentRotulo()">🗑️ Eliminar Marcador</button>
-      <div id="rm-feedback" class="save-feedback"></div>
     </div>
   </div>
 
-  <!-- MODAL VISOR MULTIMEDIA (FOTOS / RENDERS / VIDEOS) -->
-  <div id="media-viewer-modal" class="modal-backdrop" onclick="if(event.target===this) closeMediaViewer()">
-    <div class="modal-card" style="max-width:560px;">
-      <button class="modal-close" onclick="closeMediaViewer()">×</button>
-      <h3 id="mv-title" class="modal-title">Galería</h3>
-      <p class="modal-sub">Vista previa de referencia del proyecto</p>
-      <div id="mv-content" class="media-gallery-wrap"></div>
-    </div>
-  </div>
+  <div id="toast" class="toast"></div>
 
   <script>
-    const GOOGLE_CLIENT_ID = '23416448959-55ga0bblrmhgbq8v7is6g4137fdllse7.apps.googleusercontent.com';
-    const APPS_SCRIPT_API_URL = 'https://script.google.com/macros/s/AKfycbz_THjNGD1LAxhKwImI2rY8B6D4EBSjs6k8T9pHVZWWVsmPvLVPGFRNUUWy4Azhw1MjpA/exec';
-    const REDIRECT_URI = 'https://ire360.github.io/TOURS/admin.html';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz_THjNGD1LAxhKwImI2rY8B6D4EBSjs6k8T9pHVZWWVsmPvLVPGFRNUUWy4Azhw1MjpA/exec';
+    const SHEET_ID = '1RBBVOxCyLuth3ged_yfVK6Pu7GfBilm0jaTpCEeHIeQ';
 
-    const SEARCH_ICON = '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>';
-    const CAMERA_ICON = '<svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>';
+    let USER_EMAIL = '';
+    let USER_ROLE = 'gestor';
+    let PROJECTS = [];
+    let CURRENT_PROJ = null;
+    let PROJ_LOTES = [];
+    let PROJ_ROTULOS = [];
+    let PROJ_ESCENAS = [];
+    let ACTIVE_SCENE = 'principal';
+    let galViewer = null;
+    let rotViewer = null;
 
-    let SESSION_TOKEN = null;
-    let IS_SUPER_ADMIN = false;
-    let AUTHORIZED_PROJECTS = [];
-    let viewerInstance = null;
-    let activeProjectData = null;
-    let activeSceneId = 'principal';
-    let selectedLot = null;
-    let selectedRotulo = null;
-
-    function showStatus(msg, type) {
-      const box = document.getElementById('login-status');
-      box.textContent = msg;
-      box.className = 'status-msg ' + (type === 'error' ? 'status-error' : 'status-loading');
-    }
-
-    function showToast(msg, duration = 2000) {
-      const t = document.getElementById('drag-toast');
+    function showToast(msg) {
+      const t = document.getElementById('toast');
       t.textContent = msg;
       t.style.display = 'block';
-      clearTimeout(t._timer);
-      if (duration > 0) {
-        t._timer = setTimeout(() => { t.style.display = 'none'; }, duration);
-      }
+      setTimeout(() => { t.style.display = 'none'; }, 3200);
     }
 
-    function normalizeUrl(url) {
+    function normalizeGitHubUrl(url) {
       if (!url) return '';
       let u = String(url).trim();
       if (u.includes('github.com') && u.includes('/blob/')) {
@@ -633,1078 +379,495 @@
       return u;
     }
 
-    function loginWithGoogle() {
-      const nonce = Math.random().toString(36).substring(2) + Date.now();
-      const params = new URLSearchParams({
-        client_id: GOOGLE_CLIENT_ID,
-        redirect_uri: REDIRECT_URI,
-        response_type: 'id_token',
-        scope: 'openid email profile',
-        nonce: nonce,
-        prompt: 'select_account'
+    // Comunicación compatible con Android Chrome / Samsung Internet / iOS Safari (sin preflight OPTIONS)
+    async function apiCall(payload) {
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
       });
-      window.location.href = 'https://accounts.google.com/o/oauth2/v2/auth?' + params.toString();
+      return await res.json();
     }
 
-    function callApi(action, params = {}) {
-      return new Promise((resolve, reject) => {
-        const cbName = 'ire_cb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
-        const query = new URLSearchParams({ action, callback: cbName, ...params });
-        const script = document.createElement('script');
-
-        window[cbName] = (data) => {
-          delete window[cbName];
-          script.remove();
-          if (data && data.error) reject(new Error(data.error));
-          else resolve(data);
-        };
-
-        script.onerror = () => {
-          delete window[cbName];
-          script.remove();
-          reject(new Error('No se pudo conectar con el servidor de Apps Script.'));
-        };
-
-        script.src = `${APPS_SCRIPT_API_URL}?${query.toString()}`;
-        document.body.appendChild(script);
-      });
+    async function fetchSheetTab(tabName) {
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=0&sheet=${encodeURIComponent(tabName)}&_t=${Date.now()}`;
+      const res = await fetch(url);
+      const text = await res.text();
+      const json = JSON.parse(text.substring(47, text.length - 2));
+      return (json.table.rows || []).map((r, idx) => ({
+        rowNumber: idx + 1,
+        cells: (r.c || []).map(cell => (cell && cell.v !== null && cell.v !== undefined) ? cell.v : '')
+      }));
     }
 
-    function renderProjectsCards() {
-      const grid = document.getElementById('projects-grid');
-      if (!AUTHORIZED_PROJECTS || !AUTHORIZED_PROJECTS.length) {
-        grid.innerHTML = '<p style="color:#B91C1C;font-weight:700;">Tu correo no tiene proyectos asignados todavía.</p>';
+    async function doLogin(savedEmail) {
+      const email = (savedEmail || document.getElementById('email-input').value).trim().toLowerCase();
+      const errBox = document.getElementById('login-error');
+      const btn = document.getElementById('btn-login');
+      errBox.style.display = 'none';
+
+      if (!email || !email.includes('@')) {
+        errBox.textContent = 'Por favor ingresa un correo electrónico válido.';
+        errBox.style.display = 'block';
         return;
       }
 
-      grid.innerHTML = AUTHORIZED_PROJECTS.map(p => `
-        <article class="card">
-          <img src="${normalizeUrl(p.Miniatura_2D || p.Imagen_360)}" alt="${p.Nombre}">
-          <div class="card-body">
-            <div class="card-title">${p.Nombre}</div>
-            <div class="card-sub">${p.Ubicacion || ''}</div>
-            <span class="perm-pill ${IS_SUPER_ADMIN ? 'perm-super' : 'perm-agent'}">
-              ${IS_SUPER_ADMIN ? 'Constructor Completo (Arrastrar + Rótulos)' : 'Solo Disponibilidad (Colores)'}
-            </span>
-            <button class="btn-dark" onclick="openProjectEditor('${p.ID}', this)">
-              Abrir Editor 360°
-            </button>
-          </div>
-        </article>
+      btn.disabled = true;
+      btn.textContent = 'Verificando acceso...';
+
+      try {
+        const data = await apiCall({ action: 'login', email: email });
+        if (!data.ok) {
+          errBox.textContent = data.error || 'Correo no autorizado.';
+          errBox.style.display = 'block';
+          btn.disabled = false;
+          btn.textContent = 'Continuar al Panel';
+          return;
+        }
+
+        USER_EMAIL = data.email;
+        USER_ROLE = data.role;
+        PROJECTS = data.projects || [];
+        localStorage.setItem('ire_admin_email', USER_EMAIL);
+
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('workspace').style.display = 'block';
+        document.getElementById('user-chip').style.display = 'flex';
+        document.getElementById('user-email-lbl').textContent = USER_EMAIL;
+        document.getElementById('role-badge').textContent = USER_ROLE === 'superadmin' ? 'Admin IRE' : 'Gestor';
+
+        if (USER_ROLE === 'superadmin') {
+          document.getElementById('tab-rotulos').style.display = 'inline-block';
+        }
+
+        const sel = document.getElementById('proj-select');
+        sel.innerHTML = PROJECTS.map(p => `<option value="${p.ID}">${p.Nombre} (${p.ID})</option>`).join('');
+        if (PROJECTS.length > 0) {
+          await selectProject(PROJECTS[0].ID);
+        }
+      } catch (err) {
+        errBox.textContent = 'Error de conexión con el servidor. Verifica tu señal e intenta de nuevo.';
+        errBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Continuar al Panel';
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('ire_admin_email');
+      location.reload();
+    }
+
+    async function selectProject(projId) {
+      CURRENT_PROJ = PROJECTS.find(p => String(p.ID).trim() === String(projId).trim());
+      if (!CURRENT_PROJ) return;
+      ACTIVE_SCENE = 'principal';
+
+      const [rawLotes, rawRotulos, rawEscenas] = await Promise.all([
+        fetchSheetTab('Lotes'),
+        fetchSheetTab('Rotulos'),
+        fetchSheetTab('Escenas').catch(() => [])
+      ]);
+
+      PROJ_LOTES = rawLotes
+        .filter(r => r.rowNumber > 1 && String(r.cells[0]).trim() === CURRENT_PROJ.ID)
+        .map(r => ({
+          rowNumber: r.rowNumber,
+          Lote: String(r.cells[1] || '').trim(),
+          Bloque: String(r.cells[2] || '').trim(),
+          Area_m2: r.cells[3] || 0,
+          Area_v2: r.cells[4] || 0,
+          Precio: r.cells[5] || 0,
+          Estado: String(r.cells[6] || 'Disponible').trim(),
+          Pitch: Number(r.cells[7] || 0),
+          Yaw: Number(r.cells[8] || 0),
+          Escena_ID: String(r.cells[9] || 'principal').trim() || 'principal',
+          Descripcion: String(r.cells[10] || '').trim()
+        }));
+
+      PROJ_ROTULOS = rawRotulos
+        .filter(r => r.rowNumber > 1 && String(r.cells[0]).trim() === CURRENT_PROJ.ID)
+        .map(r => ({
+          rowNumber: r.rowNumber,
+          Escena_ID: String(r.cells[1] || 'principal').trim() || 'principal',
+          Texto: String(r.cells[2] || '').trim(),
+          Pitch: Number(r.cells[3] || 0),
+          Yaw: Number(r.cells[4] || 0),
+          Destino: String(r.cells[5] || '').trim(),
+          Altura: Number(r.cells[6] || 28),
+          Media_URL: String(r.cells[7] || '').trim(),
+          Distancia: String(r.cells[8] || '').trim()
+        }));
+
+      PROJ_ESCENAS = [
+        { Escena_ID: 'principal', Nombre: 'Vista Aérea', Imagen_360: CURRENT_PROJ.Imagen_360, Pitch: CURRENT_PROJ.Init_Pitch || -25, Yaw: CURRENT_PROJ.Init_Yaw || 0 },
+        ...rawEscenas
+          .filter(r => r.rowNumber > 1 && String(r.cells[0]).trim() === CURRENT_PROJ.ID)
+          .map(r => ({
+            Escena_ID: String(r.cells[1] || '').trim(),
+            Nombre: String(r.cells[2] || r.cells[1]).trim(),
+            Imagen_360: String(r.cells[3] || '').trim(),
+            Pitch: Number(r.cells[4] || -10),
+            Yaw: Number(r.cells[5] || 0)
+          }))
+      ];
+
+      renderLotsTable();
+      renderGalleryTab();
+      if (USER_ROLE === 'superadmin') renderRotulosTab();
+    }
+
+    function switchTab(tab) {
+      document.getElementById('tab-lotes').classList.toggle('active', tab === 'lotes');
+      document.getElementById('tab-galeria').classList.toggle('active', tab === 'galeria');
+      document.getElementById('tab-rotulos').classList.toggle('active', tab === 'rotulos');
+
+      document.getElementById('view-lotes').style.display = tab === 'lotes' ? 'block' : 'none';
+      document.getElementById('view-galeria').style.display = tab === 'galeria' ? 'block' : 'none';
+      document.getElementById('view-rotulos').style.display = tab === 'rotulos' ? 'block' : 'none';
+
+      if (tab === 'galeria') setTimeout(initGalleryViewer, 100);
+      if (tab === 'rotulos') setTimeout(initRotulosViewer, 100);
+    }
+
+    function renderLotsTable() {
+      const tbody = document.getElementById('lots-tbody');
+      const isAdmin = USER_ROLE === 'superadmin';
+      const curr = CURRENT_PROJ.Moneda || 'USD';
+
+      if (!PROJ_LOTES.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--slate-500);">No hay lotes registrados en este proyecto.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = PROJ_LOTES.map((l, idx) => {
+        const stLow = l.Estado.toLowerCase();
+        const stClass = stLow === 'vendido' ? 'st-vendido' : (stLow === 'reservado' ? 'st-reservado' : 'st-disponible');
+        return `
+          <tr>
+            <td><strong>Lote ${l.Lote}</strong></td>
+            <td>${l.Bloque || '—'}</td>
+            <td>${l.Area_m2} m² / ${l.Area_v2} v²</td>
+            <td>
+              ${isAdmin
+                ? `<input type="number" id="price-${idx}" class="cell-input" style="width:105px;" value="${l.Precio}">`
+                : `<strong>${curr === 'HNL' ? 'L ' : '$'}${Number(l.Precio).toLocaleString()}</strong>`
+              }
+            </td>
+            <td>
+              <select id="st-${idx}" class="status-select ${stClass}" onchange="this.className='status-select ' + (this.value==='Vendido'?'st-vendido':(this.value==='Reservado'?'st-reservado':'st-disponible'))">
+                <option value="Disponible" ${stLow==='disponible'?'selected':''}>Disponible</option>
+                <option value="Reservado" ${stLow==='reservado'?'selected':''}>Reservado</option>
+                <option value="Vendido" ${stLow==='vendido'?'selected':''}>Vendido</option>
+              </select>
+            </td>
+            <td><input type="text" id="desc-${idx}" class="cell-input" value="${l.Descripcion}" placeholder="Ej. Frente a calle principal"></td>
+            <td><button class="btn-save-row" onclick="saveLotRow(${idx})">Guardar</button></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function saveLotRow(idx) {
+      const lot = PROJ_LOTES[idx];
+      const estado = document.getElementById(`st-${idx}`).value;
+      const descripcion = document.getElementById(`desc-${idx}`).value;
+      const payload = {
+        action: 'update_lote',
+        email: USER_EMAIL,
+        proyecto_id: CURRENT_PROJ.ID,
+        lote: lot.Lote,
+        estado: estado,
+        descripcion: descripcion
+      };
+      if (USER_ROLE === 'superadmin') {
+        payload.precio = document.getElementById(`price-${idx}`).value;
+      }
+
+      showToast('Guardando cambios del lote...');
+      const res = await apiCall(payload);
+      if (res.ok) {
+        showToast(`Lote ${lot.Lote} actualizado correctamente`);
+      } else {
+        showToast('Error: ' + (res.error || 'No se pudo guardar'));
+      }
+    }
+
+    // ================= GALERÍA DE FOTOS Y AVANCES DE OBRA =================
+    function renderGalleryTab() {
+      const bar = document.getElementById('gal-scenes-bar');
+      bar.innerHTML = PROJ_ESCENAS.map(sc => `
+        <button class="sc-pill ${sc.Escena_ID === ACTIVE_SCENE ? 'active' : ''}" onclick="changeAdminScene('${sc.Escena_ID}')">${sc.Nombre}</button>
       `).join('');
+
+      const galleries = PROJ_ROTULOS.filter(r => r.Media_URL !== '');
+      const listBox = document.getElementById('gal-existing-list');
+      if (!galleries.length) {
+        listBox.innerHTML = '<div style="font-size:0.8rem;color:var(--slate-500);">Aún no hay puntos de galería en este proyecto.</div>';
+      } else {
+        listBox.innerHTML = galleries.map(g => `
+          <div class="hs-card-item">
+            <div>
+              <strong>${g.Texto}</strong><br>
+              <span style="font-size:0.72rem;color:var(--slate-500);">Escena: ${g.Escena_ID} • ${g.Media_URL.split(',').length} archivo(s)</span>
+            </div>
+            <div style="display:flex;gap:5px;">
+              <button class="btn-mini" style="background:var(--cobalt);color:#fff;" onclick="editGalleryPoint(${g.rowNumber})">Editar</button>
+              <button class="btn-mini" style="background:#FEE2E2;color:#B91C1C;" onclick="deleteGalleryPoint(${g.rowNumber})">Borrar</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      renderGalleryThumbs();
     }
 
-    function renderAuthorizedDashboard(data) {
-      IS_SUPER_ADMIN = Boolean(data.isSuperAdmin);
-      AUTHORIZED_PROJECTS = data.proyectos || [];
-
-      document.getElementById('login-screen').style.display = 'none';
-      document.getElementById('dashboard-screen').style.display = 'block';
-      document.getElementById('user-area').style.display = 'flex';
-      document.getElementById('btn-create-project').style.display = IS_SUPER_ADMIN ? 'inline-block' : 'none';
-
-      document.getElementById('u-email').textContent = data.email;
-      document.getElementById('u-avatar').src = data.picture || '';
-      document.getElementById('u-avatar').style.display = data.picture ? 'block' : 'none';
-      document.getElementById('u-role').textContent = IS_SUPER_ADMIN ? 'Super Admin' : 'Gestor';
-
-      document.getElementById('dash-welcome').textContent = `Hola, ${data.name || data.email}`;
-      document.getElementById('dash-subtitle').textContent = IS_SUPER_ADMIN
-        ? 'Modo Super Administrador: crea nuevos proyectos o abre uno existente para editar lotes, vistas y renders.'
-        : 'Selecciona tu proyecto asignado para actualizar la disponibilidad de los lotes:';
-
-      renderProjectsCards();
+    function changeAdminScene(scId) {
+      ACTIVE_SCENE = scId;
+      renderGalleryTab();
+      initGalleryViewer();
     }
 
-    // ================= CREAR NUEVO PROYECTO =================
-    function autoSlugProjectId() {
-      const nameVal = document.getElementById('np-nombre').value;
-      const slug = nameVal.normalize('NFD').replace(/[̀-ͯ]/g, '')
-        .toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-      document.getElementById('np-id').value = slug;
-    }
+    function initGalleryViewer() {
+      const sc = PROJ_ESCENAS.find(s => s.Escena_ID === ACTIVE_SCENE) || PROJ_ESCENAS[0];
+      if (!sc) return;
 
-    function openCreateProjectModal() {
-      if (!IS_SUPER_ADMIN) return;
-      ['np-nombre', 'np-id', 'np-ubicacion', 'np-zona', 'np-file', 'np-url', 'np-whatsapp', 'np-editores'].forEach(id => {
-        document.getElementById(id).value = '';
+      if (galViewer) { try { galViewer.destroy(); } catch (e) {} }
+      const galleries = PROJ_ROTULOS.filter(r => r.Media_URL !== '' && r.Escena_ID === ACTIVE_SCENE);
+
+      galViewer = pannellum.viewer('admin-pano', {
+        type: 'equirectangular',
+        panorama: normalizeGitHubUrl(sc.Imagen_360),
+        autoLoad: true,
+        pitch: Number(sc.Pitch || -20),
+        yaw: Number(sc.Yaw || 0),
+        hotSpots: galleries.map(g => ({
+          pitch: g.Pitch,
+          yaw: g.Yaw,
+          type: 'info',
+          text: g.Texto
+        }))
       });
-      document.getElementById('np-moneda').value = 'USD';
-      document.getElementById('np-feedback').textContent = '';
-      document.getElementById('new-project-modal').style.display = 'flex';
+
+      galViewer.on('mousedown', (ev) => {
+        const coords = galViewer.mouseEventToCoords(ev);
+        if (coords && coords.length === 2) {
+          document.getElementById('gal-pitch').value = coords[0].toFixed(2);
+          document.getElementById('gal-yaw').value = coords[1].toFixed(2);
+          document.getElementById('gal-coord-lbl').textContent = `Ubicación marcada: Pitch ${coords[0].toFixed(1)}°, Yaw ${coords[1].toFixed(1)}°`;
+        }
+      });
     }
 
-    function closeCreateProjectModal() {
-      document.getElementById('new-project-modal').style.display = 'none';
+    async function handleMediaFilesUpload(input) {
+      const files = Array.from(input.files || []);
+      if (!files.length) return;
+
+      const urlsField = document.getElementById('gal-urls');
+      const currentUrls = urlsField.value.split(',').map(s => s.trim()).filter(Boolean);
+
+      for (const file of files) {
+        showToast(`Subiendo ${file.name} a Drive...`);
+        const base64 = await fileToBase64(file);
+        const res = await apiCall({
+          action: 'upload_media',
+          email: USER_EMAIL,
+          proyecto_id: CURRENT_PROJ.ID,
+          filename: file.name,
+          mimetype: file.type,
+          base64: base64
+        });
+        if (res.ok && res.url) {
+          currentUrls.push(res.url);
+          urlsField.value = currentUrls.join(', ');
+          renderGalleryThumbs();
+          showToast('Foto subida correctamente');
+        } else {
+          showToast('Error al subir foto: ' + (res.error || ''));
+        }
+      }
+      input.value = '';
     }
 
     function fileToBase64(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onload = () => resolve(String(reader.result).split(',')[1]);
-        reader.onerror = () => reject(new Error('No se pudo leer el archivo.'));
+        reader.onload = () => resolve(reader.result.split(',')[1]);
+        reader.onerror = reject;
         reader.readAsDataURL(file);
       });
     }
 
-    async function submitNewProject() {
-      if (!IS_SUPER_ADMIN) return;
-      const fb = document.getElementById('np-feedback');
-      const btn = document.getElementById('btn-save-np');
-
-      const nombre = document.getElementById('np-nombre').value.trim();
-      const id = document.getElementById('np-id').value.trim().toUpperCase();
-      const ubicacion = document.getElementById('np-ubicacion').value.trim();
-      const zona = document.getElementById('np-zona').value.trim();
-      const urlInput = document.getElementById('np-url').value.trim();
-      const fileInput = document.getElementById('np-file');
-      const whatsapp = document.getElementById('np-whatsapp').value.trim();
-      const moneda = document.getElementById('np-moneda').value;
-      const editores = document.getElementById('np-editores').value.trim();
-
-      if (!nombre || !id) {
-        fb.style.color = '#B91C1C';
-        fb.textContent = 'Escribe el Nombre y el ID del proyecto.';
-        return;
-      }
-
-      const hasFile = fileInput.files && fileInput.files.length > 0;
-      if (!hasFile && !urlInput) {
-        fb.style.color = '#B91C1C';
-        fb.textContent = 'Sube una foto 360° o pega su enlace.';
-        return;
-      }
-
-      btn.disabled = true;
-      fb.style.color = '#1D4ED8';
-
-      try {
-        let createdProj = null;
-
-        if (hasFile) {
-          const file = fileInput.files[0];
-          fb.textContent = 'Subiendo foto 360° a Drive y creando proyecto...';
-          const base64Data = await fileToBase64(file);
-
-          const resp = await fetch(APPS_SCRIPT_API_URL, {
-            method: 'POST',
-            body: JSON.stringify({
-              action: 'createProjectWithUpload',
-              id_token: SESSION_TOKEN,
-              id: id, nombre: nombre, ubicacion: ubicacion, zona: zona,
-              whatsapp: whatsapp, moneda: moneda, editor_email: editores,
-              mimeType: file.type || 'image/jpeg', fileBase64: base64Data
-            })
-          });
-          const data = await resp.json();
-          if (data.error) throw new Error(data.error);
-          createdProj = data.proyecto;
-        } else {
-          fb.textContent = 'Guardando proyecto en Google Sheets...';
-          const data = await callApi('createProject', {
-            id_token: SESSION_TOKEN, id: id, nombre: nombre, ubicacion: ubicacion,
-            zona: zona, imagen_360: normalizeUrl(urlInput), whatsapp: whatsapp,
-            moneda: moneda, editor_email: editores
-          });
-          createdProj = data.proyecto;
-        }
-
-        AUTHORIZED_PROJECTS.push(createdProj);
-        renderProjectsCards();
-        fb.style.color = '#059669';
-        fb.textContent = '¡Proyecto creado con éxito!';
-        setTimeout(() => closeCreateProjectModal(), 700);
-      } catch (err) {
-        fb.style.color = '#B91C1C';
-        fb.textContent = 'Error: ' + err.message;
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    // ================= NUEVA VISTA 360° (CASA MODELO / INTERIORES) =================
-    function autoSlugSceneId() {
-      const nameVal = document.getElementById('ns-nombre').value;
-      const slug = nameVal.normalize('NFD').replace(/[̀-ͯ]/g, '')
-        .toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
-      document.getElementById('ns-id').value = slug;
-    }
-
-    function openNewSceneModal() {
-      if (!IS_SUPER_ADMIN) return;
-      document.getElementById('ns-nombre').value = '';
-      document.getElementById('ns-id').value = '';
-      document.getElementById('ns-file').value = '';
-      document.getElementById('ns-url').value = '';
-      document.getElementById('ns-feedback').textContent = '';
-      document.getElementById('new-scene-modal').style.display = 'flex';
-    }
-
-    function closeNewSceneModal() {
-      document.getElementById('new-scene-modal').style.display = 'none';
-    }
-
-    async function submitNewScene() {
-      if (!IS_SUPER_ADMIN || !activeProjectData) return;
-      const fb = document.getElementById('ns-feedback');
-      const btn = document.getElementById('btn-save-ns');
-      const nombre = document.getElementById('ns-nombre').value.trim();
-      const escenaId = document.getElementById('ns-id').value.trim().toLowerCase();
-      const fileInput = document.getElementById('ns-file');
-      const urlInput = document.getElementById('ns-url').value.trim();
-
-      if (!nombre || !escenaId) {
-        fb.style.color = '#B91C1C';
-        fb.textContent = 'Escribe el nombre y el ID de la vista.';
-        return;
-      }
-      const hasFile = fileInput.files && fileInput.files.length > 0;
-      if (!hasFile && !urlInput) {
-        fb.style.color = '#B91C1C';
-        fb.textContent = 'Sube una imagen 360° o pega el enlace.';
-        return;
-      }
-
-      btn.disabled = true;
-      fb.style.color = '#1D4ED8';
-
-      try {
-        let newScene = null;
-        if (hasFile) {
-          const file = fileInput.files[0];
-          fb.textContent = 'Subiendo vista 360° a Drive...';
-          const base64Data = await fileToBase64(file);
-          const resp = await fetch(APPS_SCRIPT_API_URL, {
-            method: 'POST',
-            body: JSON.stringify({
-              action: 'createSceneWithUpload',
-              id_token: SESSION_TOKEN,
-              proyecto_id: activeProjectData.proyecto.ID,
-              escena_id: escenaId,
-              nombre: nombre,
-              mimeType: file.type || 'image/jpeg',
-              fileBase64: base64Data
-            })
-          });
-          const data = await resp.json();
-          if (data.error) throw new Error(data.error);
-          newScene = data.escena;
-        } else {
-          fb.textContent = 'Guardando vista...';
-          const data = await callApi('createScene', {
-            id_token: SESSION_TOKEN,
-            proyecto_id: activeProjectData.proyecto.ID,
-            escena_id: escenaId,
-            nombre: nombre,
-            imagen_360: normalizeUrl(urlInput)
-          });
-          newScene = data.escena;
-        }
-
-        activeProjectData.escenas = activeProjectData.escenas || [];
-        activeProjectData.escenas.push(newScene);
-        fb.style.color = '#059669';
-        fb.textContent = '¡Vista 360° agregada!';
-        buildAndRenderViewer(newScene.Escena_ID);
-        setTimeout(() => closeNewSceneModal(), 600);
-      } catch (err) {
-        fb.style.color = '#B91C1C';
-        fb.textContent = 'Error: ' + err.message;
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    // ================= VISOR 360° Y ARRASTRE SIN RECARGA =================
-    async function openProjectEditor(projectId, btnEl) {
-      const origText = btnEl ? btnEl.textContent : '';
-      if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'Cargando mapa 360°...'; }
-
-      try {
-        const res = await callApi('getProjectData', {
-          id_token: SESSION_TOKEN,
-          proyecto_id: projectId
-        });
-
-        activeProjectData = res;
-        IS_SUPER_ADMIN = Boolean(res.isSuperAdmin);
-        activeSceneId = 'principal';
-
-        document.getElementById('ed-proj-name').textContent = res.proyecto.Nombre;
-        document.getElementById('ed-mode-hint').textContent = IS_SUPER_ADMIN
-          ? 'Arrastra puntos para mover • Toca para editar'
-          : 'Toca un lote para cambiar su estado';
-        document.getElementById('super-toolbar').style.display = IS_SUPER_ADMIN ? 'flex' : 'none';
-        document.getElementById('editor-screen').style.display = 'block';
-
-        buildAndRenderViewer('principal');
-      } catch (err) {
-        alert('Error: ' + err.message);
-      } finally {
-        if (btnEl) { btnEl.disabled = false; btnEl.textContent = origText; }
-      }
-    }
-
-    function refreshSingleHotSpot(hsObj, sceneId) {
-      if (!viewerInstance) return;
-      const targetScene = sceneId || activeSceneId;
-      try {
-        viewerInstance.removeHotSpot(hsObj.id, targetScene);
-      } catch (e) {}
-      viewerInstance.addHotSpot(hsObj, targetScene);
-    }
-
-    function createLotHotSpotObj(proj, sceneId, lot) {
-      if (!lot._uid) lot._uid = 'lot_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
-      return {
-        id: lot._uid,
-        pitch: Number(lot.Pitch || 0),
-        yaw: Number(lot.Yaw || 0),
-        createTooltipFunc: (div) => {
-          div.innerHTML = '';
-          const inner = document.createElement('div');
-          const st = String(lot.Estado || 'Disponible').trim().toLowerCase();
-          inner.className = 'hs-lot-inner ' + (st === 'vendido' ? 'lot-vendido' : (st === 'reservado' ? 'lot-reservado' : 'lot-disponible'));
-          inner.textContent = lot.Lote;
-
-          attachSuperDrag(
-            inner,
-            lot,
-            () => openEditModal(lot),
-            async (movedLot) => {
-              refreshSingleHotSpot(createLotHotSpotObj(proj, sceneId, movedLot), sceneId);
-              showToast('Guardando nueva posición del Lote ' + movedLot.Lote + '...', 0);
-              try {
-                await callApi('saveLot', {
-                  id_token: SESSION_TOKEN,
-                  proyecto_id: proj.ID,
-                  rowIndex: movedLot.rowIndex,
-                  lote: movedLot.Lote,
-                  bloque: movedLot.Bloque || '',
-                  area_m2: movedLot.Area_m2 || 0,
-                  area_v2: movedLot.Area_v2 || 0,
-                  precio_usd: movedLot.Precio_USD || 0,
-                  estado: movedLot.Estado || 'Disponible',
-                  pitch: movedLot.Pitch,
-                  yaw: movedLot.Yaw,
-                  escena_id: movedLot.Escena_ID || sceneId,
-                  descripcion: movedLot.Descripcion || ''
-                });
-                showToast('✓ Posición guardada en Google Sheets', 2000);
-              } catch (err) {
-                showToast('Error al guardar: ' + err.message, 3500);
-              }
-            }
-          );
-
-          div.appendChild(inner);
-        }
-      };
-    }
-
-    function createRotuloHotSpotObj(proj, sceneId, rot) {
-      if (!rot._uid) rot._uid = 'rot_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
-      const destScene = String(rot.Destino_Escena_ID || '').trim();
-      const mediaUrl = String(rot.Media_URL || '').trim();
-
-      return {
-        id: rot._uid,
-        pitch: Number(rot.Pitch || 0),
-        yaw: Number(rot.Yaw || 0),
-        createTooltipFunc: (div) => {
-          div.innerHTML = '';
-          const inner = document.createElement('div');
-
-          if (mediaUrl) {
-            inner.className = 'hs-camera-inner';
-            inner.innerHTML = CAMERA_ICON;
-            inner.title = rot.Texto;
-          } else if (destScene) {
-            inner.className = 'hs-lupita-inner';
-            inner.innerHTML = SEARCH_ICON;
-            inner.title = rot.Texto;
-          } else {
-            const stemH = Number(rot.Altura || 28);
-            inner.className = 'hs-pin-inner ' + (IS_SUPER_ADMIN ? 'draggable' : 'readonly');
-            inner.innerHTML = `
-              <div class="pin-rotulo-text">${rot.Texto}</div>
-              <div class="pin-rotulo-stem" style="height:${stemH}px;"></div>
-              <div class="pin-rotulo-dot"></div>
-            `;
-          }
-
-          const onClickRot = () => {
-            if (IS_SUPER_ADMIN) {
-              openEditRotuloModal(rot);
-            } else if (mediaUrl) {
-              openMediaViewer(rot.Texto, mediaUrl);
-            } else if (destScene) {
-              viewerInstance.loadScene(destScene);
-            }
-          };
-
-          attachSuperDrag(
-            inner,
-            rot,
-            onClickRot,
-            async (movedRot) => {
-              refreshSingleHotSpot(createRotuloHotSpotObj(proj, sceneId, movedRot), sceneId);
-              showToast('Guardando posición de "' + movedRot.Texto + '"...', 0);
-              try {
-                await callApi('saveRotulo', {
-                  id_token: SESSION_TOKEN,
-                  proyecto_id: proj.ID,
-                  rowIndex: movedRot.rowIndex,
-                  escena_id: movedRot.Escena_ID || sceneId,
-                  texto: movedRot.Texto,
-                  pitch: movedRot.Pitch,
-                  yaw: movedRot.Yaw,
-                  destino_escena_id: movedRot.Destino_Escena_ID || '',
-                  altura: movedRot.Altura || 28,
-                  media_url: movedRot.Media_URL || ''
-                });
-                showToast('✓ Marcador guardado en Google Sheets', 2000);
-              } catch (err) {
-                showToast('Error al guardar: ' + err.message, 3500);
-              }
-            }
-          );
-
-          div.appendChild(inner);
-        }
-      };
-    }
-
-    function attachSuperDrag(el, item, onClickAction, onDropSave) {
-      if (!IS_SUPER_ADMIN) {
-        el.onclick = onClickAction;
-        return;
-      }
-
-      el.style.cursor = 'grab';
-      let isDragging = false;
-      let hasMoved = false;
-      let startX = 0;
-      let startY = 0;
-      let grabOffsetX = 0;
-      let grabOffsetY = 0;
-      let anchorFromTopLeftX = 0;
-      let anchorFromTopLeftY = 0;
-      let ghostEl = null;
-
-      const startDrag = (clientX, clientY) => {
-        isDragging = true;
-        hasMoved = false;
-        startX = clientX;
-        startY = clientY;
-        el.style.cursor = 'grabbing';
-
-        const rect = el.getBoundingClientRect();
-        grabOffsetX = clientX - rect.left;
-        grabOffsetY = clientY - rect.top;
-
-        anchorFromTopLeftX = rect.width / 2;
-        anchorFromTopLeftY = el.classList.contains('hs-pin-inner')
-          ? (rect.height - 4)
-          : (rect.height / 2);
-      };
-
-      const moveDrag = (clientX, clientY) => {
-        if (!isDragging || !viewerInstance) return;
-        const dx = clientX - startX;
-        const dy = clientY - startY;
-        if (Math.abs(dx) < 3 && Math.abs(dy) < 3 && !hasMoved) return;
-
-        if (!hasMoved) {
-          hasMoved = true;
-          // Crear clon flotante fijo en document.body (inmune a Pannellum)
-          const rect = el.getBoundingClientRect();
-          ghostEl = el.cloneNode(true);
-          ghostEl.style.position = 'fixed';
-          ghostEl.style.left = rect.left + 'px';
-          ghostEl.style.top = rect.top + 'px';
-          ghostEl.style.margin = '0';
-          ghostEl.style.transform = 'none';
-          ghostEl.style.zIndex = '9999';
-          ghostEl.style.pointerEvents = 'none';
-          ghostEl.style.opacity = '0.92';
-          document.body.appendChild(ghostEl);
-          el.style.opacity = '0.25';
-        }
-
-        const newLeft = clientX - grabOffsetX;
-        const newTop = clientY - grabOffsetY;
-        if (ghostEl) {
-          ghostEl.style.left = newLeft + 'px';
-          ghostEl.style.top = newTop + 'px';
-        }
-
-        const anchorClientX = newLeft + anchorFromTopLeftX;
-        const anchorClientY = newTop + anchorFromTopLeftY;
-        const coords = viewerInstance.mouseEventToCoords({ clientX: anchorClientX, clientY: anchorClientY });
-        if (coords && coords.length === 2) {
-          item.Pitch = Number(coords[0].toFixed(4));
-          item.Yaw = Number(coords[1].toFixed(4));
-          showToast(`Soltar para fijar: Pitch ${item.Pitch.toFixed(1)}°, Yaw ${item.Yaw.toFixed(1)}°`, 0);
-        }
-      };
-
-      const endDrag = async () => {
-        if (!isDragging) return;
-        isDragging = false;
-        el.style.cursor = 'grab';
-        el.style.opacity = '1';
-        if (ghostEl) {
-          ghostEl.remove();
-          ghostEl = null;
-        }
-        if (hasMoved) {
-          await onDropSave(item);
-        } else {
-          onClickAction();
-        }
-      };
-
-      el.addEventListener('mousedown', (e) => {
-        e.stopPropagation();
-        e.preventDefault();
-        startDrag(e.clientX, e.clientY);
-
-        const onMouseMove = (ev) => moveDrag(ev.clientX, ev.clientY);
-        const onMouseUp = () => {
-          window.removeEventListener('mousemove', onMouseMove);
-          window.removeEventListener('mouseup', onMouseUp);
-          endDrag();
-        };
-        window.addEventListener('mousemove', onMouseMove);
-        window.addEventListener('mouseup', onMouseUp);
-      });
-    }
-
-    function buildAndRenderViewer(startSceneId) {
-      const proj = activeProjectData.proyecto;
-      const scenesConfig = {};
-
-      scenesConfig['principal'] = buildSceneConfig(proj, 'principal', 'Vista Aérea', proj.Imagen_360, proj.Init_Pitch, proj.Init_Yaw);
-
-      (activeProjectData.escenas || []).forEach(sc => {
-        if (sc.Escena_ID) {
-          scenesConfig[sc.Escena_ID] = buildSceneConfig(proj, sc.Escena_ID, sc.Nombre || sc.Escena_ID, sc.Imagen_360, sc.Init_Pitch, sc.Init_Yaw);
-        }
-      });
-
-      if (viewerInstance) {
-        try { viewerInstance.destroy(); } catch (e) {}
-      }
-
-      viewerInstance = pannellum.viewer('panorama', {
-        default: {
-          firstScene: startSceneId || 'principal',
-          sceneFadeDuration: 500,
-          autoLoad: true,
-          showControls: true
-        },
-        scenes: scenesConfig
-      });
-
-      renderSceneStrip(scenesConfig, startSceneId || 'principal');
-      viewerInstance.on('scenechange', scId => {
-        activeSceneId = scId;
-        renderSceneStrip(scenesConfig, scId);
-      });
-    }
-
-    function buildSceneConfig(proj, sceneId, title, imgUrl, pitch, yaw) {
-      const hotSpots = [];
-
-      const sceneLots = (activeProjectData.lotes || []).filter(l => (l.Escena_ID || 'principal') === sceneId);
-      sceneLots.forEach(lot => {
-        hotSpots.push(createLotHotSpotObj(proj, sceneId, lot));
-      });
-
-      const sceneRotulos = (activeProjectData.rotulos || []).filter(r => (r.Escena_ID || 'principal') === sceneId);
-      sceneRotulos.forEach(rot => {
-        hotSpots.push(createRotuloHotSpotObj(proj, sceneId, rot));
-      });
-
-      return {
-        title: title,
-        type: 'equirectangular',
-        panorama: normalizeUrl(imgUrl),
-        pitch: Number(pitch || -25),
-        yaw: Number(yaw || 0),
-        hfov: 110,
-        hotSpots: hotSpots
-      };
-    }
-
-    function renderSceneStrip(scenesConfig, activeId) {
-      const strip = document.getElementById('scenes-strip');
-      const ids = Object.keys(scenesConfig);
-      if (ids.length <= 1) {
-        strip.style.display = 'none';
-        return;
-      }
-      strip.style.display = 'flex';
-      strip.innerHTML = ids.map(id => `
-        <div class="scene-thumb-card ${id === activeId ? 'active' : ''}" onclick="viewerInstance.loadScene('${id}')">
-          <img src="${scenesConfig[id].panorama}" alt="${scenesConfig[id].title}">
-          <div class="scene-thumb-label">${scenesConfig[id].title}</div>
+    function renderGalleryThumbs() {
+      const box = document.getElementById('gal-thumbs');
+      const urls = document.getElementById('gal-urls').value.split(',').map(s => s.trim()).filter(Boolean);
+      box.innerHTML = urls.map((u, idx) => `
+        <div class="thumb-item">
+          <img src="${normalizeGitHubUrl(u)}" onerror="this.src='https://via.placeholder.com/64?text=Video'">
+          <button class="thumb-del" onclick="removeMediaUrl(${idx})">×</button>
         </div>
       `).join('');
     }
 
-    // ================= MODAL LOTE =================
-    function openEditModal(lot) {
-      selectedLot = lot;
-      const proj = activeProjectData.proyecto;
-      const bloqueTxt = lot.Bloque ? ` • Bloque ${lot.Bloque}` : '';
-      document.getElementById('em-title').textContent = `Lote ${lot.Lote}${bloqueTxt}`;
-      document.getElementById('em-sub').textContent = `${proj.Nombre} (Estado actual: ${lot.Estado})`;
+    function removeMediaUrl(idx) {
+      const urlsField = document.getElementById('gal-urls');
+      const urls = urlsField.value.split(',').map(s => s.trim()).filter(Boolean);
+      urls.splice(idx, 1);
+      urlsField.value = urls.join(', ');
+      renderGalleryThumbs();
+    }
 
-      const m2 = lot.Area_m2 || 0;
-      const v2 = lot.Area_v2 || (Number(m2) * 1.4342).toFixed(2);
-      document.getElementById('em-area').textContent = `${m2} m² / ${v2} v²`;
+    function editGalleryPoint(rowNumber) {
+      const g = PROJ_ROTULOS.find(r => r.rowNumber === rowNumber);
+      if (!g) return;
+      document.getElementById('gal-row-index').value = g.rowNumber;
+      document.getElementById('gal-title').value = g.Texto;
+      document.getElementById('gal-pitch').value = g.Pitch;
+      document.getElementById('gal-yaw').value = g.Yaw;
+      document.getElementById('gal-urls').value = g.Media_URL;
+      document.getElementById('gal-coord-lbl').textContent = `Editando punto existente (Pitch ${g.Pitch}°, Yaw ${g.Yaw}°)`;
+      renderGalleryThumbs();
+    }
 
-      const currency = proj.Moneda || 'USD';
-      const priceVal = Number(lot.Precio_USD || 0).toLocaleString();
-      document.getElementById('em-price').textContent = `${currency === 'HNL' ? 'L ' : '$'}${priceVal}`;
+    function resetGalleryForm() {
+      document.getElementById('gal-row-index').value = '-1';
+      document.getElementById('gal-title').value = '';
+      document.getElementById('gal-urls').value = '';
+      document.getElementById('gal-coord-lbl').textContent = 'Toca el mapa 360° para fijar posición';
+      renderGalleryThumbs();
+    }
 
-      document.getElementById('em-quick-status').style.display = 'block';
-      document.getElementById('em-feedback').textContent = '';
-
-      if (IS_SUPER_ADMIN) {
-        document.getElementById('em-super-fields').style.display = 'block';
-        document.getElementById('btn-del-lot').style.display = 'block';
-        document.getElementById('f-lote-num').value = lot.Lote || '';
-        document.getElementById('f-lote-bloque').value = lot.Bloque || '';
-        document.getElementById('f-lote-m2').value = lot.Area_m2 || 0;
-        document.getElementById('f-lote-precio').value = lot.Precio_USD || 0;
-        document.getElementById('f-lote-estado').value = lot.Estado || 'Disponible';
-        document.getElementById('f-lote-coords').value = `${lot.Pitch}, ${lot.Yaw}`;
-        document.getElementById('f-lote-desc').value = lot.Descripcion || '';
-      } else {
-        document.getElementById('em-super-fields').style.display = 'none';
+    async function saveGalleryPoint() {
+      const texto = document.getElementById('gal-title').value.trim() || 'Avance de Obra';
+      const mediaUrl = document.getElementById('gal-urls').value.trim();
+      if (!mediaUrl) {
+        showToast('Agrega al menos una foto o enlace de video antes de guardar.');
+        return;
       }
 
-      document.getElementById('edit-lot-modal').style.display = 'flex';
-    }
-
-    function openCreateLotModal() {
-      if (!IS_SUPER_ADMIN || !viewerInstance) return;
-      const p = Number(viewerInstance.getPitch().toFixed(4));
-      const y = Number(viewerInstance.getYaw().toFixed(4));
-      selectedLot = {
-        rowIndex: 0,
-        Lote: String((activeProjectData.lotes || []).length + 1),
-        Bloque: '',
-        Area_m2: 0,
-        Precio_USD: 0,
-        Estado: 'Disponible',
-        Pitch: p,
-        Yaw: y,
-        Escena_ID: activeSceneId,
-        Descripcion: ''
-      };
-
-      document.getElementById('em-title').textContent = 'Crear Nuevo Lote';
-      document.getElementById('em-sub').textContent = 'Se colocará en el centro de tu vista actual (luego puedes arrastrarlo)';
-      document.getElementById('em-quick-status').style.display = 'none';
-      document.getElementById('em-super-fields').style.display = 'block';
-      document.getElementById('btn-del-lot').style.display = 'none';
-
-      document.getElementById('f-lote-num').value = selectedLot.Lote;
-      document.getElementById('f-lote-bloque').value = '';
-      document.getElementById('f-lote-m2').value = '';
-      document.getElementById('f-lote-precio').value = '';
-      document.getElementById('f-lote-estado').value = 'Disponible';
-      document.getElementById('f-lote-coords').value = `${p}, ${y}`;
-      document.getElementById('f-lote-desc').value = '';
-      document.getElementById('em-feedback').textContent = '';
-
-      document.getElementById('edit-lot-modal').style.display = 'flex';
-    }
-
-    async function saveLotStatus(newStatus) {
-      if (!selectedLot || !activeProjectData) return;
-      const fb = document.getElementById('em-feedback');
-      const btns = document.querySelectorAll('.btn-st');
-      btns.forEach(b => b.disabled = true);
-      fb.style.color = '#1D4ED8';
-      fb.textContent = 'Guardando en Google Sheets...';
-
-      try {
-        await callApi('updateLotStatus', {
-          id_token: SESSION_TOKEN,
-          proyecto_id: activeProjectData.proyecto.ID,
-          lote: selectedLot.Lote,
-          bloque: selectedLot.Bloque || '',
-          estado: newStatus
-        });
-
-        selectedLot.Estado = newStatus;
-        fb.style.color = '#059669';
-        fb.textContent = `¡Actualizado a ${newStatus}!`;
-        refreshSingleHotSpot(createLotHotSpotObj(activeProjectData.proyecto, activeSceneId, selectedLot), activeSceneId);
-        setTimeout(() => closeEditModal(), 450);
-      } catch (err) {
-        fb.style.color = '#B91C1C';
-        fb.textContent = 'Error: ' + err.message;
-      } finally {
-        btns.forEach(b => b.disabled = false);
-      }
-    }
-
-    async function saveFullLot() {
-      if (!IS_SUPER_ADMIN || !selectedLot) return;
-      const fb = document.getElementById('em-feedback');
-      const loteNum = document.getElementById('f-lote-num').value.trim();
-      if (!loteNum) { fb.style.color = '#B91C1C'; fb.textContent = 'Escribe el número de lote.'; return; }
-
-      const bloque = document.getElementById('f-lote-bloque').value.trim();
-      const m2 = Number(document.getElementById('f-lote-m2').value || 0);
-      const v2 = Number((m2 * 1.4342).toFixed(2));
-      const precio = Number(document.getElementById('f-lote-precio').value || 0);
-      const estado = document.getElementById('f-lote-estado').value;
-      const desc = document.getElementById('f-lote-desc').value.trim();
-
-      fb.style.color = '#1D4ED8';
-      fb.textContent = 'Guardando lote...';
-
-      try {
-        const res = await callApi('saveLot', {
-          id_token: SESSION_TOKEN,
-          proyecto_id: activeProjectData.proyecto.ID,
-          rowIndex: selectedLot.rowIndex || 0,
-          lote: loteNum,
-          bloque: bloque,
-          area_m2: m2,
-          area_v2: v2,
-          precio_usd: precio,
-          estado: estado,
-          pitch: selectedLot.Pitch,
-          yaw: selectedLot.Yaw,
-          escena_id: selectedLot.Escena_ID || activeSceneId,
-          descripcion: desc
-        });
-
-        Object.assign(selectedLot, {
-          rowIndex: res.rowIndex, Lote: loteNum, Bloque: bloque,
-          Area_m2: m2, Area_v2: v2, Precio_USD: precio, Estado: estado, Descripcion: desc
-        });
-
-        if (res.isNew) activeProjectData.lotes.push(selectedLot);
-
-        fb.style.color = '#059669';
-        fb.textContent = '¡Lote guardado!';
-        refreshSingleHotSpot(createLotHotSpotObj(activeProjectData.proyecto, activeSceneId, selectedLot), activeSceneId);
-        setTimeout(() => closeEditModal(), 450);
-      } catch (err) {
-        fb.style.color = '#B91C1C';
-        fb.textContent = 'Error: ' + err.message;
-      }
-    }
-
-    async function deleteCurrentLot() {
-      if (!IS_SUPER_ADMIN || !selectedLot || !selectedLot.rowIndex) return;
-      if (!confirm(`¿Seguro que quieres eliminar el Lote ${selectedLot.Lote}?`)) return;
-      const fb = document.getElementById('em-feedback');
-      fb.style.color = '#1D4ED8';
-      fb.textContent = 'Eliminando...';
-
-      try {
-        await callApi('deleteLot', { id_token: SESSION_TOKEN, rowIndex: selectedLot.rowIndex });
-        if (viewerInstance && selectedLot._uid) {
-          try { viewerInstance.removeHotSpot(selectedLot._uid, activeSceneId); } catch (e) {}
-        }
-        const refreshed = await callApi('getProjectData', { id_token: SESSION_TOKEN, proyecto_id: activeProjectData.proyecto.ID });
-        activeProjectData.lotes = refreshed.lotes;
-        closeEditModal();
-      } catch (err) {
-        fb.style.color = '#B91C1C';
-        fb.textContent = 'Error: ' + err.message;
-      }
-    }
-
-    function closeEditModal() {
-      document.getElementById('edit-lot-modal').style.display = 'none';
-      selectedLot = null;
-    }
-
-    // ================= MODAL RÓTULO / LUPITA / FOTO-VIDEO =================
-    function populateSceneSelect(selectedDest) {
-      const sel = document.getElementById('f-rot-destino');
-      let html = '<option value="">Ninguno (Rótulo fijo)</option>';
-      html += `<option value="principal" ${selectedDest === 'principal' ? 'selected' : ''}>Vista Aérea (principal)</option>`;
-      (activeProjectData.escenas || []).forEach(sc => {
-        html += `<option value="${sc.Escena_ID}" ${selectedDest === sc.Escena_ID ? 'selected' : ''}>${sc.Nombre || sc.Escena_ID}</option>`;
+      showToast('Guardando punto de galería...');
+      const res = await apiCall({
+        action: 'save_gallery_hotspot',
+        email: USER_EMAIL,
+        proyecto_id: CURRENT_PROJ.ID,
+        escena_id: ACTIVE_SCENE,
+        row_index: Number(document.getElementById('gal-row-index').value),
+        texto: texto,
+        pitch: Number(document.getElementById('gal-pitch').value),
+        yaw: Number(document.getElementById('gal-yaw').value),
+        media_url: mediaUrl
       });
-      sel.innerHTML = html;
-    }
 
-    function openCreateRotuloModal(mode) {
-      if (!IS_SUPER_ADMIN || !viewerInstance) return;
-      const p = Number(viewerInstance.getPitch().toFixed(4));
-      const y = Number(viewerInstance.getYaw().toFixed(4));
-      const defaultDest = (mode === 'lupita' && activeProjectData.escenas && activeProjectData.escenas.length)
-        ? activeProjectData.escenas[0].Escena_ID : '';
-
-      selectedRotulo = {
-        rowIndex: 0,
-        Escena_ID: activeSceneId,
-        Texto: mode === 'camera' ? 'RENDER / FOTOS' : (mode === 'lupita' ? 'ENTRAR AQUÍ' : 'NUEVO RÓTULO'),
-        Pitch: p,
-        Yaw: y,
-        Destino_Escena_ID: defaultDest,
-        Altura: 28,
-        Media_URL: ''
-      };
-
-      document.getElementById('rm-title').textContent = mode === 'camera'
-        ? 'Nuevo Punto de Fotos / Renders / Video'
-        : (mode === 'lupita' ? 'Nueva Lupita (Salto a otra Vista 360°)' : 'Nuevo Rótulo');
-
-      document.getElementById('f-rot-texto').value = selectedRotulo.Texto;
-      document.getElementById('f-rot-altura').value = 28;
-      populateSceneSelect(defaultDest);
-      document.getElementById('f-rot-media').value = '';
-      document.getElementById('f-rot-media-file').value = '';
-      document.getElementById('btn-preview-media').style.display = 'none';
-      document.getElementById('btn-del-rot').style.display = 'none';
-      document.getElementById('rm-feedback').textContent = '';
-      document.getElementById('rotulo-modal').style.display = 'flex';
-    }
-
-    function openEditRotuloModal(rot) {
-      if (!IS_SUPER_ADMIN) return;
-      selectedRotulo = rot;
-      document.getElementById('rm-title').textContent = rot.Media_URL
-        ? 'Editar Punto Multimedia (Fotos/Video)'
-        : (rot.Destino_Escena_ID ? 'Editar Lupita' : 'Editar Rótulo');
-      document.getElementById('f-rot-texto').value = rot.Texto || '';
-      document.getElementById('f-rot-altura').value = rot.Altura || 28;
-      populateSceneSelect(rot.Destino_Escena_ID || '');
-      document.getElementById('f-rot-media').value = rot.Media_URL || '';
-      document.getElementById('f-rot-media-file').value = '';
-      document.getElementById('btn-preview-media').style.display = rot.Media_URL ? 'flex' : 'none';
-      document.getElementById('btn-del-rot').style.display = 'block';
-      document.getElementById('rm-feedback').textContent = '';
-      document.getElementById('rotulo-modal').style.display = 'flex';
-    }
-
-    async function uploadRotuloMediaFile() {
-      const fileInput = document.getElementById('f-rot-media-file');
-      const fb = document.getElementById('rm-feedback');
-      if (!fileInput.files || !fileInput.files.length) return;
-      const file = fileInput.files[0];
-
-      fb.style.color = '#1D4ED8';
-      fb.textContent = 'Subiendo foto/render a Drive...';
-      try {
-        const b64 = await fileToBase64(file);
-        const resp = await fetch(APPS_SCRIPT_API_URL, {
-          method: 'POST',
-          body: JSON.stringify({
-            action: 'uploadMediaToDrive',
-            id_token: SESSION_TOKEN,
-            mimeType: file.type || 'image/jpeg',
-            fileBase64: b64
-          })
-        });
-        const data = await resp.json();
-        if (data.error) throw new Error(data.error);
-
-        const cur = document.getElementById('f-rot-media').value.trim();
-        document.getElementById('f-rot-media').value = cur ? `${cur}, ${data.url}` : data.url;
-        document.getElementById('btn-preview-media').style.display = 'flex';
-        fb.style.color = '#059669';
-        fb.textContent = '✓ Archivo subido y enlace agregado';
-      } catch (err) {
-        fb.style.color = '#B91C1C';
-        fb.textContent = 'Error al subir: ' + err.message;
+      if (res.ok) {
+        showToast('Punto de galería guardado');
+        resetGalleryForm();
+        await selectProject(CURRENT_PROJ.ID);
+        initGalleryViewer();
+      } else {
+        showToast('Error: ' + (res.error || ''));
       }
     }
 
-    function previewCurrentMedia() {
-      const title = document.getElementById('f-rot-texto').value.trim() || 'Galería';
-      const urls = document.getElementById('f-rot-media').value.trim();
-      if (urls) openMediaViewer(title, urls);
+    async function deleteGalleryPoint(rowNumber) {
+      if (!confirm('¿Eliminar este punto de galería y sus fotos del mapa?')) return;
+      showToast('Eliminando punto...');
+      const res = await apiCall({
+        action: 'delete_gallery_hotspot',
+        email: USER_EMAIL,
+        proyecto_id: CURRENT_PROJ.ID,
+        row_index: rowNumber
+      });
+      if (res.ok) {
+        showToast('Punto eliminado');
+        await selectProject(CURRENT_PROJ.ID);
+        initGalleryViewer();
+      }
     }
 
-    function openMediaViewer(title, rawUrls) {
-      document.getElementById('mv-title').textContent = title;
-      const box = document.getElementById('mv-content');
-      const items = String(rawUrls).split(',').map(s => normalizeUrl(s)).filter(Boolean);
+    // ================= RÓTULOS Y DISTANCIAS (EXCLUSIVO SUPER-ADMIN) =================
+    function renderRotulosTab() {
+      const fixedRotulos = PROJ_ROTULOS.filter(r => r.Media_URL === '' && r.Destino === '');
+      const listBox = document.getElementById('rot-existing-list');
+      listBox.innerHTML = fixedRotulos.map(r => `
+        <div class="hs-card-item">
+          <div>
+            <strong>${r.Texto}</strong> ${r.Distancia ? `<span style="color:var(--cobalt);font-weight:700;">(${r.Distancia})</span>` : ''}<br>
+            <span style="font-size:0.72rem;color:var(--slate-500);">Pitch ${r.Pitch}°, Yaw ${r.Yaw}°</span>
+          </div>
+          <button class="btn-mini" style="background:var(--cobalt);color:#fff;" onclick="editRotuloAdmin(${r.rowNumber})">Editar</button>
+        </div>
+      `).join('');
+    }
 
-      box.innerHTML = items.map(u => {
-        if (u.includes('youtube.com/watch?v=')) {
-          const vid = u.split('v=')[1].split('&')[0];
-          return `<iframe src="https://www.youtube.com/embed/${vid}" allowfullscreen></iframe>`;
+    function initRotulosViewer() {
+      const sc = PROJ_ESCENAS[0];
+      if (!sc) return;
+      if (rotViewer) { try { rotViewer.destroy(); } catch (e) {} }
+      rotViewer = pannellum.viewer('admin-pano-rot', {
+        type: 'equirectangular',
+        panorama: normalizeGitHubUrl(sc.Imagen_360),
+        autoLoad: true,
+        pitch: Number(sc.Pitch || -20),
+        yaw: Number(sc.Yaw || 0)
+      });
+      rotViewer.on('mousedown', (ev) => {
+        const coords = rotViewer.mouseEventToCoords(ev);
+        if (coords && coords.length === 2) {
+          document.getElementById('rot-pitch').value = coords[0].toFixed(2);
+          document.getElementById('rot-yaw').value = coords[1].toFixed(2);
+          document.getElementById('rot-coord-lbl').textContent = `Coordenada marcada: Pitch ${coords[0].toFixed(1)}°, Yaw ${coords[1].toFixed(1)}°`;
         }
-        if (u.includes('youtu.be/')) {
-          const vid = u.split('youtu.be/')[1].split('?')[0];
-          return `<iframe src="https://www.youtube.com/embed/${vid}" allowfullscreen></iframe>`;
-        }
-        if (u.includes('/preview') || u.endsWith('.mp4')) {
-          return `<iframe src="${u}" allowfullscreen></iframe>`;
-        }
-        return `<img src="${u}" alt="${title}">`;
-      }).join('');
-
-      document.getElementById('media-viewer-modal').style.display = 'flex';
+      });
     }
 
-    function closeMediaViewer() {
-      document.getElementById('media-viewer-modal').style.display = 'none';
-      document.getElementById('mv-content').innerHTML = '';
+    function editRotuloAdmin(rowNumber) {
+      const r = PROJ_ROTULOS.find(x => x.rowNumber === rowNumber);
+      if (!r) return;
+      document.getElementById('rot-row-index').value = r.rowNumber;
+      document.getElementById('rot-texto').value = r.Texto;
+      document.getElementById('rot-distancia').value = r.Distancia || '';
+      document.getElementById('rot-altura').value = r.Altura || 28;
+      document.getElementById('rot-pitch').value = r.Pitch;
+      document.getElementById('rot-yaw').value = r.Yaw;
+      document.getElementById('rot-coord-lbl').textContent = `Editando: ${r.Texto}`;
     }
 
-    async function saveRotuloForm() {
-      if (!IS_SUPER_ADMIN || !selectedRotulo) return;
-      const fb = document.getElementById('rm-feedback');
-      const texto = document.getElementById('f-rot-texto').value.trim();
-      if (!texto) { fb.style.color = '#B91C1C'; fb.textContent = 'Escribe un título o texto.'; return; }
+    function resetRotuloForm() {
+      document.getElementById('rot-row-index').value = '-1';
+      document.getElementById('rot-texto').value = '';
+      document.getElementById('rot-distancia').value = '';
+      document.getElementById('rot-altura').value = '28';
+    }
 
-      const altura = Number(document.getElementById('f-rot-altura').value || 28);
-      const destino = document.getElementById('f-rot-destino').value;
-      const mediaUrl = document.getElementById('f-rot-media').value.trim();
-
-      fb.style.color = '#1D4ED8';
-      fb.textContent = 'Guardando marcador...';
-
-      try {
-        const res = await callApi('saveRotulo', {
-          id_token: SESSION_TOKEN,
-          proyecto_id: activeProjectData.proyecto.ID,
-          rowIndex: selectedRotulo.rowIndex || 0,
-          escena_id: selectedRotulo.Escena_ID || activeSceneId,
-          texto: texto,
-          pitch: selectedRotulo.Pitch,
-          yaw: selectedRotulo.Yaw,
-          destino_escena_id: destino,
-          altura: altura,
-          media_url: mediaUrl
-        });
-
-        Object.assign(selectedRotulo, {
-          rowIndex: res.rowIndex,
-          Texto: texto,
-          Altura: altura,
-          Destino_Escena_ID: destino,
-          Media_URL: mediaUrl
-        });
-
-        if (res.isNew) activeProjectData.rotulos.push(selectedRotulo);
-
-        fb.style.color = '#059669';
-        fb.textContent = '¡Guardado!';
-        refreshSingleHotSpot(createRotuloHotSpotObj(activeProjectData.proyecto, activeSceneId, selectedRotulo), activeSceneId);
-        setTimeout(() => closeRotuloModal(), 450);
-      } catch (err) {
-        fb.style.color = '#B91C1C';
-        fb.textContent = 'Error: ' + err.message;
+    async function saveRotuloAdmin() {
+      const texto = document.getElementById('rot-texto').value.trim();
+      if (!texto) return;
+      showToast('Guardando rótulo...');
+      const res = await apiCall({
+        action: 'save_rotulo_admin',
+        email: USER_EMAIL,
+        proyecto_id: CURRENT_PROJ.ID,
+        escena_id: 'principal',
+        row_index: Number(document.getElementById('rot-row-index').value),
+        texto: texto,
+        distancia: document.getElementById('rot-distancia').value.trim(),
+        altura: Number(document.getElementById('rot-altura').value || 28),
+        pitch: Number(document.getElementById('rot-pitch').value),
+        yaw: Number(document.getElementById('rot-yaw').value)
+      });
+      if (res.ok) {
+        showToast('Rótulo guardado');
+        resetRotuloForm();
+        await selectProject(CURRENT_PROJ.ID);
       }
     }
 
-    async function deleteCurrentRotulo() {
-      if (!IS_SUPER_ADMIN || !selectedRotulo || !selectedRotulo.rowIndex) return;
-      if (!confirm(`¿Eliminar "${selectedRotulo.Texto}"?`)) return;
-      const fb = document.getElementById('rm-feedback');
-      fb.style.color = '#1D4ED8';
-      fb.textContent = 'Eliminando...';
-
-      try {
-        await callApi('deleteRotulo', { id_token: SESSION_TOKEN, rowIndex: selectedRotulo.rowIndex });
-        if (viewerInstance && selectedRotulo._uid) {
-          try { viewerInstance.removeHotSpot(selectedRotulo._uid, activeSceneId); } catch (e) {}
-        }
-        const refreshed = await callApi('getProjectData', { id_token: SESSION_TOKEN, proyecto_id: activeProjectData.proyecto.ID });
-        activeProjectData.rotulos = refreshed.rotulos;
-        closeRotuloModal();
-      } catch (err) {
-        fb.style.color = '#B91C1C';
-        fb.textContent = 'Error: ' + err.message;
-      }
+    // Auto-login si ya inició sesión previamente en este dispositivo
+    const remembered = localStorage.getItem('ire_admin_email');
+    if (remembered) {
+      document.getElementById('email-input').value = remembered;
+      doLogin(remembered);
     }
-
-    function closeRotuloModal() {
-      document.getElementById('rotulo-modal').style.display = 'none';
-      selectedRotulo = null;
-    }
-
-    async function saveCurrentInitView() {
-      if (!IS_SUPER_ADMIN || !viewerInstance) return;
-      const p = viewerInstance.getPitch();
-      const y = viewerInstance.getYaw();
-      showToast('Guardando vista inicial...', 0);
-      try {
-        await callApi('updateInitView', {
-          id_token: SESSION_TOKEN,
-          proyecto_id: activeProjectData.proyecto.ID,
-          escena_id: activeSceneId,
-          pitch: p,
-          yaw: y
-        });
-        showToast('✓ Vista inicial actualizada', 2200);
-      } catch (err) {
-        showToast('Error: ' + err.message, 3500);
-      }
-    }
-
-    function closeEditor() {
-      document.getElementById('editor-screen').style.display = 'none';
-      if (viewerInstance) {
-        try { viewerInstance.destroy(); } catch (e) {}
-        viewerInstance = null;
-      }
-    }
-
-    function logout() {
-      localStorage.removeItem('ire_id_token');
-      SESSION_TOKEN = null;
-      IS_SUPER_ADMIN = false;
-      AUTHORIZED_PROJECTS = [];
-      closeEditor();
-      history.replaceState(null, '', window.location.pathname);
-      document.getElementById('dashboard-screen').style.display = 'none';
-      document.getElementById('user-area').style.display = 'none';
-      document.getElementById('login-screen').style.display = 'flex';
-      document.getElementById('login-status').style.display = 'none';
-    }
-
-    window.addEventListener('DOMContentLoaded', async () => {
-      if (window.location.hash && window.location.hash.includes('id_token=')) {
-        const hashParams = new URLSearchParams(window.location.hash.substring(1));
-        const tokenFromUrl = hashParams.get('id_token');
-        history.replaceState(null, '', window.location.pathname);
-        if (tokenFromUrl) {
-          try {
-            showStatus('Verificando permisos de tu cuenta en IRE...', 'loading');
-            const authData = await callApi('verifyLogin', { id_token: tokenFromUrl });
-            SESSION_TOKEN = tokenFromUrl;
-            localStorage.setItem('ire_id_token', tokenFromUrl);
-            renderAuthorizedDashboard(authData);
-            return;
-          } catch (err) {
-            showStatus(err.message, 'error');
-            return;
-          }
-        }
-      }
-
-      const savedToken = localStorage.getItem('ire_id_token');
-      if (savedToken) {
-        try {
-          showStatus('Restaurando sesión...', 'loading');
-          const authData = await callApi('verifyLogin', { id_token: savedToken });
-          SESSION_TOKEN = savedToken;
-          renderAuthorizedDashboard(authData);
-        } catch (e) {
-          localStorage.removeItem('ire_id_token');
-          document.getElementById('login-status').style.display = 'none';
-        }
-      }
-    });
   </script>
 </body>
 </html>

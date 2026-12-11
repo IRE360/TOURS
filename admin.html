@@ -49,7 +49,6 @@
       padding: 6px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
     }
 
-    /* LOGIN CARD CON VERIFICACIÓN OTP DE 4 DÍGITOS */
     .login-wrap {
       min-height: calc(100vh - 64px);
       background: linear-gradient(180deg, var(--navy) 0%, #0F2347 100%);
@@ -89,7 +88,6 @@
       padding: 10px 12px; border-radius: 10px; font-size: 0.82rem; font-weight: 600;
     }
 
-    /* WORKSPACE */
     .workspace { display: none; max-width: 1240px; margin: 0 auto; padding: 26px 18px; }
     .proj-bar {
       background: #fff; border: 1px solid var(--slate-200); border-radius: 14px; padding: 16px 20px;
@@ -107,7 +105,6 @@
     }
     .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
 
-    /* BARRA DE ENLACE EXTERNO GOOGLE MAPS DEL PROYECTO */
     .maps-bar {
       background: #fff; border: 1px solid var(--slate-200); border-radius: 14px; padding: 14px 20px;
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
@@ -121,7 +118,6 @@
       display: flex; align-items: center; gap: 8px; flex: 1; min-width: 260px; max-width: 620px;
     }
 
-    /* PANEL LOTES */
     .panel-box {
       background: #fff; border: 1px solid var(--slate-200); border-radius: 16px; padding: 22px;
       box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
@@ -149,7 +145,6 @@
     }
     .btn-save-row:hover { background: var(--cobalt-hover); }
 
-    /* PANEL VISUAL 360 (GALERÍA DE FOTOS Y RÓTULOS) */
     .editor-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 20px; }
     #admin-pano, #admin-pano-rot { width: 100%; height: 480px; border-radius: 14px; overflow: hidden; background: #000; position: relative; }
     .scene-switcher-bar { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
@@ -220,7 +215,6 @@
     </div>
   </header>
 
-  <!-- PANTALLA DE ACCESO CON VERIFICACIÓN POR CÓDIGO OTP EN CORREO -->
   <div id="login-screen" class="login-wrap">
     <div class="login-card">
       <img src="https://raw.githubusercontent.com/IRE360/TOURS/main/Logo_IRE.png.png" alt="IRE" onerror="this.style.display='none'">
@@ -243,7 +237,6 @@
     </div>
   </div>
 
-  <!-- ESPACIO DE TRABAJO -->
   <div id="workspace" class="workspace">
     <div class="proj-bar">
       <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
@@ -257,7 +250,6 @@
       </div>
     </div>
 
-    <!-- ENLACE DE UBICACIÓN GOOGLE MAPS DEL PROYECTO -->
     <div class="maps-bar">
       <div class="maps-bar-label">
         <svg viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"></path><circle cx="12" cy="11" r="2.2"></circle></svg>
@@ -269,7 +261,6 @@
       </div>
     </div>
 
-    <!-- PESTAÑA 1: DISPONIBILIDAD DE LOTES -->
     <div id="view-lotes" class="panel-box">
       <div class="panel-header">
         <div>
@@ -295,7 +286,6 @@
       </div>
     </div>
 
-    <!-- PESTAÑA 2: GALERÍA Y AVANCES DE OBRA (GESTOR Y SUPER-ADMIN) -->
     <div id="view-galeria" class="panel-box" style="display:none;">
       <div class="panel-header">
         <div>
@@ -347,7 +337,6 @@
       </div>
     </div>
 
-    <!-- PESTAÑA 3: RÓTULOS Y DISTANCIAS (EXCLUSIVO SUPER-ADMIN) -->
     <div id="view-rotulos" class="panel-box" style="display:none;">
       <div class="panel-header">
         <div>
@@ -716,7 +705,6 @@
       }
     }
 
-    // ================= GALERÍA DE FOTOS Y AVANCES DE OBRA =================
     function renderGalleryTab() {
       const bar = document.getElementById('gal-scenes-bar');
       bar.innerHTML = PROJ_ESCENAS.map(sc => `
@@ -903,7 +891,6 @@
       }
     }
 
-    // ================= RÓTULOS Y DISTANCIAS (EXCLUSIVO SUPER-ADMIN) =================
     function renderRotulosTab() {
       const fixedRotulos = PROJ_ROTULOS.filter(r => r.Media_URL === '' && r.Destino === '');
       const listBox = document.getElementById('rot-existing-list');
@@ -980,7 +967,6 @@
       }
     }
 
-    // Auto-login seguro si existe token vigente en este dispositivo
     (async function restoreSession() {
       const savedEmail = localStorage.getItem('ire_admin_email');
       const savedToken = localStorage.getItem('ire_admin_token');

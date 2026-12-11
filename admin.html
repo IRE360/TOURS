@@ -1084,24 +1084,55 @@
       el.style.cursor = 'grab';
       let isDragging = false;
       let hasMoved = false;
+      let startX = 0;
+      let startY = 0;
+      let anchorOffsetX = 0;
+      let anchorOffsetY = 0;
+      let origTransform = '';
 
-      const startDrag = () => {
+      const startDrag = (clientX, clientY) => {
         isDragging = true;
         hasMoved = false;
+        startX = clientX;
+        startY = clientY;
         el.style.cursor = 'grabbing';
+
+        // Calcular dónde está exactamente el punto de anclaje real del marcador en pantalla
+        const rect = el.getBoundingClientRect();
+        let anchorX = rect.left + rect.width / 2;
+        let anchorY = rect.top + rect.height / 2;
+
+        // Si es un rótulo con palito, el anclaje es el puntito blanco inferior (bottom-center)
+        if (el.classList.contains('hs-pin-inner')) {
+          anchorY = rect.bottom - 4;
+        }
+
+        anchorOffsetX = anchorX - clientX;
+        anchorOffsetY = anchorY - clientY;
+        origTransform = el.style.transform || '';
       };
 
       const moveDrag = (clientX, clientY) => {
         if (!isDragging || !viewerInstance) return;
+        const dx = clientX - startX;
+        const dy = clientY - startY;
+        if (Math.abs(dx) < 3 && Math.abs(dy) < 3 && !hasMoved) return;
+
         hasMoved = true;
-        const coords = viewerInstance.mouseEventToCoords({ clientX, clientY });
+
+        // Mover visualmente el marcador en tiempo real sin ocultarlo
+        if (el.classList.contains('hs-pin-inner')) {
+          el.style.transform = `translate(calc(-50% + ${dx}px), calc(-100% + ${dy}px))`;
+        } else {
+          el.style.transform = `translate(${dx}px, ${dy}px)`;
+        }
+
+        const targetX = clientX + anchorOffsetX;
+        const targetY = clientY + anchorOffsetY;
+        const coords = viewerInstance.mouseEventToCoords({ clientX: targetX, clientY: targetY });
         if (coords && coords.length === 2) {
           item.Pitch = Number(coords[0].toFixed(4));
           item.Yaw = Number(coords[1].toFixed(4));
-          const hsContainer = el.parentElement;
-          if (hsContainer) {
-            hsContainer.style.display = 'none';
-          }
           showToast(`Soltar para fijar: Pitch ${item.Pitch.toFixed(1)}°, Yaw ${item.Yaw.toFixed(1)}°`, 0);
         }
       };
@@ -1110,6 +1141,7 @@
         if (!isDragging) return;
         isDragging = false;
         el.style.cursor = 'grab';
+        el.style.transform = origTransform;
         if (hasMoved) {
           await onDropSave(item);
         } else {
@@ -1120,7 +1152,7 @@
       el.addEventListener('mousedown', (e) => {
         e.stopPropagation();
         e.preventDefault();
-        startDrag();
+        startDrag(e.clientX, e.clientY);
 
         const onMouseMove = (ev) => moveDrag(ev.clientX, ev.clientY);
         const onMouseUp = () => {

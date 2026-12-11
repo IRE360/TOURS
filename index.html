@@ -575,7 +575,17 @@
     <div class="modal-card" style="max-width:560px;">
       <button class="modal-close" onclick="closeMediaViewer()">×</button>
       <h3 id="mv-title" class="modal-title">Galería del Proyecto</h3>
-      <p id="mv-sub" class="modal-sub">Fotos y renders de referencia</p>
+     const vrConfig = {
+        type: 'equirectangular',
+        panorama: sc.panorama,
+        pitch: curPitch,
+        yaw: curYaw,
+        hfov: 95,
+        hotSpots: sc.hotSpots,
+        autoLoad: true,
+        showControls: false,
+        orientationOnByDefault: true
+      };
       <div id="mv-content" class="media-gallery-wrap"></div>
     </div>
   </div>

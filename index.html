@@ -86,10 +86,11 @@
     .hero h2 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); font-weight: 800; max-width: 780px; margin: 0 auto 14px; line-height: 1.18; letter-spacing: -0.02em; }
     .hero p { color: #CBD5E1; max-width: 660px; margin: 0 auto; font-size: 1rem; line-height: 1.6; }
 
-    /* ================= CATALOG GRID ================= */
+    /* ================= CATALOG GRID & FILTROS EN CASCADA ================= */
     .container { max-width: 1200px; margin: 0 auto; padding: 36px 20px 64px; }
     .section-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
     .section-header h3 { font-size: 1.35rem; font-weight: 800; color: var(--navy); }
+    .filters-group { display: flex; gap: 10px; flex-wrap: wrap; }
     .filter-select {
       padding: 10px 14px;
       border-radius: 10px;
@@ -99,7 +100,9 @@
       color: var(--slate-800);
       font-weight: 600;
       outline: none;
+      cursor: pointer;
     }
+    .filter-select:focus { border-color: var(--navy); }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 24px; }
     .card {
@@ -183,7 +186,6 @@
     }
     .btn-vr:hover { background: rgba(212, 175, 55, 0.18); }
 
-    /* Simbología centrada arriba sin tapar controles de zoom */
     .legend-bar {
       background: rgba(11,25,44,0.84); color: #fff; padding: 8px 14px; border-radius: 999px;
       display: flex; gap: 14px; font-size: 0.76rem; font-weight: 600; backdrop-filter: blur(6px);
@@ -491,9 +493,14 @@
     <main class="container">
       <div class="section-header">
         <h3>Proyectos Activos en Plataforma</h3>
-        <select id="zone-filter" class="filter-select">
-          <option value="ALL">Todas las ubicaciones</option>
-        </select>
+        <div class="filters-group">
+          <select id="country-filter" class="filter-select">
+            <option value="ALL">🌎 Todos los países</option>
+          </select>
+          <select id="city-filter" class="filter-select">
+            <option value="ALL">📍 Todas las ciudades / zonas</option>
+          </select>
+        </div>
       </div>
       <div id="projects-grid" class="grid">
         <div class="loader">Cargando proyectos inmobiliarios...</div>
@@ -614,6 +621,25 @@
       return s === '' ? 'principal' : s;
     }
 
+    // Extrae País y Ciudad dinámicamente desde Ubicacion ("Ciudad, País") o Zona
+    function extractCountryAndCity(proj) {
+      const loc = String(proj.Ubicacion || '').trim();
+      const zona = String(proj.Zona || '').trim();
+      let country = 'Honduras';
+      let city = '';
+
+      if (loc.includes(',')) {
+        const parts = loc.split(',').map(s => s.trim()).filter(Boolean);
+        city = parts[0] || '';
+        country = parts[parts.length - 1] || 'Honduras';
+      } else {
+        city = loc || zona;
+      }
+
+      if (!city) city = zona || 'General';
+      return { country, city };
+    }
+
     function setupBrandLinks() {
       const waMsg = encodeURIComponent('Hola buenas tardes, soy asesor/desarrollador inmobiliario. Vi su plataforma y me gustaría agendar una reunión para crear un Tour 360° de mi proyecto.');
       const waHref = `https://wa.me/${ADMIN_WA}?text=${waMsg}`;
@@ -670,20 +696,26 @@
 
         ALL_PROJECTS = rawProjs
           .filter(r => r[0] && String(r[0]).trim().toLowerCase() !== 'id' && String(r[0]).trim().toLowerCase() !== 'proyecto_id')
-          .map(r => ({
-            ID: String(r[0] || '').trim(),
-            Nombre: String(r[1] || '').trim(),
-            Ubicacion: String(r[2] || '').trim(),
-            Zona: String(r[3] || '').trim(),
-            Imagen_360: String(r[4] || '').trim(),
-            Editor_Email: String(r[5] || '').trim(),
-            WhatsApp: String(r[6] || '').trim(),
-            Moneda: String(r[7] || 'USD').trim(),
-            Estado: String(r[8] || '').trim(),
-            Init_Pitch: r[9] !== '' ? Number(r[9]) : -25,
-            Init_Yaw: r[10] !== '' ? Number(r[10]) : 0,
-            Miniatura_2D: String(r[11] || '').trim()
-          }))
+          .map(r => {
+            const pObj = {
+              ID: String(r[0] || '').trim(),
+              Nombre: String(r[1] || '').trim(),
+              Ubicacion: String(r[2] || '').trim(),
+              Zona: String(r[3] || '').trim(),
+              Imagen_360: String(r[4] || '').trim(),
+              Editor_Email: String(r[5] || '').trim(),
+              WhatsApp: String(r[6] || '').trim(),
+              Moneda: String(r[7] || 'USD').trim(),
+              Estado: String(r[8] || '').trim(),
+              Init_Pitch: r[9] !== '' ? Number(r[9]) : -25,
+              Init_Yaw: r[10] !== '' ? Number(r[10]) : 0,
+              Miniatura_2D: String(r[11] || '').trim()
+            };
+            const parsedLoc = extractCountryAndCity(pObj);
+            pObj._country = parsedLoc.country;
+            pObj._city = parsedLoc.city;
+            return pObj;
+          })
           .filter(p => p.Estado.toLowerCase() === 'activo' && p.ID);
 
         ALL_LOTES = rawLotes
@@ -726,8 +758,8 @@
             Init_Yaw: r[5] !== '' ? Number(r[5]) : 0
           }));
 
-        populateZones();
-        renderCatalog('ALL');
+        setupCascadingFilters();
+        renderCatalog('ALL', 'ALL');
 
         const params = new URLSearchParams(window.location.search);
         const targetId = params.get('proyecto');
@@ -741,21 +773,52 @@
       }
     }
 
-    function populateZones() {
-      const sel = document.getElementById('zone-filter');
-      const zones = [...new Set(ALL_PROJECTS.map(p => String(p.Zona || '').trim()).filter(Boolean))];
-      zones.forEach(z => {
+    function setupCascadingFilters() {
+      const countrySel = document.getElementById('country-filter');
+      const citySel = document.getElementById('city-filter');
+
+      const countries = [...new Set(ALL_PROJECTS.map(p => p._country).filter(Boolean))];
+      countries.forEach(c => {
         const opt = document.createElement('option');
-        opt.value = z;
-        opt.textContent = z;
-        sel.appendChild(opt);
+        opt.value = c;
+        opt.textContent = c;
+        countrySel.appendChild(opt);
       });
-      sel.addEventListener('change', e => renderCatalog(e.target.value));
+
+      const refreshCities = (selectedCountry) => {
+        citySel.innerHTML = '<option value="ALL">📍 Todas las ciudades / zonas</option>';
+        const pool = selectedCountry === 'ALL'
+          ? ALL_PROJECTS
+          : ALL_PROJECTS.filter(p => p._country === selectedCountry);
+        const cities = [...new Set(pool.map(p => p._city).filter(Boolean))];
+        cities.forEach(ct => {
+          const opt = document.createElement('option');
+          opt.value = ct;
+          opt.textContent = ct;
+          citySel.appendChild(opt);
+        });
+      };
+
+      refreshCities('ALL');
+
+      countrySel.addEventListener('change', () => {
+        const cVal = countrySel.value;
+        refreshCities(cVal);
+        renderCatalog(cVal, 'ALL');
+      });
+
+      citySel.addEventListener('change', () => {
+        renderCatalog(countrySel.value, citySel.value);
+      });
     }
 
-    function renderCatalog(zone) {
+    function renderCatalog(country, city) {
       const grid = document.getElementById('projects-grid');
-      const filtered = zone === 'ALL' ? ALL_PROJECTS : ALL_PROJECTS.filter(p => String(p.Zona || '').trim() === zone);
+      const filtered = ALL_PROJECTS.filter(p => {
+        if (country !== 'ALL' && p._country !== country) return false;
+        if (city !== 'ALL' && p._city !== city) return false;
+        return true;
+      });
 
       if (!filtered.length) {
         grid.innerHTML = '<div class="loader">No hay proyectos activos en esta ubicación todavía.</div>';
@@ -774,9 +837,9 @@
               <span class="badge-360">TOUR 360°</span>
             </div>
             <div class="card-body">
-              <div class="card-zone">${p.Zona || 'Proyecto Inmobiliario'}</div>
+              <div class="card-zone">${p._country} • ${p._city}</div>
               <h4 class="card-title">${p.Nombre}</h4>
-              <div class="card-loc">${p.Ubicacion || ''}</div>
+              <div class="card-loc">${p.Ubicacion || p.Zona || ''}</div>
               <div class="card-stats">
                 <div class="stat-box">
                   <div class="stat-num">${pLots.length}</div>
@@ -826,7 +889,6 @@
         try { viewerInstance.destroy(); } catch (e) {}
       }
 
-      // Estático por defecto (autoRotate: 0, sin giroscopio automático)
       viewerInstance = pannellum.viewer('panorama', {
         default: {
           firstScene: 'principal',
@@ -845,7 +907,7 @@
       });
     }
 
-    function buildSceneConfig(proj, sceneId, title, imgUrl, pitch, yaw) {
+    function buildHotSpotListForScene(proj, sceneId) {
       const hotSpots = [];
 
       const sceneLots = ALL_LOTES.filter(l => {
@@ -915,6 +977,10 @@
         });
       });
 
+      return hotSpots;
+    }
+
+    function buildSceneConfig(proj, sceneId, title, imgUrl, pitch, yaw) {
       return {
         title: title,
         type: 'equirectangular',
@@ -922,7 +988,7 @@
         pitch: Number(pitch || -25),
         yaw: Number(yaw || 0),
         hfov: 110,
-        hotSpots: hotSpots
+        hotSpots: buildHotSpotListForScene(proj, sceneId)
       };
     }
 
@@ -942,11 +1008,10 @@
       `).join('');
     }
 
-    // ================= MODO LENTES VR (DOBLE OJO + GIROSCOPIO OPCIONAL) =================
+    // ================= MODO LENTES VR (DOBLE OJO + HOTSPOTS GARANTIZADOS) =================
     async function enterVRMode() {
-      if (!currentScenesConfig || !currentScenesConfig[activeSceneId]) return;
+      if (!currentScenesConfig || !currentScenesConfig[activeSceneId] || !currentProject) return;
 
-      // Pedir permiso de giroscopio en iOS 13+ si aplica
       if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
         try {
           await DeviceOrientationEvent.requestPermission();
@@ -956,7 +1021,6 @@
       const vrOverlay = document.getElementById('vr-overlay');
       vrOverlay.style.display = 'flex';
 
-      // Intentar pantalla completa horizontal si el navegador lo permite
       if (vrOverlay.requestFullscreen) {
         vrOverlay.requestFullscreen().catch(() => {});
       }
@@ -965,26 +1029,47 @@
       const curPitch = viewerInstance ? viewerInstance.getPitch() : sc.pitch;
       const curYaw = viewerInstance ? viewerInstance.getYaw() : sc.yaw;
 
-      const buildEyeConfig = () => ({
-        type: 'equirectangular',
-        panorama: sc.panorama,
-        pitch: curPitch,
-        yaw: curYaw,
-        hfov: 95,
-        hotSpots: (sc.hotSpots || []).map(hs => ({
-          pitch: hs.pitch,
-          yaw: hs.yaw,
-          createTooltipFunc: hs.createTooltipFunc
-        })),
-        autoLoad: true,
-        showControls: false,
-        orientationOnByDefault: true
-      });
+      const baseEyeCfg = {
+        default: {
+          firstScene: 'vr_scene',
+          autoLoad: true,
+          showControls: false,
+          orientationOnByDefault: true
+        },
+        scenes: {
+          vr_scene: {
+            type: 'equirectangular',
+            panorama: sc.panorama,
+            pitch: curPitch,
+            yaw: curYaw,
+            hfov: 95,
+            hotSpots: buildHotSpotListForScene(currentProject, activeSceneId)
+          }
+        }
+      };
 
-      vrLeftViewer = pannellum.viewer('vr-eye-left', buildEyeConfig());
-      vrRightViewer = pannellum.viewer('vr-eye-right', buildEyeConfig());
+      const rightEyeCfg = {
+        default: {
+          firstScene: 'vr_scene',
+          autoLoad: true,
+          showControls: false,
+          orientationOnByDefault: true
+        },
+        scenes: {
+          vr_scene: {
+            type: 'equirectangular',
+            panorama: sc.panorama,
+            pitch: curPitch,
+            yaw: curYaw,
+            hfov: 95,
+            hotSpots: buildHotSpotListForScene(currentProject, activeSceneId)
+          }
+        }
+      };
 
-      // Sincronizar ambos ojos en tiempo real
+      vrLeftViewer = pannellum.viewer('vr-eye-left', baseEyeCfg);
+      vrRightViewer = pannellum.viewer('vr-eye-right', rightEyeCfg);
+
       vrSyncInterval = setInterval(() => {
         if (vrLeftViewer && vrRightViewer) {
           vrRightViewer.setPitch(vrLeftViewer.getPitch(), false);

@@ -575,17 +575,7 @@
     <div class="modal-card" style="max-width:560px;">
       <button class="modal-close" onclick="closeMediaViewer()">×</button>
       <h3 id="mv-title" class="modal-title">Galería del Proyecto</h3>
-     const vrConfig = {
-        type: 'equirectangular',
-        panorama: sc.panorama,
-        pitch: curPitch,
-        yaw: curYaw,
-        hfov: 95,
-        hotSpots: sc.hotSpots,
-        autoLoad: true,
-        showControls: false,
-        orientationOnByDefault: true
-      };
+      <p id="mv-sub" class="modal-sub">Fotos y renders de referencia</p>
       <div id="mv-content" class="media-gallery-wrap"></div>
     </div>
   </div>
@@ -975,19 +965,24 @@
       const curPitch = viewerInstance ? viewerInstance.getPitch() : sc.pitch;
       const curYaw = viewerInstance ? viewerInstance.getYaw() : sc.yaw;
 
-      const vrConfig = {
+      const buildEyeConfig = () => ({
         type: 'equirectangular',
         panorama: sc.panorama,
         pitch: curPitch,
         yaw: curYaw,
         hfov: 95,
+        hotSpots: (sc.hotSpots || []).map(hs => ({
+          pitch: hs.pitch,
+          yaw: hs.yaw,
+          createTooltipFunc: hs.createTooltipFunc
+        })),
         autoLoad: true,
         showControls: false,
         orientationOnByDefault: true
-      };
+      });
 
-      vrLeftViewer = pannellum.viewer('vr-eye-left', vrConfig);
-      vrRightViewer = pannellum.viewer('vr-eye-right', vrConfig);
+      vrLeftViewer = pannellum.viewer('vr-eye-left', buildEyeConfig());
+      vrRightViewer = pannellum.viewer('vr-eye-right', buildEyeConfig());
 
       // Sincronizar ambos ojos en tiempo real
       vrSyncInterval = setInterval(() => {

@@ -168,15 +168,20 @@
 
     .viewer-topbar {
       position: absolute; top: 14px; left: 54px; right: 14px; z-index: 210;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px; pointer-events: none;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; pointer-events: none;
     }
     .viewer-topbar > * { pointer-events: auto; }
-    .btn-back {
-      background: rgba(11, 25, 44, 0.86); color: #fff; border: 1px solid rgba(255,255,255,0.2);
-      padding: 9px 15px; border-radius: 10px; font-weight: 700; font-size: 0.84rem; cursor: pointer;
+    .topbar-left-group { display: flex; align-items: center; gap: 8px; }
+    .btn-back, .btn-vr {
+      background: rgba(11, 25, 44, 0.88); color: #fff; border: 1px solid rgba(255,255,255,0.22);
+      padding: 9px 14px; border-radius: 10px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
       backdrop-filter: blur(6px); display: inline-flex; align-items: center; gap: 6px;
     }
     .btn-back:hover { background: rgba(11, 25, 44, 0.98); }
+    .btn-vr {
+      border-color: rgba(212, 175, 55, 0.55); color: var(--gold);
+    }
+    .btn-vr:hover { background: rgba(212, 175, 55, 0.18); }
 
     /* Simbología centrada arriba sin tapar controles de zoom */
     .legend-bar {
@@ -214,6 +219,25 @@
       position: absolute; inset: auto 0 0 0; background: linear-gradient(transparent, rgba(0,0,0,0.85));
       color: #fff; font-size: 0.68rem; font-weight: 700; text-align: center; padding: 4px 4px 3px;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* ================= MODO LENTES VR (DOBLE OJO + GIROSCOPIO OPCIONAL) ================= */
+    #vr-overlay {
+      display: none; position: fixed; inset: 0; background: #000; z-index: 400;
+      flex-direction: row;
+    }
+    .vr-eye {
+      flex: 1; height: 100%; position: relative; overflow: hidden;
+    }
+    .vr-divider {
+      width: 4px; background: #000; height: 100%; z-index: 410;
+      box-shadow: 0 0 12px rgba(0,0,0,0.9);
+    }
+    .btn-exit-vr {
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 420;
+      background: rgba(11, 25, 44, 0.9); color: var(--gold); border: 1.5px solid var(--gold);
+      padding: 8px 18px; border-radius: 999px; font-weight: 800; font-size: 0.82rem; cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.6);
     }
 
     /* FIRMA MINIMALISTA DE IRE EN EL VISOR 360 */
@@ -258,7 +282,7 @@
       max-width: max-content !important;
     }
 
-    /* ================= HOTSPOTS (ARQUITECTURA DE CONTENEDOR HIJO IDÉNTICA AL EDITOR) ================= */
+    /* ================= HOTSPOTS ================= */
     .hs-lot-inner {
       width: 22px;
       height: 22px;
@@ -291,7 +315,7 @@
     }
     .hs-lot-inner:hover .lot-tooltip { display: block; }
 
-    /* RÓTULO DE UBICACIÓN ESTILO BORDE BLANCO + FONDO GRIS TRANSLÚCIDO + ALTURA */
+    /* RÓTULO DE UBICACIÓN */
     .hs-pin-inner {
       display: flex;
       flex-direction: column;
@@ -331,8 +355,8 @@
       box-shadow: 0 1px 5px rgba(0, 0, 0, 0.65);
     }
 
-    /* BOTÓN DE SALTO DE VISTA CON LUPITA MINIMALISTA */
-    .hs-lupita-inner {
+    /* BOTÓN DE SALTO DE VISTA (LUPITA) Y PUNTO MULTIMEDIA (CÁMARA) */
+    .hs-lupita-inner, .hs-camera-inner {
       position: relative;
       width: 34px;
       height: 34px;
@@ -349,13 +373,19 @@
       cursor: pointer;
       transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
     }
-    .hs-lupita-inner:hover {
+    .hs-camera-inner {
+      background: var(--navy);
+      border-color: var(--gold);
+    }
+    .hs-lupita-inner:hover, .hs-camera-inner:hover {
       transform: scale(1.16);
-      background: #FFFFFF;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
       z-index: 60;
     }
+    .hs-lupita-inner:hover { background: #FFFFFF; }
     .hs-lupita-inner svg { width: 16px; height: 16px; stroke: var(--navy); stroke-width: 2.4; fill: none; }
+    .hs-camera-inner svg { width: 17px; height: 17px; stroke: var(--gold); stroke-width: 2.2; fill: none; }
+
     .lupita-tooltip {
       display: none;
       position: absolute;
@@ -373,16 +403,17 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.35);
       border: 1px solid rgba(255,255,255,0.16);
     }
-    .hs-lupita-inner:hover .lupita-tooltip { display: block; }
+    .hs-lupita-inner:hover .lupita-tooltip,
+    .hs-camera-inner:hover .lupita-tooltip { display: block; }
 
-    /* ================= MODAL LOTE ================= */
+    /* ================= MODAL LOTE Y MULTIMEDIA ================= */
     .modal-backdrop {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 300;
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 300;
       align-items: center; justify-content: center; padding: 16px;
     }
     .modal-card {
-      background: #fff; width: 100%; max-width: 420px; border-radius: 18px; padding: 24px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.3); position: relative;
+      background: #fff; width: 100%; max-width: 440px; border-radius: 18px; padding: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35); position: relative; max-height: 90vh; overflow-y: auto;
     }
     .modal-close {
       position: absolute; top: 14px; right: 16px; background: var(--slate-100); border: none;
@@ -409,6 +440,16 @@
     }
     .btn-wa-lot:hover { background: var(--emerald-dark); }
     .btn-wa-lot svg { width: 18px; height: 18px; fill: currentColor; }
+
+    /* GALERÍA MULTIMEDIA (RENDERS / FOTOS / VIDEOS) */
+    .media-gallery-wrap { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+    .media-gallery-wrap img {
+      width: 100%; border-radius: 12px; object-fit: cover; max-height: 360px;
+      border: 1px solid var(--slate-200); box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .media-gallery-wrap iframe, .media-gallery-wrap video {
+      width: 100%; height: 270px; border-radius: 12px; border: none; background: #000;
+    }
 
     .loader { text-align: center; padding: 60px 20px; font-weight: 700; color: var(--slate-600); }
 
@@ -469,7 +510,10 @@
   <!-- VISOR 360 -->
   <div id="viewer-screen">
     <div class="viewer-topbar">
-      <button class="btn-back" onclick="exitViewer()">← Catálogo</button>
+      <div class="topbar-left-group">
+        <button class="btn-back" onclick="exitViewer()">← Catálogo</button>
+        <button class="btn-vr" onclick="enterVRMode()" title="Activar vista doble ojo para lentes VR">🥽 Lentes VR</button>
+      </div>
 
       <div class="legend-bar">
         <span class="legend-item"><i class="dot" style="background:#4EB828"></i>Disponible</span>
@@ -488,6 +532,14 @@
 
     <!-- FIRMA DISCRETA DE IRE DENTRO DEL TOUR -->
     <div id="ire-watermark" class="ire-watermark"></div>
+  </div>
+
+  <!-- MODO LENTES VR (PANTALLA DIVIDIDA + GIROSCOPIO OPCIONAL AL ACTIVAR) -->
+  <div id="vr-overlay">
+    <button class="btn-exit-vr" onclick="exitVRMode()">✕ Salir de Lentes VR</button>
+    <div id="vr-eye-left" class="vr-eye"></div>
+    <div class="vr-divider"></div>
+    <div id="vr-eye-right" class="vr-eye"></div>
   </div>
 
   <!-- MODAL DETALLE DE LOTE -->
@@ -518,10 +570,19 @@
     </div>
   </div>
 
+  <!-- MODAL MULTIMEDIA (FOTOS / RENDERS / VIDEOS) -->
+  <div id="media-viewer-modal" class="modal-backdrop" onclick="if(event.target===this) closeMediaViewer()">
+    <div class="modal-card" style="max-width:560px;">
+      <button class="modal-close" onclick="closeMediaViewer()">×</button>
+      <h3 id="mv-title" class="modal-title">Galería del Proyecto</h3>
+      <p id="mv-sub" class="modal-sub">Fotos y renders de referencia</p>
+      <div id="mv-content" class="media-gallery-wrap"></div>
+    </div>
+  </div>
+
   <script>
     const SHEET_ID = '1RBBVOxCyLuth3ged_yfVK6Pu7GfBilm0jaTpCEeHIeQ';
 
-    // DATOS DE CONTACTO DE IRE (Innovations in Real Estate)
     const ADMIN_WA = '50499209833';
     const ADMIN_EMAIL = 'innovations.ire@gmail.com';
     const INSTAGRAM_URL = 'https://www.instagram.com/innovationsinrealestate';
@@ -532,7 +593,8 @@
       instagram: '<svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>',
       facebook: '<svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>',
       mail: '<svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>',
-      search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>'
+      search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>',
+      camera: '<svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>'
     };
 
     let ALL_PROJECTS = [];
@@ -540,7 +602,12 @@
     let ALL_ROTULOS = [];
     let ALL_ESCENAS = [];
     let viewerInstance = null;
+    let vrLeftViewer = null;
+    let vrRightViewer = null;
+    let vrSyncInterval = null;
     let currentProject = null;
+    let currentScenesConfig = null;
+    let activeSceneId = 'principal';
 
     function getSceneId(item) {
       const s = String(item.Escena_ID || '').trim();
@@ -601,7 +668,6 @@
           fetchRawRows('Escenas').catch(() => [])
         ]);
 
-        // Mapeo por índice exacto de columna (A=0, B=1, C=2...) igual que Código.gs
         ALL_PROJECTS = rawProjs
           .filter(r => r[0] && String(r[0]).trim().toLowerCase() !== 'id' && String(r[0]).trim().toLowerCase() !== 'proyecto_id')
           .map(r => ({
@@ -645,7 +711,8 @@
             Pitch: r[3] !== '' ? Number(r[3]) : 0,
             Yaw: r[4] !== '' ? Number(r[4]) : 0,
             Destino_Escena_ID: String(r[5] || '').trim(),
-            Altura: r[6] !== '' ? Number(r[6]) : 28
+            Altura: r[6] !== '' ? Number(r[6]) : 28,
+            Media_URL: String(r[7] || '').trim()
           }));
 
         ALL_ESCENAS = rawEscenas
@@ -731,6 +798,7 @@
       const proj = ALL_PROJECTS.find(p => p.ID === projectId);
       if (!proj) return;
       currentProject = proj;
+      activeSceneId = 'principal';
 
       document.getElementById('v-project-name').textContent = proj.Nombre;
       document.getElementById('v-project-loc').textContent = proj.Ubicacion || '';
@@ -752,22 +820,29 @@
         }
       });
 
+      currentScenesConfig = scenesConfig;
+
       if (viewerInstance) {
         try { viewerInstance.destroy(); } catch (e) {}
       }
 
+      // Estático por defecto (autoRotate: 0, sin giroscopio automático)
       viewerInstance = pannellum.viewer('panorama', {
         default: {
           firstScene: 'principal',
           sceneFadeDuration: 800,
           autoLoad: true,
-          showControls: true
+          showControls: true,
+          orientationOnByDefault: false
         },
         scenes: scenesConfig
       });
 
       renderSceneStrip(scenesConfig, 'principal');
-      viewerInstance.on('scenechange', scId => renderSceneStrip(scenesConfig, scId));
+      viewerInstance.on('scenechange', scId => {
+        activeSceneId = scId;
+        renderSceneStrip(scenesConfig, scId);
+      });
     }
 
     function buildSceneConfig(proj, sceneId, title, imgUrl, pitch, yaw) {
@@ -808,19 +883,26 @@
       });
 
       sceneRotulos.forEach(rot => {
-        const destScene = String(rot.Destino_Escena_ID || (rot._raw && rot._raw[5]) || '').trim();
+        const destScene = String(rot.Destino_Escena_ID || '').trim();
+        const mediaUrl = String(rot.Media_URL || '').trim();
+
         hotSpots.push({
           pitch: Number(rot.Pitch || 0),
           yaw: Number(rot.Yaw || 0),
           createTooltipFunc: (div) => {
             div.innerHTML = '';
             const inner = document.createElement('div');
-            if (destScene) {
+
+            if (mediaUrl) {
+              inner.className = 'hs-camera-inner';
+              inner.innerHTML = `${ICONS.camera}<span class="lupita-tooltip">${rot.Texto}</span>`;
+              inner.onclick = () => openMediaViewer(rot.Texto, mediaUrl, proj);
+            } else if (destScene) {
               inner.className = 'hs-lupita-inner';
               inner.innerHTML = `${ICONS.search}<span class="lupita-tooltip">${rot.Texto}</span>`;
               inner.onclick = () => viewerInstance.loadScene(destScene);
             } else {
-              const stemH = Number(rot.Altura || (rot._raw && rot._raw[6]) || 28);
+              const stemH = Number(rot.Altura || 28);
               inner.className = 'hs-pin-inner';
               inner.innerHTML = `
                 <div class="pin-rotulo-text">${rot.Texto}</div>
@@ -860,6 +942,65 @@
       `).join('');
     }
 
+    // ================= MODO LENTES VR (DOBLE OJO + GIROSCOPIO OPCIONAL) =================
+    async function enterVRMode() {
+      if (!currentScenesConfig || !currentScenesConfig[activeSceneId]) return;
+
+      // Pedir permiso de giroscopio en iOS 13+ si aplica
+      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+        try {
+          await DeviceOrientationEvent.requestPermission();
+        } catch (e) {}
+      }
+
+      const vrOverlay = document.getElementById('vr-overlay');
+      vrOverlay.style.display = 'flex';
+
+      // Intentar pantalla completa horizontal si el navegador lo permite
+      if (vrOverlay.requestFullscreen) {
+        vrOverlay.requestFullscreen().catch(() => {});
+      }
+
+      const sc = currentScenesConfig[activeSceneId];
+      const curPitch = viewerInstance ? viewerInstance.getPitch() : sc.pitch;
+      const curYaw = viewerInstance ? viewerInstance.getYaw() : sc.yaw;
+
+      const vrConfig = {
+        type: 'equirectangular',
+        panorama: sc.panorama,
+        pitch: curPitch,
+        yaw: curYaw,
+        hfov: 95,
+        autoLoad: true,
+        showControls: false,
+        orientationOnByDefault: true
+      };
+
+      vrLeftViewer = pannellum.viewer('vr-eye-left', vrConfig);
+      vrRightViewer = pannellum.viewer('vr-eye-right', vrConfig);
+
+      // Sincronizar ambos ojos en tiempo real
+      vrSyncInterval = setInterval(() => {
+        if (vrLeftViewer && vrRightViewer) {
+          vrRightViewer.setPitch(vrLeftViewer.getPitch(), false);
+          vrRightViewer.setYaw(vrLeftViewer.getYaw(), false);
+        }
+      }, 30);
+    }
+
+    function exitVRMode() {
+      clearInterval(vrSyncInterval);
+      vrSyncInterval = null;
+      if (vrLeftViewer) { try { vrLeftViewer.destroy(); } catch (e) {} vrLeftViewer = null; }
+      if (vrRightViewer) { try { vrRightViewer.destroy(); } catch (e) {} vrRightViewer = null; }
+
+      document.getElementById('vr-overlay').style.display = 'none';
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // ================= MODAL LOTE =================
     function openLotModal(lot, proj) {
       const st = String(lot.Estado || 'Disponible').trim();
       const badge = document.getElementById('m-status');
@@ -898,7 +1039,38 @@
       document.getElementById('lot-modal').style.display = 'none';
     }
 
+    // ================= MODAL MULTIMEDIA (FOTOS / RENDERS / VIDEOS) =================
+    function openMediaViewer(title, rawUrls, proj) {
+      document.getElementById('mv-title').textContent = title;
+      document.getElementById('mv-sub').textContent = proj ? `${proj.Nombre} • Galería de referencia` : 'Galería de referencia';
+      const box = document.getElementById('mv-content');
+      const items = String(rawUrls).split(',').map(s => normalizeGitHubUrl(s)).filter(Boolean);
+
+      box.innerHTML = items.map(u => {
+        if (u.includes('youtube.com/watch?v=')) {
+          const vid = u.split('v=')[1].split('&')[0];
+          return `<iframe src="https://www.youtube.com/embed/${vid}" allowfullscreen></iframe>`;
+        }
+        if (u.includes('youtu.be/')) {
+          const vid = u.split('youtu.be/')[1].split('?')[0];
+          return `<iframe src="https://www.youtube.com/embed/${vid}" allowfullscreen></iframe>`;
+        }
+        if (u.includes('/preview') || u.endsWith('.mp4')) {
+          return `<iframe src="${u}" allowfullscreen></iframe>`;
+        }
+        return `<img src="${u}" alt="${title}">`;
+      }).join('');
+
+      document.getElementById('media-viewer-modal').style.display = 'flex';
+    }
+
+    function closeMediaViewer() {
+      document.getElementById('media-viewer-modal').style.display = 'none';
+      document.getElementById('mv-content').innerHTML = '';
+    }
+
     function exitViewer() {
+      exitVRMode();
       document.getElementById('viewer-screen').style.display = 'none';
       const url = new URL(window.location);
       url.searchParams.delete('proyecto');

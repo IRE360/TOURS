@@ -596,23 +596,35 @@
       height: 28px;
       background: rgba(255, 255, 255, 0.92);
     }
-    .pin-rotulo-text {
+    .pin-rotulo-box {
       position: absolute;
       left: 0;
       transform: translateX(-50%);
-      background: rgba(10, 25, 49, 0.58);
+      background: rgba(10, 25, 49, 0.62);
       backdrop-filter: blur(3px);
       color: #FFFFFF;
       padding: 4px 10px;
       border-radius: 2px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
+      text-align: center;
       white-space: nowrap;
       border: 1.5px solid rgba(255, 255, 255, 0.9);
       text-decoration: none !important;
       border-bottom-style: solid !important;
+    }
+    .pin-rotulo-text {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+    .pin-rotulo-dist {
+      font-size: 0.58rem;
+      font-weight: 700;
+      color: var(--sky);
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+      line-height: 1.1;
     }
 
     .hs-lupita-inner, .hs-camera-inner {
@@ -698,7 +710,7 @@
       .project-pill-header { display: none; }
 
       .hs-lot-inner { width: 17px; height: 17px; margin-left: -8.5px; margin-top: -8.5px; font-size: 0.58rem; }
-      .pin-rotulo-text { font-size: 0.54rem; padding: 2px 6px; letter-spacing: 0.4px; }
+      .pin-rotulo-box { padding: 2px 6px; } .pin-rotulo-text { font-size: 0.54rem; letter-spacing: 0.4px; } .pin-rotulo-dist { font-size: 0.48rem; }
       .hs-lupita-inner, .hs-camera-inner { width: 26px; height: 26px; margin-left: -13px; margin-top: -13px; }
       .scenes-strip { bottom: 38px; padding: 4px; }
       .scene-thumb-card { width: 78px; height: 44px; }
@@ -1234,7 +1246,8 @@
             Yaw: r[4] !== '' ? Number(r[4]) : 0,
             Destino_Escena_ID: String(r[5] || '').trim(),
             Altura: r[6] !== '' ? Number(r[6]) : 28,
-            Media_URL: String(r[7] || '').trim()
+            Media_URL: String(r[7] || '').trim(),
+            Distancia: String(r[8] || '').trim()
           }));
 
         ALL_ESCENAS = rawEscenas
@@ -1562,9 +1575,13 @@
               const isMobile = window.innerWidth < 680;
               const rawH = Number(rot.Altura || 28);
               const stemH = isMobile ? Math.max(14, Math.round(rawH * 0.7)) : rawH;
+              const distHtml = rot.Distancia ? `<div class="pin-rotulo-dist">${rot.Distancia}</div>` : '';
               inner.className = 'hs-pin-anchor';
               inner.innerHTML = `
-                <div class="pin-rotulo-text" style="bottom:${stemH}px;" spellcheck="false">${rot.Texto}</div>
+                <div class="pin-rotulo-box" style="bottom:${stemH}px;" spellcheck="false">
+                  <div class="pin-rotulo-text">${rot.Texto}</div>
+                  ${distHtml}
+                </div>
                 <div class="pin-rotulo-stem" style="height:${stemH}px;"></div>
                 <div class="pin-rotulo-dot"></div>
               `;

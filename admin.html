@@ -1086,9 +1086,11 @@
       let hasMoved = false;
       let startX = 0;
       let startY = 0;
-      let anchorOffsetX = 0;
-      let anchorOffsetY = 0;
-      let origTransform = '';
+      let grabOffsetX = 0;
+      let grabOffsetY = 0;
+      let anchorFromTopLeftX = 0;
+      let anchorFromTopLeftY = 0;
+      let ghostEl = null;
 
       const startDrag = (clientX, clientY) => {
         isDragging = true;
@@ -1097,19 +1099,14 @@
         startY = clientY;
         el.style.cursor = 'grabbing';
 
-        // Calcular dónde está exactamente el punto de anclaje real del marcador en pantalla
         const rect = el.getBoundingClientRect();
-        let anchorX = rect.left + rect.width / 2;
-        let anchorY = rect.top + rect.height / 2;
+        grabOffsetX = clientX - rect.left;
+        grabOffsetY = clientY - rect.top;
 
-        // Si es un rótulo con palito, el anclaje es el puntito blanco inferior (bottom-center)
-        if (el.classList.contains('hs-pin-inner')) {
-          anchorY = rect.bottom - 4;
-        }
-
-        anchorOffsetX = anchorX - clientX;
-        anchorOffsetY = anchorY - clientY;
-        origTransform = el.style.transform || '';
+        anchorFromTopLeftX = rect.width / 2;
+        anchorFromTopLeftY = el.classList.contains('hs-pin-inner')
+          ? (rect.height - 4)
+          : (rect.height / 2);
       };
 
       const moveDrag = (clientX, clientY) => {
@@ -1118,18 +1115,33 @@
         const dy = clientY - startY;
         if (Math.abs(dx) < 3 && Math.abs(dy) < 3 && !hasMoved) return;
 
-        hasMoved = true;
-
-        // Mover visualmente el marcador en tiempo real sin ocultarlo
-        if (el.classList.contains('hs-pin-inner')) {
-          el.style.transform = `translate(calc(-50% + ${dx}px), calc(-100% + ${dy}px))`;
-        } else {
-          el.style.transform = `translate(${dx}px, ${dy}px)`;
+        if (!hasMoved) {
+          hasMoved = true;
+          // Crear clon flotante fijo en document.body (inmune a Pannellum)
+          const rect = el.getBoundingClientRect();
+          ghostEl = el.cloneNode(true);
+          ghostEl.style.position = 'fixed';
+          ghostEl.style.left = rect.left + 'px';
+          ghostEl.style.top = rect.top + 'px';
+          ghostEl.style.margin = '0';
+          ghostEl.style.transform = 'none';
+          ghostEl.style.zIndex = '9999';
+          ghostEl.style.pointerEvents = 'none';
+          ghostEl.style.opacity = '0.92';
+          document.body.appendChild(ghostEl);
+          el.style.opacity = '0.25';
         }
 
-        const targetX = clientX + anchorOffsetX;
-        const targetY = clientY + anchorOffsetY;
-        const coords = viewerInstance.mouseEventToCoords({ clientX: targetX, clientY: targetY });
+        const newLeft = clientX - grabOffsetX;
+        const newTop = clientY - grabOffsetY;
+        if (ghostEl) {
+          ghostEl.style.left = newLeft + 'px';
+          ghostEl.style.top = newTop + 'px';
+        }
+
+        const anchorClientX = newLeft + anchorFromTopLeftX;
+        const anchorClientY = newTop + anchorFromTopLeftY;
+        const coords = viewerInstance.mouseEventToCoords({ clientX: anchorClientX, clientY: anchorClientY });
         if (coords && coords.length === 2) {
           item.Pitch = Number(coords[0].toFixed(4));
           item.Yaw = Number(coords[1].toFixed(4));
@@ -1141,7 +1153,11 @@
         if (!isDragging) return;
         isDragging = false;
         el.style.cursor = 'grab';
-        el.style.transform = origTransform;
+        el.style.opacity = '1';
+        if (ghostEl) {
+          ghostEl.remove();
+          ghostEl = null;
+        }
         if (hasMoved) {
           await onDropSave(item);
         } else {

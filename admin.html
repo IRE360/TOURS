@@ -152,7 +152,6 @@
     .tool-btn.gold { background: var(--gold); color: var(--navy); border-color: var(--gold); }
     .tool-btn.gold:hover { opacity: 0.92; }
 
-    /* TOAST DE GUARDADO RÁPIDO AL ARRASTRAR */
     .drag-toast {
       position: absolute; top: 64px; left: 50%; transform: translateX(-50%); z-index: 250;
       background: rgba(11, 25, 44, 0.95); color: var(--gold); border: 1px solid var(--gold);
@@ -358,7 +357,7 @@
     <div id="scenes-strip" class="scenes-strip"></div>
   </div>
 
-  <!-- MODAL LOTE (CAMBIO DE ESTADO PARA TODOS + EDICIÓN COMPLETA PARA SUPER ADMIN) -->
+  <!-- MODAL LOTE -->
   <div id="edit-lot-modal" class="modal-backdrop" onclick="if(event.target===this) closeEditModal()">
     <div class="modal-card">
       <button class="modal-close" onclick="closeEditModal()">×</button>
@@ -378,7 +377,7 @@
         </div>
       </div>
 
-      <!-- SECCIÓN EXCLUSIVA SUPER ADMIN PARA EDITAR/CREAR LOTE -->
+      <!-- SECCIÓN EXCLUSIVA SUPER ADMIN -->
       <div id="em-super-fields" style="display:none;">
         <hr class="admin-divider">
         <p style="font-size:0.78rem;font-weight:800;color:var(--navy);margin-bottom:10px;text-transform:uppercase;">Datos del Lote (Super Admin)</p>
@@ -424,7 +423,7 @@
     </div>
   </div>
 
-  <!-- MODAL RÓTULO / LUPITA (EXCLUSIVO SUPER ADMIN) -->
+  <!-- MODAL RÓTULO / LUPITA -->
   <div id="rotulo-modal" class="modal-backdrop" onclick="if(event.target===this) closeRotuloModal()">
     <div class="modal-card">
       <button class="modal-close" onclick="closeRotuloModal()">×</button>
@@ -614,7 +613,6 @@
       }, 120);
     }
 
-    // LÓGICA DE ARRASTRAR Y SOLTAR EN PANNELLUM (EXCLUSIVO SUPER ADMIN)
     function attachSuperDrag(el, item, onClickAction, onDropSave) {
       if (!IS_SUPER_ADMIN) {
         el.onclick = onClickAction;
@@ -625,7 +623,7 @@
       let isDragging = false;
       let hasMoved = false;
 
-      const startDrag = (clientX, clientY) => {
+      const startDrag = () => {
         isDragging = true;
         hasMoved = false;
         el.style.cursor = 'grabbing';
@@ -638,7 +636,6 @@
         if (coords && coords.length === 2) {
           item.Pitch = Number(coords[0].toFixed(4));
           item.Yaw = Number(coords[1].toFixed(4));
-          // Mueve visualmente el hotspot en vivo
           const hsContainer = el.parentElement;
           if (hsContainer) {
             hsContainer.style.display = 'none';
@@ -662,7 +659,7 @@
       el.addEventListener('mousedown', (e) => {
         e.stopPropagation();
         e.preventDefault();
-        startDrag(e.clientX, e.clientY);
+        startDrag();
 
         const onMouseMove = (ev) => moveDrag(ev.clientX, ev.clientY);
         const onMouseUp = () => {
@@ -841,7 +838,6 @@
       `).join('');
     }
 
-    // ================= MODAL LOTE =================
     function openEditModal(lot) {
       selectedLot = lot;
       const proj = activeProjectData.proyecto;
@@ -1009,7 +1005,6 @@
 
       try {
         await callApi('deleteLot', { id_token: SESSION_TOKEN, rowIndex: selectedLot.rowIndex });
-        // Recargar datos para mantener los rowIndex sincronizados
         const refreshed = await callApi('getProjectData', { id_token: SESSION_TOKEN, proyecto_id: activeProjectData.proyecto.ID });
         activeProjectData = refreshed;
         redrawCurrentView();
@@ -1025,7 +1020,6 @@
       selectedLot = null;
     }
 
-    // ================= MODAL RÓTULO / LUPITA =================
     function populateSceneSelect(selectedDest) {
       const sel = document.getElementById('f-rot-destino');
       let html = '<option value="">Ninguno (Rótulo fijo)</option>';

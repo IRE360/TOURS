@@ -49,7 +49,7 @@
       padding: 6px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
     }
 
-    /* LOGIN CARD COMPATIBLE CON ANDROID / iOS / PC */
+    /* LOGIN CARD CON VERIFICACIÓN OTP DE 4 DÍGITOS */
     .login-wrap {
       min-height: calc(100vh - 64px);
       background: linear-gradient(180deg, var(--navy) 0%, #0F2347 100%);
@@ -67,12 +67,23 @@
       font-size: 0.95rem; margin-bottom: 12px; outline: none; text-align: center;
     }
     .login-input:focus { border-color: var(--cobalt); }
+    .otp-input {
+      letter-spacing: 12px; font-size: 1.65rem; font-weight: 800; color: var(--navy);
+    }
     .btn-login-primary {
       width: 100%; background: var(--cobalt); color: #fff; border: none; padding: 13px;
       border-radius: 11px; font-weight: 700; font-size: 0.94rem; cursor: pointer;
       display: flex; align-items: center; justify-content: center; gap: 10px;
     }
     .btn-login-primary:hover { background: var(--cobalt-hover); }
+    .btn-link-secondary {
+      background: none; border: none; color: var(--slate-500); font-size: 0.8rem;
+      font-weight: 600; margin-top: 12px; cursor: pointer; text-decoration: underline;
+    }
+    .login-info {
+      display: none; margin-top: 12px; background: #EFF6FF; color: #1E40AF; border: 1px solid #BFDBFE;
+      padding: 10px 12px; border-radius: 10px; font-size: 0.82rem; font-weight: 600;
+    }
     .login-error {
       display: none; margin-top: 14px; background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA;
       padding: 10px 12px; border-radius: 10px; font-size: 0.82rem; font-weight: 600;
@@ -83,7 +94,7 @@
     .proj-bar {
       background: #fff; border: 1px solid var(--slate-200); border-radius: 14px; padding: 16px 20px;
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
-      margin-bottom: 22px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      margin-bottom: 16px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
     .proj-select {
       padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--slate-200);
@@ -95,6 +106,20 @@
       background: var(--slate-50); color: var(--slate-600); font-weight: 700; font-size: 0.84rem; cursor: pointer;
     }
     .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    /* BARRA DE ENLACE EXTERNO GOOGLE MAPS DEL PROYECTO */
+    .maps-bar {
+      background: #fff; border: 1px solid var(--slate-200); border-radius: 14px; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 22px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .maps-bar-label {
+      display: flex; align-items: center; gap: 8px; font-size: 0.84rem; font-weight: 700; color: var(--navy);
+    }
+    .maps-bar-label svg { width: 18px; height: 18px; stroke: var(--cobalt); fill: none; stroke-width: 2.2; flex-shrink: 0; }
+    .maps-bar-controls {
+      display: flex; align-items: center; gap: 8px; flex: 1; min-width: 260px; max-width: 620px;
+    }
 
     /* PANEL LOTES */
     .panel-box {
@@ -119,14 +144,14 @@
       padding: 7px 9px; border-radius: 8px; border: 1px solid var(--slate-200); font-size: 0.84rem; width: 100%;
     }
     .btn-save-row {
-      background: var(--cobalt); color: #fff; border: none; padding: 7px 13px; border-radius: 8px;
+      background: var(--cobalt); color: #fff; border: none; padding: 8px 14px; border-radius: 8px;
       font-weight: 700; font-size: 0.78rem; cursor: pointer; white-space: nowrap;
     }
     .btn-save-row:hover { background: var(--cobalt-hover); }
 
     /* PANEL VISUAL 360 (GALERÍA DE FOTOS Y RÓTULOS) */
     .editor-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 20px; }
-    #admin-pano { width: 100%; height: 480px; border-radius: 14px; overflow: hidden; background: #000; position: relative; }
+    #admin-pano, #admin-pano-rot { width: 100%; height: 480px; border-radius: 14px; overflow: hidden; background: #000; position: relative; }
     .scene-switcher-bar { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .sc-pill {
       padding: 7px 13px; border-radius: 8px; border: 1px solid var(--slate-200); background: #fff;
@@ -174,7 +199,7 @@
 
     @media (max-width: 860px) {
       .editor-grid { grid-template-columns: 1fr; }
-      #admin-pano { height: 340px; }
+      #admin-pano, #admin-pano-rot { height: 340px; }
     }
   </style>
 </head>
@@ -195,14 +220,25 @@
     </div>
   </header>
 
-  <!-- PANTALLA DE ACCESO (SIN BLOQUEO DE COOKIES DE MÚLTIPLES CUENTAS EN ANDROID) -->
+  <!-- PANTALLA DE ACCESO CON VERIFICACIÓN POR CÓDIGO OTP EN CORREO -->
   <div id="login-screen" class="login-wrap">
     <div class="login-card">
       <img src="https://raw.githubusercontent.com/IRE360/TOURS/main/Logo_IRE.png.png" alt="IRE" onerror="this.style.display='none'">
       <h2>Acceso a Gestores</h2>
-      <p>Ingresa tu correo electrónico autorizado para administrar la disponibilidad de lotes y avances de obra de tu proyecto.</p>
-      <input type="email" id="email-input" class="login-input" placeholder="ejemplo@correo.com" autocomplete="email" />
-      <button id="btn-login" class="btn-login-primary" onclick="doLogin()">Continuar al Panel</button>
+      <p id="login-subtitle">Ingresa tu correo electrónico autorizado. Te enviaremos un código de seguridad de 4 dígitos para verificar tu identidad.</p>
+
+      <div id="step-email">
+        <input type="email" id="email-input" class="login-input" placeholder="ejemplo@correo.com" autocomplete="email" />
+        <button id="btn-request-otp" class="btn-login-primary" onclick="requestOtpCode()">Enviar código de verificación</button>
+      </div>
+
+      <div id="step-otp" style="display:none;">
+        <input type="text" id="otp-input" class="login-input otp-input" maxlength="4" inputmode="numeric" placeholder="0000" />
+        <button id="btn-verify-otp" class="btn-login-primary" onclick="verifyOtpCode()">Verificar e ingresar</button>
+        <button class="btn-link-secondary" onclick="backToEmailStep()">Cambiar correo o reenviar código</button>
+      </div>
+
+      <div id="login-info" class="login-info"></div>
       <div id="login-error" class="login-error"></div>
     </div>
   </div>
@@ -218,6 +254,18 @@
         <button id="tab-lotes" class="tab-btn active" onclick="switchTab('lotes')">Disponibilidad de Lotes</button>
         <button id="tab-galeria" class="tab-btn" onclick="switchTab('galeria')">Galería y Avances de Obra 360°</button>
         <button id="tab-rotulos" class="tab-btn" style="display:none;" onclick="switchTab('rotulos')">Puntos de Interés (Admin)</button>
+      </div>
+    </div>
+
+    <!-- ENLACE DE UBICACIÓN GOOGLE MAPS DEL PROYECTO -->
+    <div class="maps-bar">
+      <div class="maps-bar-label">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"></path><circle cx="12" cy="11" r="2.2"></circle></svg>
+        <span>Enlace de Ubicación (Google Maps):</span>
+      </div>
+      <div class="maps-bar-controls">
+        <input type="url" id="proj-maps-url" class="cell-input" placeholder="Pega aquí el enlace de Google Maps (ej. https://maps.app.goo.gl/...)" />
+        <button class="btn-save-row" onclick="saveProjectMapsUrl()">Guardar Ubicación</button>
       </div>
     </div>
 
@@ -353,6 +401,7 @@
     const SHEET_ID = '1RBBVOxCyLuth3ged_yfVK6Pu7GfBilm0jaTpCEeHIeQ';
 
     let USER_EMAIL = '';
+    let SESSION_TOKEN = '';
     let USER_ROLE = 'gestor';
     let PROJECTS = [];
     let CURRENT_PROJ = null;
@@ -379,14 +428,18 @@
       return u;
     }
 
-    // Comunicación compatible con Android Chrome / Samsung Internet / iOS Safari (sin preflight OPTIONS)
     async function apiCall(payload) {
+      const fullPayload = Object.assign({ email: USER_EMAIL, token: SESSION_TOKEN }, payload);
       const res = await fetch(APPS_SCRIPT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(fullPayload)
       });
-      return await res.json();
+      const data = await res.json();
+      if (data && data.auth_expired) {
+        logout();
+      }
+      return data;
     }
 
     async function fetchSheetTab(tabName) {
@@ -400,11 +453,13 @@
       }));
     }
 
-    async function doLogin(savedEmail) {
-      const email = (savedEmail || document.getElementById('email-input').value).trim().toLowerCase();
+    async function requestOtpCode() {
+      const email = document.getElementById('email-input').value.trim().toLowerCase();
       const errBox = document.getElementById('login-error');
-      const btn = document.getElementById('btn-login');
+      const infoBox = document.getElementById('login-info');
+      const btn = document.getElementById('btn-request-otp');
       errBox.style.display = 'none';
+      infoBox.style.display = 'none';
 
       if (!email || !email.includes('@')) {
         errBox.textContent = 'Por favor ingresa un correo electrónico válido.';
@@ -413,49 +468,98 @@
       }
 
       btn.disabled = true;
-      btn.textContent = 'Verificando acceso...';
+      btn.textContent = 'Enviando código...';
 
       try {
-        const data = await apiCall({ action: 'login', email: email });
+        const data = await apiCall({ action: 'request_otp', email: email });
         if (!data.ok) {
           errBox.textContent = data.error || 'Correo no autorizado.';
           errBox.style.display = 'block';
-          btn.disabled = false;
-          btn.textContent = 'Continuar al Panel';
           return;
         }
-
-        USER_EMAIL = data.email;
-        USER_ROLE = data.role;
-        PROJECTS = data.projects || [];
-        localStorage.setItem('ire_admin_email', USER_EMAIL);
-
-        document.getElementById('login-screen').style.display = 'none';
-        document.getElementById('workspace').style.display = 'block';
-        document.getElementById('user-chip').style.display = 'flex';
-        document.getElementById('user-email-lbl').textContent = USER_EMAIL;
-        document.getElementById('role-badge').textContent = USER_ROLE === 'superadmin' ? 'Admin IRE' : 'Gestor';
-
-        if (USER_ROLE === 'superadmin') {
-          document.getElementById('tab-rotulos').style.display = 'inline-block';
-        }
-
-        const sel = document.getElementById('proj-select');
-        sel.innerHTML = PROJECTS.map(p => `<option value="${p.ID}">${p.Nombre} (${p.ID})</option>`).join('');
-        if (PROJECTS.length > 0) {
-          await selectProject(PROJECTS[0].ID);
-        }
+        USER_EMAIL = email;
+        document.getElementById('step-email').style.display = 'none';
+        document.getElementById('step-otp').style.display = 'block';
+        infoBox.textContent = `Enviamos un código de 4 dígitos a ${email}. Revisa tu bandeja de entrada o spam.`;
+        infoBox.style.display = 'block';
+        document.getElementById('otp-input').focus();
       } catch (err) {
-        errBox.textContent = 'Error de conexión con el servidor. Verifica tu señal e intenta de nuevo.';
+        errBox.textContent = 'Error de conexión con el servidor. Verifica tu internet e intenta de nuevo.';
         errBox.style.display = 'block';
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Continuar al Panel';
+        btn.textContent = 'Enviar código de verificación';
+      }
+    }
+
+    async function verifyOtpCode() {
+      const code = document.getElementById('otp-input').value.trim();
+      const errBox = document.getElementById('login-error');
+      const btn = document.getElementById('btn-verify-otp');
+      errBox.style.display = 'none';
+
+      if (code.length !== 4) {
+        errBox.textContent = 'Ingresa el código completo de 4 dígitos.';
+        errBox.style.display = 'block';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Verificando...';
+
+      try {
+        const data = await apiCall({ action: 'verify_otp', email: USER_EMAIL, code: code });
+        if (!data.ok) {
+          errBox.textContent = data.error || 'Código incorrecto.';
+          errBox.style.display = 'block';
+          return;
+        }
+        localStorage.setItem('ire_admin_email', data.email);
+        localStorage.setItem('ire_admin_token', data.token);
+        await enterWorkspace(data);
+      } catch (err) {
+        errBox.textContent = 'Error al verificar el código.';
+        errBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Verificar e ingresar';
+      }
+    }
+
+    function backToEmailStep() {
+      document.getElementById('step-otp').style.display = 'none';
+      document.getElementById('step-email').style.display = 'block';
+      document.getElementById('login-info').style.display = 'none';
+      document.getElementById('login-error').style.display = 'none';
+      document.getElementById('otp-input').value = '';
+    }
+
+    async function enterWorkspace(data) {
+      USER_EMAIL = data.email;
+      SESSION_TOKEN = data.token;
+      USER_ROLE = data.role;
+      PROJECTS = data.projects || [];
+
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('workspace').style.display = 'block';
+      document.getElementById('user-chip').style.display = 'flex';
+      document.getElementById('user-email-lbl').textContent = USER_EMAIL;
+      document.getElementById('role-badge').textContent = USER_ROLE === 'superadmin' ? 'Admin IRE' : 'Gestor';
+
+      if (USER_ROLE === 'superadmin') {
+        document.getElementById('tab-rotulos').style.display = 'inline-block';
+      }
+
+      const sel = document.getElementById('proj-select');
+      sel.innerHTML = PROJECTS.map(p => `<option value="${p.ID}">${p.Nombre} (${p.ID})</option>`).join('');
+      if (PROJECTS.length > 0) {
+        await selectProject(PROJECTS[0].ID);
       }
     }
 
     function logout() {
       localStorage.removeItem('ire_admin_email');
+      localStorage.removeItem('ire_admin_token');
       location.reload();
     }
 
@@ -463,6 +567,8 @@
       CURRENT_PROJ = PROJECTS.find(p => String(p.ID).trim() === String(projId).trim());
       if (!CURRENT_PROJ) return;
       ACTIVE_SCENE = 'principal';
+
+      document.getElementById('proj-maps-url').value = String(CURRENT_PROJ.Maps_URL || '').trim();
 
       const [rawLotes, rawRotulos, rawEscenas] = await Promise.all([
         fetchSheetTab('Lotes'),
@@ -516,6 +622,23 @@
       renderLotsTable();
       renderGalleryTab();
       if (USER_ROLE === 'superadmin') renderRotulosTab();
+    }
+
+    async function saveProjectMapsUrl() {
+      if (!CURRENT_PROJ) return;
+      const mapsUrl = document.getElementById('proj-maps-url').value.trim();
+      showToast('Guardando enlace de ubicación...');
+      const res = await apiCall({
+        action: 'update_project_maps',
+        proyecto_id: CURRENT_PROJ.ID,
+        maps_url: mapsUrl
+      });
+      if (res.ok) {
+        CURRENT_PROJ.Maps_URL = mapsUrl;
+        showToast('Enlace de Google Maps actualizado');
+      } else {
+        showToast('Error: ' + (res.error || 'No se pudo guardar'));
+      }
     }
 
     function switchTab(tab) {
@@ -575,7 +698,6 @@
       const descripcion = document.getElementById(`desc-${idx}`).value;
       const payload = {
         action: 'update_lote',
-        email: USER_EMAIL,
         proyecto_id: CURRENT_PROJ.ID,
         lote: lot.Lote,
         estado: estado,
@@ -671,7 +793,6 @@
         const base64 = await fileToBase64(file);
         const res = await apiCall({
           action: 'upload_media',
-          email: USER_EMAIL,
           proyecto_id: CURRENT_PROJ.ID,
           filename: file.name,
           mimetype: file.type,
@@ -748,7 +869,6 @@
       showToast('Guardando punto de galería...');
       const res = await apiCall({
         action: 'save_gallery_hotspot',
-        email: USER_EMAIL,
         proyecto_id: CURRENT_PROJ.ID,
         escena_id: ACTIVE_SCENE,
         row_index: Number(document.getElementById('gal-row-index').value),
@@ -773,7 +893,6 @@
       showToast('Eliminando punto...');
       const res = await apiCall({
         action: 'delete_gallery_hotspot',
-        email: USER_EMAIL,
         proyecto_id: CURRENT_PROJ.ID,
         row_index: rowNumber
       });
@@ -845,7 +964,6 @@
       showToast('Guardando rótulo...');
       const res = await apiCall({
         action: 'save_rotulo_admin',
-        email: USER_EMAIL,
         proyecto_id: CURRENT_PROJ.ID,
         escena_id: 'principal',
         row_index: Number(document.getElementById('rot-row-index').value),
@@ -862,12 +980,21 @@
       }
     }
 
-    // Auto-login si ya inició sesión previamente en este dispositivo
-    const remembered = localStorage.getItem('ire_admin_email');
-    if (remembered) {
-      document.getElementById('email-input').value = remembered;
-      doLogin(remembered);
-    }
+    // Auto-login seguro si existe token vigente en este dispositivo
+    (async function restoreSession() {
+      const savedEmail = localStorage.getItem('ire_admin_email');
+      const savedToken = localStorage.getItem('ire_admin_token');
+      if (savedEmail && savedToken) {
+        USER_EMAIL = savedEmail;
+        SESSION_TOKEN = savedToken;
+        try {
+          const data = await apiCall({ action: 'session_check' });
+          if (data && data.ok) {
+            await enterWorkspace(data);
+          }
+        } catch (e) {}
+      }
+    })();
   </script>
 </body>
 </html>

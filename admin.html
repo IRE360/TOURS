@@ -82,9 +82,18 @@
 
     /* DASHBOARD */
     #dashboard-screen { display: none; max-width: 1100px; width: 100%; margin: 32px auto; padding: 0 20px; }
-    .dash-header { margin-bottom: 24px; }
+    .dash-header {
+      margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+    }
     .dash-header h2 { font-size: 1.4rem; color: var(--navy); font-weight: 800; }
     .dash-header p { font-size: 0.9rem; color: var(--slate-500); margin-top: 4px; }
+
+    .btn-new-project {
+      display: none; background: var(--gold); color: var(--navy); border: none;
+      padding: 12px 20px; border-radius: 11px; font-weight: 800; font-size: 0.92rem;
+      cursor: pointer; box-shadow: 0 6px 16px rgba(212, 175, 55, 0.35); transition: transform 0.15s;
+    }
+    .btn-new-project:hover { transform: translateY(-1px); }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
     .card {
@@ -140,12 +149,12 @@
     .super-toolbar {
       display: none; position: absolute; bottom: 84px; left: 50%; transform: translateX(-50%); z-index: 220;
       background: rgba(11, 25, 44, 0.94); border: 1px solid rgba(212, 175, 55, 0.5);
-      padding: 8px 12px; border-radius: 14px; gap: 8px; flex-wrap: wrap; justify-content: center;
-      backdrop-filter: blur(8px); box-shadow: 0 10px 28px rgba(0,0,0,0.45); max-width: 94vw;
+      padding: 8px 12px; border-radius: 14px; gap: 7px; flex-wrap: wrap; justify-content: center;
+      backdrop-filter: blur(8px); box-shadow: 0 10px 28px rgba(0,0,0,0.45); max-width: 96vw;
     }
     .tool-btn {
       background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.18);
-      padding: 7px 12px; border-radius: 9px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      padding: 7px 11px; border-radius: 9px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; gap: 5px; transition: background 0.15s;
     }
     .tool-btn:hover { background: rgba(255,255,255,0.22); }
@@ -209,13 +218,15 @@
     .pin-rotulo-stem { width: 1.5px; height: 28px; background: rgba(255, 255, 255, 0.92); }
     .pin-rotulo-dot { width: 8px; height: 8px; border-radius: 50%; background: #FFFFFF; }
 
-    .hs-lupita-inner {
+    .hs-lupita-inner, .hs-camera-inner {
       width: 34px; height: 34px; margin-left: -17px; margin-top: -17px; border-radius: 50%;
-      background: rgba(255, 255, 255, 0.96); color: var(--navy); border: 2px solid rgba(11, 25, 44, 0.22);
+      background: rgba(255, 255, 255, 0.96); color: var(--navy); border: 2px solid rgba(11, 25, 44, 0.25);
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45); display: flex; align-items: center; justify-content: center; cursor: pointer;
       user-select: none;
     }
+    .hs-camera-inner { background: var(--navy); border-color: var(--gold); }
     .hs-lupita-inner svg { width: 16px; height: 16px; stroke: var(--navy); stroke-width: 2.4; fill: none; pointer-events: none; }
+    .hs-camera-inner svg { width: 17px; height: 17px; stroke: var(--gold); stroke-width: 2.2; fill: none; pointer-events: none; }
 
     /* MODALES */
     .modal-backdrop {
@@ -223,8 +234,8 @@
       align-items: center; justify-content: center; padding: 16px;
     }
     .modal-card {
-      background: #fff; width: 100%; max-width: 420px; border-radius: 18px; padding: 24px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.35); position: relative; max-height: 90vh; overflow-y: auto;
+      background: #fff; width: 100%; max-width: 460px; border-radius: 18px; padding: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35); position: relative; max-height: 92vh; overflow-y: auto;
     }
     .modal-close {
       position: absolute; top: 14px; right: 16px; background: var(--slate-100); border: none;
@@ -252,26 +263,37 @@
     .form-group { display: flex; flex-direction: column; gap: 4px; }
     .form-group.full { grid-column: 1 / -1; }
     .form-group label { font-size: 0.74rem; font-weight: 700; color: var(--slate-600); text-transform: uppercase; }
-    .form-group input, .form-group select {
-      padding: 9px 11px; border: 1px solid var(--slate-200); border-radius: 8px; font-size: 0.88rem; outline: none;
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 9px 11px; border: 1px solid var(--slate-200); border-radius: 8px; font-size: 0.88rem; outline: none; font-family: inherit;
     }
-    .form-group input:focus, .form-group select:focus { border-color: var(--navy); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--navy); }
     .btn-save-admin {
       width: 100%; background: var(--navy); color: #fff; border: none; padding: 12px;
       border-radius: 10px; font-weight: 800; font-size: 0.9rem; cursor: pointer; margin-top: 4px;
     }
+    .btn-save-admin:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-delete-admin {
       width: 100%; background: #FEE2E2; color: #B91C1C; border: 1px solid #FECACA; padding: 10px;
       border-radius: 10px; font-weight: 700; font-size: 0.84rem; cursor: pointer; margin-top: 8px;
     }
     .save-feedback { margin-top: 10px; text-align: center; font-size: 0.84rem; font-weight: 700; min-height: 18px; }
 
+    .upload-box {
+      border: 1.5px dashed #94A3B8; background: var(--slate-50); border-radius: 10px;
+      padding: 12px; text-align: center; font-size: 0.82rem; color: var(--slate-600);
+    }
+
+    /* GALERÍA MULTIMEDIA PREVIEW */
+    .media-gallery-wrap { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+    .media-gallery-wrap img { width: 100%; border-radius: 10px; object-fit: cover; max-height: 320px; border: 1px solid var(--slate-200); }
+    .media-gallery-wrap iframe, .media-gallery-wrap video { width: 100%; height: 260px; border-radius: 10px; border: none; background: #000; }
+
     @media (max-width: 680px) {
       .editor-topbar { left: 48px; right: 10px; top: 10px; flex-wrap: wrap; }
       .legend-bar { order: 3; margin: 0 auto; font-size: 0.7rem; padding: 6px 10px; }
       .editor-badge-top { display: none; }
       .super-toolbar { bottom: 78px; padding: 6px 8px; }
-      .tool-btn { font-size: 0.72rem; padding: 6px 9px; }
+      .tool-btn { font-size: 0.7rem; padding: 6px 8px; }
     }
   </style>
 </head>
@@ -320,11 +342,72 @@
   <!-- DASHBOARD DE PROYECTOS -->
   <main id="dashboard-screen">
     <div class="dash-header">
-      <h2 id="dash-welcome">Bienvenido</h2>
-      <p id="dash-subtitle">Selecciona un proyecto para continuar:</p>
+      <div>
+        <h2 id="dash-welcome">Bienvenido</h2>
+        <p id="dash-subtitle">Selecciona un proyecto para continuar:</p>
+      </div>
+      <button id="btn-create-project" class="btn-new-project" onclick="openCreateProjectModal()">
+        + Crear Nuevo Proyecto
+      </button>
     </div>
     <div id="projects-grid" class="grid"></div>
   </main>
+
+  <!-- MODAL CREAR NUEVO PROYECTO (EXCLUSIVO SUPER ADMIN) -->
+  <div id="new-project-modal" class="modal-backdrop" onclick="if(event.target===this) closeCreateProjectModal()">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeCreateProjectModal()">×</button>
+      <h3 class="modal-title">Crear Nuevo Proyecto</h3>
+      <p class="modal-sub">Se agregará automáticamente a tu hoja Proyectos en Excel</p>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nombre del Proyecto *</label>
+          <input type="text" id="np-nombre" placeholder="Ej: Residencial Vista Mar" oninput="autoSlugProjectId()">
+        </div>
+        <div class="form-group">
+          <label>ID Único *</label>
+          <input type="text" id="np-id" placeholder="Ej: VISTA-MAR">
+        </div>
+        <div class="form-group">
+          <label>Ubicación</label>
+          <input type="text" id="np-ubicacion" placeholder="Ej: Puerto Cortés">
+        </div>
+        <div class="form-group">
+          <label>Zona / Sector</label>
+          <input type="text" id="np-zona" placeholder="Ej: Sector 1">
+        </div>
+
+        <div class="form-group full">
+          <label>Foto 360° Principal (Sube archivo o pega enlace) *</label>
+          <div class="upload-box">
+            <input type="file" id="np-file" accept="image/jpeg,image/png" style="width:100%;margin-bottom:8px;">
+            <div style="font-size:0.74rem;color:#64748B;margin-bottom:6px;">— O pega un enlace directo (GitHub / Drive) —</div>
+            <input type="text" id="np-url" placeholder="https://raw.githubusercontent.com/..." style="width:100%;">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>WhatsApp Ventas</label>
+          <input type="text" id="np-whatsapp" placeholder="Ej: 50499998888">
+        </div>
+        <div class="form-group">
+          <label>Moneda</label>
+          <select id="np-moneda">
+            <option value="USD">USD ($)</option>
+            <option value="HNL">HNL (L)</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>Correo(s) Gestor / Vendedor (Opcional)</label>
+          <input type="text" id="np-editores" placeholder="Ej: paulette@gmail.com">
+        </div>
+      </div>
+
+      <button id="btn-save-np" class="btn-save-admin" onclick="submitNewProject()">🚀 Crear Proyecto Ahora</button>
+      <div id="np-feedback" class="save-feedback"></div>
+    </div>
+  </div>
 
   <!-- EDITOR VISOR 360° -->
   <div id="editor-screen">
@@ -348,13 +431,46 @@
 
     <!-- BARRA EXCLUSIVA PARA SUPER ADMIN -->
     <div id="super-toolbar" class="super-toolbar">
-      <button class="tool-btn gold" onclick="openCreateLotModal()">+ Nuevo Lote</button>
-      <button class="tool-btn" onclick="openCreateRotuloModal(false)">+ Nuevo Rótulo</button>
-      <button class="tool-btn" onclick="openCreateRotuloModal(true)">+ Nueva Lupita</button>
-      <button class="tool-btn" onclick="saveCurrentInitView()">📷 Fijar Vista Inicial</button>
+      <button class="tool-btn gold" onclick="openCreateLotModal()">+ Lote</button>
+      <button class="tool-btn" onclick="openCreateRotuloModal('rotulo')">+ Rótulo</button>
+      <button class="tool-btn" onclick="openCreateRotuloModal('lupita')">+ Lupita (Salto)</button>
+      <button class="tool-btn" onclick="openCreateRotuloModal('camera')">📷 Foto/Video</button>
+      <button class="tool-btn" onclick="openNewSceneModal()">🌐 + Vista 360°</button>
+      <button class="tool-btn" onclick="saveCurrentInitView()">🎯 Vista Inicial</button>
     </div>
 
     <div id="scenes-strip" class="scenes-strip"></div>
+  </div>
+
+  <!-- MODAL NUEVA VISTA 360° (CASA MODELO, SALA, ETC.) -->
+  <div id="new-scene-modal" class="modal-backdrop" onclick="if(event.target===this) closeNewSceneModal()">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeNewSceneModal()">×</button>
+      <h3 class="modal-title">Agregar Nueva Vista 360°</h3>
+      <p class="modal-sub">Ideal para interiores de Casa Modelo, habitaciones o vistas a nivel de calle</p>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nombre de la Vista *</label>
+          <input type="text" id="ns-nombre" placeholder="Ej: Casa Modelo - Sala" oninput="autoSlugSceneId()">
+        </div>
+        <div class="form-group">
+          <label>ID de Vista *</label>
+          <input type="text" id="ns-id" placeholder="Ej: casa_sala">
+        </div>
+        <div class="form-group full">
+          <label>Foto 360° (Sube archivo o pega enlace) *</label>
+          <div class="upload-box">
+            <input type="file" id="ns-file" accept="image/jpeg,image/png" style="width:100%;margin-bottom:8px;">
+            <div style="font-size:0.74rem;color:#64748B;margin-bottom:6px;">— O pega enlace directo —</div>
+            <input type="text" id="ns-url" placeholder="https://raw.githubusercontent.com/..." style="width:100%;">
+          </div>
+        </div>
+      </div>
+
+      <button id="btn-save-ns" class="btn-save-admin" onclick="submitNewScene()">🌐 Agregar Vista 360°</button>
+      <div id="ns-feedback" class="save-feedback"></div>
+    </div>
   </div>
 
   <!-- MODAL LOTE -->
@@ -377,7 +493,6 @@
         </div>
       </div>
 
-      <!-- SECCIÓN EXCLUSIVA SUPER ADMIN -->
       <div id="em-super-fields" style="display:none;">
         <hr class="admin-divider">
         <p style="font-size:0.78rem;font-weight:800;color:var(--navy);margin-bottom:10px;text-transform:uppercase;">Datos del Lote (Super Admin)</p>
@@ -423,33 +538,56 @@
     </div>
   </div>
 
-  <!-- MODAL RÓTULO / LUPITA -->
+  <!-- MODAL RÓTULO / LUPITA / PUNTO FOTO-VIDEO -->
   <div id="rotulo-modal" class="modal-backdrop" onclick="if(event.target===this) closeRotuloModal()">
     <div class="modal-card">
       <button class="modal-close" onclick="closeRotuloModal()">×</button>
-      <h3 id="rm-title" class="modal-title">Editar Rótulo</h3>
-      <p class="modal-sub">Arrastra el rótulo en el visor 360° para moverlo de lugar</p>
+      <h3 id="rm-title" class="modal-title">Editar Marcador</h3>
+      <p class="modal-sub">Arrastra el punto en el visor 360° para moverlo de lugar</p>
 
       <div class="form-grid">
         <div class="form-group full">
-          <label>Texto visible</label>
-          <input type="text" id="f-rot-texto" placeholder="Ej: CALLE PRINCIPAL o IR A VISTA 2">
+          <label>Título / Texto visible *</label>
+          <input type="text" id="f-rot-texto" placeholder="Ej: RENDER CASA MODELO o ENTRAR A SALA">
         </div>
-        <div class="form-group">
+        <div class="form-group" id="grp-rot-altura">
           <label>Altura del palito (px)</label>
           <input type="number" id="f-rot-altura" value="28">
         </div>
-        <div class="form-group">
-          <label>Salto a Escena (Lupita)</label>
+        <div class="form-group" id="grp-rot-destino">
+          <label>Salto a Escena 360° (Lupita)</label>
           <select id="f-rot-destino">
-            <option value="">Ninguno (Rótulo fijo)</option>
+            <option value="">Ninguno</option>
           </select>
+        </div>
+
+        <div class="form-group full" id="grp-rot-media">
+          <label>Fotos / Renders o Video (Sube imagen o pega enlaces separados por coma)</label>
+          <div class="upload-box" style="margin-bottom:6px;">
+            <input type="file" id="f-rot-media-file" accept="image/jpeg,image/png,video/mp4" onchange="uploadRotuloMediaFile()" style="width:100%;">
+            <div style="font-size:0.72rem;color:#64748B;margin-top:4px;">Sube una foto/render desde tu equipo para agregar su enlace abajo</div>
+          </div>
+          <textarea id="f-rot-media" rows="2" placeholder="https://...foto1.jpg, https://...foto2.jpg o link de YouTube"></textarea>
         </div>
       </div>
 
-      <button class="btn-save-admin" onclick="saveRotuloForm()">💾 Guardar Rótulo</button>
-      <button id="btn-del-rot" class="btn-delete-admin" onclick="deleteCurrentRotulo()">🗑️ Eliminar Rótulo</button>
+      <button id="btn-preview-media" class="tool-btn" style="width:100%;justify-content:center;background:#EFF6FF;color:#1D4ED8;border-color:#BFDBFE;margin-bottom:8px;display:none;" onclick="previewCurrentMedia()">
+        👁️ Vista previa de Fotos / Video
+      </button>
+
+      <button class="btn-save-admin" onclick="saveRotuloForm()">💾 Guardar Cambios</button>
+      <button id="btn-del-rot" class="btn-delete-admin" onclick="deleteCurrentRotulo()">🗑️ Eliminar Marcador</button>
       <div id="rm-feedback" class="save-feedback"></div>
+    </div>
+  </div>
+
+  <!-- MODAL VISOR MULTIMEDIA (FOTOS / RENDERS / VIDEOS) -->
+  <div id="media-viewer-modal" class="modal-backdrop" onclick="if(event.target===this) closeMediaViewer()">
+    <div class="modal-card" style="max-width:560px;">
+      <button class="modal-close" onclick="closeMediaViewer()">×</button>
+      <h3 id="mv-title" class="modal-title">Galería</h3>
+      <p class="modal-sub">Vista previa de referencia del proyecto</p>
+      <div id="mv-content" class="media-gallery-wrap"></div>
     </div>
   </div>
 
@@ -459,9 +597,11 @@
     const REDIRECT_URI = 'https://ire360.github.io/TOURS/admin.html';
 
     const SEARCH_ICON = '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>';
+    const CAMERA_ICON = '<svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>';
 
     let SESSION_TOKEN = null;
     let IS_SUPER_ADMIN = false;
+    let AUTHORIZED_PROJECTS = [];
     let viewerInstance = null;
     let activeProjectData = null;
     let activeSceneId = 'principal';
@@ -530,29 +670,14 @@
       });
     }
 
-    function renderAuthorizedDashboard(data) {
-      IS_SUPER_ADMIN = Boolean(data.isSuperAdmin);
-      document.getElementById('login-screen').style.display = 'none';
-      document.getElementById('dashboard-screen').style.display = 'block';
-      document.getElementById('user-area').style.display = 'flex';
-
-      document.getElementById('u-email').textContent = data.email;
-      document.getElementById('u-avatar').src = data.picture || '';
-      document.getElementById('u-avatar').style.display = data.picture ? 'block' : 'none';
-      document.getElementById('u-role').textContent = IS_SUPER_ADMIN ? 'Super Admin' : 'Gestor';
-
-      document.getElementById('dash-welcome').textContent = `Hola, ${data.name || data.email}`;
-      document.getElementById('dash-subtitle').textContent = IS_SUPER_ADMIN
-        ? 'Modo Super Administrador: puedes arrastrar puntos, crear rótulos y gestionar todo el inventario.'
-        : 'Selecciona tu proyecto asignado para actualizar la disponibilidad de los lotes:';
-
+    function renderProjectsCards() {
       const grid = document.getElementById('projects-grid');
-      if (!data.proyectos || !data.proyectos.length) {
+      if (!AUTHORIZED_PROJECTS || !AUTHORIZED_PROJECTS.length) {
         grid.innerHTML = '<p style="color:#B91C1C;font-weight:700;">Tu correo no tiene proyectos asignados todavía.</p>';
         return;
       }
 
-      grid.innerHTML = data.proyectos.map(p => `
+      grid.innerHTML = AUTHORIZED_PROJECTS.map(p => `
         <article class="card">
           <img src="${normalizeUrl(p.Miniatura_2D || p.Imagen_360)}" alt="${p.Nombre}">
           <div class="card-body">
@@ -569,6 +694,228 @@
       `).join('');
     }
 
+    function renderAuthorizedDashboard(data) {
+      IS_SUPER_ADMIN = Boolean(data.isSuperAdmin);
+      AUTHORIZED_PROJECTS = data.proyectos || [];
+
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('dashboard-screen').style.display = 'block';
+      document.getElementById('user-area').style.display = 'flex';
+      document.getElementById('btn-create-project').style.display = IS_SUPER_ADMIN ? 'inline-block' : 'none';
+
+      document.getElementById('u-email').textContent = data.email;
+      document.getElementById('u-avatar').src = data.picture || '';
+      document.getElementById('u-avatar').style.display = data.picture ? 'block' : 'none';
+      document.getElementById('u-role').textContent = IS_SUPER_ADMIN ? 'Super Admin' : 'Gestor';
+
+      document.getElementById('dash-welcome').textContent = `Hola, ${data.name || data.email}`;
+      document.getElementById('dash-subtitle').textContent = IS_SUPER_ADMIN
+        ? 'Modo Super Administrador: crea nuevos proyectos o abre uno existente para editar lotes, vistas y renders.'
+        : 'Selecciona tu proyecto asignado para actualizar la disponibilidad de los lotes:';
+
+      renderProjectsCards();
+    }
+
+    // ================= CREAR NUEVO PROYECTO =================
+    function autoSlugProjectId() {
+      const nameVal = document.getElementById('np-nombre').value;
+      const slug = nameVal.normalize('NFD').replace(/[̀-ͯ]/g, '')
+        .toUpperCase().replace(/[^A-Z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      document.getElementById('np-id').value = slug;
+    }
+
+    function openCreateProjectModal() {
+      if (!IS_SUPER_ADMIN) return;
+      ['np-nombre', 'np-id', 'np-ubicacion', 'np-zona', 'np-file', 'np-url', 'np-whatsapp', 'np-editores'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      document.getElementById('np-moneda').value = 'USD';
+      document.getElementById('np-feedback').textContent = '';
+      document.getElementById('new-project-modal').style.display = 'flex';
+    }
+
+    function closeCreateProjectModal() {
+      document.getElementById('new-project-modal').style.display = 'none';
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result).split(',')[1]);
+        reader.onerror = () => reject(new Error('No se pudo leer el archivo.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function submitNewProject() {
+      if (!IS_SUPER_ADMIN) return;
+      const fb = document.getElementById('np-feedback');
+      const btn = document.getElementById('btn-save-np');
+
+      const nombre = document.getElementById('np-nombre').value.trim();
+      const id = document.getElementById('np-id').value.trim().toUpperCase();
+      const ubicacion = document.getElementById('np-ubicacion').value.trim();
+      const zona = document.getElementById('np-zona').value.trim();
+      const urlInput = document.getElementById('np-url').value.trim();
+      const fileInput = document.getElementById('np-file');
+      const whatsapp = document.getElementById('np-whatsapp').value.trim();
+      const moneda = document.getElementById('np-moneda').value;
+      const editores = document.getElementById('np-editores').value.trim();
+
+      if (!nombre || !id) {
+        fb.style.color = '#B91C1C';
+        fb.textContent = 'Escribe el Nombre y el ID del proyecto.';
+        return;
+      }
+
+      const hasFile = fileInput.files && fileInput.files.length > 0;
+      if (!hasFile && !urlInput) {
+        fb.style.color = '#B91C1C';
+        fb.textContent = 'Sube una foto 360° o pega su enlace.';
+        return;
+      }
+
+      btn.disabled = true;
+      fb.style.color = '#1D4ED8';
+
+      try {
+        let createdProj = null;
+
+        if (hasFile) {
+          const file = fileInput.files[0];
+          fb.textContent = 'Subiendo foto 360° a Drive y creando proyecto...';
+          const base64Data = await fileToBase64(file);
+
+          const resp = await fetch(APPS_SCRIPT_API_URL, {
+            method: 'POST',
+            body: JSON.stringify({
+              action: 'createProjectWithUpload',
+              id_token: SESSION_TOKEN,
+              id: id, nombre: nombre, ubicacion: ubicacion, zona: zona,
+              whatsapp: whatsapp, moneda: moneda, editor_email: editores,
+              mimeType: file.type || 'image/jpeg', fileBase64: base64Data
+            })
+          });
+          const data = await resp.json();
+          if (data.error) throw new Error(data.error);
+          createdProj = data.proyecto;
+        } else {
+          fb.textContent = 'Guardando proyecto en Google Sheets...';
+          const data = await callApi('createProject', {
+            id_token: SESSION_TOKEN, id: id, nombre: nombre, ubicacion: ubicacion,
+            zona: zona, imagen_360: normalizeUrl(urlInput), whatsapp: whatsapp,
+            moneda: moneda, editor_email: editores
+          });
+          createdProj = data.proyecto;
+        }
+
+        AUTHORIZED_PROJECTS.push(createdProj);
+        renderProjectsCards();
+        fb.style.color = '#059669';
+        fb.textContent = '¡Proyecto creado con éxito!';
+        setTimeout(() => closeCreateProjectModal(), 700);
+      } catch (err) {
+        fb.style.color = '#B91C1C';
+        fb.textContent = 'Error: ' + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // ================= NUEVA VISTA 360° (CASA MODELO / INTERIORES) =================
+    function autoSlugSceneId() {
+      const nameVal = document.getElementById('ns-nombre').value;
+      const slug = nameVal.normalize('NFD').replace(/[̀-ͯ]/g, '')
+        .toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+      document.getElementById('ns-id').value = slug;
+    }
+
+    function openNewSceneModal() {
+      if (!IS_SUPER_ADMIN) return;
+      document.getElementById('ns-nombre').value = '';
+      document.getElementById('ns-id').value = '';
+      document.getElementById('ns-file').value = '';
+      document.getElementById('ns-url').value = '';
+      document.getElementById('ns-feedback').textContent = '';
+      document.getElementById('new-scene-modal').style.display = 'flex';
+    }
+
+    function closeNewSceneModal() {
+      document.getElementById('new-scene-modal').style.display = 'none';
+    }
+
+    async function submitNewScene() {
+      if (!IS_SUPER_ADMIN || !activeProjectData) return;
+      const fb = document.getElementById('ns-feedback');
+      const btn = document.getElementById('btn-save-ns');
+      const nombre = document.getElementById('ns-nombre').value.trim();
+      const escenaId = document.getElementById('ns-id').value.trim().toLowerCase();
+      const fileInput = document.getElementById('ns-file');
+      const urlInput = document.getElementById('ns-url').value.trim();
+
+      if (!nombre || !escenaId) {
+        fb.style.color = '#B91C1C';
+        fb.textContent = 'Escribe el nombre y el ID de la vista.';
+        return;
+      }
+      const hasFile = fileInput.files && fileInput.files.length > 0;
+      if (!hasFile && !urlInput) {
+        fb.style.color = '#B91C1C';
+        fb.textContent = 'Sube una imagen 360° o pega el enlace.';
+        return;
+      }
+
+      btn.disabled = true;
+      fb.style.color = '#1D4ED8';
+
+      try {
+        let newScene = null;
+        if (hasFile) {
+          const file = fileInput.files[0];
+          fb.textContent = 'Subiendo vista 360° a Drive...';
+          const base64Data = await fileToBase64(file);
+          const resp = await fetch(APPS_SCRIPT_API_URL, {
+            method: 'POST',
+            body: JSON.stringify({
+              action: 'createSceneWithUpload',
+              id_token: SESSION_TOKEN,
+              proyecto_id: activeProjectData.proyecto.ID,
+              escena_id: escenaId,
+              nombre: nombre,
+              mimeType: file.type || 'image/jpeg',
+              fileBase64: base64Data
+            })
+          });
+          const data = await resp.json();
+          if (data.error) throw new Error(data.error);
+          newScene = data.escena;
+        } else {
+          fb.textContent = 'Guardando vista...';
+          const data = await callApi('createScene', {
+            id_token: SESSION_TOKEN,
+            proyecto_id: activeProjectData.proyecto.ID,
+            escena_id: escenaId,
+            nombre: nombre,
+            imagen_360: normalizeUrl(urlInput)
+          });
+          newScene = data.escena;
+        }
+
+        activeProjectData.escenas = activeProjectData.escenas || [];
+        activeProjectData.escenas.push(newScene);
+        fb.style.color = '#059669';
+        fb.textContent = '¡Vista 360° agregada!';
+        buildAndRenderViewer(newScene.Escena_ID);
+        setTimeout(() => closeNewSceneModal(), 600);
+      } catch (err) {
+        fb.style.color = '#B91C1C';
+        fb.textContent = 'Error: ' + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // ================= VISOR 360° Y ARRASTRE SIN RECARGA =================
     async function openProjectEditor(projectId, btnEl) {
       const origText = btnEl ? btnEl.textContent : '';
       if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'Cargando mapa 360°...'; }
@@ -598,19 +945,134 @@
       }
     }
 
-    function redrawCurrentView() {
+    function refreshSingleHotSpot(hsObj, sceneId) {
       if (!viewerInstance) return;
-      const curPitch = viewerInstance.getPitch();
-      const curYaw = viewerInstance.getYaw();
-      const curHfov = viewerInstance.getHfov();
-      buildAndRenderViewer(activeSceneId);
-      setTimeout(() => {
-        if (viewerInstance) {
-          viewerInstance.setPitch(curPitch, false);
-          viewerInstance.setYaw(curYaw, false);
-          viewerInstance.setHfov(curHfov, false);
+      const targetScene = sceneId || activeSceneId;
+      try {
+        viewerInstance.removeHotSpot(hsObj.id, targetScene);
+      } catch (e) {}
+      viewerInstance.addHotSpot(hsObj, targetScene);
+    }
+
+    function createLotHotSpotObj(proj, sceneId, lot) {
+      if (!lot._uid) lot._uid = 'lot_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+      return {
+        id: lot._uid,
+        pitch: Number(lot.Pitch || 0),
+        yaw: Number(lot.Yaw || 0),
+        createTooltipFunc: (div) => {
+          div.innerHTML = '';
+          const inner = document.createElement('div');
+          const st = String(lot.Estado || 'Disponible').trim().toLowerCase();
+          inner.className = 'hs-lot-inner ' + (st === 'vendido' ? 'lot-vendido' : (st === 'reservado' ? 'lot-reservado' : 'lot-disponible'));
+          inner.textContent = lot.Lote;
+
+          attachSuperDrag(
+            inner,
+            lot,
+            () => openEditModal(lot),
+            async (movedLot) => {
+              refreshSingleHotSpot(createLotHotSpotObj(proj, sceneId, movedLot), sceneId);
+              showToast('Guardando nueva posición del Lote ' + movedLot.Lote + '...', 0);
+              try {
+                await callApi('saveLot', {
+                  id_token: SESSION_TOKEN,
+                  proyecto_id: proj.ID,
+                  rowIndex: movedLot.rowIndex,
+                  lote: movedLot.Lote,
+                  bloque: movedLot.Bloque || '',
+                  area_m2: movedLot.Area_m2 || 0,
+                  area_v2: movedLot.Area_v2 || 0,
+                  precio_usd: movedLot.Precio_USD || 0,
+                  estado: movedLot.Estado || 'Disponible',
+                  pitch: movedLot.Pitch,
+                  yaw: movedLot.Yaw,
+                  escena_id: movedLot.Escena_ID || sceneId,
+                  descripcion: movedLot.Descripcion || ''
+                });
+                showToast('✓ Posición guardada en Google Sheets', 2000);
+              } catch (err) {
+                showToast('Error al guardar: ' + err.message, 3500);
+              }
+            }
+          );
+
+          div.appendChild(inner);
         }
-      }, 120);
+      };
+    }
+
+    function createRotuloHotSpotObj(proj, sceneId, rot) {
+      if (!rot._uid) rot._uid = 'rot_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+      const destScene = String(rot.Destino_Escena_ID || '').trim();
+      const mediaUrl = String(rot.Media_URL || '').trim();
+
+      return {
+        id: rot._uid,
+        pitch: Number(rot.Pitch || 0),
+        yaw: Number(rot.Yaw || 0),
+        createTooltipFunc: (div) => {
+          div.innerHTML = '';
+          const inner = document.createElement('div');
+
+          if (mediaUrl) {
+            inner.className = 'hs-camera-inner';
+            inner.innerHTML = CAMERA_ICON;
+            inner.title = rot.Texto;
+          } else if (destScene) {
+            inner.className = 'hs-lupita-inner';
+            inner.innerHTML = SEARCH_ICON;
+            inner.title = rot.Texto;
+          } else {
+            const stemH = Number(rot.Altura || 28);
+            inner.className = 'hs-pin-inner ' + (IS_SUPER_ADMIN ? 'draggable' : 'readonly');
+            inner.innerHTML = `
+              <div class="pin-rotulo-text">${rot.Texto}</div>
+              <div class="pin-rotulo-stem" style="height:${stemH}px;"></div>
+              <div class="pin-rotulo-dot"></div>
+            `;
+          }
+
+          const onClickRot = () => {
+            if (IS_SUPER_ADMIN) {
+              openEditRotuloModal(rot);
+            } else if (mediaUrl) {
+              openMediaViewer(rot.Texto, mediaUrl);
+            } else if (destScene) {
+              viewerInstance.loadScene(destScene);
+            }
+          };
+
+          attachSuperDrag(
+            inner,
+            rot,
+            onClickRot,
+            async (movedRot) => {
+              refreshSingleHotSpot(createRotuloHotSpotObj(proj, sceneId, movedRot), sceneId);
+              showToast('Guardando posición de "' + movedRot.Texto + '"...', 0);
+              try {
+                await callApi('saveRotulo', {
+                  id_token: SESSION_TOKEN,
+                  proyecto_id: proj.ID,
+                  rowIndex: movedRot.rowIndex,
+                  escena_id: movedRot.Escena_ID || sceneId,
+                  texto: movedRot.Texto,
+                  pitch: movedRot.Pitch,
+                  yaw: movedRot.Yaw,
+                  destino_escena_id: movedRot.Destino_Escena_ID || '',
+                  altura: movedRot.Altura || 28,
+                  media_url: movedRot.Media_URL || ''
+                });
+                showToast('✓ Marcador guardado en Google Sheets', 2000);
+              } catch (err) {
+                showToast('Error al guardar: ' + err.message, 3500);
+              }
+            }
+          );
+
+          div.appendChild(inner);
+        }
+      };
     }
 
     function attachSuperDrag(el, item, onClickAction, onDropSave) {
@@ -649,7 +1111,6 @@
         isDragging = false;
         el.style.cursor = 'grab';
         if (hasMoved) {
-          redrawCurrentView();
           await onDropSave(item);
         } else {
           onClickAction();
@@ -710,105 +1171,12 @@
 
       const sceneLots = (activeProjectData.lotes || []).filter(l => (l.Escena_ID || 'principal') === sceneId);
       sceneLots.forEach(lot => {
-        hotSpots.push({
-          pitch: Number(lot.Pitch || 0),
-          yaw: Number(lot.Yaw || 0),
-          createTooltipFunc: (div) => {
-            div.innerHTML = '';
-            const inner = document.createElement('div');
-            const st = String(lot.Estado || 'Disponible').trim().toLowerCase();
-            inner.className = 'hs-lot-inner ' + (st === 'vendido' ? 'lot-vendido' : (st === 'reservado' ? 'lot-reservado' : 'lot-disponible'));
-            inner.textContent = lot.Lote;
-
-            attachSuperDrag(
-              inner,
-              lot,
-              () => openEditModal(lot),
-              async (movedLot) => {
-                showToast('Guardando nueva posición del Lote ' + movedLot.Lote + '...', 0);
-                try {
-                  await callApi('saveLot', {
-                    id_token: SESSION_TOKEN,
-                    proyecto_id: proj.ID,
-                    rowIndex: movedLot.rowIndex,
-                    lote: movedLot.Lote,
-                    bloque: movedLot.Bloque || '',
-                    area_m2: movedLot.Area_m2 || 0,
-                    area_v2: movedLot.Area_v2 || 0,
-                    precio_usd: movedLot.Precio_USD || 0,
-                    estado: movedLot.Estado || 'Disponible',
-                    pitch: movedLot.Pitch,
-                    yaw: movedLot.Yaw,
-                    escena_id: movedLot.Escena_ID || sceneId,
-                    descripcion: movedLot.Descripcion || ''
-                  });
-                  showToast('✓ Posición guardada en Google Sheets', 2200);
-                } catch (err) {
-                  showToast('Error al guardar: ' + err.message, 3500);
-                }
-              }
-            );
-
-            div.appendChild(inner);
-          }
-        });
+        hotSpots.push(createLotHotSpotObj(proj, sceneId, lot));
       });
 
       const sceneRotulos = (activeProjectData.rotulos || []).filter(r => (r.Escena_ID || 'principal') === sceneId);
       sceneRotulos.forEach(rot => {
-        const destScene = String(rot.Destino_Escena_ID || '').trim();
-        hotSpots.push({
-          pitch: Number(rot.Pitch || 0),
-          yaw: Number(rot.Yaw || 0),
-          createTooltipFunc: (div) => {
-            div.innerHTML = '';
-            const inner = document.createElement('div');
-            if (destScene) {
-              inner.className = 'hs-lupita-inner';
-              inner.innerHTML = SEARCH_ICON;
-            } else {
-              const stemH = Number(rot.Altura || 28);
-              inner.className = 'hs-pin-inner ' + (IS_SUPER_ADMIN ? 'draggable' : 'readonly');
-              inner.innerHTML = `
-                <div class="pin-rotulo-text">${rot.Texto}</div>
-                <div class="pin-rotulo-stem" style="height:${stemH}px;"></div>
-                <div class="pin-rotulo-dot"></div>
-              `;
-            }
-
-            const onClickRot = () => {
-              if (IS_SUPER_ADMIN) openEditRotuloModal(rot);
-              else if (destScene) viewerInstance.loadScene(destScene);
-            };
-
-            attachSuperDrag(
-              inner,
-              rot,
-              onClickRot,
-              async (movedRot) => {
-                showToast('Guardando posición de "' + movedRot.Texto + '"...', 0);
-                try {
-                  await callApi('saveRotulo', {
-                    id_token: SESSION_TOKEN,
-                    proyecto_id: proj.ID,
-                    rowIndex: movedRot.rowIndex,
-                    escena_id: movedRot.Escena_ID || sceneId,
-                    texto: movedRot.Texto,
-                    pitch: movedRot.Pitch,
-                    yaw: movedRot.Yaw,
-                    destino_escena_id: movedRot.Destino_Escena_ID || '',
-                    altura: movedRot.Altura || 28
-                  });
-                  showToast('✓ Rótulo guardado en Google Sheets', 2200);
-                } catch (err) {
-                  showToast('Error al guardar: ' + err.message, 3500);
-                }
-              }
-            );
-
-            div.appendChild(inner);
-          }
-        });
+        hotSpots.push(createRotuloHotSpotObj(proj, sceneId, rot));
       });
 
       return {
@@ -838,6 +1206,7 @@
       `).join('');
     }
 
+    // ================= MODAL LOTE =================
     function openEditModal(lot) {
       selectedLot = lot;
       const proj = activeProjectData.proyecto;
@@ -928,8 +1297,8 @@
         selectedLot.Estado = newStatus;
         fb.style.color = '#059669';
         fb.textContent = `¡Actualizado a ${newStatus}!`;
-        redrawCurrentView();
-        setTimeout(() => closeEditModal(), 600);
+        refreshSingleHotSpot(createLotHotSpotObj(activeProjectData.proyecto, activeSceneId, selectedLot), activeSceneId);
+        setTimeout(() => closeEditModal(), 450);
       } catch (err) {
         fb.style.color = '#B91C1C';
         fb.textContent = 'Error: ' + err.message;
@@ -972,24 +1341,16 @@
         });
 
         Object.assign(selectedLot, {
-          rowIndex: res.rowIndex,
-          Lote: loteNum,
-          Bloque: bloque,
-          Area_m2: m2,
-          Area_v2: v2,
-          Precio_USD: precio,
-          Estado: estado,
-          Descripcion: desc
+          rowIndex: res.rowIndex, Lote: loteNum, Bloque: bloque,
+          Area_m2: m2, Area_v2: v2, Precio_USD: precio, Estado: estado, Descripcion: desc
         });
 
-        if (res.isNew) {
-          activeProjectData.lotes.push(selectedLot);
-        }
+        if (res.isNew) activeProjectData.lotes.push(selectedLot);
 
         fb.style.color = '#059669';
         fb.textContent = '¡Lote guardado!';
-        redrawCurrentView();
-        setTimeout(() => closeEditModal(), 600);
+        refreshSingleHotSpot(createLotHotSpotObj(activeProjectData.proyecto, activeSceneId, selectedLot), activeSceneId);
+        setTimeout(() => closeEditModal(), 450);
       } catch (err) {
         fb.style.color = '#B91C1C';
         fb.textContent = 'Error: ' + err.message;
@@ -1005,9 +1366,11 @@
 
       try {
         await callApi('deleteLot', { id_token: SESSION_TOKEN, rowIndex: selectedLot.rowIndex });
+        if (viewerInstance && selectedLot._uid) {
+          try { viewerInstance.removeHotSpot(selectedLot._uid, activeSceneId); } catch (e) {}
+        }
         const refreshed = await callApi('getProjectData', { id_token: SESSION_TOKEN, proyecto_id: activeProjectData.proyecto.ID });
-        activeProjectData = refreshed;
-        redrawCurrentView();
+        activeProjectData.lotes = refreshed.lotes;
         closeEditModal();
       } catch (err) {
         fb.style.color = '#B91C1C';
@@ -1020,6 +1383,7 @@
       selectedLot = null;
     }
 
+    // ================= MODAL RÓTULO / LUPITA / FOTO-VIDEO =================
     function populateSceneSelect(selectedDest) {
       const sel = document.getElementById('f-rot-destino');
       let html = '<option value="">Ninguno (Rótulo fijo)</option>';
@@ -1030,27 +1394,34 @@
       sel.innerHTML = html;
     }
 
-    function openCreateRotuloModal(isLupita) {
+    function openCreateRotuloModal(mode) {
       if (!IS_SUPER_ADMIN || !viewerInstance) return;
       const p = Number(viewerInstance.getPitch().toFixed(4));
       const y = Number(viewerInstance.getYaw().toFixed(4));
-      const defaultDest = isLupita && activeProjectData.escenas && activeProjectData.escenas.length
+      const defaultDest = (mode === 'lupita' && activeProjectData.escenas && activeProjectData.escenas.length)
         ? activeProjectData.escenas[0].Escena_ID : '';
 
       selectedRotulo = {
         rowIndex: 0,
         Escena_ID: activeSceneId,
-        Texto: isLupita ? 'VER VISTA' : 'NUEVO RÓTULO',
+        Texto: mode === 'camera' ? 'RENDER / FOTOS' : (mode === 'lupita' ? 'ENTRAR AQUÍ' : 'NUEVO RÓTULO'),
         Pitch: p,
         Yaw: y,
         Destino_Escena_ID: defaultDest,
-        Altura: 28
+        Altura: 28,
+        Media_URL: ''
       };
 
-      document.getElementById('rm-title').textContent = isLupita ? 'Nueva Lupita (Salto de Escena)' : 'Nuevo Rótulo';
+      document.getElementById('rm-title').textContent = mode === 'camera'
+        ? 'Nuevo Punto de Fotos / Renders / Video'
+        : (mode === 'lupita' ? 'Nueva Lupita (Salto a otra Vista 360°)' : 'Nuevo Rótulo');
+
       document.getElementById('f-rot-texto').value = selectedRotulo.Texto;
       document.getElementById('f-rot-altura').value = 28;
       populateSceneSelect(defaultDest);
+      document.getElementById('f-rot-media').value = '';
+      document.getElementById('f-rot-media-file').value = '';
+      document.getElementById('btn-preview-media').style.display = 'none';
       document.getElementById('btn-del-rot').style.display = 'none';
       document.getElementById('rm-feedback').textContent = '';
       document.getElementById('rotulo-modal').style.display = 'flex';
@@ -1059,26 +1430,99 @@
     function openEditRotuloModal(rot) {
       if (!IS_SUPER_ADMIN) return;
       selectedRotulo = rot;
-      document.getElementById('rm-title').textContent = rot.Destino_Escena_ID ? 'Editar Lupita' : 'Editar Rótulo';
+      document.getElementById('rm-title').textContent = rot.Media_URL
+        ? 'Editar Punto Multimedia (Fotos/Video)'
+        : (rot.Destino_Escena_ID ? 'Editar Lupita' : 'Editar Rótulo');
       document.getElementById('f-rot-texto').value = rot.Texto || '';
       document.getElementById('f-rot-altura').value = rot.Altura || 28;
       populateSceneSelect(rot.Destino_Escena_ID || '');
+      document.getElementById('f-rot-media').value = rot.Media_URL || '';
+      document.getElementById('f-rot-media-file').value = '';
+      document.getElementById('btn-preview-media').style.display = rot.Media_URL ? 'flex' : 'none';
       document.getElementById('btn-del-rot').style.display = 'block';
       document.getElementById('rm-feedback').textContent = '';
       document.getElementById('rotulo-modal').style.display = 'flex';
+    }
+
+    async function uploadRotuloMediaFile() {
+      const fileInput = document.getElementById('f-rot-media-file');
+      const fb = document.getElementById('rm-feedback');
+      if (!fileInput.files || !fileInput.files.length) return;
+      const file = fileInput.files[0];
+
+      fb.style.color = '#1D4ED8';
+      fb.textContent = 'Subiendo foto/render a Drive...';
+      try {
+        const b64 = await fileToBase64(file);
+        const resp = await fetch(APPS_SCRIPT_API_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'uploadMediaToDrive',
+            id_token: SESSION_TOKEN,
+            mimeType: file.type || 'image/jpeg',
+            fileBase64: b64
+          })
+        });
+        const data = await resp.json();
+        if (data.error) throw new Error(data.error);
+
+        const cur = document.getElementById('f-rot-media').value.trim();
+        document.getElementById('f-rot-media').value = cur ? `${cur}, ${data.url}` : data.url;
+        document.getElementById('btn-preview-media').style.display = 'flex';
+        fb.style.color = '#059669';
+        fb.textContent = '✓ Archivo subido y enlace agregado';
+      } catch (err) {
+        fb.style.color = '#B91C1C';
+        fb.textContent = 'Error al subir: ' + err.message;
+      }
+    }
+
+    function previewCurrentMedia() {
+      const title = document.getElementById('f-rot-texto').value.trim() || 'Galería';
+      const urls = document.getElementById('f-rot-media').value.trim();
+      if (urls) openMediaViewer(title, urls);
+    }
+
+    function openMediaViewer(title, rawUrls) {
+      document.getElementById('mv-title').textContent = title;
+      const box = document.getElementById('mv-content');
+      const items = String(rawUrls).split(',').map(s => normalizeUrl(s)).filter(Boolean);
+
+      box.innerHTML = items.map(u => {
+        if (u.includes('youtube.com/watch?v=')) {
+          const vid = u.split('v=')[1].split('&')[0];
+          return `<iframe src="https://www.youtube.com/embed/${vid}" allowfullscreen></iframe>`;
+        }
+        if (u.includes('youtu.be/')) {
+          const vid = u.split('youtu.be/')[1].split('?')[0];
+          return `<iframe src="https://www.youtube.com/embed/${vid}" allowfullscreen></iframe>`;
+        }
+        if (u.includes('/preview') || u.endsWith('.mp4')) {
+          return `<iframe src="${u}" allowfullscreen></iframe>`;
+        }
+        return `<img src="${u}" alt="${title}">`;
+      }).join('');
+
+      document.getElementById('media-viewer-modal').style.display = 'flex';
+    }
+
+    function closeMediaViewer() {
+      document.getElementById('media-viewer-modal').style.display = 'none';
+      document.getElementById('mv-content').innerHTML = '';
     }
 
     async function saveRotuloForm() {
       if (!IS_SUPER_ADMIN || !selectedRotulo) return;
       const fb = document.getElementById('rm-feedback');
       const texto = document.getElementById('f-rot-texto').value.trim();
-      if (!texto) { fb.style.color = '#B91C1C'; fb.textContent = 'Escribe un texto para el rótulo.'; return; }
+      if (!texto) { fb.style.color = '#B91C1C'; fb.textContent = 'Escribe un título o texto.'; return; }
 
       const altura = Number(document.getElementById('f-rot-altura').value || 28);
       const destino = document.getElementById('f-rot-destino').value;
+      const mediaUrl = document.getElementById('f-rot-media').value.trim();
 
       fb.style.color = '#1D4ED8';
-      fb.textContent = 'Guardando rótulo...';
+      fb.textContent = 'Guardando marcador...';
 
       try {
         const res = await callApi('saveRotulo', {
@@ -1090,24 +1534,24 @@
           pitch: selectedRotulo.Pitch,
           yaw: selectedRotulo.Yaw,
           destino_escena_id: destino,
-          altura: altura
+          altura: altura,
+          media_url: mediaUrl
         });
 
         Object.assign(selectedRotulo, {
           rowIndex: res.rowIndex,
           Texto: texto,
           Altura: altura,
-          Destino_Escena_ID: destino
+          Destino_Escena_ID: destino,
+          Media_URL: mediaUrl
         });
 
-        if (res.isNew) {
-          activeProjectData.rotulos.push(selectedRotulo);
-        }
+        if (res.isNew) activeProjectData.rotulos.push(selectedRotulo);
 
         fb.style.color = '#059669';
-        fb.textContent = '¡Rótulo guardado!';
-        redrawCurrentView();
-        setTimeout(() => closeRotuloModal(), 600);
+        fb.textContent = '¡Guardado!';
+        refreshSingleHotSpot(createRotuloHotSpotObj(activeProjectData.proyecto, activeSceneId, selectedRotulo), activeSceneId);
+        setTimeout(() => closeRotuloModal(), 450);
       } catch (err) {
         fb.style.color = '#B91C1C';
         fb.textContent = 'Error: ' + err.message;
@@ -1123,9 +1567,11 @@
 
       try {
         await callApi('deleteRotulo', { id_token: SESSION_TOKEN, rowIndex: selectedRotulo.rowIndex });
+        if (viewerInstance && selectedRotulo._uid) {
+          try { viewerInstance.removeHotSpot(selectedRotulo._uid, activeSceneId); } catch (e) {}
+        }
         const refreshed = await callApi('getProjectData', { id_token: SESSION_TOKEN, proyecto_id: activeProjectData.proyecto.ID });
-        activeProjectData = refreshed;
-        redrawCurrentView();
+        activeProjectData.rotulos = refreshed.rotulos;
         closeRotuloModal();
       } catch (err) {
         fb.style.color = '#B91C1C';
@@ -1169,6 +1615,7 @@
       localStorage.removeItem('ire_id_token');
       SESSION_TOKEN = null;
       IS_SUPER_ADMIN = false;
+      AUTHORIZED_PROJECTS = [];
       closeEditor();
       history.replaceState(null, '', window.location.pathname);
       document.getElementById('dashboard-screen').style.display = 'none';

@@ -12,97 +12,186 @@
       --navy: #0B192C;
       --navy-light: #152842;
       --gold: #D4AF37;
+      --accent: #0EA5E9;
+      --accent-dark: #0284C7;
       --emerald: #10B981;
       --emerald-dark: #059669;
-      --amber: #F59E0B;
-      --rose: #EF4444;
       --slate-50: #F8FAFC;
       --slate-100: #F1F5F9;
       --slate-200: #E2E8F0;
+      --slate-400: #94A3B8;
       --slate-500: #64748B;
       --slate-600: #475569;
       --slate-800: #1E293B;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    html { scroll-behavior: smooth; }
     body { background: var(--slate-50); color: var(--slate-800); overflow-x: hidden; }
 
-    /* ================= NAVBAR ================= */
+    /* ================= NAVBAR CORPORATIVA ================= */
     .navbar {
-      background: var(--navy);
+      background: rgba(11, 25, 44, 0.96);
+      backdrop-filter: blur(10px);
       color: #fff;
-      padding: 14px 28px;
+      padding: 12px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
       position: sticky;
       top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+      z-index: 120;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
     }
-    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; text-decoration: none; color: #fff; }
-    .brand img { height: 38px; width: auto; border-radius: 6px; background: #fff; padding: 2px; }
-    .brand-text h1 { font-size: 1.2rem; font-weight: 800; letter-spacing: 1px; }
-    .brand-text span { font-size: 0.7rem; color: var(--gold); text-transform: uppercase; letter-spacing: 1.2px; display: block; }
+    .brand { display: flex; align-items: center; gap: 11px; cursor: pointer; text-decoration: none; color: #fff; }
+    .brand img { height: 36px; width: auto; border-radius: 6px; background: #fff; padding: 2px; }
+    .brand-text h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: 1px; }
+    .brand-text span { font-size: 0.66rem; color: var(--gold); text-transform: uppercase; letter-spacing: 1.1px; display: block; }
+
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a {
+      color: #CBD5E1; text-decoration: none; font-size: 0.88rem; font-weight: 600;
+      transition: color 0.2s; padding: 4px 0;
+    }
+    .nav-links a:hover { color: #fff; }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-gestores {
+      color: #CBD5E1; text-decoration: none; font-size: 0.8rem; font-weight: 600;
+      padding: 8px 13px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.16);
+      transition: all 0.2s;
+    }
+    .btn-gestores:hover { color: #fff; border-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.06); }
 
     .btn-cta-wa {
-      background: var(--emerald);
-      color: #fff;
+      background: var(--gold);
+      color: var(--navy);
       text-decoration: none;
-      padding: 10px 20px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.86rem;
+      padding: 9px 18px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 0.84rem;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      transition: transform 0.2s, background 0.2s;
-      box-shadow: 0 4px 12px rgba(16,185,129,0.28);
+      gap: 7px;
+      transition: transform 0.2s, opacity 0.2s;
     }
-    .btn-cta-wa:hover { background: var(--emerald-dark); transform: translateY(-1px); }
+    .btn-cta-wa:hover { opacity: 0.92; transform: translateY(-1px); }
 
-    /* ================= HERO MINIMALISTA ================= */
+    /* ================= HERO CON BUSCADOR FLOTANTE ================= */
     .hero {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      position: relative;
+      background: linear-gradient(180deg, rgba(11, 25, 44, 0.72) 0%, rgba(11, 25, 44, 0.88) 100%),
+                  url('https://raw.githubusercontent.com/IRE360/TOURS/main/DJI_20250924163414_0258_D.JPG') center/cover no-repeat;
       color: #fff;
-      padding: 52px 24px 58px;
+      padding: 78px 20px 92px;
       text-align: center;
     }
-    .hero-badge {
+    .hero-eyebrow {
       display: inline-block;
-      background: rgba(212, 175, 55, 0.14);
+      background: rgba(212, 175, 55, 0.16);
       color: var(--gold);
-      border: 1px solid rgba(212, 175, 55, 0.35);
+      border: 1px solid rgba(212, 175, 55, 0.4);
       padding: 6px 16px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.8px;
+      letter-spacing: 1px;
       text-transform: uppercase;
       margin-bottom: 18px;
     }
-    .hero h2 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); font-weight: 800; max-width: 780px; margin: 0 auto 14px; line-height: 1.18; letter-spacing: -0.02em; }
-    .hero p { color: #CBD5E1; max-width: 660px; margin: 0 auto; font-size: 1rem; line-height: 1.6; }
+    .hero h2 {
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      font-weight: 800;
+      max-width: 820px;
+      margin: 0 auto 14px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .hero h2 span { color: var(--gold); }
+    .hero p {
+      color: #E2E8F0;
+      max-width: 680px;
+      margin: 0 auto 34px;
+      font-size: 1.02rem;
+      line-height: 1.6;
+    }
 
-    /* ================= CATALOG GRID & FILTROS EN CASCADA ================= */
-    .container { max-width: 1200px; margin: 0 auto; padding: 36px 20px 64px; }
-    .section-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
-    .section-header h3 { font-size: 1.35rem; font-weight: 800; color: var(--navy); }
-    .filters-group { display: flex; gap: 10px; flex-wrap: wrap; }
+    /* CAJA DE BÚSQUEDA FLOTANTE EN CASCADA (3 NIVELES) */
+    .search-box-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      color: var(--slate-800);
+    }
+    .search-row-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px 12px;
+      border-bottom: 1px solid var(--slate-100);
+      margin-bottom: 12px;
+    }
+    .search-row-top svg { width: 18px; height: 18px; stroke: var(--slate-400); fill: none; stroke-width: 2.2; flex-shrink: 0; }
+    .search-row-top input {
+      width: 100%; border: none; outline: none; font-size: 0.94rem; color: var(--slate-800);
+    }
+    .search-row-filters {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
     .filter-select {
-      padding: 10px 14px;
+      width: 100%;
+      padding: 11px 12px;
       border-radius: 10px;
       border: 1px solid var(--slate-200);
-      background: #fff;
-      font-size: 0.88rem;
+      background: var(--slate-50);
+      font-size: 0.86rem;
       color: var(--slate-800);
       font-weight: 600;
       outline: none;
       cursor: pointer;
     }
-    .filter-select:focus { border-color: var(--navy); }
+    .filter-select:focus { border-color: var(--navy); background: #fff; }
+    .btn-search-hero {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .btn-search-hero:hover { background: var(--navy-light); }
+
+    /* ================= SECCIONES GENERALES ================= */
+    .section-block { max-width: 1180px; margin: 0 auto; padding: 64px 20px; }
+    .section-kicker {
+      font-size: 0.76rem; font-weight: 800; color: var(--gold); text-transform: uppercase;
+      letter-spacing: 1.2px; margin-bottom: 8px; display: block;
+    }
+    .section-title { font-size: clamp(1.5rem, 2.8vw, 2.05rem); font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+    .section-desc { font-size: 0.96rem; color: var(--slate-600); max-width: 680px; line-height: 1.6; }
+
+    /* CATÁLOGO DE PROYECTOS */
+    .catalog-header {
+      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px; margin-bottom: 28px;
+    }
+    .results-count { font-size: 0.88rem; font-weight: 700; color: var(--slate-500); }
+    .btn-reset-filters {
+      background: none; border: none; color: var(--accent-dark); font-size: 0.84rem;
+      font-weight: 700; cursor: pointer; text-decoration: underline; display: none;
+    }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 24px; }
     .card {
@@ -121,28 +210,143 @@
     .card:hover .card-img-wrap img { transform: scale(1.04); }
     .badge-360 {
       position: absolute; top: 12px; right: 12px;
-      background: rgba(11,25,44,0.85); color: var(--gold);
-      padding: 5px 10px; border-radius: 8px; font-size: 0.72rem; font-weight: 800;
-      letter-spacing: 0.6px; backdrop-filter: blur(4px);
+      background: rgba(11,25,44,0.88); color: var(--gold);
+      padding: 5px 10px; border-radius: 8px; font-size: 0.7rem; font-weight: 800;
+      letter-spacing: 0.7px; backdrop-filter: blur(4px);
     }
     .card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
-    .card-zone { font-size: 0.75rem; font-weight: 700; color: var(--emerald-dark); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
-    .card-title { font-size: 1.2rem; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
-    .card-loc { font-size: 0.86rem; color: var(--slate-600); margin-bottom: 16px; display: flex; align-items: center; gap: 5px; }
+    .card-zone { font-size: 0.73rem; font-weight: 700; color: var(--emerald-dark); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .card-title { font-size: 1.2rem; font-weight: 800; color: var(--navy); margin-bottom: 5px; }
+    .card-loc { font-size: 0.85rem; color: var(--slate-600); margin-bottom: 16px; }
     .card-stats { display: flex; gap: 10px; margin-bottom: 18px; margin-top: auto; }
     .stat-box { flex: 1; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 10px; padding: 9px; text-align: center; }
     .stat-num { font-size: 1.05rem; font-weight: 800; color: var(--navy); }
     .stat-lbl { font-size: 0.72rem; color: var(--slate-500); }
     .btn-open-tour {
       width: 100%; background: var(--navy); color: #fff; border: none; padding: 12px;
-      border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer;
-      transition: background 0.2s;
+      border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: background 0.2s;
     }
     .btn-open-tour:hover { background: var(--navy-light); }
 
+    /* ================= BANNER HOOK: CLIENTES EN EL EXTRANJERO ================= */
+    .foreign-hook-section {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 64px 20px;
+    }
+    .foreign-hook-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .foreign-hook-inner h3 { font-size: clamp(1.55rem, 3vw, 2.2rem); font-weight: 800; line-height: 1.2; margin-bottom: 14px; }
+    .foreign-hook-inner p { color: #CBD5E1; font-size: 0.97rem; line-height: 1.65; margin-bottom: 20px; }
+    .hook-list { list-style: none; display: flex; flex-direction: column; gap: 11px; margin-bottom: 26px; }
+    .hook-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.92rem; color: #F1F5F9; }
+    .hook-check {
+      width: 20px; height: 20px; border-radius: 50%; background: rgba(212, 175, 55, 0.2);
+      color: var(--gold); display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.75rem; flex-shrink: 0; margin-top: 2px;
+    }
+    .remote-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 18px;
+      padding: 28px;
+    }
+    .remote-card h4 { font-size: 1.15rem; font-weight: 800; color: var(--gold); margin-bottom: 10px; }
+    .remote-card p { font-size: 0.9rem; color: #E2E8F0; line-height: 1.6; margin-bottom: 18px; }
+    .btn-outline-gold {
+      display: inline-block; border: 1.5px solid var(--gold); color: var(--gold);
+      text-decoration: none; padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 0.86rem;
+      transition: all 0.2s;
+    }
+    .btn-outline-gold:hover { background: var(--gold); color: var(--navy); }
+
+    /* ================= ¿CÓMO FUNCIONA? (4 PASOS + FAQ ACORDEÓN) ================= */
+    .how-bg { background: #fff; border-top: 1px solid var(--slate-200); border-bottom: 1px solid var(--slate-200); }
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 36px;
+    }
+    .step-card {
+      background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 16px;
+      padding: 24px 20px; text-align: center;
+    }
+    .step-icon {
+      width: 52px; height: 52px; border-radius: 14px; background: rgba(11, 25, 44, 0.07);
+      color: var(--navy); display: flex; align-items: center; justify-content: center; margin: 0 auto 14px;
+    }
+    .step-icon svg { width: 24px; height: 24px; stroke: var(--navy); stroke-width: 2; fill: none; }
+    .step-num {
+      display: inline-block; width: 24px; height: 24px; line-height: 24px; border-radius: 50%;
+      background: var(--navy); color: var(--gold); font-size: 0.76rem; font-weight: 800; margin-bottom: 10px;
+    }
+    .step-card h4 { font-size: 1.02rem; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+    .step-card p { font-size: 0.85rem; color: var(--slate-600); line-height: 1.5; }
+
+    /* ACORDEÓN PREGUNTAS FRECUENTES */
+    .faq-wrap { max-width: 820px; margin: 54px auto 0; }
+    .faq-header { text-align: center; margin-bottom: 26px; }
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    .faq-item {
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      overflow: hidden;
+    }
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 18px 22px;
+      text-align: left;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+    }
+    .faq-chevron {
+      width: 18px; height: 18px; stroke: var(--slate-500); stroke-width: 2.2; fill: none;
+      transition: transform 0.22s ease; flex-shrink: 0;
+    }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+    .faq-answer {
+      display: none;
+      padding: 14px 22px 18px;
+      border-top: 1px solid var(--slate-100);
+      font-size: 0.9rem;
+      color: var(--slate-600);
+      line-height: 1.6;
+    }
+    .faq-item.open .faq-answer { display: block; }
+
+    /* ================= NOSOTROS (PROPUESTA DE VALOR REAL) ================= */
+    .pillars-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 32px;
+    }
+    .pillar-card {
+      background: #fff; border: 1px solid var(--slate-200); border-radius: 16px;
+      padding: 24px 20px; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    }
+    .pillar-icon {
+      width: 44px; height: 44px; border-radius: 12px; background: rgba(212, 175, 55, 0.16);
+      color: var(--navy); display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
+    }
+    .pillar-icon svg { width: 22px; height: 22px; stroke: var(--navy); stroke-width: 2; fill: none; }
+    .pillar-card h4 { font-size: 1rem; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+    .pillar-card p { font-size: 0.85rem; color: var(--slate-600); line-height: 1.55; }
+
     /* ================= FOOTER ================= */
     footer {
-      background: var(--navy); color: #94A3B8; text-align: center; padding: 34px 20px; font-size: 0.85rem; line-height: 1.6;
+      background: var(--navy); color: #94A3B8; text-align: center; padding: 38px 20px; font-size: 0.85rem; line-height: 1.6;
     }
     footer strong { color: #fff; }
     .footer-socials {
@@ -165,9 +369,12 @@
     .social-chip:hover { background: rgba(212,175,55,0.18); border-color: var(--gold); color: #fff; }
     .social-chip svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
 
-    /* ================= 360 VIEWER ================= */
+    /* ================= VISOR 360° (OPTIMIZADO MÓVIL + ESCRITORIO) ================= */
     #viewer-screen { display: none; position: fixed; inset: 0; background: #000; z-index: 200; }
     #panorama { width: 100%; height: 100%; }
+
+    /* Ocultar etiqueta redundante inferior izquierda de Pannellum */
+    .pnlm-panorama-info { display: none !important; }
 
     .viewer-topbar {
       position: absolute; top: 14px; left: 54px; right: 14px; z-index: 210;
@@ -176,18 +383,16 @@
     .viewer-topbar > * { pointer-events: auto; }
     .topbar-left-group { display: flex; align-items: center; gap: 8px; }
     .btn-back, .btn-vr {
-      background: rgba(11, 25, 44, 0.88); color: #fff; border: 1px solid rgba(255,255,255,0.22);
-      padding: 9px 14px; border-radius: 10px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+      background: rgba(11, 25, 44, 0.9); color: #fff; border: 1px solid rgba(255,255,255,0.22);
+      padding: 8px 14px; border-radius: 10px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
       backdrop-filter: blur(6px); display: inline-flex; align-items: center; gap: 6px;
     }
     .btn-back:hover { background: rgba(11, 25, 44, 0.98); }
-    .btn-vr {
-      border-color: rgba(212, 175, 55, 0.55); color: var(--gold);
-    }
+    .btn-vr { border-color: rgba(212, 175, 55, 0.6); color: var(--gold); }
     .btn-vr:hover { background: rgba(212, 175, 55, 0.18); }
 
     .legend-bar {
-      background: rgba(11,25,44,0.84); color: #fff; padding: 8px 14px; border-radius: 999px;
+      background: rgba(11,25,44,0.88); color: #fff; padding: 7px 14px; border-radius: 999px;
       display: flex; gap: 14px; font-size: 0.76rem; font-weight: 600; backdrop-filter: blur(6px);
       border: 1px solid rgba(255,255,255,0.15);
     }
@@ -195,114 +400,77 @@
     .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
 
     .project-pill-header {
-      background: rgba(11, 25, 44, 0.86); color: #fff; padding: 8px 15px; border-radius: 10px;
+      background: rgba(11, 25, 44, 0.88); color: #fff; padding: 8px 15px; border-radius: 10px;
       backdrop-filter: blur(6px); text-align: right; border: 1px solid rgba(255,255,255,0.15);
     }
-    .project-pill-header h4 { font-size: 0.92rem; font-weight: 800; }
+    .project-pill-header h4 { font-size: 0.9rem; font-weight: 800; }
     .project-pill-header p { font-size: 0.72rem; color: var(--gold); }
 
-    /* CARRUSEL INFERIOR DE VISTAS CON MINIATURAS */
+    /* CARRUSEL INFERIOR DE ESCENAS */
     .scenes-strip {
-      position: absolute; bottom: 52px; left: 50%; transform: translateX(-50%); z-index: 210;
+      position: absolute; bottom: 44px; left: 50%; transform: translateX(-50%); z-index: 210;
       display: flex; gap: 8px; padding: 6px; border-radius: 12px;
-      background: rgba(11, 25, 44, 0.72); backdrop-filter: blur(8px);
+      background: rgba(11, 25, 44, 0.78); backdrop-filter: blur(8px);
       border: 1px solid rgba(255,255,255,0.15); max-width: 92vw; overflow-x: auto;
     }
     .scene-thumb-card {
-      position: relative; width: 96px; height: 54px; border-radius: 8px; overflow: hidden;
+      position: relative; width: 92px; height: 52px; border-radius: 8px; overflow: hidden;
       border: 2px solid transparent; cursor: pointer; flex-shrink: 0; transition: transform 0.2s, border-color 0.2s;
       background: #0f172a;
     }
-    .scene-thumb-card:hover { transform: translateY(-2px); }
     .scene-thumb-card.active { border-color: var(--gold); box-shadow: 0 0 12px rgba(212,175,55,0.45); }
-    .scene-thumb-card img { width: 100%; height: 100%; object-fit: cover; opacity: 0.82; }
+    .scene-thumb-card img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
     .scene-thumb-card.active img { opacity: 1; }
     .scene-thumb-label {
       position: absolute; inset: auto 0 0 0; background: linear-gradient(transparent, rgba(0,0,0,0.85));
-      color: #fff; font-size: 0.68rem; font-weight: 700; text-align: center; padding: 4px 4px 3px;
+      color: #fff; font-size: 0.66rem; font-weight: 700; text-align: center; padding: 4px 4px 3px;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
-    /* ================= MODO LENTES VR (DOBLE OJO + GIROSCOPIO OPCIONAL) ================= */
-    #vr-overlay {
-      display: none; position: fixed; inset: 0; background: #000; z-index: 400;
-      flex-direction: row;
-    }
-    .vr-eye {
-      flex: 1; height: 100%; position: relative; overflow: hidden;
-    }
-    .vr-divider {
-      width: 4px; background: #000; height: 100%; z-index: 410;
-      box-shadow: 0 0 12px rgba(0,0,0,0.9);
-    }
-    .btn-exit-vr {
-      position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 420;
-      background: rgba(11, 25, 44, 0.9); color: var(--gold); border: 1.5px solid var(--gold);
-      padding: 8px 18px; border-radius: 999px; font-weight: 800; font-size: 0.82rem; cursor: pointer;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.6);
-    }
-
-    /* FIRMA MINIMALISTA DE IRE EN EL VISOR 360 */
+    /* FIRMA DISCRETA DE IRE (SIN ÍCONOS CONFUSOS EN MÓVIL) */
     .ire-watermark {
       position: absolute;
       bottom: 10px;
       right: 12px;
       z-index: 215;
-      background: rgba(11, 25, 44, 0.78);
+      background: rgba(11, 25, 44, 0.82);
       color: #E2E8F0;
       padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.71rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      font-size: 0.7rem;
       backdrop-filter: blur(6px);
       border: 1px solid rgba(255,255,255,0.14);
-      max-width: calc(100vw - 24px);
+      text-decoration: none;
     }
     .ire-watermark strong { color: var(--gold); font-weight: 800; }
-    .ire-watermark .wm-icons { display: inline-flex; align-items: center; gap: 5px; }
-    .ire-watermark a {
-      color: #fff;
-      text-decoration: none;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.1);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.2s, transform 0.2s;
-    }
-    .ire-watermark a:hover { background: var(--emerald); transform: scale(1.1); }
-    .ire-watermark a svg { width: 13px; height: 13px; fill: currentColor; }
 
-    /* ELIMINA LA CRUZ NEGRA Y PROTEGE EL TRANSFORM NATIVO DE PANNELLUM */
+    /* MODO LENTES VR */
+    #vr-overlay {
+      display: none; position: fixed; inset: 0; background: #000; z-index: 400; flex-direction: row;
+    }
+    .vr-eye { flex: 1; height: 100%; position: relative; overflow: hidden; }
+    .vr-divider { width: 4px; background: #000; height: 100%; z-index: 410; }
+    .btn-exit-vr {
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 420;
+      background: rgba(11, 25, 44, 0.92); color: var(--gold); border: 1.5px solid var(--gold);
+      padding: 8px 18px; border-radius: 999px; font-weight: 800; font-size: 0.82rem; cursor: pointer;
+    }
+
+    /* HOTSPOTS SIN LINEAS PUNTEADAS NI DEFORMACIÓN */
     .pnlm-hotspot-base, .pnlm-hotspot, .pnlm-sprite {
       background-image: none !important;
       width: auto !important;
       max-width: max-content !important;
+      border: none !important;
+      outline: none !important;
+      text-decoration: none !important;
     }
 
-    /* ================= HOTSPOTS ================= */
     .hs-lot-inner {
-      width: 22px;
-      height: 22px;
-      margin-left: -11px;
-      margin-top: -11px;
-      border-radius: 50%;
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.68rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: none;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.65);
-      cursor: pointer;
-      transition: transform 0.15s;
-      position: relative;
-      user-select: none;
+      width: 22px; height: 22px; margin-left: -11px; margin-top: -11px; border-radius: 50%;
+      color: #fff; font-weight: 800; font-size: 0.68rem; display: flex; align-items: center; justify-content: center;
+      border: none; box-shadow: 0 2px 6px rgba(0,0,0,0.65); cursor: pointer; transition: transform 0.15s;
+      position: relative; user-select: none; text-decoration: none;
     }
     .hs-lot-inner:hover { transform: scale(1.24); z-index: 50; }
     .lot-disponible { background: #4EB828; color: #FFFFFF; }
@@ -310,105 +478,55 @@
     .lot-vendido { background: #F21B1B; color: #FFFFFF; }
 
     .lot-tooltip {
-      display: none; position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+      display: none; position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
       background: rgba(11,25,44,0.95); color: #fff; padding: 6px 10px; border-radius: 8px;
       font-size: 0.74rem; white-space: nowrap; pointer-events: none;
       box-shadow: 0 4px 12px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.15);
     }
     .hs-lot-inner:hover .lot-tooltip { display: block; }
 
-    /* RÓTULO DE UBICACIÓN */
     .hs-pin-inner {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: max-content;
-      transform: translate(-50%, -100%);
-      pointer-events: none;
-      user-select: none;
+      display: flex; flex-direction: column; align-items: center; width: max-content;
+      transform: translate(-50%, -100%); transform-origin: bottom center;
+      pointer-events: none; user-select: none; text-decoration: none !important;
     }
     .pin-rotulo-text {
-      background: rgba(15, 23, 42, 0.36);
+      background: rgba(15, 23, 42, 0.42);
       backdrop-filter: blur(3px);
       color: #FFFFFF;
-      padding: 4px 11px;
+      padding: 4px 10px;
       border-radius: 2px;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.8px;
       text-transform: uppercase;
       white-space: nowrap;
-      border: 1.5px solid rgba(255, 255, 255, 0.88);
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      text-decoration: none !important;
+      border-bottom-style: solid !important;
     }
-    .pin-rotulo-stem {
-      width: 1.5px;
-      height: 28px;
-      background: rgba(255, 255, 255, 0.92);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
-    }
-    .pin-rotulo-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      border: none;
-      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.65);
-    }
+    .pin-rotulo-stem { width: 1.5px; height: 28px; background: rgba(255, 255, 255, 0.92); }
+    .pin-rotulo-dot { width: 7px; height: 7px; border-radius: 50%; background: #FFFFFF; }
 
-    /* BOTÓN DE SALTO DE VISTA (LUPITA) Y PUNTO MULTIMEDIA (CÁMARA) */
     .hs-lupita-inner, .hs-camera-inner {
-      position: relative;
-      width: 34px;
-      height: 34px;
-      margin-left: -17px;
-      margin-top: -17px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.96);
-      color: var(--navy);
-      border: 2px solid rgba(11, 25, 44, 0.22);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+      position: relative; width: 32px; height: 32px; margin-left: -16px; margin-top: -16px;
+      border-radius: 50%; background: rgba(255, 255, 255, 0.96); color: var(--navy);
+      border: 2px solid rgba(11, 25, 44, 0.22); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
-    .hs-camera-inner {
-      background: var(--navy);
-      border-color: var(--gold);
-    }
-    .hs-lupita-inner:hover, .hs-camera-inner:hover {
-      transform: scale(1.16);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
-      z-index: 60;
-    }
-    .hs-lupita-inner:hover { background: #FFFFFF; }
-    .hs-lupita-inner svg { width: 16px; height: 16px; stroke: var(--navy); stroke-width: 2.4; fill: none; }
-    .hs-camera-inner svg { width: 17px; height: 17px; stroke: var(--gold); stroke-width: 2.2; fill: none; }
+    .hs-camera-inner { background: var(--navy); border-color: var(--gold); }
+    .hs-lupita-inner svg { width: 15px; height: 15px; stroke: var(--navy); stroke-width: 2.4; fill: none; }
+    .hs-camera-inner svg { width: 16px; height: 16px; stroke: var(--gold); stroke-width: 2.2; fill: none; }
 
     .lupita-tooltip {
-      display: none;
-      position: absolute;
-      bottom: 42px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(11, 25, 44, 0.94);
-      color: #FFFFFF;
-      padding: 5px 11px;
-      border-radius: 6px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      white-space: nowrap;
-      pointer-events: none;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
-      border: 1px solid rgba(255,255,255,0.16);
+      display: none; position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+      background: rgba(11, 25, 44, 0.94); color: #FFFFFF; padding: 5px 11px; border-radius: 6px;
+      font-size: 0.74rem; font-weight: 700; white-space: nowrap; pointer-events: none;
     }
     .hs-lupita-inner:hover .lupita-tooltip,
     .hs-camera-inner:hover .lupita-tooltip { display: block; }
 
-    /* ================= MODAL LOTE Y MULTIMEDIA ================= */
+    /* MODALES */
     .modal-backdrop {
       display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 300;
       align-items: center; justify-content: center; padding: 16px;
@@ -443,23 +561,43 @@
     .btn-wa-lot:hover { background: var(--emerald-dark); }
     .btn-wa-lot svg { width: 18px; height: 18px; fill: currentColor; }
 
-    /* GALERÍA MULTIMEDIA (RENDERS / FOTOS / VIDEOS) */
     .media-gallery-wrap { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
-    .media-gallery-wrap img {
-      width: 100%; border-radius: 12px; object-fit: cover; max-height: 360px;
-      border: 1px solid var(--slate-200); box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    }
-    .media-gallery-wrap iframe, .media-gallery-wrap video {
-      width: 100%; height: 270px; border-radius: 12px; border: none; background: #000;
-    }
+    .media-gallery-wrap img { width: 100%; border-radius: 12px; object-fit: cover; max-height: 360px; border: 1px solid var(--slate-200); }
+    .media-gallery-wrap iframe, .media-gallery-wrap video { width: 100%; height: 270px; border-radius: 12px; border: none; background: #000; }
 
-    .loader { text-align: center; padding: 60px 20px; font-weight: 700; color: var(--slate-600); }
+    .loader { text-align: center; padding: 50px 20px; font-weight: 700; color: var(--slate-600); grid-column: 1 / -1; }
+
+    /* ================= AJUSTES ESPECÍFICOS PARA MÓVIL ================= */
+    @media (max-width: 900px) {
+      .search-row-filters { grid-template-columns: 1fr 1fr; }
+      .btn-search-hero { grid-column: 1 / -1; }
+      .foreign-hook-inner { grid-template-columns: 1fr; }
+      .steps-grid, .pillars-grid { grid-template-columns: 1fr 1fr; }
+    }
 
     @media (max-width: 680px) {
-      .viewer-topbar { left: 48px; right: 10px; top: 10px; flex-wrap: wrap; }
-      .legend-bar { order: 3; margin: 0 auto; font-size: 0.7rem; padding: 6px 10px; }
+      .navbar { padding: 12px 16px; }
+      .nav-links { order: 3; width: 100%; justify-content: space-around; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 8px; gap: 8px; }
+      .nav-links a { font-size: 0.8rem; }
+      .btn-gestores { font-size: 0.74rem; padding: 6px 10px; }
+      .btn-cta-wa { font-size: 0.78rem; padding: 8px 12px; }
+      .search-row-filters { grid-template-columns: 1fr; }
+      .steps-grid, .pillars-grid { grid-template-columns: 1fr; }
+
+      /* Visor 360° limpio en teléfono */
+      .pnlm-controls-container { display: none !important; }
+      .viewer-topbar { left: 10px; right: 10px; top: 10px; flex-wrap: wrap; justify-content: center; gap: 6px; }
+      .btn-back, .btn-vr { padding: 7px 12px; font-size: 0.76rem; }
+      .legend-bar { font-size: 0.68rem; padding: 5px 11px; gap: 10px; }
       .project-pill-header { display: none; }
-      .ire-watermark span { display: none; }
+
+      /* Escala adaptativa de puntos y rótulos en pantalla móvil para evitar choques */
+      .hs-lot-inner { width: 17px; height: 17px; margin-left: -8.5px; margin-top: -8.5px; font-size: 0.58rem; }
+      .hs-pin-inner { transform: translate(-50%, -100%) scale(0.72); }
+      .hs-lupita-inner, .hs-camera-inner { width: 26px; height: 26px; margin-left: -13px; margin-top: -13px; }
+      .scenes-strip { bottom: 38px; padding: 4px; }
+      .scene-thumb-card { width: 78px; height: 44px; }
+      .ire-watermark { right: 50%; transform: translateX(50%); bottom: 8px; font-size: 0.64rem; padding: 4px 10px; white-space: nowrap; }
     }
   </style>
 </head>
@@ -467,59 +605,269 @@
 
   <!-- NAVBAR -->
   <header class="navbar">
-    <a class="brand" href="?">
+    <a class="brand" href="#inicio">
       <img src="https://raw.githubusercontent.com/IRE360/TOURS/main/Logo_IRE.png.png" alt="IRE" onerror="this.style.display='none'">
       <div class="brand-text">
         <h1>IRE</h1>
         <span>Innovations in Real Estate</span>
       </div>
     </a>
-    <a id="nav-wa-btn" class="btn-cta-wa" target="_blank" href="#">
-      Solicitar mi Tour 360°
-    </a>
+
+    <nav class="nav-links">
+      <a href="#inicio">Inicio</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#como-funciona">¿Cómo funciona?</a>
+      <a href="#nosotros">Nosotros</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn-gestores" href="admin.html">Acceso Gestores</a>
+      <a id="nav-wa-btn" class="btn-cta-wa" target="_blank" href="#">Publicar proyecto</a>
+    </div>
   </header>
 
-  <!-- CATÁLOGO PRINCIPAL -->
-  <div id="catalog-view">
-    <section class="hero">
-      <div class="hero-badge">Plataforma de Alojamiento & Masterplans 360°</div>
-      <h2>Digitaliza, presenta y vende tu lotificación en 360°</h2>
-      <p>
-        Alojamos tu proyecto inmobiliario con inventario interactivo en tiempo real y contacto directo a tus asesores.
-        Servicio integral con vuelo de dron o modalidad remota para desarrolladores en <strong>Honduras, Centroamérica y toda Latinoamérica</strong>.
-      </p>
-    </section>
+  <!-- PORTADA + BUSCADOR EN CASCADA DE 3 NIVELES -->
+  <section id="inicio" class="hero">
+    <div class="hero-eyebrow">Masterplans y Recorridos Virtuales 360°</div>
+    <h2>Tu próxima propiedad en el lugar <span>que imaginas</span></h2>
+    <p>
+      Explora lotificaciones y desarrollos inmobiliarios mediante recorridos aéreos 360° interactivos.
+      Consulta disponibilidad en tiempo real, compara ubicaciones y cotiza directo con el asesor del proyecto.
+    </p>
 
-    <main class="container">
-      <div class="section-header">
-        <h3>Proyectos Activos en Plataforma</h3>
-        <div class="filters-group">
-          <select id="country-filter" class="filter-select">
-            <option value="ALL">🌎 Todos los países</option>
-          </select>
-          <select id="city-filter" class="filter-select">
-            <option value="ALL">📍 Todas las ciudades / zonas</option>
-          </select>
+    <div class="search-box-wrap">
+      <div class="search-row-top">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>
+        <input type="text" id="text-search" placeholder="Buscar por nombre de proyecto o sector...">
+      </div>
+      <div class="search-row-filters">
+        <select id="country-filter" class="filter-select">
+          <option value="ALL">Todos los países</option>
+        </select>
+        <select id="dept-filter" class="filter-select">
+          <option value="ALL">Todos los departamentos</option>
+        </select>
+        <select id="city-filter" class="filter-select">
+          <option value="ALL">Todas las ciudades</option>
+        </select>
+        <button class="btn-search-hero" onclick="scrollToProjects()">Buscar proyecto</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO DE PROYECTOS -->
+  <section id="proyectos" class="section-block">
+    <div class="catalog-header">
+      <div>
+        <span class="section-kicker">Catálogo Interactivo</span>
+        <h3 class="section-title">Proyectos Activos en Plataforma</h3>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span id="results-count" class="results-count">Cargando proyectos...</span>
+        <button id="btn-reset-filters" class="btn-reset-filters" onclick="resetAllFilters()">Limpiar filtros</button>
+      </div>
+    </div>
+    <div id="projects-grid" class="grid">
+      <div class="loader">Cargando proyectos inmobiliarios...</div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN HOOK: CLIENTES EN EL EXTRANJERO + SERVICIO REMOTO CON DRON -->
+  <section class="foreign-hook-section">
+    <div class="foreign-hook-inner">
+      <div>
+        <span class="section-kicker">Ventas Sin Fronteras</span>
+        <h3>¿Tienes clientes en Estados Unidos o fuera del país? Cierra ventas a distancia</h3>
+        <p>
+          Muchos compradores en el extranjero quieren invertir en su país, pero dudan porque solo reciben fotos sueltas o planos difíciles de entender.
+          Con un enlace de IRE, tu cliente abre el proyecto desde su teléfono y recorre la lotificación completa como si estuviera ahí.
+        </p>
+        <ul class="hook-list">
+          <li><span class="hook-check">1</span><span>Muestra los linderos exactos, calles de acceso, cercanía a playas, canchas y servicios reales.</span></li>
+          <li><span class="hook-check">2</span><span>Evita confusiones: cada lote muestra su número, medidas en m² y v², precio y estado actualizado al instante.</span></li>
+          <li><span class="hook-check">3</span><span>Tu proyecto también queda publicado dentro del catálogo regional de IRE para atraer nuevos compradores.</span></li>
+        </ul>
+      </div>
+
+      <div class="remote-card">
+        <h4>¿Estás en otra ciudad o país y tienes acceso a un dron?</h4>
+        <p>
+          No importa dónde se encuentre tu proyecto. Contáctanos y te enviamos las instrucciones exactas para capturar tus tomas 360° con dron.
+          Nuestro equipo se encarga de diseñar el plano superpuesto, delimitar cada lote, configurar los puntos de interés y darle vida a tu recorrido interactivo.
+        </p>
+        <a id="remote-wa-btn" class="btn-outline-gold" href="#" target="_blank">Solicitar guía de captura 360°</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN: ¿CÓMO FUNCIONA? + PREGUNTAS FRECUENTES -->
+  <section id="como-funciona" class="how-bg">
+    <div class="section-block">
+      <div style="text-align:center;max-width:700px;margin:0 auto;">
+        <span class="section-kicker">Proceso Simple</span>
+        <h3 class="section-title">¿Cómo funciona la plataforma?</h3>
+        <p class="section-desc" style="margin:0 auto;">
+          Diseñada tanto para compradores que buscan su próximo terreno como para desarrolladores que desean presentar sus proyectos con tecnología de primer nivel.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>
+          </div>
+          <span class="step-num">1</span>
+          <h4>Busca</h4>
+          <p>Filtra por país, departamento o ciudad para encontrar lotificaciones disponibles en la zona de tu interés.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8"></path></svg>
+          </div>
+          <span class="step-num">2</span>
+          <h4>Explora en 360°</h4>
+          <p>Recorre el proyecto desde las alturas o a nivel de calle en tu computadora, teléfono o con lentes VR.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"></path><circle cx="12" cy="11" r="2.2"></circle></svg>
+          </div>
+          <span class="step-num">3</span>
+          <h4>Descubre cada lote</h4>
+          <p>Toca cualquier parcela para ver su área exacta, inversión, renders de referencia y disponibilidad en vivo.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+          </div>
+          <span class="step-num">4</span>
+          <h4>Contacta directo</h4>
+          <p>Envía una cotización directa por WhatsApp al asesor responsable del lote que elegiste, sin intermediarios.</p>
         </div>
       </div>
-      <div id="projects-grid" class="grid">
-        <div class="loader">Cargando proyectos inmobiliarios...</div>
+
+      <!-- ACORDEÓN DE PREGUNTAS FRECUENTES -->
+      <div class="faq-wrap">
+        <div class="faq-header">
+          <span class="section-kicker">Preguntas Frecuentes</span>
+          <h3 class="section-title">Resolvemos tus dudas</h3>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              <span>¿Debo pagar para explorar los proyectos en IRE?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              No. Cualquier comprador o inversionista puede explorar libremente los recorridos virtuales 360°, revisar las medidas de los lotes y compartir los enlaces sin costo ni registro previo.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              <span>¿Cómo contacto al vendedor de un lote?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              Al hacer clic sobre cualquier lote dentro del tour 360° se abre su ficha técnica con el botón directo de WhatsApp, el cual envía automáticamente los datos del lote y proyecto al asesor autorizado.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              <span>¿Los precios y la disponibilidad están actualizados?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              Sí. Cada desarrolladora o equipo de ventas cuenta con acceso a su panel de gestión para actualizar al instante qué lotes están disponibles (verde), reservados (blanco) o vendidos (rojo).
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              <span>¿Puedo ver los recorridos desde mi celular o con lentes VR?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              Sí. La plataforma funciona en computadoras, tablets y teléfonos móviles. Además, dentro de cada visor encontrarás el botón Lentes VR para activar la vista dividida de doble lente si deseas usar gafas de realidad virtual.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              <span>¿Cómo publico mi lotificación si estoy en otra ciudad o país?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              Si cuentas con acceso a un dron en tu localidad, te entregamos una guía sencilla para realizar las capturas panorámicas 360°. Nos envías los archivos y nuestro equipo diseña todo el Masterplan interactivo listo para vender.
+            </div>
+          </div>
+        </div>
       </div>
-    </main>
+    </div>
+  </section>
 
-    <footer>
-      <strong>IRE — Innovations in Real Estate</strong><br>
-      Plataforma de Masterplans y Recorridos Virtuales 360° para Desarrolladores Inmobiliarios en Honduras, Centroamérica y Latinoamérica.
-      <div id="footer-links" class="footer-socials"></div>
-    </footer>
-  </div>
+  <!-- SECCIÓN: NOSOTROS -->
+  <section id="nosotros" class="section-block">
+    <span class="section-kicker">Sobre IRE</span>
+    <h3 class="section-title">Innovations in Real Estate</h3>
+    <p class="section-desc">
+      Somos una firma especializada en innovación tecnológica y producción audiovisual para el sector inmobiliario.
+      Transformamos terrenos y desarrollos en experiencias digitales interactivas que generan confianza y aceleran decisiones de compra.
+    </p>
 
-  <!-- VISOR 360 -->
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v18M3 12h18"></path></svg>
+        </div>
+        <h4>Especialistas en Tours 360°</h4>
+        <p>Desarrollamos Masterplans aéreos y recorridos virtuales a nivel de suelo con delimitación precisa de cada parcela y punto de interés.</p>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+        </div>
+        <h4>Contenido Audiovisual</h4>
+        <p>Creamos tomas aéreas con dron, videos promocionales y piezas visuales de alto impacto diseñadas para campañas digitales inmobiliarias.</p>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+        </div>
+        <h4>Inventario en Tiempo Real</h4>
+        <p>Sincronizamos el estado comercial de cada lote para que asesores y clientes trabajen siempre con información clara y actualizada.</p>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        </div>
+        <h4>Doble Exposición Comercial</h4>
+        <p>Recibes un enlace exclusivo para tus clientes y presencia dentro de nuestro catálogo público para captar compradores por ubicación.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <strong>IRE — Innovations in Real Estate</strong><br>
+    Masterplans Interactivos 360° y Producción Audiovisual Inmobiliaria para Honduras, Centroamérica y Latinoamérica.
+    <div id="footer-links" class="footer-socials"></div>
+  </footer>
+
+  <!-- VISOR 360° -->
   <div id="viewer-screen">
     <div class="viewer-topbar">
       <div class="topbar-left-group">
         <button class="btn-back" onclick="exitViewer()">← Catálogo</button>
-        <button class="btn-vr" onclick="enterVRMode()" title="Activar vista doble ojo para lentes VR">🥽 Lentes VR</button>
+        <button class="btn-vr" onclick="enterVRMode()">Lentes VR</button>
       </div>
 
       <div class="legend-bar">
@@ -536,14 +884,12 @@
 
     <div id="panorama"></div>
     <div id="scenes-strip" class="scenes-strip"></div>
-
-    <!-- FIRMA DISCRETA DE IRE DENTRO DEL TOUR -->
-    <div id="ire-watermark" class="ire-watermark"></div>
+    <a id="ire-watermark" class="ire-watermark" href="#nosotros" onclick="exitViewer()">Tecnología 360° por <strong>IRE</strong></a>
   </div>
 
-  <!-- MODO LENTES VR (PANTALLA DIVIDIDA + GIROSCOPIO OPCIONAL AL ACTIVAR) -->
+  <!-- MODO LENTES VR -->
   <div id="vr-overlay">
-    <button class="btn-exit-vr" onclick="exitVRMode()">✕ Salir de Lentes VR</button>
+    <button class="btn-exit-vr" onclick="exitVRMode()">Salir de Lentes VR</button>
     <div id="vr-eye-left" class="vr-eye"></div>
     <div class="vr-divider"></div>
     <div id="vr-eye-right" class="vr-eye"></div>
@@ -554,17 +900,17 @@
     <div class="modal-card">
       <button class="modal-close" onclick="closeLotModal()">×</button>
       <span id="m-status" class="modal-badge">Disponible</span>
-      <h3 id="m-title" class="modal-title">Lote 1 • Bloque A</h3>
-      <p id="m-location" class="modal-sub">Proyecto • Ciudad, País</p>
+      <h3 id="m-title" class="modal-title">Lote 1</h3>
+      <p id="m-location" class="modal-sub">Proyecto</p>
 
       <div class="modal-grid">
         <div class="m-box">
           <span>Área Total</span>
-          <strong id="m-area">120 m² / 172.10 v²</strong>
+          <strong id="m-area">0 m² / 0 v²</strong>
         </div>
         <div class="m-box">
           <span>Inversión</span>
-          <strong id="m-price">$6,000 USD</strong>
+          <strong id="m-price">$0 USD</strong>
         </div>
       </div>
 
@@ -577,7 +923,7 @@
     </div>
   </div>
 
-  <!-- MODAL MULTIMEDIA (FOTOS / RENDERS / VIDEOS) -->
+  <!-- MODAL MULTIMEDIA -->
   <div id="media-viewer-modal" class="modal-backdrop" onclick="if(event.target===this) closeMediaViewer()">
     <div class="modal-card" style="max-width:560px;">
       <button class="modal-close" onclick="closeMediaViewer()">×</button>
@@ -616,52 +962,71 @@
     let currentScenesConfig = null;
     let activeSceneId = 'principal';
 
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      item.classList.toggle('open');
+    }
+
+    function scrollToProjects() {
+      const el = document.getElementById('proyectos');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
     function getSceneId(item) {
       const s = String(item.Escena_ID || '').trim();
       return s === '' ? 'principal' : s;
     }
 
-    // Extrae País y Ciudad dinámicamente desde Ubicacion ("Ciudad, País") o Zona
-    function extractCountryAndCity(proj) {
+    // Jerarquía geográfica de 3 niveles: País -> Departamento -> Ciudad
+    function parseGeography(proj) {
       const loc = String(proj.Ubicacion || '').trim();
       const zona = String(proj.Zona || '').trim();
+      const parts = loc.split(',').map(s => s.trim()).filter(Boolean);
+
       let country = 'Honduras';
+      let dept = '';
       let city = '';
 
-      if (loc.includes(',')) {
-        const parts = loc.split(',').map(s => s.trim()).filter(Boolean);
-        city = parts[0] || '';
-        country = parts[parts.length - 1] || 'Honduras';
+      if (parts.length >= 3) {
+        city = parts[0];
+        dept = parts[1];
+        country = parts[parts.length - 1];
+      } else if (parts.length === 2) {
+        city = parts[0];
+        const second = parts[1];
+        if (['honduras', 'guatemala', 'el salvador', 'nicaragua', 'costa rica', 'panamá', 'panama', 'méxico', 'mexico', 'estados unidos'].includes(second.toLowerCase())) {
+          country = second;
+          dept = zona || second;
+        } else {
+          dept = second;
+        }
+      } else if (parts.length === 1) {
+        city = parts[0];
+        dept = zona || parts[0];
       } else {
-        city = loc || zona;
+        city = zona || 'General';
+        dept = zona || 'General';
       }
 
-      if (!city) city = zona || 'General';
-      return { country, city };
+      if (!dept) dept = city;
+      return { country, dept, city };
     }
 
     function setupBrandLinks() {
       const waMsg = encodeURIComponent('Hola buenas tardes, soy asesor/desarrollador inmobiliario. Vi su plataforma y me gustaría agendar una reunión para crear un Tour 360° de mi proyecto.');
       const waHref = `https://wa.me/${ADMIN_WA}?text=${waMsg}`;
+      const remoteMsg = encodeURIComponent('Hola buenas tardes, tengo acceso a un dron y me gustaría recibir las instrucciones para capturar las tomas 360° de mi proyecto.');
+      const remoteHref = `https://wa.me/${ADMIN_WA}?text=${remoteMsg}`;
       const mailHref = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent('Solicitud de Tour 360° - IRE')}`;
 
       document.getElementById('nav-wa-btn').href = waHref;
+      document.getElementById('remote-wa-btn').href = remoteHref;
 
       document.getElementById('footer-links').innerHTML = `
         <a class="social-chip" href="${waHref}" target="_blank">${ICONS.whatsapp} WhatsApp</a>
         <a class="social-chip" href="${INSTAGRAM_URL}" target="_blank">${ICONS.instagram} Instagram</a>
         <a class="social-chip" href="${FACEBOOK_URL}" target="_blank">${ICONS.facebook} Facebook</a>
         <a class="social-chip" href="${mailHref}">${ICONS.mail} ${ADMIN_EMAIL}</a>
-      `;
-
-      document.getElementById('ire-watermark').innerHTML = `
-        <span>Tour 360° creado por <strong>IRE</strong> (Innovations in Real Estate)</span>
-        <div class="wm-icons">
-          <a href="${waHref}" target="_blank" title="WhatsApp">${ICONS.whatsapp}</a>
-          <a href="${INSTAGRAM_URL}" target="_blank" title="Instagram">${ICONS.instagram}</a>
-          <a href="${FACEBOOK_URL}" target="_blank" title="Facebook">${ICONS.facebook}</a>
-          <a href="${mailHref}" title="Correo">${ICONS.mail}</a>
-        </div>
       `;
     }
 
@@ -711,9 +1076,10 @@
               Init_Yaw: r[10] !== '' ? Number(r[10]) : 0,
               Miniatura_2D: String(r[11] || '').trim()
             };
-            const parsedLoc = extractCountryAndCity(pObj);
-            pObj._country = parsedLoc.country;
-            pObj._city = parsedLoc.city;
+            const geo = parseGeography(pObj);
+            pObj._country = geo.country;
+            pObj._dept = geo.dept;
+            pObj._city = geo.city;
             return pObj;
           })
           .filter(p => p.Estado.toLowerCase() === 'activo' && p.ID);
@@ -759,7 +1125,13 @@
           }));
 
         setupCascadingFilters();
-        renderCatalog('ALL', 'ALL');
+        applyFiltersAndRender();
+
+        // Precarga silenciosa en segundo plano (sin comprimir ni bajar calidad)
+        if (ALL_PROJECTS.length > 0 && ALL_PROJECTS[0].Imagen_360) {
+          const preloadImg = new Image();
+          preloadImg.src = normalizeGitHubUrl(ALL_PROJECTS[0].Imagen_360);
+        }
 
         const params = new URLSearchParams(window.location.search);
         const targetId = params.get('proyecto');
@@ -775,7 +1147,9 @@
 
     function setupCascadingFilters() {
       const countrySel = document.getElementById('country-filter');
+      const deptSel = document.getElementById('dept-filter');
       const citySel = document.getElementById('city-filter');
+      const textInput = document.getElementById('text-search');
 
       const countries = [...new Set(ALL_PROJECTS.map(p => p._country).filter(Boolean))];
       countries.forEach(c => {
@@ -785,11 +1159,25 @@
         countrySel.appendChild(opt);
       });
 
-      const refreshCities = (selectedCountry) => {
-        citySel.innerHTML = '<option value="ALL">📍 Todas las ciudades / zonas</option>';
-        const pool = selectedCountry === 'ALL'
-          ? ALL_PROJECTS
-          : ALL_PROJECTS.filter(p => p._country === selectedCountry);
+      const refreshDepts = (selCountry) => {
+        deptSel.innerHTML = '<option value="ALL">Todos los departamentos</option>';
+        const pool = selCountry === 'ALL' ? ALL_PROJECTS : ALL_PROJECTS.filter(p => p._country === selCountry);
+        const depts = [...new Set(pool.map(p => p._dept).filter(Boolean))];
+        depts.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = d;
+          deptSel.appendChild(opt);
+        });
+      };
+
+      const refreshCities = (selCountry, selDept) => {
+        citySel.innerHTML = '<option value="ALL">Todas las ciudades</option>';
+        const pool = ALL_PROJECTS.filter(p => {
+          if (selCountry !== 'ALL' && p._country !== selCountry) return false;
+          if (selDept !== 'ALL' && p._dept !== selDept) return false;
+          return true;
+        });
         const cities = [...new Set(pool.map(p => p._city).filter(Boolean))];
         cities.forEach(ct => {
           const opt = document.createElement('option');
@@ -799,33 +1187,64 @@
         });
       };
 
-      refreshCities('ALL');
+      refreshDepts('ALL');
+      refreshCities('ALL', 'ALL');
 
       countrySel.addEventListener('change', () => {
-        const cVal = countrySel.value;
-        refreshCities(cVal);
-        renderCatalog(cVal, 'ALL');
+        refreshDepts(countrySel.value);
+        refreshCities(countrySel.value, 'ALL');
+        applyFiltersAndRender();
       });
 
-      citySel.addEventListener('change', () => {
-        renderCatalog(countrySel.value, citySel.value);
+      deptSel.addEventListener('change', () => {
+        refreshCities(countrySel.value, deptSel.value);
+        applyFiltersAndRender();
       });
+
+      citySel.addEventListener('change', applyFiltersAndRender);
+      textInput.addEventListener('input', applyFiltersAndRender);
     }
 
-    function renderCatalog(country, city) {
-      const grid = document.getElementById('projects-grid');
+    function resetAllFilters() {
+      document.getElementById('country-filter').value = 'ALL';
+      document.getElementById('dept-filter').value = 'ALL';
+      document.getElementById('city-filter').value = 'ALL';
+      document.getElementById('text-search').value = '';
+      applyFiltersAndRender();
+    }
+
+    function applyFiltersAndRender() {
+      const country = document.getElementById('country-filter').value;
+      const dept = document.getElementById('dept-filter').value;
+      const city = document.getElementById('city-filter').value;
+      const query = document.getElementById('text-search').value.trim().toLowerCase();
+
+      const hasActiveFilters = country !== 'ALL' || dept !== 'ALL' || city !== 'ALL' || query !== '';
+      document.getElementById('btn-reset-filters').style.display = hasActiveFilters ? 'inline-block' : 'none';
+
       const filtered = ALL_PROJECTS.filter(p => {
         if (country !== 'ALL' && p._country !== country) return false;
+        if (dept !== 'ALL' && p._dept !== dept) return false;
         if (city !== 'ALL' && p._city !== city) return false;
+        if (query) {
+          const haystack = `${p.Nombre} ${p.Ubicacion} ${p.Zona} ${p._country} ${p._dept} ${p._city}`.toLowerCase();
+          if (!haystack.includes(query)) return false;
+        }
         return true;
       });
 
-      if (!filtered.length) {
-        grid.innerHTML = '<div class="loader">No hay proyectos activos en esta ubicación todavía.</div>';
+      document.getElementById('results-count').textContent = `${filtered.length} ${filtered.length === 1 ? 'proyecto encontrado' : 'proyectos encontrados'}`;
+      renderCatalogCards(filtered);
+    }
+
+    function renderCatalogCards(list) {
+      const grid = document.getElementById('projects-grid');
+      if (!list.length) {
+        grid.innerHTML = '<div class="loader">No hay proyectos activos con estos criterios de búsqueda.</div>';
         return;
       }
 
-      grid.innerHTML = filtered.map(p => {
+      grid.innerHTML = list.map(p => {
         const pLots = ALL_LOTES.filter(l => String(l.Proyecto_ID || '').trim() === p.ID);
         const disp = pLots.filter(l => String(l.Estado || '').toLowerCase() === 'disponible').length;
         const thumb = normalizeGitHubUrl(p.Miniatura_2D || p.Imagen_360);
@@ -837,9 +1256,9 @@
               <span class="badge-360">TOUR 360°</span>
             </div>
             <div class="card-body">
-              <div class="card-zone">${p._country} • ${p._city}</div>
+              <div class="card-zone">${p._country} • ${p._dept}</div>
               <h4 class="card-title">${p.Nombre}</h4>
-              <div class="card-loc">${p.Ubicacion || p.Zona || ''}</div>
+              <div class="card-loc">${p._city}${p.Zona ? ` — ${p.Zona}` : ''}</div>
               <div class="card-stats">
                 <div class="stat-box">
                   <div class="stat-num">${pLots.length}</div>
@@ -855,6 +1274,12 @@
           </article>
         `;
       }).join('');
+    }
+
+    // Calibración automática de HFOV según relación de aspecto (evita distorsión ojo de pez en celular)
+    function getResponsiveHfov() {
+      const isPortraitMobile = window.innerWidth < 680 && window.innerHeight > window.innerWidth;
+      return isPortraitMobile ? 76 : 105;
     }
 
     function openProject(projectId) {
@@ -892,9 +1317,9 @@
       viewerInstance = pannellum.viewer('panorama', {
         default: {
           firstScene: 'principal',
-          sceneFadeDuration: 800,
+          sceneFadeDuration: 400,
           autoLoad: true,
-          showControls: true,
+          showControls: window.innerWidth >= 680,
           orientationOnByDefault: false
         },
         scenes: scenesConfig
@@ -921,6 +1346,7 @@
           yaw: Number(lot.Yaw || 0),
           createTooltipFunc: (div) => {
             div.innerHTML = '';
+            div.setAttribute('spellcheck', 'false');
             const inner = document.createElement('div');
             const st = String(lot.Estado || 'Disponible').trim().toLowerCase();
             inner.className = 'hs-lot-inner ' + (st === 'vendido' ? 'lot-vendido' : (st === 'reservado' ? 'lot-reservado' : 'lot-disponible'));
@@ -953,6 +1379,7 @@
           yaw: Number(rot.Yaw || 0),
           createTooltipFunc: (div) => {
             div.innerHTML = '';
+            div.setAttribute('spellcheck', 'false');
             const inner = document.createElement('div');
 
             if (mediaUrl) {
@@ -967,7 +1394,7 @@
               const stemH = Number(rot.Altura || 28);
               inner.className = 'hs-pin-inner';
               inner.innerHTML = `
-                <div class="pin-rotulo-text">${rot.Texto}</div>
+                <div class="pin-rotulo-text" spellcheck="false">${rot.Texto}</div>
                 <div class="pin-rotulo-stem" style="height:${stemH}px;"></div>
                 <div class="pin-rotulo-dot"></div>
               `;
@@ -981,13 +1408,16 @@
     }
 
     function buildSceneConfig(proj, sceneId, title, imgUrl, pitch, yaw) {
+      const baseHfov = getResponsiveHfov();
       return {
         title: title,
         type: 'equirectangular',
         panorama: normalizeGitHubUrl(imgUrl),
         pitch: Number(pitch || -25),
         yaw: Number(yaw || 0),
-        hfov: 110,
+        hfov: baseHfov,
+        minHfov: 45,
+        maxHfov: baseHfov + 12,
         hotSpots: buildHotSpotListForScene(proj, sceneId)
       };
     }
@@ -1008,14 +1438,12 @@
       `).join('');
     }
 
-    // ================= MODO LENTES VR (DOBLE OJO + HOTSPOTS GARANTIZADOS) =================
+    // ================= MODO LENTES VR =================
     async function enterVRMode() {
       if (!currentScenesConfig || !currentScenesConfig[activeSceneId] || !currentProject) return;
 
       if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-        try {
-          await DeviceOrientationEvent.requestPermission();
-        } catch (e) {}
+        try { await DeviceOrientationEvent.requestPermission(); } catch (e) {}
       }
 
       const vrOverlay = document.getElementById('vr-overlay');
@@ -1029,7 +1457,7 @@
       const curPitch = viewerInstance ? viewerInstance.getPitch() : sc.pitch;
       const curYaw = viewerInstance ? viewerInstance.getYaw() : sc.yaw;
 
-      const baseEyeCfg = {
+      const makeEyeConfig = () => ({
         default: {
           firstScene: 'vr_scene',
           autoLoad: true,
@@ -1042,33 +1470,14 @@
             panorama: sc.panorama,
             pitch: curPitch,
             yaw: curYaw,
-            hfov: 95,
+            hfov: 92,
             hotSpots: buildHotSpotListForScene(currentProject, activeSceneId)
           }
         }
-      };
+      });
 
-      const rightEyeCfg = {
-        default: {
-          firstScene: 'vr_scene',
-          autoLoad: true,
-          showControls: false,
-          orientationOnByDefault: true
-        },
-        scenes: {
-          vr_scene: {
-            type: 'equirectangular',
-            panorama: sc.panorama,
-            pitch: curPitch,
-            yaw: curYaw,
-            hfov: 95,
-            hotSpots: buildHotSpotListForScene(currentProject, activeSceneId)
-          }
-        }
-      };
-
-      vrLeftViewer = pannellum.viewer('vr-eye-left', baseEyeCfg);
-      vrRightViewer = pannellum.viewer('vr-eye-right', rightEyeCfg);
+      vrLeftViewer = pannellum.viewer('vr-eye-left', makeEyeConfig());
+      vrRightViewer = pannellum.viewer('vr-eye-right', makeEyeConfig());
 
       vrSyncInterval = setInterval(() => {
         if (vrLeftViewer && vrRightViewer) {
@@ -1129,7 +1538,7 @@
       document.getElementById('lot-modal').style.display = 'none';
     }
 
-    // ================= MODAL MULTIMEDIA (FOTOS / RENDERS / VIDEOS) =================
+    // ================= MODAL MULTIMEDIA =================
     function openMediaViewer(title, rawUrls, proj) {
       document.getElementById('mv-title').textContent = title;
       document.getElementById('mv-sub').textContent = proj ? `${proj.Nombre} • Galería de referencia` : 'Galería de referencia';
@@ -1162,6 +1571,10 @@
     function exitViewer() {
       exitVRMode();
       document.getElementById('viewer-screen').style.display = 'none';
+      if (viewerInstance) {
+        try { viewerInstance.destroy(); } catch (e) {}
+        viewerInstance = null;
+      }
       const url = new URL(window.location);
       url.searchParams.delete('proyecto');
       window.history.replaceState({}, '', url);

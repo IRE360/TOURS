@@ -96,7 +96,7 @@
       padding: 10px 12px; border-radius: 10px; font-size: 0.82rem; font-weight: 600;
     }
 
-    .workspace { display: none; max-width: 1240px; margin: 0 auto; padding: 26px 18px; }
+    .workspace { display: none; max-width: 1280px; margin: 0 auto; padding: 26px 18px; }
     .proj-bar {
       background: #fff; border: 1px solid var(--slate-200); border-radius: 14px; padding: 16px 20px;
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
@@ -113,7 +113,6 @@
     }
     .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
 
-    /* BARRA DE CONFIGURACIÓN DEL PROYECTO (UBICACIÓN MAPS + WHATSAPP DE VENTAS) */
     .settings-bar {
       background: #fff; border: 1px solid var(--slate-200); border-radius: 14px; padding: 16px 20px;
       display: grid; grid-template-columns: 1.2fr 0.8fr auto; align-items: end; gap: 14px;
@@ -132,11 +131,14 @@
     .panel-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
     .panel-header h3 { font-size: 1.15rem; font-weight: 800; color: var(--navy); }
 
-    /* BARRA DE ACCIONES MASIVAS DE LOTES */
+    /* BARRA DE ACCIONES MASIVAS Y ASIGNACIÓN DE WHATSAPP POR RANGO */
     .bulk-toolbar {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      display: flex; flex-direction: column; gap: 12px;
       background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 12px;
-      padding: 12px 16px; margin-top: 22px; margin-bottom: 12px;
+      padding: 14px 16px; margin-top: 22px; margin-bottom: 14px;
+    }
+    .bulk-row {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
     }
     .bulk-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.82rem; font-weight: 700; color: var(--navy); }
     .btn-bulk-save {
@@ -147,9 +149,9 @@
     .btn-bulk-save:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .lots-table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    th { background: var(--slate-50); text-align: left; padding: 11px 12px; color: var(--slate-600); font-weight: 700; border-bottom: 1px solid var(--slate-200); }
-    td { padding: 10px 12px; border-bottom: 1px solid var(--slate-100); vertical-align: middle; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th { background: var(--slate-50); text-align: left; padding: 11px 10px; color: var(--slate-600); font-weight: 700; border-bottom: 1px solid var(--slate-200); white-space: nowrap; }
+    td { padding: 9px 10px; border-bottom: 1px solid var(--slate-100); vertical-align: middle; }
     tr.row-dirty { background: #FEFCE8; }
     .status-select {
       padding: 7px 10px; border-radius: 8px; font-weight: 700; font-size: 0.82rem; border: 1.5px solid var(--slate-200);
@@ -162,27 +164,54 @@
       padding: 8px 10px; border-radius: 8px; border: 1px solid var(--slate-200); font-size: 0.84rem; width: 100%;
     }
     .btn-save-row {
-      background: var(--cobalt); color: #fff; border: none; padding: 8px 14px; border-radius: 8px;
+      background: var(--cobalt); color: #fff; border: none; padding: 8px 13px; border-radius: 8px;
       font-weight: 700; font-size: 0.78rem; cursor: pointer; white-space: nowrap;
     }
     .btn-save-row:hover { background: var(--cobalt-hover); }
 
-    /* PANEL VISUAL 360 */
+    /* PANEL VISUAL 360 + MODO EXPANDIDO */
     .editor-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 20px; }
-    #admin-pano, #admin-pano-rot, #admin-pano-lots {
-      width: 100%; height: 460px; border-radius: 14px; overflow: hidden; background: #000; position: relative;
+    .pano-shell { position: relative; width: 100%; height: 470px; border-radius: 14px; overflow: hidden; background: #000; }
+    .pano-shell > div[id^="admin-pano"] { width: 100%; height: 100%; }
+
+    .btn-expand-pano {
+      position: absolute; top: 12px; right: 12px; z-index: 40;
+      background: rgba(10, 25, 49, 0.78); backdrop-filter: blur(6px); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 9px;
+      padding: 7px 12px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
     }
-    .scene-switcher-bar { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .btn-expand-pano:hover { background: var(--cobalt); border-color: var(--sky); }
+    .btn-expand-pano svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.2; fill: none; }
+
+    .editor-grid.expanded-mode {
+      position: fixed; inset: 0; z-index: 550; background: #0A1931;
+      grid-template-columns: 1fr 370px; gap: 0; padding: 0;
+    }
+    .editor-grid.expanded-mode .pano-shell {
+      height: 100vh; border-radius: 0;
+    }
+    .editor-grid.expanded-mode .side-form {
+      background: #fff; height: 100vh; overflow-y: auto; padding: 20px;
+      border-left: 1px solid var(--slate-200);
+    }
+
+    .scene-switcher-bar { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
     .sc-pill {
       padding: 7px 13px; border-radius: 8px; border: 1px solid var(--slate-200); background: #fff;
       font-size: 0.8rem; font-weight: 700; cursor: pointer;
     }
     .sc-pill.active { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+    .btn-new-lot-pill {
+      margin-left: auto; background: var(--emerald-dark); color: #fff; border: none;
+      padding: 8px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+    }
+    .btn-new-lot-pill:hover { background: #047857; }
 
-    .side-form { display: flex; flex-direction: column; gap: 12px; }
-    .field-lbl { font-size: 0.78rem; font-weight: 700; color: var(--slate-600); margin-bottom: 4px; display: block; }
+    .side-form { display: flex; flex-direction: column; gap: 11px; }
+    .field-lbl { font-size: 0.77rem; font-weight: 700; color: var(--slate-600); margin-bottom: 3px; display: block; }
     .form-ctrl {
-      width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--slate-200); font-size: 0.86rem;
+      width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--slate-200); font-size: 0.85rem;
     }
     .coord-pill {
       background: var(--slate-100); padding: 8px 12px; border-radius: 8px; font-size: 0.78rem;
@@ -190,11 +219,11 @@
     }
     .upload-zone {
       border: 2px dashed var(--cobalt); background: rgba(29, 78, 216, 0.04); border-radius: 12px;
-      padding: 14px; text-align: center; cursor: pointer; font-size: 0.82rem; font-weight: 700; color: var(--cobalt);
+      padding: 13px; text-align: center; cursor: pointer; font-size: 0.82rem; font-weight: 700; color: var(--cobalt);
     }
     .thumbs-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
     .thumb-item {
-      position: relative; width: 64px; height: 64px; border-radius: 8px; overflow: hidden; border: 1px solid var(--slate-200);
+      position: relative; width: 62px; height: 62px; border-radius: 8px; overflow: hidden; border: 1px solid var(--slate-200);
     }
     .thumb-item img { width: 100%; height: 100%; object-fit: cover; }
     .thumb-del {
@@ -202,14 +231,29 @@
       width: 18px; height: 18px; border-radius: 50%; font-size: 0.7rem; cursor: pointer; font-weight: 800;
     }
 
-    .hotspot-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; max-height: 230px; overflow-y: auto; }
+    .hotspot-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; max-height: 220px; overflow-y: auto; }
     .hs-card-item {
-      background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 10px; padding: 10px 12px;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.82rem;
+      background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 10px; padding: 9px 11px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.81rem;
     }
     .btn-mini {
       padding: 5px 9px; border-radius: 6px; border: none; font-size: 0.74rem; font-weight: 700; cursor: pointer;
     }
+
+    /* BIBLIOTECA DE ÍCONOS TRANSLÚCIDOS (GLASSMORPHISM MINIMALISTA) */
+    .icon-picker-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+    }
+    .icon-opt-btn {
+      background: var(--slate-50); border: 1.5px solid var(--slate-200); border-radius: 9px;
+      padding: 7px 4px; display: flex; flex-direction: column; align-items: center; gap: 4px;
+      cursor: pointer; font-size: 0.68rem; font-weight: 700; color: var(--slate-600); text-align: center;
+    }
+    .icon-opt-btn svg { width: 18px; height: 18px; stroke: var(--navy); stroke-width: 2; fill: none; }
+    .icon-opt-btn.selected {
+      background: rgba(29, 78, 216, 0.08); border-color: var(--cobalt); color: var(--cobalt);
+    }
+    .icon-opt-btn.selected svg { stroke: var(--cobalt); }
 
     /* HOTSPOTS VISUALES EN EL EDITOR 360 */
     .pnlm-hotspot-base, .pnlm-hotspot, .pnlm-sprite {
@@ -227,6 +271,12 @@
       position: relative; user-select: none;
     }
     .hs-lot-inner:hover { transform: scale(1.24); z-index: 50; }
+    .hs-lot-selected {
+      outline: 3px solid var(--sky) !important;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.95) !important;
+      transform: scale(1.22);
+    }
+    .hs-lot-readonly { pointer-events: none; opacity: 0.88; }
     .lot-disponible { background: #4EB828; color: #FFFFFF; }
     .lot-reservado { background: #FFFFFF; color: #111827; border: 2px solid #0A1931; }
     .lot-vendido { background: #F21B1B; color: #FFFFFF; }
@@ -240,51 +290,57 @@
       background: #FFFFFF; box-shadow: 0 1px 4px rgba(0,0,0,0.75);
     }
     .pin-rotulo-stem {
-      position: absolute; left: -0.75px; bottom: 0; width: 1.5px; height: 28px; background: rgba(255, 255, 255, 0.95);
+      position: absolute; left: -0.75px; bottom: 0; width: 1.5px; height: 28px; background: rgba(255, 255, 255, 0.92);
     }
     .pin-rotulo-box {
       position: absolute; left: 0; transform: translateX(-50%);
-      background: rgba(10, 25, 49, 0.72); backdrop-filter: blur(4px); color: #FFFFFF;
+      background: rgba(10, 25, 49, 0.56); backdrop-filter: blur(5px); color: #FFFFFF;
       padding: 4px 10px; border-radius: 3px; text-align: center; white-space: nowrap;
-      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
     }
     .pin-rotulo-text { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; line-height: 1.15; }
     .pin-rotulo-dist { font-size: 0.58rem; font-weight: 700; color: var(--sky); letter-spacing: 0.5px; margin-top: 2px; }
 
     .pin-preview-box {
-      background: rgba(29, 78, 216, 0.92) !important;
+      background: rgba(10, 25, 49, 0.78) !important;
       border-color: var(--sky) !important;
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.8);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.75);
     }
 
-    /* ÍCONO MINIMALISTA ESTILO FLATICON PARA PUNTOS DE GALERÍA / AVANCE DE OBRA */
-    .hs-camera-admin {
+    /* BOTÓN TRANSLÚCIDO GLASSMORPHISM PARA CÁMARAS, PUERTAS, PORTONES Y FLECHAS */
+    .hs-glass-btn {
       position: relative;
-      width: 32px; height: 32px; margin-left: -16px; margin-top: -16px; border-radius: 50%;
-      background: var(--navy); border: 2px solid var(--sky); color: var(--sky);
+      width: 34px; height: 34px; margin-left: -17px; margin-top: -17px; border-radius: 50%;
+      background: rgba(10, 25, 49, 0.52);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      color: #FFFFFF;
       display: flex; align-items: center; justify-content: center; cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.55);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
     }
-    .hs-camera-admin svg { width: 16px; height: 16px; stroke: var(--sky); stroke-width: 2.2; fill: none; }
-    .hs-camera-preview {
-      background: var(--cobalt) !important;
-      border: 2.5px solid #FFFFFF !important;
-      box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.45), 0 6px 16px rgba(0,0,0,0.6) !important;
+    .hs-glass-btn:hover { transform: scale(1.12); border-color: var(--sky); background: rgba(10, 25, 49, 0.75); }
+    .hs-glass-btn svg { width: 17px; height: 17px; stroke: #FFFFFF; stroke-width: 2.1; fill: none; }
+    .hs-glass-selected {
+      background: rgba(10, 25, 49, 0.82) !important;
+      border: 2px solid var(--sky) !important;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.35), 0 6px 16px rgba(0,0,0,0.55) !important;
     }
-    .hs-camera-preview svg { stroke: #FFFFFF !important; }
-    .cam-mini-tag {
-      position: absolute; bottom: 38px; left: 50%; transform: translateX(-50%);
-      background: rgba(10, 25, 49, 0.94); color: #fff; padding: 3px 9px; border-radius: 6px;
-      font-size: 0.7rem; font-weight: 700; white-space: nowrap; pointer-events: none;
-      border: 1px solid rgba(56, 189, 248, 0.5);
+    .hs-glass-readonly { pointer-events: none; opacity: 0.85; }
+    .glass-mini-tag {
+      position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+      background: rgba(10, 25, 49, 0.78); backdrop-filter: blur(5px); color: #fff;
+      padding: 3px 9px; border-radius: 6px; font-size: 0.68rem; font-weight: 700;
+      white-space: nowrap; pointer-events: none; border: 1px solid rgba(255, 255, 255, 0.4);
     }
 
     .lot-quick-card {
-      background: var(--slate-50); border: 1.5px solid var(--slate-200); border-radius: 14px; padding: 16px;
-      display: flex; flex-direction: column; gap: 11px;
+      background: var(--slate-50); border: 1.5px solid var(--slate-200); border-radius: 14px; padding: 14px;
+      display: flex; flex-direction: column; gap: 10px;
     }
     .lot-quick-title {
-      font-size: 1.05rem; font-weight: 800; color: var(--navy); display: flex; justify-content: space-between; align-items: center;
+      font-size: 1.02rem; font-weight: 800; color: var(--navy); display: flex; justify-content: space-between; align-items: center;
     }
     .two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
@@ -330,7 +386,10 @@
     @media (max-width: 860px) {
       .settings-bar { grid-template-columns: 1fr; }
       .editor-grid { grid-template-columns: 1fr; }
-      #admin-pano, #admin-pano-rot, #admin-pano-lots { height: 340px; }
+      .editor-grid.expanded-mode { grid-template-columns: 1fr; }
+      .editor-grid.expanded-mode .pano-shell { height: 52vh; }
+      .editor-grid.expanded-mode .side-form { height: 48vh; }
+      .pano-shell { height: 340px; }
       .preview-device-btns { display: none; }
     }
   </style>
@@ -387,11 +446,11 @@
       <div class="tabs">
         <button id="tab-lotes" class="tab-btn active" onclick="switchTab('lotes')">Disponibilidad de Lotes</button>
         <button id="tab-galeria" class="tab-btn" onclick="switchTab('galeria')">Galería y Avances de Obra 360°</button>
-        <button id="tab-rotulos" class="tab-btn" style="display:none;" onclick="switchTab('rotulos')">Puntos de Interés (Admin)</button>
+        <button id="tab-rotulos" class="tab-btn" style="display:none;" onclick="switchTab('rotulos')">Navegación y Puntos (Admin)</button>
       </div>
     </div>
 
-    <!-- BARRA DE CONFIGURACIÓN DEL PROYECTO: GOOGLE MAPS + WHATSAPP DE VENTAS -->
+    <!-- BARRA DE CONFIGURACIÓN GENERAL DEL PROYECTO -->
     <div class="settings-bar">
       <div class="settings-field-group">
         <label class="settings-field-label">
@@ -404,7 +463,7 @@
       <div class="settings-field-group">
         <label class="settings-field-label">
           <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-          <span>WhatsApp de Ventas (con código de país)</span>
+          <span>WhatsApp Principal del Proyecto (predeterminado)</span>
         </label>
         <input type="tel" id="proj-whatsapp" class="cell-input" placeholder="Ej. 50499209833" />
       </div>
@@ -412,53 +471,76 @@
       <button class="btn-save-row" style="height:36px;" onclick="saveProjectSettings()">Guardar Configuración</button>
     </div>
 
-    <!-- PESTAÑA 1: DISPONIBILIDAD DE LOTES (MAPA INTERACTIVO 360° + EDICIÓN MASIVA) -->
+    <!-- PESTAÑA 1: DISPONIBILIDAD DE LOTES (CREAR, MOVER, EDITAR EN MAPA Y EN LOTE MASIVO) -->
     <div id="view-lotes" class="panel-box">
       <div class="panel-header">
         <div>
           <h3>Gestión de Lotes en Tiempo Real</h3>
-          <p style="font-size:0.82rem;color:var(--slate-500);">Toca cualquier lote directamente sobre el mapa 360° o edita varios lotes en la tabla y guarda todos de una vez.</p>
+          <p style="font-size:0.82rem;color:var(--slate-500);">Toca un lote para editarlo o moverlo con un clic en el mapa, o pulsa <strong>+ Nuevo Lote en el Mapa</strong> para crear círculos desde cero.</p>
         </div>
       </div>
 
       <div id="lots-scenes-bar" class="scene-switcher-bar"></div>
 
-      <div class="editor-grid">
-        <div id="admin-pano-lots"></div>
+      <div id="grid-lotes" class="editor-grid">
+        <div class="pano-shell">
+          <button class="btn-expand-pano" onclick="toggleExpandGrid('grid-lotes', this)">
+            <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+            <span>Expandir</span>
+          </button>
+          <div id="admin-pano-lots"></div>
+        </div>
 
         <div class="side-form">
           <div id="lot-map-empty" class="coord-pill">
-            Toca cualquier círculo de lote en el panorama 360° para editar su estado, precio o descripción
+            Toca cualquier lote en el panorama 360° para editarlo, o pulsa "+ Nuevo Lote en el Mapa"
           </div>
 
           <div id="lot-map-editor" class="lot-quick-card" style="display:none;">
             <div class="lot-quick-title">
-              <span id="ql-title">Lote 1</span>
-              <span id="ql-area" style="font-size:0.78rem;color:var(--slate-500);">0 m²</span>
+              <span id="ql-mode-badge">Editando Lote</span>
+              <span id="ql-coords-lbl" style="font-size:0.72rem;color:var(--slate-500);">Pitch 0°, Yaw 0°</span>
+            </div>
+
+            <div class="two-cols">
+              <div>
+                <label class="field-lbl">Número de Lote *</label>
+                <input type="text" id="ql-lote-num" class="form-ctrl" placeholder="Ej. 9 o A-1" oninput="updateNewLotPreviewHotspot()" />
+              </div>
+              <div>
+                <label class="field-lbl">Bloque / Etapa</label>
+                <input type="text" id="ql-bloque" class="form-ctrl" placeholder="Ej. B" />
+              </div>
             </div>
 
             <div>
-              <label class="field-lbl">Estado de Disponibilidad</label>
-              <select id="ql-estado" class="status-select st-disponible" style="width:100%;" onchange="this.className='status-select ' + (this.value==='Vendido'?'st-vendido':(this.value==='Reservado'?'st-reservado':'st-disponible'))">
+              <label class="field-lbl">Estado de Disponibilidad (Color)</label>
+              <select id="ql-estado" class="status-select st-disponible" style="width:100%;" onchange="this.className='status-select ' + (this.value==='Vendido'?'st-vendido':(this.value==='Reservado'?'st-reservado':'st-disponible')); updateNewLotPreviewHotspot();">
                 <option value="Disponible">Disponible (Verde)</option>
                 <option value="Reservado">Reservado (Blanco)</option>
                 <option value="Vendido">Vendido (Rojo)</option>
               </select>
             </div>
 
-            <div>
-              <label class="field-lbl" id="ql-price-lbl">Precio del Lote</label>
-              <input type="number" id="ql-precio" class="form-ctrl" />
+            <div class="two-cols">
+              <div>
+                <label class="field-lbl" id="ql-price-lbl">Precio</label>
+                <input type="number" id="ql-precio" class="form-ctrl" placeholder="5500" />
+              </div>
+              <div>
+                <label class="field-lbl">WhatsApp Asesor (opcional)</label>
+                <input type="tel" id="ql-wa" class="form-ctrl" placeholder="Usa el general" />
+              </div>
             </div>
 
             <div class="two-cols">
               <div>
                 <label class="field-lbl">Área (m²)</label>
-                <input type="number" step="0.01" id="ql-m2" class="form-ctrl" />
+                <input type="number" step="0.01" id="ql-m2" class="form-ctrl" placeholder="120" />
               </div>
               <div>
                 <label class="field-lbl">Área (v²)</label>
-                <input type="number" step="0.01" id="ql-v2" class="form-ctrl" />
+                <input type="number" step="0.01" id="ql-v2" class="form-ctrl" placeholder="172.1" />
               </div>
             </div>
 
@@ -467,23 +549,42 @@
               <input type="text" id="ql-desc" class="form-ctrl" placeholder="Ej. Frente a calle principal" />
             </div>
 
-            <button class="btn-login-primary" style="padding:10px;font-size:0.86rem;" onclick="saveQuickLotFromMap()">Guardar Cambios del Lote</button>
+            <div style="font-size:0.72rem;color:var(--cobalt);font-weight:700;">
+              Tip: Haz clic rápido en otro punto del mapa para reubicar este círculo.
+            </div>
+
+            <div style="display:flex;gap:8px;">
+              <button class="btn-login-primary" style="padding:10px;font-size:0.84rem;" onclick="saveQuickLotFromMap()">Guardar Lote</button>
+              <button id="btn-del-lot-map" class="btn-logout" style="background:#FEE2E2;color:#B91C1C;border:none;" onclick="deleteSelectedLot()">Eliminar</button>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- BARRA DE GUARDADO MASIVO Y ACCIONES RÁPIDAS -->
+      <!-- BARRA DE ACCIONES MASIVAS Y ASIGNACIÓN DE WHATSAPP POR RANGO -->
       <div class="bulk-toolbar">
-        <div class="bulk-left">
-          <span>Acción rápida para toda la tabla:</span>
-          <select id="bulk-status-select" class="status-select st-disponible">
-            <option value="Disponible">Marcar todos como Disponible</option>
-            <option value="Reservado">Marcar todos como Reservado</option>
-            <option value="Vendido">Marcar todos como Vendido</option>
-          </select>
-          <button class="btn-save-row" style="background:var(--navy);" onclick="applyBulkStatusToTable()">Aplicar a la lista</button>
+        <div class="bulk-row">
+          <div class="bulk-left">
+            <span>Estado masivo:</span>
+            <select id="bulk-status-select" class="status-select st-disponible">
+              <option value="Disponible">Marcar todos Disponible</option>
+              <option value="Reservado">Marcar todos Reservado</option>
+              <option value="Vendido">Marcar todos Vendido</option>
+            </select>
+            <button class="btn-save-row" style="background:var(--navy);" onclick="applyBulkStatusToTable()">Aplicar</button>
+          </div>
+
+          <div class="bulk-left">
+            <span>Asignar WhatsApp del lote</span>
+            <input type="number" id="wa-range-from" class="cell-input" style="width:66px;padding:6px 8px;" placeholder="1" />
+            <span>al</span>
+            <input type="number" id="wa-range-to" class="cell-input" style="width:66px;padding:6px 8px;" placeholder="10" />
+            <input type="tel" id="wa-range-phone" class="cell-input" style="width:145px;padding:6px 8px;" placeholder="Ej. 50499998888" />
+            <button class="btn-save-row" style="background:var(--cobalt);" onclick="applyWhatsAppRange()">Asignar</button>
+          </div>
+
+          <button id="btn-bulk-save" class="btn-bulk-save" onclick="saveAllLotsBulk()">Guardar Todos los Cambios</button>
         </div>
-        <button id="btn-bulk-save" class="btn-bulk-save" onclick="saveAllLotsBulk()">Guardar Todos los Cambios</button>
       </div>
 
       <div class="lots-table-wrap">
@@ -495,6 +596,7 @@
               <th>Área (m² / v²)</th>
               <th>Precio</th>
               <th>Estado</th>
+              <th>WhatsApp Asesor</th>
               <th>Notas / Descripción</th>
               <th>Acción</th>
             </tr>
@@ -504,19 +606,25 @@
       </div>
     </div>
 
-    <!-- PESTAÑA 2: GALERÍA Y AVANCES DE OBRA (ÍCONO MINIMALISTA DE CÁMARA/FOTO) -->
+    <!-- PESTAÑA 2: GALERÍA Y AVANCES DE OBRA (ÍCONOS TRANSLÚCIDOS + COMPresión 2K ALTA CALIDAD) -->
     <div id="view-galeria" class="panel-box" style="display:none;">
       <div class="panel-header">
         <div>
           <h3>Puntos de Galería y Avances de Obra</h3>
-          <p style="font-size:0.82rem;color:var(--slate-500);">Arrastra para girar la cámara. Haz un clic rápido sobre el terreno para mover el ícono de cámara y subir fotos 2D o videos.</p>
+          <p style="font-size:0.82rem;color:var(--slate-500);">Toca un punto existente para moverlo o haz clic rápido en el mapa para ubicar el ícono translúcido de cámara y subir hasta 15+ fotos 2D.</p>
         </div>
       </div>
 
       <div id="gal-scenes-bar" class="scene-switcher-bar"></div>
 
-      <div class="editor-grid">
-        <div id="admin-pano"></div>
+      <div id="grid-galeria" class="editor-grid">
+        <div class="pano-shell">
+          <button class="btn-expand-pano" onclick="toggleExpandGrid('grid-galeria', this)">
+            <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+            <span>Expandir</span>
+          </button>
+          <div id="admin-pano"></div>
+        </div>
 
         <div class="side-form">
           <div class="coord-pill" id="gal-coord-lbl">Haz clic rápido en el mapa 360° para ubicar el ícono de foto</div>
@@ -525,14 +633,14 @@
           <input type="hidden" id="gal-yaw" value="0">
 
           <div>
-            <label class="field-lbl">Título del Punto (ej. Avance Calle Principal / Obra Gris)</label>
+            <label class="field-lbl">Título del Punto (ej. Avance Calle Principal / Renders)</label>
             <input type="text" id="gal-title" class="form-ctrl" placeholder="Avance de Obra" oninput="updateGalleryPreviewHotspot()">
           </div>
 
           <div>
-            <label class="field-lbl">Subir fotografías desde tu teléfono o PC</label>
+            <label class="field-lbl">Subir fotografías (soporta selección múltiple de 10+ fotos)</label>
             <label class="upload-zone">
-              Seleccionar fotos 2D (JPG / PNG)
+              Seleccionar fotos 2D / Renders (JPG / PNG)
               <input type="file" id="gal-file-input" accept="image/*" multiple style="display:none;" onchange="handleMediaFilesUpload(this)">
             </label>
             <div id="gal-thumbs" class="thumbs-list"></div>
@@ -540,7 +648,7 @@
 
           <div>
             <label class="field-lbl">Enlaces de fotos o videos de YouTube (separados por coma)</label>
-            <textarea id="gal-urls" class="form-ctrl" rows="2" placeholder="https://..."></textarea>
+            <textarea id="gal-urls" class="form-ctrl" rows="2" placeholder="https://..." oninput="renderGalleryThumbs()"></textarea>
           </div>
 
           <div style="display:flex;gap:8px;">
@@ -556,46 +664,68 @@
       </div>
     </div>
 
-    <!-- PESTAÑA 3: RÓTULOS Y DISTANCIAS (EXCLUSIVO SUPER-ADMIN) -->
+    <!-- PESTAÑA 3: NAVEGACIÓN INTERNA, PUERTAS, PORTONES Y RÓTULOS (EXCLUSIVO SUPER-ADMIN) -->
     <div id="view-rotulos" class="panel-box" style="display:none;">
       <div class="panel-header">
         <div>
-          <h3>Rótulos de Entorno y Distancias (Exclusivo IRE)</h3>
-          <p style="font-size:0.82rem;color:var(--slate-500);">Arrastra para girar la cámara. Haz un clic rápido para fijar la posición del rótulo sin recargar el mapa.</p>
+          <h3>Rótulos, Puertas, Portones y Flechas de Recorrido 360° (Admin IRE)</h3>
+          <p style="font-size:0.82rem;color:var(--slate-500);">Coloca rótulos de entorno con distancia, o íconos translúcidos de puertas/flechas para conectar interiores de casas y accesos.</p>
         </div>
       </div>
 
-      <div class="editor-grid">
-        <div id="admin-pano-rot"></div>
+      <div id="rot-scenes-bar" class="scene-switcher-bar"></div>
+
+      <div id="grid-rotulos" class="editor-grid">
+        <div class="pano-shell">
+          <button class="btn-expand-pano" onclick="toggleExpandGrid('grid-rotulos', this)">
+            <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+            <span>Expandir</span>
+          </button>
+          <div id="admin-pano-rot"></div>
+        </div>
 
         <div class="side-form">
           <div class="coord-pill" id="rot-coord-lbl">Haz clic rápido en el mapa 360° para fijar posición</div>
           <input type="hidden" id="rot-row-index" value="-1">
           <input type="hidden" id="rot-pitch" value="0">
           <input type="hidden" id="rot-yaw" value="0">
+          <input type="hidden" id="rot-icon-val" value="">
 
           <div>
-            <label class="field-lbl">Nombre del Lugar (ej. CANCHA SAN ISIDRO)</label>
-            <input type="text" id="rot-texto" class="form-ctrl" placeholder="CANCHA SAN ISIDRO" oninput="updateRotuloPreviewHotspot()">
+            <label class="field-lbl">Tipo de Marcador (Biblioteca Translúcida IRE)</label>
+            <div id="icon-picker-grid" class="icon-picker-grid"></div>
           </div>
 
           <div>
-            <label class="field-lbl">Distancia / Tiempo (Opcional — ej. 120 m • A 2 min)</label>
-            <input type="text" id="rot-distancia" class="form-ctrl" placeholder="120 m" oninput="updateRotuloPreviewHotspot()">
+            <label class="field-lbl">Texto / Nombre del Lugar o Acceso</label>
+            <input type="text" id="rot-texto" class="form-ctrl" placeholder="Ej. ENTRADA CASA MODELO / PORTÓN PRINCIPAL" oninput="updateRotuloPreviewHotspot()">
           </div>
 
-          <div>
-            <label class="field-lbl">Altura del palito (px)</label>
-            <input type="number" id="rot-altura" class="form-ctrl" value="28" oninput="updateRotuloPreviewHotspot()">
+          <div id="rot-destino-wrap" style="display:none;">
+            <label class="field-lbl">Escena 360° a la que lleva al hacer clic (Opcional)</label>
+            <select id="rot-destino" class="form-ctrl">
+              <option value="">Ninguna (solo marcador visual de puerta/portón)</option>
+            </select>
+          </div>
+
+          <div id="rot-dist-wrap" class="two-cols">
+            <div>
+              <label class="field-lbl">Distancia / Tiempo (Opcional)</label>
+              <input type="text" id="rot-distancia" class="form-ctrl" placeholder="120 m" oninput="updateRotuloPreviewHotspot()">
+            </div>
+            <div>
+              <label class="field-lbl">Altura del palito (px)</label>
+              <input type="number" id="rot-altura" class="form-ctrl" value="28" oninput="updateRotuloPreviewHotspot()">
+            </div>
           </div>
 
           <div style="display:flex;gap:8px;">
-            <button class="btn-login-primary" style="padding:10px;font-size:0.84rem;" onclick="saveRotuloAdmin()">Guardar Rótulo</button>
+            <button class="btn-login-primary" style="padding:10px;font-size:0.84rem;" onclick="saveRotuloAdmin()">Guardar Elemento</button>
             <button class="btn-logout" style="background:var(--slate-200);color:var(--slate-800);border:none;" onclick="resetRotuloForm()">Nuevo</button>
           </div>
 
           <div>
-            <label class="field-lbl">Rótulos en este proyecto:</label>
+            <label class="field-lbl">Elementos en este proyecto:</label>
             <div id="rot-existing-list" class="hotspot-list"></div>
           </div>
         </div>
@@ -626,6 +756,42 @@
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz_THjNGD1LAxhKwImI2rY8B6D4EBSjs6k8T9pHVZWWVsmPvLVPGFRNUUWy4Azhw1MjpA/exec';
     const SHEET_ID = '1RBBVOxCyLuth3ged_yfVK6Pu7GfBilm0jaTpCEeHIeQ';
 
+    // BIBLIOTECA DE ÍCONOS VECTORIALES TRANSLÚCIDOS IRE
+    const IRE_ICONS = {
+      rotulo: {
+        label: 'Rótulo Pin',
+        svg: '<svg viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"></path><circle cx="12" cy="11" r="2.2"></circle></svg>'
+      },
+      puerta: {
+        label: 'Puerta Abierta',
+        svg: '<svg viewBox="0 0 24 24"><path d="M5 21V4a1 1 0 0 1 1-1h8l5 3v15"></path><path d="M14 3v18"></path><circle cx="11.5" cy="12" r="0.8" fill="currentColor"></circle><path d="M3 21h18"></path></svg>'
+      },
+      porton: {
+        label: 'Portón Entrada',
+        svg: '<svg viewBox="0 0 24 24"><path d="M3 21V7l4-2v16"></path><path d="M21 21V7l-4-2v16"></path><path d="M7 11h3M14 11h3M7 15h3M14 15h3"></path><path d="M2 21h20"></path></svg>'
+      },
+      casa: {
+        label: 'Casa Interior',
+        svg: '<svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path><path d="M10 20v-6h4v6"></path></svg>'
+      },
+      flecha_adelante: {
+        label: 'Flecha Subir',
+        svg: '<svg viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>'
+      },
+      flecha_izq: {
+        label: 'Flecha Izq.',
+        svg: '<svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>'
+      },
+      flecha_der: {
+        label: 'Flecha Der.',
+        svg: '<svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>'
+      },
+      mirador: {
+        label: 'Vista / Lupa',
+        svg: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>'
+      }
+    };
+
     const CAMERA_SVG = '<svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>';
 
     let USER_EMAIL = '';
@@ -638,7 +804,11 @@
     let PROJ_ESCENAS = [];
     let ACTIVE_SCENE = 'principal';
     let LOTS_ACTIVE_SCENE = 'principal';
+    let ROT_ACTIVE_SCENE = 'principal';
     let SELECTED_LOT_IDX = -1;
+    let IS_CREATING_NEW_LOT = false;
+    let NEW_LOT_PITCH = -20;
+    let NEW_LOT_YAW = 0;
     let lotsViewer = null;
     let galViewer = null;
     let rotViewer = null;
@@ -647,7 +817,7 @@
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.style.display = 'block';
-      setTimeout(() => { t.style.display = 'none'; }, 3400);
+      setTimeout(() => { t.style.display = 'none'; }, 3500);
     }
 
     function normalizeGitHubUrl(url) {
@@ -659,7 +829,21 @@
       return u;
     }
 
-    // Helper para detectar clic limpio vs arrastre de cámara en visores Pannellum
+    // EXPANDIR / CONTRAER VISOR 360° A PANTALLA COMPLETA
+    function toggleExpandGrid(gridId, btn) {
+      const grid = document.getElementById(gridId);
+      if (!grid) return;
+      const isExpanded = grid.classList.toggle('expanded-mode');
+      const span = btn.querySelector('span');
+      if (span) span.textContent = isExpanded ? 'Contraer' : 'Expandir';
+      setTimeout(() => {
+        if (lotsViewer) lotsViewer.resize();
+        if (galViewer) galViewer.resize();
+        if (rotViewer) rotViewer.resize();
+      }, 80);
+    }
+
+    // DETECTOR INTELIGENTE: CLIC LIMPIO VS ARRASTRE DE CÁMARA
     function attachCleanClickHandler(containerId, viewerObj, onCleanClick) {
       const el = document.getElementById(containerId);
       if (!el) return;
@@ -691,27 +875,52 @@
       };
     }
 
-    // Construye los hotspots de rótulos fijos (visibles en todos los visores del panel)
+    // HOTSPOTS SOLO LECTURA PARA CONTEXTO VISUAL EN TODAS LAS PESTAÑAS
+    function buildReadonlyLotsHotspots(sceneId) {
+      return PROJ_LOTES
+        .filter(l => l.Escena_ID === sceneId)
+        .map(lot => ({
+          pitch: lot.Pitch,
+          yaw: lot.Yaw,
+          createTooltipFunc: (div) => {
+            div.innerHTML = '';
+            const inner = document.createElement('div');
+            const st = lot.Estado.toLowerCase();
+            inner.className = 'hs-lot-inner hs-lot-readonly ' + (st === 'vendido' ? 'lot-vendido' : (st === 'reservado' ? 'lot-reservado' : 'lot-disponible'));
+            inner.textContent = lot.Lote;
+            div.appendChild(inner);
+          }
+        }));
+    }
+
     function buildReadonlyRotuloHotspots(sceneId) {
-      const fixedRotulos = PROJ_ROTULOS.filter(r => r.Media_URL === '' && r.Destino === '' && r.Escena_ID === sceneId);
-      return fixedRotulos.map(r => ({
+      const items = PROJ_ROTULOS.filter(r => r.Media_URL === '' && r.Escena_ID === sceneId);
+      return items.map(r => ({
         pitch: r.Pitch,
         yaw: r.Yaw,
         createTooltipFunc: (div) => {
           div.innerHTML = '';
-          const stemH = Number(r.Altura || 28);
-          const distHtml = r.Distancia ? `<div class="pin-rotulo-dist">${r.Distancia}</div>` : '';
-          const inner = document.createElement('div');
-          inner.className = 'hs-pin-anchor hs-pin-readonly';
-          inner.innerHTML = `
-            <div class="pin-rotulo-box" style="bottom:${stemH}px;">
-              <div class="pin-rotulo-text">${r.Texto}</div>
-              ${distHtml}
-            </div>
-            <div class="pin-rotulo-stem" style="height:${stemH}px;"></div>
-            <div class="pin-rotulo-dot"></div>
-          `;
-          div.appendChild(inner);
+          const iconKey = r.Icono || (r.Destino ? 'mirador' : '');
+          if (iconKey && IRE_ICONS[iconKey]) {
+            const inner = document.createElement('div');
+            inner.className = 'hs-glass-btn hs-glass-readonly';
+            inner.innerHTML = `${IRE_ICONS[iconKey].svg}<span class="glass-mini-tag">${r.Texto}</span>`;
+            div.appendChild(inner);
+          } else {
+            const stemH = Number(r.Altura || 28);
+            const distHtml = r.Distancia ? `<div class="pin-rotulo-dist">${r.Distancia}</div>` : '';
+            const inner = document.createElement('div');
+            inner.className = 'hs-pin-anchor hs-pin-readonly';
+            inner.innerHTML = `
+              <div class="pin-rotulo-box" style="bottom:${stemH}px;">
+                <div class="pin-rotulo-text">${r.Texto}</div>
+                ${distHtml}
+              </div>
+              <div class="pin-rotulo-stem" style="height:${stemH}px;"></div>
+              <div class="pin-rotulo-dot"></div>
+            `;
+            div.appendChild(inner);
+          }
         }
       }));
     }
@@ -863,6 +1072,7 @@
 
       if (USER_ROLE === 'superadmin') {
         document.getElementById('tab-rotulos').style.display = 'inline-block';
+        buildIconPickerGrid();
       }
 
       const sel = document.getElementById('proj-select');
@@ -883,7 +1093,9 @@
       if (!CURRENT_PROJ) return;
       ACTIVE_SCENE = 'principal';
       LOTS_ACTIVE_SCENE = 'principal';
+      ROT_ACTIVE_SCENE = 'principal';
       SELECTED_LOT_IDX = -1;
+      IS_CREATING_NEW_LOT = false;
       document.getElementById('lot-map-editor').style.display = 'none';
       document.getElementById('lot-map-empty').style.display = 'block';
 
@@ -909,7 +1121,8 @@
           Pitch: Number(r.cells[7] || 0),
           Yaw: Number(r.cells[8] || 0),
           Escena_ID: String(r.cells[9] || 'principal').trim() || 'principal',
-          Descripcion: String(r.cells[10] || '').trim()
+          Descripcion: String(r.cells[10] || '').trim(),
+          WhatsApp: String(r.cells[11] || '').trim()
         }));
 
       PROJ_ROTULOS = rawRotulos
@@ -923,7 +1136,8 @@
           Destino: String(r.cells[5] || '').trim(),
           Altura: Number(r.cells[6] || 28),
           Media_URL: String(r.cells[7] || '').trim(),
-          Distancia: String(r.cells[8] || '').trim()
+          Distancia: String(r.cells[8] || '').trim(),
+          Icono: String(r.cells[9] || '').trim()
         }));
 
       PROJ_ESCENAS = [
@@ -943,7 +1157,10 @@
       renderLotsTable();
       initLotsViewer();
       renderGalleryTab();
-      if (USER_ROLE === 'superadmin') renderRotulosTab();
+      if (USER_ROLE === 'superadmin') {
+        populateDestSceneDropdown();
+        renderRotulosTab();
+      }
     }
 
     async function saveProjectSettings() {
@@ -960,7 +1177,7 @@
       if (res.ok) {
         CURRENT_PROJ.Maps_URL = mapsUrl;
         CURRENT_PROJ.WhatsApp = whatsapp.replace(/\D/g, '');
-        showToast('Ubicación y WhatsApp actualizados correctamente');
+        showToast('Ubicación y WhatsApp principal actualizados');
       } else {
         showToast('Error: ' + (res.error || 'No se pudo guardar'));
       }
@@ -980,18 +1197,76 @@
       if (tab === 'rotulos') setTimeout(initRotulosViewer, 100);
     }
 
-    // ================= PESTAÑA 1: LOTES EN MAPA 360° + TABLA CON GUARDADO MASIVO =================
+    // ================= PESTAÑA 1: LOTES (CREAR, MOVER CON CLIC Y GUARDAR MASIVO) =================
     function renderLotsScenesBar() {
       const bar = document.getElementById('lots-scenes-bar');
-      bar.innerHTML = PROJ_ESCENAS.map(sc => `
+      const pills = PROJ_ESCENAS.map(sc => `
         <button class="sc-pill ${sc.Escena_ID === LOTS_ACTIVE_SCENE ? 'active' : ''}" onclick="changeLotsScene('${sc.Escena_ID}')">${sc.Nombre}</button>
       `).join('');
+      bar.innerHTML = `${pills}<button class="btn-new-lot-pill" onclick="startNewLotMode()">+ Nuevo Lote en el Mapa</button>`;
     }
 
     function changeLotsScene(scId) {
       LOTS_ACTIVE_SCENE = scId;
       renderLotsScenesBar();
       initLotsViewer();
+    }
+
+    function buildNewLotPreviewSpot() {
+      const numTxt = document.getElementById('ql-lote-num').value.trim() || '+';
+      const st = (document.getElementById('ql-estado').value || 'Disponible').toLowerCase();
+      const stClass = st === 'vendido' ? 'lot-vendido' : (st === 'reservado' ? 'lot-reservado' : 'lot-disponible');
+      return {
+        id: 'new_lot_preview_spot',
+        pitch: NEW_LOT_PITCH,
+        yaw: NEW_LOT_YAW,
+        createTooltipFunc: (div) => {
+          div.innerHTML = '';
+          const inner = document.createElement('div');
+          inner.className = `hs-lot-inner hs-lot-selected ${stClass}`;
+          inner.textContent = numTxt;
+          div.appendChild(inner);
+        }
+      };
+    }
+
+    function updateNewLotPreviewHotspot() {
+      if (!lotsViewer) return;
+      if (IS_CREATING_NEW_LOT) {
+        try { lotsViewer.removeHotSpot('new_lot_preview_spot'); } catch (e) {}
+        lotsViewer.addHotSpot(buildNewLotPreviewSpot());
+      } else if (SELECTED_LOT_IDX >= 0) {
+        refreshSingleLotMarker(SELECTED_LOT_IDX);
+      }
+    }
+
+    function startNewLotMode() {
+      IS_CREATING_NEW_LOT = true;
+      SELECTED_LOT_IDX = -1;
+      const sc = PROJ_ESCENAS.find(s => s.Escena_ID === LOTS_ACTIVE_SCENE) || PROJ_ESCENAS[0];
+      NEW_LOT_PITCH = lotsViewer ? Number(lotsViewer.getPitch().toFixed(2)) : Number(sc.Pitch || -20);
+      NEW_LOT_YAW = lotsViewer ? Number(lotsViewer.getYaw().toFixed(2)) : Number(sc.Yaw || 0);
+
+      document.getElementById('lot-map-empty').style.display = 'none';
+      document.getElementById('lot-map-editor').style.display = 'flex';
+      document.getElementById('ql-mode-badge').textContent = 'Nuevo Círculo de Lote';
+      document.getElementById('ql-coords-lbl').textContent = `Pitch ${NEW_LOT_PITCH}°, Yaw ${NEW_LOT_YAW}°`;
+
+      const nextNum = PROJ_LOTES.length + 1;
+      document.getElementById('ql-lote-num').value = String(nextNum);
+      document.getElementById('ql-bloque').value = '';
+      document.getElementById('ql-estado').value = 'Disponible';
+      document.getElementById('ql-estado').className = 'status-select st-disponible';
+      document.getElementById('ql-precio').value = '';
+      document.getElementById('ql-wa').value = '';
+      document.getElementById('ql-m2').value = '';
+      document.getElementById('ql-v2').value = '';
+      document.getElementById('ql-desc').value = '';
+      document.getElementById('btn-del-lot-map').style.display = 'none';
+
+      refreshAllLotsMarkersInPlace();
+      updateNewLotPreviewHotspot();
+      showToast('Haz clic en cualquier punto del terreno para colocar el círculo del nuevo lote');
     }
 
     function buildLotsSceneHotspots() {
@@ -1007,7 +1282,8 @@
           div.innerHTML = '';
           const inner = document.createElement('div');
           const st = lot.Estado.toLowerCase();
-          inner.className = 'hs-lot-inner ' + (st === 'vendido' ? 'lot-vendido' : (st === 'reservado' ? 'lot-reservado' : 'lot-disponible'));
+          const selCls = (!IS_CREATING_NEW_LOT && SELECTED_LOT_IDX === idx) ? ' hs-lot-selected' : '';
+          inner.className = 'hs-lot-inner' + selCls + ' ' + (st === 'vendido' ? 'lot-vendido' : (st === 'reservado' ? 'lot-reservado' : 'lot-disponible'));
           inner.textContent = lot.Lote;
           inner.title = `Lote ${lot.Lote} (${lot.Estado})`;
           inner.onclick = (e) => {
@@ -1018,9 +1294,10 @@
         }
       }));
 
-      // Incluimos también los rótulos fijos del proyecto para contexto visual del gestor
       const rotSpots = buildReadonlyRotuloHotspots(LOTS_ACTIVE_SCENE);
-      return [...lotSpots, ...rotSpots];
+      const list = [...lotSpots, ...rotSpots];
+      if (IS_CREATING_NEW_LOT) list.push(buildNewLotPreviewSpot());
+      return list;
     }
 
     function initLotsViewer() {
@@ -1040,90 +1317,176 @@
         yaw: prevYaw,
         hotSpots: buildLotsSceneHotspots()
       });
-    }
 
-    function refreshLotsMarkersInPlace() {
-      if (!lotsViewer) return;
-      PROJ_LOTES.forEach((lot, idx) => {
-        if (lot.Escena_ID === LOTS_ACTIVE_SCENE) {
-          try { lotsViewer.removeHotSpot('lot_spot_' + idx); } catch (e) {}
-          lotsViewer.addHotSpot({
-            id: 'lot_spot_' + idx,
-            pitch: lot.Pitch,
-            yaw: lot.Yaw,
-            createTooltipFunc: (div) => {
-              div.innerHTML = '';
-              const inner = document.createElement('div');
-              const st = lot.Estado.toLowerCase();
-              inner.className = 'hs-lot-inner ' + (st === 'vendido' ? 'lot-vendido' : (st === 'reservado' ? 'lot-reservado' : 'lot-disponible'));
-              inner.textContent = lot.Lote;
-              inner.title = `Lote ${lot.Lote} (${lot.Estado})`;
-              inner.onclick = (e) => {
-                e.stopPropagation();
-                openQuickLotEditor(idx);
-              };
-              div.appendChild(inner);
-            }
-          });
+      // Clic limpio en el mapa: mueve el nuevo lote o reubica el lote seleccionado al instante
+      attachCleanClickHandler('admin-pano-lots', lotsViewer, (pitch, yaw) => {
+        if (IS_CREATING_NEW_LOT) {
+          NEW_LOT_PITCH = Number(pitch.toFixed(2));
+          NEW_LOT_YAW = Number(yaw.toFixed(2));
+          document.getElementById('ql-coords-lbl').textContent = `Pitch ${NEW_LOT_PITCH}°, Yaw ${NEW_LOT_YAW}°`;
+          updateNewLotPreviewHotspot();
+        } else if (SELECTED_LOT_IDX >= 0) {
+          PROJ_LOTES[SELECTED_LOT_IDX].Pitch = Number(pitch.toFixed(2));
+          PROJ_LOTES[SELECTED_LOT_IDX].Yaw = Number(yaw.toFixed(2));
+          document.getElementById('ql-coords-lbl').textContent = `Pitch ${pitch.toFixed(1)}°, Yaw ${yaw.toFixed(1)}°`;
+          refreshSingleLotMarker(SELECTED_LOT_IDX);
         }
       });
+    }
+
+    function refreshSingleLotMarker(idx) {
+      if (!lotsViewer) return;
+      const lot = PROJ_LOTES[idx];
+      if (!lot || lot.Escena_ID !== LOTS_ACTIVE_SCENE) return;
+      try { lotsViewer.removeHotSpot('lot_spot_' + idx); } catch (e) {}
+      lotsViewer.addHotSpot({
+        id: 'lot_spot_' + idx,
+        pitch: lot.Pitch,
+        yaw: lot.Yaw,
+        createTooltipFunc: (div) => {
+          div.innerHTML = '';
+          const inner = document.createElement('div');
+          const st = (SELECTED_LOT_IDX === idx ? document.getElementById('ql-estado').value : lot.Estado).toLowerCase();
+          const numDisp = SELECTED_LOT_IDX === idx ? (document.getElementById('ql-lote-num').value.trim() || lot.Lote) : lot.Lote;
+          const selCls = (!IS_CREATING_NEW_LOT && SELECTED_LOT_IDX === idx) ? ' hs-lot-selected' : '';
+          inner.className = 'hs-lot-inner' + selCls + ' ' + (st === 'vendido' ? 'lot-vendido' : (st === 'reservado' ? 'lot-reservado' : 'lot-disponible'));
+          inner.textContent = numDisp;
+          inner.onclick = (e) => {
+            e.stopPropagation();
+            openQuickLotEditor(idx);
+          };
+          div.appendChild(inner);
+        }
+      });
+    }
+
+    function refreshAllLotsMarkersInPlace() {
+      if (!lotsViewer) return;
+      try { lotsViewer.removeHotSpot('new_lot_preview_spot'); } catch (e) {}
+      PROJ_LOTES.forEach((l, idx) => refreshSingleLotMarker(idx));
     }
 
     function openQuickLotEditor(idx) {
       const lot = PROJ_LOTES[idx];
       if (!lot) return;
+      IS_CREATING_NEW_LOT = false;
       SELECTED_LOT_IDX = idx;
       const curr = CURRENT_PROJ.Moneda || 'USD';
 
       document.getElementById('lot-map-empty').style.display = 'none';
       document.getElementById('lot-map-editor').style.display = 'flex';
-      document.getElementById('ql-title').textContent = `Lote ${lot.Lote}${lot.Bloque ? ` • Bloque ${lot.Bloque}` : ''}`;
-      document.getElementById('ql-area').textContent = `${lot.Area_m2} m² / ${lot.Area_v2} v²`;
+      document.getElementById('ql-mode-badge').textContent = `Editando Lote ${lot.Lote}`;
+      document.getElementById('ql-coords-lbl').textContent = `Pitch ${lot.Pitch}°, Yaw ${lot.Yaw}°`;
+
+      document.getElementById('ql-lote-num').value = lot.Lote;
+      document.getElementById('ql-bloque').value = lot.Bloque || '';
 
       const sel = document.getElementById('ql-estado');
       sel.value = lot.Estado;
       const stLow = lot.Estado.toLowerCase();
       sel.className = 'status-select ' + (stLow === 'vendido' ? 'st-vendido' : (stLow === 'reservado' ? 'st-reservado' : 'st-disponible'));
 
-      document.getElementById('ql-price-lbl').textContent = `Precio del Lote (${curr})`;
+      document.getElementById('ql-price-lbl').textContent = `Precio (${curr})`;
       document.getElementById('ql-precio').value = lot.Precio;
+      document.getElementById('ql-wa').value = lot.WhatsApp || '';
       document.getElementById('ql-m2').value = lot.Area_m2;
       document.getElementById('ql-v2').value = lot.Area_v2;
       document.getElementById('ql-desc').value = lot.Descripcion || '';
+      document.getElementById('btn-del-lot-map').style.display = 'inline-block';
+
+      refreshAllLotsMarkersInPlace();
     }
 
     async function saveQuickLotFromMap() {
-      if (SELECTED_LOT_IDX < 0) return;
-      const lot = PROJ_LOTES[SELECTED_LOT_IDX];
+      const loteNum = document.getElementById('ql-lote-num').value.trim();
+      if (!loteNum) {
+        showToast('Escribe el número de lote antes de guardar.');
+        return;
+      }
+      const bloque = document.getElementById('ql-bloque').value.trim();
       const estado = document.getElementById('ql-estado').value;
       const precio = Number(document.getElementById('ql-precio').value || 0);
+      const whatsapp = document.getElementById('ql-wa').value.trim().replace(/\D/g, '');
       const area_m2 = Number(document.getElementById('ql-m2').value || 0);
       const area_v2 = Number(document.getElementById('ql-v2').value || 0);
       const descripcion = document.getElementById('ql-desc').value;
 
+      if (IS_CREATING_NEW_LOT) {
+        showToast(`Creando Lote ${loteNum}...`);
+        const res = await apiCall({
+          action: 'create_lote',
+          proyecto_id: CURRENT_PROJ.ID,
+          escena_id: LOTS_ACTIVE_SCENE,
+          lote: loteNum,
+          bloque: bloque,
+          estado: estado,
+          precio: precio,
+          whatsapp: whatsapp,
+          area_m2: area_m2,
+          area_v2: area_v2,
+          pitch: NEW_LOT_PITCH,
+          yaw: NEW_LOT_YAW,
+          descripcion: descripcion
+        });
+        if (res.ok) {
+          showToast(`Lote ${loteNum} creado y publicado en el mapa`);
+          IS_CREATING_NEW_LOT = false;
+          await selectProject(CURRENT_PROJ.ID);
+        } else {
+          showToast('Error: ' + (res.error || 'No se pudo crear'));
+        }
+        return;
+      }
+
+      if (SELECTED_LOT_IDX < 0) return;
+      const lot = PROJ_LOTES[SELECTED_LOT_IDX];
       showToast(`Guardando Lote ${lot.Lote}...`);
       const res = await apiCall({
         action: 'update_lote',
         proyecto_id: CURRENT_PROJ.ID,
         lote: lot.Lote,
+        bloque: bloque,
         estado: estado,
         precio: precio,
+        whatsapp: whatsapp,
         area_m2: area_m2,
         area_v2: area_v2,
+        pitch: lot.Pitch,
+        yaw: lot.Yaw,
         descripcion: descripcion
       });
 
       if (res.ok) {
+        lot.Bloque = bloque;
         lot.Estado = estado;
         lot.Precio = precio;
+        lot.WhatsApp = whatsapp;
         lot.Area_m2 = area_m2;
         lot.Area_v2 = area_v2;
         lot.Descripcion = descripcion;
         renderLotsTable();
-        refreshLotsMarkersInPlace();
+        refreshAllLotsMarkersInPlace();
         showToast(`Lote ${lot.Lote} actualizado al instante`);
       } else {
         showToast('Error: ' + (res.error || 'No se pudo guardar'));
+      }
+    }
+
+    async function deleteSelectedLot() {
+      if (SELECTED_LOT_IDX < 0) return;
+      const lot = PROJ_LOTES[SELECTED_LOT_IDX];
+      if (!confirm(`¿Eliminar definitivamente el Lote ${lot.Lote} de este proyecto?`)) return;
+      showToast(`Eliminando Lote ${lot.Lote}...`);
+      const res = await apiCall({
+        action: 'delete_lote',
+        proyecto_id: CURRENT_PROJ.ID,
+        lote: lot.Lote
+      });
+      if (res.ok) {
+        showToast(`Lote ${lot.Lote} eliminado`);
+        await selectProject(CURRENT_PROJ.ID);
+      } else {
+        showToast('Error: ' + (res.error || 'No se pudo eliminar'));
       }
     }
 
@@ -1148,6 +1511,29 @@
       showToast(`Lista marcada como "${newStatus}". Pulsa "Guardar Todos los Cambios" para confirmar.`);
     }
 
+    function applyWhatsAppRange() {
+      const fromNum = Number(document.getElementById('wa-range-from').value);
+      const toNum = Number(document.getElementById('wa-range-to').value);
+      const phone = document.getElementById('wa-range-phone').value.trim().replace(/\D/g, '');
+      if (!fromNum || !toNum || !phone) {
+        showToast('Indica el lote inicial, el lote final y el número de WhatsApp.');
+        return;
+      }
+      let assigned = 0;
+      PROJ_LOTES.forEach((l, idx) => {
+        const numOnly = parseInt(String(l.Lote).replace(/\D/g, ''), 10);
+        if (!isNaN(numOnly) && numOnly >= fromNum && numOnly <= toNum) {
+          const inp = document.getElementById(`wa-${idx}`);
+          if (inp) {
+            inp.value = phone;
+            markRowDirty(idx);
+            assigned++;
+          }
+        }
+      });
+      showToast(`WhatsApp asignado a ${assigned} lotes (del ${fromNum} al ${toNum}). Pulsa "Guardar Todos los Cambios".`);
+    }
+
     async function saveAllLotsBulk() {
       if (!PROJ_LOTES.length) return;
       const btn = document.getElementById('btn-bulk-save');
@@ -1161,6 +1547,7 @@
         area_v2: Number(document.getElementById(`v2-${idx}`).value || 0),
         precio: Number(document.getElementById(`price-${idx}`).value || 0),
         estado: document.getElementById(`st-${idx}`).value,
+        whatsapp: document.getElementById(`wa-${idx}`).value.trim().replace(/\D/g, ''),
         descripcion: document.getElementById(`desc-${idx}`).value
       }));
 
@@ -1177,11 +1564,12 @@
             PROJ_LOTES[idx].Area_v2 = u.area_v2;
             PROJ_LOTES[idx].Precio = u.precio;
             PROJ_LOTES[idx].Estado = u.estado;
+            PROJ_LOTES[idx].WhatsApp = u.whatsapp;
             PROJ_LOTES[idx].Descripcion = u.descripcion;
             const tr = document.getElementById(`lot-row-${idx}`);
             if (tr) tr.classList.remove('row-dirty');
           });
-          refreshLotsMarkersInPlace();
+          refreshAllLotsMarkersInPlace();
           showToast(`¡Listo! ${res.updated || updates.length} lotes guardados y actualizados en el mapa.`);
         } else {
           showToast('Error: ' + (res.error || 'No se pudo guardar'));
@@ -1197,7 +1585,7 @@
       const curr = CURRENT_PROJ.Moneda || 'USD';
 
       if (!PROJ_LOTES.length) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--slate-500);">No hay lotes registrados en este proyecto.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--slate-500);">No hay lotes registrados. Usa "+ Nuevo Lote en el Mapa" arriba.</td></tr>';
         return;
       }
 
@@ -1210,14 +1598,14 @@
             <td>${l.Bloque || '—'}</td>
             <td>
               <div style="display:flex;gap:4px;align-items:center;">
-                <input type="number" step="0.01" id="m2-${idx}" class="cell-input" style="width:74px;" value="${l.Area_m2}" oninput="markRowDirty(${idx})" title="Metros cuadrados"> <span style="font-size:0.74rem;color:var(--slate-500);">m²</span>
-                <input type="number" step="0.01" id="v2-${idx}" class="cell-input" style="width:74px;" value="${l.Area_v2}" oninput="markRowDirty(${idx})" title="Varas cuadradas"> <span style="font-size:0.74rem;color:var(--slate-500);">v²</span>
+                <input type="number" step="0.01" id="m2-${idx}" class="cell-input" style="width:70px;" value="${l.Area_m2}" oninput="markRowDirty(${idx})"> <span style="font-size:0.72rem;color:var(--slate-500);">m²</span>
+                <input type="number" step="0.01" id="v2-${idx}" class="cell-input" style="width:70px;" value="${l.Area_v2}" oninput="markRowDirty(${idx})"> <span style="font-size:0.72rem;color:var(--slate-500);">v²</span>
               </div>
             </td>
             <td>
               <div style="display:flex;gap:4px;align-items:center;">
                 <span style="font-weight:700;color:var(--slate-500);">${curr === 'HNL' ? 'L' : '$'}</span>
-                <input type="number" id="price-${idx}" class="cell-input" style="width:95px;" value="${l.Precio}" oninput="markRowDirty(${idx})">
+                <input type="number" id="price-${idx}" class="cell-input" style="width:88px;" value="${l.Precio}" oninput="markRowDirty(${idx})">
               </div>
             </td>
             <td>
@@ -1227,7 +1615,8 @@
                 <option value="Vendido" ${stLow==='vendido'?'selected':''}>Vendido</option>
               </select>
             </td>
-            <td><input type="text" id="desc-${idx}" class="cell-input" value="${l.Descripcion}" placeholder="Ej. Frente a calle principal" oninput="markRowDirty(${idx})"></td>
+            <td><input type="tel" id="wa-${idx}" class="cell-input" style="width:125px;" value="${l.WhatsApp || ''}" placeholder="General" oninput="markRowDirty(${idx})"></td>
+            <td><input type="text" id="desc-${idx}" class="cell-input" value="${l.Descripcion}" placeholder="Notas..." oninput="markRowDirty(${idx})"></td>
             <td><button class="btn-save-row" onclick="saveLotRow(${idx})">Guardar</button></td>
           </tr>
         `;
@@ -1240,6 +1629,7 @@
       const precio = Number(document.getElementById(`price-${idx}`).value || 0);
       const area_m2 = Number(document.getElementById(`m2-${idx}`).value || 0);
       const area_v2 = Number(document.getElementById(`v2-${idx}`).value || 0);
+      const whatsapp = document.getElementById(`wa-${idx}`).value.trim().replace(/\D/g, '');
       const descripcion = document.getElementById(`desc-${idx}`).value;
 
       showToast(`Guardando Lote ${lot.Lote}...`);
@@ -1251,6 +1641,7 @@
         precio: precio,
         area_m2: area_m2,
         area_v2: area_v2,
+        whatsapp: whatsapp,
         descripcion: descripcion
       });
       if (res.ok) {
@@ -1258,17 +1649,18 @@
         lot.Precio = precio;
         lot.Area_m2 = area_m2;
         lot.Area_v2 = area_v2;
+        lot.WhatsApp = whatsapp;
         lot.Descripcion = descripcion;
         const tr = document.getElementById(`lot-row-${idx}`);
         if (tr) tr.classList.remove('row-dirty');
-        refreshLotsMarkersInPlace();
+        refreshSingleLotMarker(idx);
         showToast(`Lote ${lot.Lote} actualizado correctamente`);
       } else {
         showToast('Error: ' + (res.error || 'No se pudo guardar'));
       }
     }
 
-    // ================= PESTAÑA 2: GALERÍA Y AVANCES DE OBRA (ÍCONO CÁMARA ESTILO FLATICON SIN RECARGAS) =================
+    // ================= PESTAÑA 2: GALERÍA Y AVANCES DE OBRA (GLASSMORPHISM + 2K HIGH QUALITY) =================
     function renderGalleryTab() {
       const bar = document.getElementById('gal-scenes-bar');
       bar.innerHTML = PROJ_ESCENAS.map(sc => `
@@ -1313,8 +1705,8 @@
         createTooltipFunc: (div) => {
           div.innerHTML = '';
           const inner = document.createElement('div');
-          inner.className = 'hs-camera-admin hs-camera-preview';
-          inner.innerHTML = `${CAMERA_SVG}<span class="cam-mini-tag">${prevTitle}</span>`;
+          inner.className = 'hs-glass-btn hs-glass-selected';
+          inner.innerHTML = `${CAMERA_SVG}<span class="glass-mini-tag">${prevTitle}</span>`;
           div.appendChild(inner);
         }
       };
@@ -1341,15 +1733,17 @@
         createTooltipFunc: (div) => {
           div.innerHTML = '';
           const inner = document.createElement('div');
-          inner.className = 'hs-camera-admin';
-          inner.innerHTML = `${CAMERA_SVG}<span class="cam-mini-tag">${g.Texto}</span>`;
+          inner.className = 'hs-glass-btn';
+          inner.innerHTML = `${CAMERA_SVG}<span class="glass-mini-tag">${g.Texto}</span>`;
           inner.onclick = (e) => { e.stopPropagation(); editGalleryPoint(g.rowNumber); };
           div.appendChild(inner);
         }
       }));
 
+      // Mostramos lotes y rótulos en modo solo lectura para no taparlos
+      const lotSpots = buildReadonlyLotsHotspots(ACTIVE_SCENE);
       const rotSpots = buildReadonlyRotuloHotspots(ACTIVE_SCENE);
-      const spots = [...camSpots, ...rotSpots, buildGalleryPreviewSpot()];
+      const spots = [...lotSpots, ...rotSpots, ...camSpots, buildGalleryPreviewSpot()];
 
       galViewer = pannellum.viewer('admin-pano', {
         type: 'equirectangular',
@@ -1368,6 +1762,44 @@
       });
     }
 
+    // Optimización de imagen en alta calidad (2048px 2K / 92% JPEG) para subir 10+ fotos rápido sin perder nitidez
+    function optimizeImageHighQuality(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 2048;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+            resolve({
+              base64: dataUrl.split(',')[1],
+              mimetype: 'image/jpeg'
+            });
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
     async function handleMediaFilesUpload(input) {
       const files = Array.from(input.files || []);
       if (!files.length) return;
@@ -1375,35 +1807,27 @@
       const urlsField = document.getElementById('gal-urls');
       const currentUrls = urlsField.value.split(',').map(s => s.trim()).filter(Boolean);
 
-      for (const file of files) {
-        showToast(`Subiendo ${file.name} a Drive...`);
-        const base64 = await fileToBase64(file);
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        showToast(`Subiendo foto ${i + 1} de ${files.length} (${file.name})...`);
+        const opt = await optimizeImageHighQuality(file);
         const res = await apiCall({
           action: 'upload_media',
           proyecto_id: CURRENT_PROJ.ID,
-          filename: file.name,
-          mimetype: file.type,
-          base64: base64
+          filename: file.name.replace(/\.[^.]+$/, '.jpg'),
+          mimetype: opt.mimetype,
+          base64: opt.base64
         });
         if (res.ok && res.url) {
           currentUrls.push(res.url);
           urlsField.value = currentUrls.join(', ');
           renderGalleryThumbs();
-          showToast('Foto subida correctamente');
         } else {
           showToast('Error al subir foto: ' + (res.error || ''));
         }
       }
+      showToast(`¡${files.length} foto(s) cargadas en alta definición! Pulsa "Guardar Punto de Galería".`);
       input.value = '';
-    }
-
-    function fileToBase64(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result.split(',')[1]);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
     }
 
     function renderGalleryThumbs() {
@@ -1500,52 +1924,107 @@
       }
     }
 
-    // ================= PESTAÑA 3: RÓTULOS Y DISTANCIAS EN VIVO (SUPER-ADMIN SIN RECARGAS) =================
+    // ================= PESTAÑA 3: NAVEGACIÓN, PUERTAS, PORTONES Y RÓTULOS (SUPER-ADMIN) =================
+    function buildIconPickerGrid() {
+      const grid = document.getElementById('icon-picker-grid');
+      if (!grid) return;
+      grid.innerHTML = Object.keys(IRE_ICONS).map(key => `
+        <button type="button" class="icon-opt-btn ${key === 'rotulo' ? 'selected' : ''}" data-icon="${key}" onclick="selectRotuloIcon('${key}')">
+          ${IRE_ICONS[key].svg}
+          <span>${IRE_ICONS[key].label}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectRotuloIcon(key) {
+      const val = key === 'rotulo' ? '' : key;
+      document.getElementById('rot-icon-val').value = val;
+      document.querySelectorAll('.icon-opt-btn').forEach(btn => {
+        btn.classList.toggle('selected', btn.getAttribute('data-icon') === key);
+      });
+      const isIconMode = (val !== '');
+      document.getElementById('rot-destino-wrap').style.display = isIconMode ? 'block' : 'none';
+      document.getElementById('rot-dist-wrap').style.display = isIconMode ? 'none' : 'grid';
+      updateRotuloPreviewHotspot();
+    }
+
+    function populateDestSceneDropdown() {
+      const sel = document.getElementById('rot-destino');
+      if (!sel) return;
+      sel.innerHTML = '<option value="">Ninguna (solo marcador visual de puerta/portón)</option>' +
+        PROJ_ESCENAS.map(sc => `<option value="${sc.Escena_ID}">Ir a escena: ${sc.Nombre} (${sc.Escena_ID})</option>`).join('');
+    }
+
     function renderRotulosTab() {
-      const fixedRotulos = PROJ_ROTULOS.filter(r => r.Media_URL === '' && r.Destino === '');
+      const bar = document.getElementById('rot-scenes-bar');
+      if (bar) {
+        bar.innerHTML = PROJ_ESCENAS.map(sc => `
+          <button class="sc-pill ${sc.Escena_ID === ROT_ACTIVE_SCENE ? 'active' : ''}" onclick="changeRotScene('${sc.Escena_ID}')">${sc.Nombre}</button>
+        `).join('');
+      }
+
+      const items = PROJ_ROTULOS.filter(r => r.Media_URL === '');
       const listBox = document.getElementById('rot-existing-list');
-      if (!fixedRotulos.length) {
-        listBox.innerHTML = '<div style="font-size:0.8rem;color:var(--slate-500);">No hay rótulos fijos registrados.</div>';
+      if (!items.length) {
+        listBox.innerHTML = '<div style="font-size:0.8rem;color:var(--slate-500);">No hay rótulos ni puertas registrados.</div>';
         return;
       }
-      listBox.innerHTML = fixedRotulos.map(r => `
-        <div class="hs-card-item">
-          <div style="cursor:pointer;" onclick="editRotuloAdmin(${r.rowNumber})">
-            <strong>${r.Texto}</strong> ${r.Distancia ? `<span style="color:var(--cobalt);font-weight:700;">(${r.Distancia})</span>` : ''}<br>
-            <span style="font-size:0.72rem;color:var(--slate-500);">Pitch ${r.Pitch}°, Yaw ${r.Yaw}°</span>
+      listBox.innerHTML = items.map(r => {
+        const iconName = (r.Icono && IRE_ICONS[r.Icono]) ? IRE_ICONS[r.Icono].label : (r.Destino ? 'Enlace 360°' : 'Rótulo');
+        return `
+          <div class="hs-card-item">
+            <div style="cursor:pointer;" onclick="editRotuloAdmin(${r.rowNumber})">
+              <strong>${r.Texto}</strong> ${r.Distancia ? `<span style="color:var(--cobalt);font-weight:700;">(${r.Distancia})</span>` : ''}<br>
+              <span style="font-size:0.72rem;color:var(--slate-500);">${iconName} • Escena: ${r.Escena_ID}</span>
+            </div>
+            <div style="display:flex;gap:5px;">
+              <button class="btn-mini" style="background:var(--cobalt);color:#fff;" onclick="editRotuloAdmin(${r.rowNumber})">Editar</button>
+              <button class="btn-mini" style="background:#FEE2E2;color:#B91C1C;" onclick="deleteRotuloAdmin(${r.rowNumber})">Borrar</button>
+            </div>
           </div>
-          <div style="display:flex;gap:5px;">
-            <button class="btn-mini" style="background:var(--cobalt);color:#fff;" onclick="editRotuloAdmin(${r.rowNumber})">Editar</button>
-            <button class="btn-mini" style="background:#FEE2E2;color:#B91C1C;" onclick="deleteRotuloAdmin(${r.rowNumber})">Borrar</button>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
+    }
+
+    function changeRotScene(scId) {
+      ROT_ACTIVE_SCENE = scId;
+      renderRotulosTab();
+      initRotulosViewer();
     }
 
     function buildRotuloPreviewSpot() {
       const prevP = Number(document.getElementById('rot-pitch').value);
       const prevY = Number(document.getElementById('rot-yaw').value);
-      const prevTxt = document.getElementById('rot-texto').value.trim() || 'NUEVO RÓTULO AQUÍ';
+      const prevTxt = document.getElementById('rot-texto').value.trim() || 'NUEVO PUNTO AQUÍ';
       const prevDist = document.getElementById('rot-distancia').value.trim();
       const prevH = Number(document.getElementById('rot-altura').value || 28);
+      const iconKey = document.getElementById('rot-icon-val').value;
+
       return {
         id: 'rot_preview_spot',
         pitch: prevP,
         yaw: prevY,
         createTooltipFunc: (div) => {
           div.innerHTML = '';
-          const distHtml = prevDist ? `<div class="pin-rotulo-dist">${prevDist}</div>` : '';
-          const inner = document.createElement('div');
-          inner.className = 'hs-pin-anchor';
-          inner.innerHTML = `
-            <div class="pin-rotulo-box pin-preview-box" style="bottom:${prevH}px;">
-              <div class="pin-rotulo-text">${prevTxt}</div>
-              ${distHtml}
-            </div>
-            <div class="pin-rotulo-stem" style="height:${prevH}px;"></div>
-            <div class="pin-rotulo-dot"></div>
-          `;
-          div.appendChild(inner);
+          if (iconKey && IRE_ICONS[iconKey]) {
+            const inner = document.createElement('div');
+            inner.className = 'hs-glass-btn hs-glass-selected';
+            inner.innerHTML = `${IRE_ICONS[iconKey].svg}<span class="glass-mini-tag">${prevTxt}</span>`;
+            div.appendChild(inner);
+          } else {
+            const distHtml = prevDist ? `<div class="pin-rotulo-dist">${prevDist}</div>` : '';
+            const inner = document.createElement('div');
+            inner.className = 'hs-pin-anchor';
+            inner.innerHTML = `
+              <div class="pin-rotulo-box pin-preview-box" style="bottom:${prevH}px;">
+                <div class="pin-rotulo-text">${prevTxt}</div>
+                ${distHtml}
+              </div>
+              <div class="pin-rotulo-stem" style="height:${prevH}px;"></div>
+              <div class="pin-rotulo-dot"></div>
+            `;
+            div.appendChild(inner);
+          }
         }
       };
     }
@@ -1557,38 +2036,48 @@
     }
 
     function initRotulosViewer() {
-      const sc = PROJ_ESCENAS[0];
+      const sc = PROJ_ESCENAS.find(s => s.Escena_ID === ROT_ACTIVE_SCENE) || PROJ_ESCENAS[0];
       if (!sc) return;
 
       if (rotViewer) { try { rotViewer.destroy(); } catch (e) {} }
 
       const editingRow = Number(document.getElementById('rot-row-index').value);
-      const fixedRotulos = PROJ_ROTULOS.filter(r => r.Media_URL === '' && r.Destino === '' && r.rowNumber !== editingRow);
+      const items = PROJ_ROTULOS.filter(r => r.Media_URL === '' && r.Escena_ID === ROT_ACTIVE_SCENE && r.rowNumber !== editingRow);
 
-      const spots = fixedRotulos.map(r => ({
+      const rotSpots = items.map(r => ({
         id: 'rot_spot_' + r.rowNumber,
         pitch: r.Pitch,
         yaw: r.Yaw,
         createTooltipFunc: (div) => {
           div.innerHTML = '';
-          const stemH = Number(r.Altura || 28);
-          const distHtml = r.Distancia ? `<div class="pin-rotulo-dist">${r.Distancia}</div>` : '';
-          const inner = document.createElement('div');
-          inner.className = 'hs-pin-anchor';
-          inner.innerHTML = `
-            <div class="pin-rotulo-box" style="bottom:${stemH}px;">
-              <div class="pin-rotulo-text">${r.Texto}</div>
-              ${distHtml}
-            </div>
-            <div class="pin-rotulo-stem" style="height:${stemH}px;"></div>
-            <div class="pin-rotulo-dot"></div>
-          `;
-          inner.onclick = (e) => { e.stopPropagation(); editRotuloAdmin(r.rowNumber); };
-          div.appendChild(inner);
+          const iconKey = r.Icono || (r.Destino ? 'mirador' : '');
+          if (iconKey && IRE_ICONS[iconKey]) {
+            const inner = document.createElement('div');
+            inner.className = 'hs-glass-btn';
+            inner.innerHTML = `${IRE_ICONS[iconKey].svg}<span class="glass-mini-tag">${r.Texto}</span>`;
+            inner.onclick = (e) => { e.stopPropagation(); editRotuloAdmin(r.rowNumber); };
+            div.appendChild(inner);
+          } else {
+            const stemH = Number(r.Altura || 28);
+            const distHtml = r.Distancia ? `<div class="pin-rotulo-dist">${r.Distancia}</div>` : '';
+            const inner = document.createElement('div');
+            inner.className = 'hs-pin-anchor';
+            inner.innerHTML = `
+              <div class="pin-rotulo-box" style="bottom:${stemH}px;">
+                <div class="pin-rotulo-text">${r.Texto}</div>
+                ${distHtml}
+              </div>
+              <div class="pin-rotulo-stem" style="height:${stemH}px;"></div>
+              <div class="pin-rotulo-dot"></div>
+            `;
+            inner.onclick = (e) => { e.stopPropagation(); editRotuloAdmin(r.rowNumber); };
+            div.appendChild(inner);
+          }
         }
       }));
 
-      spots.push(buildRotuloPreviewSpot());
+      const lotSpots = buildReadonlyLotsHotspots(ROT_ACTIVE_SCENE);
+      const spots = [...lotSpots, ...rotSpots, buildRotuloPreviewSpot()];
 
       rotViewer = pannellum.viewer('admin-pano-rot', {
         type: 'equirectangular',
@@ -1610,20 +2099,29 @@
     function editRotuloAdmin(rowNumber) {
       const r = PROJ_ROTULOS.find(x => x.rowNumber === rowNumber);
       if (!r) return;
+      const needSceneChange = (ROT_ACTIVE_SCENE !== (r.Escena_ID || 'principal'));
+      ROT_ACTIVE_SCENE = r.Escena_ID || 'principal';
+
       document.getElementById('rot-row-index').value = r.rowNumber;
       document.getElementById('rot-texto').value = r.Texto;
       document.getElementById('rot-distancia').value = r.Distancia || '';
       document.getElementById('rot-altura').value = r.Altura || 28;
       document.getElementById('rot-pitch').value = r.Pitch;
       document.getElementById('rot-yaw').value = r.Yaw;
+      document.getElementById('rot-destino').value = r.Destino || '';
       document.getElementById('rot-coord-lbl').textContent = `Editando: ${r.Texto} (Pitch ${r.Pitch}°, Yaw ${r.Yaw}°)`;
-      if (rotViewer) {
+
+      const iconKey = r.Icono || (r.Destino ? 'mirador' : 'rotulo');
+      selectRotuloIcon(IRE_ICONS[iconKey] ? iconKey : 'rotulo');
+      renderRotulosTab();
+
+      if (needSceneChange || !rotViewer) {
+        initRotulosViewer();
+      } else {
         try { rotViewer.removeHotSpot('rot_spot_' + r.rowNumber); } catch (e) {}
         updateRotuloPreviewHotspot();
-        rotViewer.lookAt(r.Pitch, r.Yaw);
-      } else {
-        initRotulosViewer();
       }
+      if (rotViewer) rotViewer.lookAt(r.Pitch, r.Yaw);
     }
 
     function resetRotuloForm() {
@@ -1631,6 +2129,8 @@
       document.getElementById('rot-texto').value = '';
       document.getElementById('rot-distancia').value = '';
       document.getElementById('rot-altura').value = '28';
+      document.getElementById('rot-destino').value = '';
+      selectRotuloIcon('rotulo');
       document.getElementById('rot-coord-lbl').textContent = 'Haz clic rápido en el mapa 360° para fijar posición';
       initRotulosViewer();
     }
@@ -1638,23 +2138,28 @@
     async function saveRotuloAdmin() {
       const texto = document.getElementById('rot-texto').value.trim();
       if (!texto) {
-        showToast('Escribe el nombre del lugar antes de guardar.');
+        showToast('Escribe el nombre del lugar o acceso antes de guardar.');
         return;
       }
-      showToast('Guardando rótulo...');
+      const iconVal = document.getElementById('rot-icon-val').value;
+      const destinoVal = iconVal ? document.getElementById('rot-destino').value : '';
+
+      showToast('Guardando elemento...');
       const res = await apiCall({
         action: 'save_rotulo_admin',
         proyecto_id: CURRENT_PROJ.ID,
-        escena_id: 'principal',
+        escena_id: ROT_ACTIVE_SCENE,
         row_index: Number(document.getElementById('rot-row-index').value),
         texto: texto,
-        distancia: document.getElementById('rot-distancia').value.trim(),
+        icono: iconVal,
+        destino_escena_id: destinoVal,
+        distancia: iconVal ? '' : document.getElementById('rot-distancia').value.trim(),
         altura: Number(document.getElementById('rot-altura').value || 28),
         pitch: Number(document.getElementById('rot-pitch').value),
         yaw: Number(document.getElementById('rot-yaw').value)
       });
       if (res.ok) {
-        showToast('Rótulo guardado correctamente');
+        showToast('Elemento guardado correctamente');
         resetRotuloForm();
         await selectProject(CURRENT_PROJ.ID);
         switchTab('rotulos');
@@ -1664,15 +2169,15 @@
     }
 
     async function deleteRotuloAdmin(rowNumber) {
-      if (!confirm('¿Eliminar este rótulo del mapa?')) return;
-      showToast('Eliminando rótulo...');
+      if (!confirm('¿Eliminar este elemento del mapa?')) return;
+      showToast('Eliminando...');
       const res = await apiCall({
         action: 'delete_rotulo_admin',
         proyecto_id: CURRENT_PROJ.ID,
         row_index: rowNumber
       });
       if (res.ok) {
-        showToast('Rótulo eliminado');
+        showToast('Elemento eliminado');
         resetRotuloForm();
         await selectProject(CURRENT_PROJ.ID);
         switchTab('rotulos');

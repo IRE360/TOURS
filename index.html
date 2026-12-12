@@ -353,10 +353,38 @@
     .social-chip:hover { background: rgba(56, 189, 248, 0.18); border-color: var(--sky); color: #fff; }
     .social-chip svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
 
-    /* ================= VISOR 360° & PRELOADER (SOLO EN CARGA INICIAL) ================= */
+    /* ================= VISOR 360°, PRELOADER INICIAL Y BARRA SUTIL DE CAMBIO DE ESCENA ================= */
     #viewer-screen { display: none; position: fixed; inset: 0; background: var(--navy); z-index: 200; }
     #panorama { width: 100%; height: 100%; }
     .pnlm-panorama-info, .pnlm-load-box { display: none !important; }
+
+    /* Barra fina superior + píldora discreta cuando se navega entre habitaciones/escenas */
+    .scene-switch-bar {
+      position: absolute; top: 0; left: 0; right: 0; height: 3.5px; z-index: 230;
+      background: rgba(255, 255, 255, 0.12); overflow: hidden; display: none;
+    }
+    .scene-switch-bar-fill {
+      height: 100%; width: 35%; background: linear-gradient(90deg, var(--cobalt), var(--sky));
+      animation: sceneSlide 1.1s infinite ease-in-out;
+    }
+    @keyframes sceneSlide {
+      0% { transform: translateX(-100%); width: 35%; }
+      50% { transform: translateX(90%); width: 55%; }
+      100% { transform: translateX(300%); width: 35%; }
+    }
+    .scene-switch-pill {
+      position: absolute; top: 64px; left: 50%; transform: translateX(-50%); z-index: 225;
+      background: rgba(10, 25, 49, 0.85); backdrop-filter: blur(8px);
+      border: 1px solid rgba(56, 189, 248, 0.45); color: var(--sky);
+      padding: 6px 15px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+      display: none; align-items: center; gap: 8px; box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      pointer-events: none;
+    }
+    .scene-spin-dot {
+      width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--sky);
+      border-top-color: transparent; animation: spinDot 0.7s linear infinite;
+    }
+    @keyframes spinDot { to { transform: rotate(360deg); } }
 
     .tour-preloader {
       position: absolute; inset: 0; z-index: 205; display: flex; align-items: center; justify-content: center;
@@ -662,7 +690,6 @@
   </section>
 
   <section id="proyectos" class="section-block">
-    <!-- BARRA EXCLUSIVA DEL CORREO MAESTRO EN PÁGINA PRINCIPAL -->
     <div id="master-home-bar" class="master-home-bar">
       <span>Modo Administrador Maestro IRE activo (ves proyectos públicos y borradores ocultos)</span>
       <div class="master-home-actions">
@@ -871,6 +898,13 @@
 
   <!-- VISOR 360° -->
   <div id="viewer-screen">
+    <!-- BARRA SUTIL SUPERIOR + PÍLDORA DE CAMBIO DE VISTA -->
+    <div id="scene-switch-bar" class="scene-switch-bar"><div class="scene-switch-bar-fill"></div></div>
+    <div id="scene-switch-pill" class="scene-switch-pill">
+      <span class="scene-spin-dot"></span>
+      <span id="scene-switch-txt">Cargando siguiente vista...</span>
+    </div>
+
     <div id="tour-preloader" class="tour-preloader">
       <div id="tour-preloader-bg" class="tour-preloader-bg"></div>
       <div class="tour-preloader-card">
@@ -918,7 +952,7 @@
     <div id="vr-eye-right" class="vr-eye"></div>
   </div>
 
-  <!-- MODAL DE LOTE (SIN BOTÓN WHATSAPP SI ESTÁ VENDIDO) -->
+  <!-- MODAL DE LOTE -->
   <div id="lot-modal" class="modal-backdrop" onclick="if(event.target===this) closeLotModal()">
     <div class="modal-card">
       <button class="modal-close" onclick="closeLotModal()">×</button>
@@ -1050,7 +1084,8 @@
         card_btn: 'Explorar Masterplan 360°',
         lot_word: 'Lote',
         block_word: 'Bloque',
-        aerial_view: 'Vista Aérea'
+        aerial_view: 'Vista Aérea',
+        switching_view: 'Cargando vista:'
       },
       en: {
         nav_home: 'Home',
@@ -1131,7 +1166,8 @@
         card_btn: 'Explore 360° Masterplan',
         lot_word: 'Lot',
         block_word: 'Block',
-        aerial_view: 'Aerial View'
+        aerial_view: 'Aerial View',
+        switching_view: 'Loading view:'
       }
     };
 
@@ -1216,10 +1252,77 @@
     let currentProject = null;
     let currentScenesConfig = null;
     let activeSceneId = 'principal';
+    let sceneBlobCache = {};
 
     let carouselItems = [];
     let carouselIndex = 0;
     let touchStartX = 0;
+
+    function showSceneSwitchIndicator(sceneTitle) {
+      const bar = document.getElementById('scene-switch-bar');
+      const pill = document.getElementById('scene-switch-pill');
+      const txt = document.getElementById('scene-switch-txt');
+      if (txt) txt.textContent = `${t('switching_view')} ${sceneTitle || ''}`;
+      if (bar) bar.style.display = 'block';
+      if (pill) pill.style.display = 'inline-flex';
+    }
+
+    function hideSceneSwitchIndicator() {
+      const bar = document.getElementById('scene-switch-bar');
+      const pill = document.getElementById('scene-switch-pill');
+      if (bar) bar.style.display = 'none';
+      if (pill) pill.style.display = 'none';
+    }
+
+    // Cambio de habitación / escena con efecto suave de acercamiento y barra sutil
+    function smoothTransitionToScene(targetSceneId, targetPitch, targetYaw) {
+      if (!viewerInstance || !currentScenesConfig || !currentScenesConfig[targetSceneId]) return;
+      if (targetSceneId === activeSceneId) return;
+
+      const scObj = currentScenesConfig[targetSceneId];
+      showSceneSwitchIndicator(scObj.title);
+
+      // Si ya tenemos la imagen precargada en RAM como Blob URL, la asignamos antes de cambiar
+      if (sceneBlobCache[targetSceneId]) {
+        scObj.panorama = sceneBlobCache[targetSceneId];
+      }
+
+      try {
+        const curHfov = viewerInstance.getHfov();
+        if (typeof targetPitch === 'number' && typeof targetYaw === 'number') {
+          viewerInstance.lookAt(targetPitch, targetYaw, Math.max(48, curHfov - 16), 240);
+        } else {
+          viewerInstance.setHfov(Math.max(48, curHfov - 14), 240);
+        }
+      } catch (e) {}
+
+      setTimeout(() => {
+        viewerInstance.loadScene(targetSceneId);
+      }, 180);
+    }
+
+    // Precarga en RAM (Blob) de todas las escenas conectadas del proyecto para cambios instantáneos
+    async function prefetchConnectedScenesAsBlobs(scenesConfig) {
+      const ids = Object.keys(scenesConfig);
+      for (let i = 0; i < ids.length; i++) {
+        const scId = ids[i];
+        if (scId === 'principal' || sceneBlobCache[scId]) continue;
+        const rawUrl = scenesConfig[scId].panorama;
+        if (!rawUrl) continue;
+        try {
+          const resp = await fetch(rawUrl);
+          if (resp.ok) {
+            const blob = await resp.blob();
+            const objUrl = URL.createObjectURL(blob);
+            sceneBlobCache[scId] = objUrl;
+            scenesConfig[scId].panorama = objUrl;
+          }
+        } catch (e) {
+          const img = new Image();
+          img.src = rawUrl;
+        }
+      }
+    }
 
     function checkMasterSession() {
       const savedEmail = (localStorage.getItem('ire_admin_email') || '').trim().toLowerCase();
@@ -1641,21 +1744,13 @@
       }, 120);
     }
 
-    // PRECARGA SILENCIOSA DE TODAS LAS HABITACIONES / ESCENAS 360° PARA CAMBIOS INSTANTÁNEOS
-    function prefetchConnectedScenes(scenesConfig) {
-      Object.keys(scenesConfig).forEach(scId => {
-        if (scId !== 'principal' && scenesConfig[scId].panorama) {
-          const img = new Image();
-          img.src = scenesConfig[scId].panorama;
-        }
-      });
-    }
-
     function openProject(projectId) {
       const proj = ALL_PROJECTS.find(p => p.ID === projectId);
       if (!proj) return;
       currentProject = proj;
       activeSceneId = 'principal';
+      sceneBlobCache = {};
+      hideSceneSwitchIndicator();
 
       document.getElementById('v-project-name').textContent = proj.Nombre;
       document.getElementById('v-project-loc').textContent = proj.Ubicacion || '';
@@ -1708,12 +1803,13 @@
       let initialSceneLoaded = false;
       viewerInstance.on('load', () => {
         hidePreloader();
+        hideSceneSwitchIndicator();
         if (!initialSceneLoaded) {
           initialSceneLoaded = true;
-          prefetchConnectedScenes(scenesConfig);
+          prefetchConnectedScenesAsBlobs(scenesConfig);
         }
       });
-      // Seguro de respaldo: si la vista ya está renderizada o tarda demasiado, oculta la tarjeta automáticamente
+
       setTimeout(() => {
         if (!initialSceneLoaded && document.getElementById('tour-preloader').style.display !== 'none') {
           hidePreloader();
@@ -1721,7 +1817,6 @@
       }, 6500);
 
       renderSceneStrip(scenesConfig, 'principal');
-      // Transición fluida instantánea al cambiar de habitación/escena sin volver a mostrar preloader oscuro
       viewerInstance.on('scenechange', scId => {
         activeSceneId = scId;
         renderSceneStrip(scenesConfig, scId);
@@ -1791,7 +1886,7 @@
               inner.className = 'hs-glass-icon';
               inner.innerHTML = `${svgCode}${tipHtml}`;
               if (destScene) {
-                inner.onclick = () => viewerInstance.loadScene(destScene);
+                inner.onclick = () => smoothTransitionToScene(destScene, Number(rot.Pitch || 0), Number(rot.Yaw || 0));
               } else {
                 inner.style.cursor = 'default';
               }
@@ -1842,7 +1937,7 @@
       }
       strip.style.display = 'flex';
       strip.innerHTML = ids.map(id => `
-        <div class="scene-thumb-card ${id === activeId ? 'active' : ''}" onclick="viewerInstance.loadScene('${id}')">
+        <div class="scene-thumb-card ${id === activeId ? 'active' : ''}" onclick="smoothTransitionToScene('${id}')">
           <img src="${scenesConfig[id].panorama}" alt="${scenesConfig[id].title}">
           <div class="scene-thumb-label">${scenesConfig[id].title}</div>
         </div>
@@ -2051,6 +2146,7 @@
 
     function exitViewer() {
       clearInterval(preloadTimer);
+      hideSceneSwitchIndicator();
       exitVRMode();
       document.getElementById('viewer-screen').style.display = 'none';
       if (viewerInstance) {

@@ -1705,10 +1705,20 @@
         scenes: scenesConfig
       });
 
-      viewerInstance.once('load', () => {
+      let initialSceneLoaded = false;
+      viewerInstance.on('load', () => {
         hidePreloader();
-        prefetchConnectedScenes(scenesConfig);
+        if (!initialSceneLoaded) {
+          initialSceneLoaded = true;
+          prefetchConnectedScenes(scenesConfig);
+        }
       });
+      // Seguro de respaldo: si la vista ya está renderizada o tarda demasiado, oculta la tarjeta automáticamente
+      setTimeout(() => {
+        if (!initialSceneLoaded && document.getElementById('tour-preloader').style.display !== 'none') {
+          hidePreloader();
+        }
+      }, 6500);
 
       renderSceneStrip(scenesConfig, 'principal');
       // Transición fluida instantánea al cambiar de habitación/escena sin volver a mostrar preloader oscuro

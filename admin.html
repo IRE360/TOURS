@@ -15,6 +15,7 @@
       --sky: #38BDF8;
       --emerald: #10B981;
       --emerald-dark: #059669;
+      --amber: #D97706;
       --slate-50: #F8FAFC;
       --slate-100: #F1F5F9;
       --slate-200: #E2E8F0;
@@ -44,6 +45,12 @@
       background: rgba(56, 189, 248, 0.2); color: var(--sky); padding: 4px 10px;
       border-radius: 999px; font-weight: 700; font-size: 0.72rem; text-transform: uppercase;
     }
+    .btn-home-link {
+      background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22);
+      padding: 7px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 700;
+      text-decoration: none;
+    }
+    .btn-home-link:hover { background: rgba(255,255,255,0.2); }
     .btn-preview-client {
       background: var(--emerald); color: #fff; border: none;
       padding: 7px 13px; border-radius: 8px; font-size: 0.78rem; font-weight: 700;
@@ -110,6 +117,12 @@
     }
     .btn-new-project:hover { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
 
+    .btn-publish-toggle {
+      padding: 9px 15px; border-radius: 10px; border: none; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+    }
+    .btn-publish-draft { background: #FEF3C7; color: #92400E; border: 1.5px solid #F59E0B; }
+    .btn-publish-live { background: #DCFCE7; color: #166534; border: 1.5px solid #10B981; }
+
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
     .tab-btn {
       padding: 9px 16px; border-radius: 10px; border: 1px solid var(--slate-200);
@@ -117,7 +130,6 @@
     }
     .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
 
-    /* BARRA DE EXCEL INDIVIDUAL DEL CLIENTE + CONFIGURACIÓN */
     .client-sheet-banner {
       background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 14px; padding: 13px 18px;
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
@@ -153,7 +165,6 @@
     .panel-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
     .panel-header h3 { font-size: 1.15rem; font-weight: 800; color: var(--navy); }
 
-    /* BANDEJA DE LOTES SIN UBICAR EN EL MAPA + COLOCACIÓN EN SERIE */
     .unplaced-tray {
       background: #EFF6FF; border: 1.5px solid #BFDBFE; border-radius: 12px; padding: 12px 16px;
       margin-bottom: 14px; display: none; flex-direction: column; gap: 10px;
@@ -236,8 +247,9 @@
     }
     .sc-pill.active { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
     .btn-new-lot-pill {
-      margin-left: auto; background: var(--emerald-dark); color: #fff; border: none;
-      padding: 8px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+      background: var(--emerald-dark); color: #fff; border: none;
+      padding: 9px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+      width: 100%;
     }
     .btn-new-lot-pill:hover { background: #047857; }
 
@@ -344,7 +356,6 @@
     .lot-quick-title { font-size: 1.02rem; font-weight: 800; color: var(--navy); display: flex; justify-content: space-between; align-items: center; }
     .two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-    /* MODAL CREAR PROYECTO NUEVO */
     .modal-backdrop {
       display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 620;
       align-items: center; justify-content: center; padding: 16px;
@@ -405,6 +416,7 @@
       </div>
     </a>
     <div id="user-chip" class="user-chip" style="display:none;">
+      <a class="btn-home-link" href="index.html">← Página Principal</a>
       <button class="btn-preview-client" onclick="openClientPreview()">
         <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
         <span>Ver como Cliente</span>
@@ -442,6 +454,7 @@
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <span style="font-size:0.82rem;font-weight:700;color:var(--slate-500);">PROYECTO ACTIVO:</span>
         <select id="proj-select" class="proj-select" onchange="selectProject(this.value)"></select>
+        <button id="btn-publish-toggle" class="btn-publish-toggle btn-publish-live" style="display:none;" onclick="toggleCurrentProjectVisibility()">Publicado (Activo)</button>
         <button id="btn-open-new-proj" class="btn-new-project" style="display:none;" onclick="openNewProjectModal()">+ Crear Proyecto Nuevo</button>
       </div>
       <div class="tabs">
@@ -451,14 +464,13 @@
       </div>
     </div>
 
-    <!-- BARRA DE EXCEL INDIVIDUAL DEL CLIENTE -->
     <div id="client-sheet-banner" class="client-sheet-banner" style="display:none;">
       <div class="client-sheet-info">
-        Hoja de Excel individual vinculada para este proyecto (puedes editar precios y estados allá y sincronizar aquí):
+        Hoja de Excel individual vinculada para este proyecto (puedes editar precios y estados allá; se sincroniza automáticamente):
       </div>
       <div class="client-sheet-actions">
         <a id="client-sheet-link" class="btn-sheet-link" href="#" target="_blank">Abrir Excel del Proyecto</a>
-        <button class="btn-sheet-sync" onclick="syncFromClientSheet()">Sincronizar desde Excel</button>
+        <button class="btn-sheet-sync" onclick="syncFromClientSheet()">Sincronizar Ahora</button>
       </div>
     </div>
 
@@ -491,7 +503,6 @@
         </div>
       </div>
 
-      <!-- BANDEJA DE LOTES SIN UBICAR EN EL MAPA (PARA LOTES CREADOS EN EXCEL O EN SERIE) -->
       <div id="unplaced-tray" class="unplaced-tray">
         <div class="unplaced-top">
           <span id="unplaced-lbl">Lotes pendientes por ubicar en el mapa (haz clic en una parcela para colocar el lote activo):</span>
@@ -515,6 +526,8 @@
         </div>
 
         <div class="side-form">
+          <button class="btn-new-lot-pill" onclick="startNewLotMode()">+ Nuevo Lote en el Mapa</button>
+
           <div id="lot-map-empty" class="coord-pill">
             Arrastra para explorar. Toca cualquier lote existente o pulsa "+ Nuevo Lote en el Mapa"
           </div>
@@ -646,6 +659,7 @@
         </div>
 
         <div class="side-form">
+          <button class="btn-new-lot-pill" onclick="startNewGalleryPlacement()">+ Colocar Nueva Cámara</button>
           <div id="gal-coord-lbl" class="coord-pill">Arrastra para explorar. Pulsa "+ Colocar Nueva Cámara" para ubicar una</div>
           <input type="hidden" id="gal-row-index" value="-1">
           <input type="hidden" id="gal-pitch" value="-15">
@@ -705,6 +719,7 @@
         </div>
 
         <div class="side-form">
+          <button class="btn-new-lot-pill" onclick="startNewRotuloPlacement()">+ Colocar Nuevo Elemento</button>
           <div id="rot-coord-lbl" class="coord-pill">Arrastra para explorar. Pulsa "+ Colocar Nuevo Elemento" para ubicar uno</div>
           <input type="hidden" id="rot-row-index" value="-1">
           <input type="hidden" id="rot-pitch" value="0">
@@ -759,7 +774,7 @@
     <div class="modal-card">
       <button class="modal-close" onclick="closeNewProjectModal()">×</button>
       <h3 style="font-size:1.25rem;font-weight:800;color:var(--navy);">Crear Proyecto Nuevo en IRE</h3>
-      <p style="font-size:0.82rem;color:var(--slate-600);">Se creará automáticamente en el Excel Maestro junto con un Excel individual limpio para el dueño del proyecto.</p>
+      <p style="font-size:0.82rem;color:var(--slate-600);">Se creará en modo <strong>Borrador (Oculto)</strong> para que ubiques los lotes y rótulos antes de liberarlo al público, junto con su Excel individual.</p>
 
       <div>
         <label class="field-lbl">Nombre del Proyecto *</label>
@@ -816,7 +831,7 @@
         <input type="url" id="np-maps" class="form-ctrl" placeholder="https://maps.app.goo.gl/..." />
       </div>
 
-      <button id="btn-create-proj-submit" class="btn-login-primary" onclick="submitNewProject()">Crear Proyecto y Generar Excel</button>
+      <button id="btn-create-proj-submit" class="btn-login-primary" onclick="submitNewProject()">Crear Proyecto en Borrador</button>
     </div>
   </div>
 
@@ -895,7 +910,6 @@
     let NEW_LOT_PITCH = -20;
     let NEW_LOT_YAW = 0;
 
-    // Colocación en serie para lotes sin coordenada (Pitch=0, Yaw=0)
     let SERIES_MODE_ACTIVE = true;
     let ACTIVE_UNPLACED_IDX = -1;
 
@@ -1020,7 +1034,50 @@
       }));
     }
 
-    // ================= MODAL CREAR PROYECTO NUEVO (SUPER-ADMIN) =================
+    // ================= PUBLICAR / OCULTAR PROYECTO + CREAR PROYECTO NUEVO =================
+    function updatePublishToggleUI() {
+      const btn = document.getElementById('btn-publish-toggle');
+      if (!btn || USER_ROLE !== 'superadmin' || !CURRENT_PROJ) return;
+      btn.style.display = 'inline-block';
+      const isLive = String(CURRENT_PROJ.Estado || '').trim().toLowerCase() === 'activo';
+      if (isLive) {
+        btn.textContent = 'Estado: Público (Ocultar)';
+        btn.className = 'btn-publish-toggle btn-publish-live';
+      } else {
+        btn.textContent = 'Estado: Borrador (Publicar)';
+        btn.className = 'btn-publish-toggle btn-publish-draft';
+      }
+    }
+
+    async function toggleCurrentProjectVisibility() {
+      if (!CURRENT_PROJ || USER_ROLE !== 'superadmin') return;
+      const isLive = String(CURRENT_PROJ.Estado || '').trim().toLowerCase() === 'activo';
+      const nextStatus = isLive ? 'Borrador' : 'Activo';
+      showToast(nextStatus === 'Activo' ? 'Publicando proyecto en catálogo...' : 'Ocultando proyecto (modo Borrador)...');
+      const res = await apiCall({
+        action: 'toggle_project_status',
+        proyecto_id: CURRENT_PROJ.ID,
+        estado: nextStatus
+      });
+      if (res.ok) {
+        CURRENT_PROJ.Estado = nextStatus;
+        updatePublishToggleUI();
+        renderProjectSelectOptions();
+        showToast(nextStatus === 'Activo' ? '¡Proyecto publicado y visible al público!' : 'Proyecto ocultado en modo Borrador');
+      } else {
+        showToast('Error: ' + (res.error || 'No se pudo cambiar el estado'));
+      }
+    }
+
+    function renderProjectSelectOptions() {
+      const sel = document.getElementById('proj-select');
+      sel.innerHTML = PROJECTS.map(p => {
+        const tag = String(p.Estado || '').trim().toLowerCase() === 'activo' ? '' : ' [BORRADOR]';
+        return `<option value="${p.ID}">${p.Nombre}${tag} (${p.ID})</option>`;
+      }).join('');
+      if (CURRENT_PROJ) sel.value = CURRENT_PROJ.ID;
+    }
+
     function openNewProjectModal() {
       document.getElementById('np-nombre').value = '';
       document.getElementById('np-ubicacion').value = '';
@@ -1073,7 +1130,7 @@
       const btn = document.getElementById('btn-create-proj-submit');
       btn.disabled = true;
       btn.textContent = 'Creando proyecto y Excel...';
-      showToast('Creando proyecto en Excel Maestro y generando hoja del cliente...');
+      showToast('Creando proyecto en modo Borrador y generando Excel individual...');
 
       try {
         const res = await apiCall({
@@ -1086,23 +1143,22 @@
           moneda: document.getElementById('np-moneda').value,
           editor_email: document.getElementById('np-editor').value.trim(),
           whatsapp: document.getElementById('np-wa').value.trim(),
-          maps_url: document.getElementById('np-maps').value.trim()
+          maps_url: document.getElementById('np-maps').value.trim(),
+          estado: 'Borrador'
         });
 
         if (res.ok) {
           PROJECTS = res.projects || PROJECTS;
-          const sel = document.getElementById('proj-select');
-          sel.innerHTML = PROJECTS.map(p => `<option value="${p.ID}">${p.Nombre} (${p.ID})</option>`).join('');
-          sel.value = res.project_id;
           closeNewProjectModal();
           await selectProject(res.project_id);
-          showToast(`¡Proyecto "${nombre}" creado! Ubica sus lotes haciendo clic en cada parcela.`);
+          renderProjectSelectOptions();
+          showToast(`¡Proyecto "${nombre}" creado en Borrador! Cuando termines, pulsa "Estado: Borrador (Publicar)".`);
         } else {
           showToast('Error: ' + (res.error || 'No se pudo crear el proyecto'));
         }
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Crear Proyecto y Generar Excel';
+        btn.textContent = 'Crear Proyecto en Borrador';
       }
     }
 
@@ -1121,7 +1177,6 @@
       }
     }
 
-    // ================= VISTA PREVIA MODO CLIENTE =================
     function openClientPreview() {
       if (!CURRENT_PROJ) return;
       const overlay = document.getElementById('client-preview-overlay');
@@ -1267,10 +1322,19 @@
         buildIconPickerGrid();
       }
 
-      const sel = document.getElementById('proj-select');
-      sel.innerHTML = PROJECTS.map(p => `<option value="${p.ID}">${p.Nombre} (${p.ID})</option>`).join('');
-      if (PROJECTS.length > 0) {
+      renderProjectSelectOptions();
+      const urlParams = new URLSearchParams(window.location.search);
+      const reqProj = urlParams.get('proyecto');
+      const openCreate = urlParams.get('nuevo');
+
+      if (reqProj && PROJECTS.some(p => String(p.ID).trim() === reqProj.trim())) {
+        await selectProject(reqProj.trim());
+      } else if (PROJECTS.length > 0) {
         await selectProject(PROJECTS[0].ID);
+      }
+
+      if (openCreate === '1' && USER_ROLE === 'superadmin') {
+        openNewProjectModal();
       }
     }
 
@@ -1283,6 +1347,9 @@
     async function selectProject(projId) {
       CURRENT_PROJ = PROJECTS.find(p => String(p.ID).trim() === String(projId).trim());
       if (!CURRENT_PROJ) return;
+      renderProjectSelectOptions();
+      updatePublishToggleUI();
+
       ACTIVE_SCENE = 'principal';
       LOTS_ACTIVE_SCENE = 'principal';
       ROT_ACTIVE_SCENE = 'principal';
@@ -1444,10 +1511,9 @@
     // ================= PESTAÑA 1: LOTES =================
     function renderLotsScenesBar() {
       const bar = document.getElementById('lots-scenes-bar');
-      const pills = PROJ_ESCENAS.map(sc => `
+      bar.innerHTML = PROJ_ESCENAS.map(sc => `
         <button class="sc-pill ${sc.Escena_ID === LOTS_ACTIVE_SCENE ? 'active' : ''}" onclick="changeLotsScene('${sc.Escena_ID}')">${sc.Nombre}</button>
       `).join('');
-      bar.innerHTML = `${pills}<button class="btn-new-lot-pill" onclick="startNewLotMode()">+ Nuevo Lote en el Mapa</button>`;
     }
 
     function changeLotsScene(scId) {
@@ -1581,7 +1647,6 @@
           document.getElementById('ql-coords-lbl').textContent = `Pitch ${pitch.toFixed(1)}°, Yaw ${yaw.toFixed(1)}°`;
           refreshSingleLotMarker(SELECTED_LOT_IDX);
         } else if (SERIES_MODE_ACTIVE && ACTIVE_UNPLACED_IDX >= 0 && PROJ_LOTES[ACTIVE_UNPLACED_IDX]) {
-          // Colocación en serie: coloca el lote pendiente actual y avanza al siguiente
           const placedIdx = ACTIVE_UNPLACED_IDX;
           PROJ_LOTES[placedIdx].Pitch = Number(pitch.toFixed(2));
           PROJ_LOTES[placedIdx].Yaw = Number(yaw.toFixed(2));
@@ -1853,7 +1918,7 @@
       const curr = CURRENT_PROJ.Moneda || 'USD';
 
       if (!PROJ_LOTES.length) {
-        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--slate-500);">No hay lotes registrados. Usa "+ Nuevo Lote en el Mapa" arriba.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--slate-500);">No hay lotes registrados. Usa "+ Nuevo Lote en el Mapa".</td></tr>';
         return;
       }
 
@@ -1931,10 +1996,9 @@
     // ================= PESTAÑA 2: GALERÍA Y AVANCES DE OBRA =================
     function renderGalleryTab() {
       const bar = document.getElementById('gal-scenes-bar');
-      const pills = PROJ_ESCENAS.map(sc => `
+      bar.innerHTML = PROJ_ESCENAS.map(sc => `
         <button class="sc-pill ${sc.Escena_ID === ACTIVE_SCENE ? 'active' : ''}" onclick="changeAdminScene('${sc.Escena_ID}')">${sc.Nombre}</button>
       `).join('');
-      bar.innerHTML = `${pills}<button class="btn-new-lot-pill" onclick="startNewGalleryPlacement()">+ Colocar Nueva Cámara</button>`;
 
       const galleries = PROJ_ROTULOS.filter(r => r.Media_URL !== '');
       const listBox = document.getElementById('gal-existing-list');
@@ -2269,10 +2333,9 @@
     function renderRotulosTab() {
       const bar = document.getElementById('rot-scenes-bar');
       if (bar) {
-        const pills = PROJ_ESCENAS.map(sc => `
+        bar.innerHTML = PROJ_ESCENAS.map(sc => `
           <button class="sc-pill ${sc.Escena_ID === ROT_ACTIVE_SCENE ? 'active' : ''}" onclick="changeRotScene('${sc.Escena_ID}')">${sc.Nombre}</button>
         `).join('');
-        bar.innerHTML = `${pills}<button class="btn-new-lot-pill" onclick="startNewRotuloPlacement()">+ Colocar Nuevo Elemento</button>`;
       }
 
       const items = PROJ_ROTULOS.filter(r => r.Media_URL === '');

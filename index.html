@@ -358,20 +358,17 @@
     #panorama { width: 100%; height: 100%; }
     .pnlm-panorama-info, .pnlm-load-box { display: none !important; }
 
-    /* Velo de transición cinematográfica: Zoom suave + Difuminado limpio sin barras ni textos */
-    .scene-blur-veil {
-      position: absolute; inset: 0; z-index: 204; pointer-events: none;
+    /* Fundido cruzado limpio hacia vista previa desenfocada de la escena destino (cero zoom brusco y cero cuadros congelados) */
+    .scene-crossfade-veil {
+      position: absolute; inset: -24px; z-index: 204; pointer-events: none;
+      background-size: cover; background-position: center;
+      filter: blur(16px) brightness(0.88);
+      transform: scale(1.04);
       opacity: 0;
-      backdrop-filter: blur(0px);
-      -webkit-backdrop-filter: blur(0px);
-      background: rgba(10, 25, 49, 0);
-      transition: opacity 0.35s ease, backdrop-filter 0.35s ease, -webkit-backdrop-filter 0.35s ease, background 0.35s ease;
+      transition: opacity 0.32s ease;
     }
-    .scene-blur-veil.active {
+    .scene-crossfade-veil.active {
       opacity: 1;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(10, 25, 49, 0.28);
     }
 
     .tour-preloader {
@@ -886,8 +883,8 @@
 
   <!-- VISOR 360° -->
   <div id="viewer-screen">
-    <!-- VELO DIFUMINADO SUAVE PARA TRANSICIÓN ENTRE ESCENAS -->
-    <div id="scene-blur-veil" class="scene-blur-veil"></div>
+    <!-- VELO DE FUNDIDO CRUZADO SUAVE ENTRE ESCENAS -->
+    <div id="scene-crossfade-veil" class="scene-crossfade-veil"></div>
 
     <div id="tour-preloader" class="tour-preloader">
       <div id="tour-preloader-bg" class="tour-preloader-bg"></div>
@@ -1243,20 +1240,26 @@
     let touchStartX = 0;
 
     let isSceneTransitioning = false;
+    let transitionFallbackTimer = null;
 
-    function showSceneSwitchIndicator() {
-      const veil = document.getElementById('scene-blur-veil');
-      if (veil) veil.classList.add('active');
+    function showSceneSwitchIndicator(targetImgUrl) {
+      const veil = document.getElementById('scene-crossfade-veil');
+      if (!veil) return;
+      if (targetImgUrl) {
+        veil.style.backgroundImage = `url('${targetImgUrl}')`;
+      }
+      veil.classList.add('active');
     }
 
     function hideSceneSwitchIndicator() {
+      clearTimeout(transitionFallbackTimer);
       isSceneTransitioning = false;
-      const veil = document.getElementById('scene-blur-veil');
+      const veil = document.getElementById('scene-crossfade-veil');
       if (veil) veil.classList.remove('active');
     }
 
-    // Opción B: Zoom lento y fluido (420 ms) + difuminado limpio mientras entra la nueva toma
-    function smoothTransitionToScene(targetSceneId, targetPitch, targetYaw) {
+    // Fundido cruzado puro (sin zoom brusco): cubre el cambio con vista previa desenfocada destino y revela al cargar
+    function smoothTransitionToScene(targetSceneId) {
       if (!viewerInstance || !currentScenesConfig || !currentScenesConfig[targetSceneId]) return;
       if (targetSceneId === activeSceneId || isSceneTransitioning) return;
 
@@ -1267,26 +1270,14 @@
         scObj.panorama = sceneBlobCache[targetSceneId];
       }
 
-      try {
-        const curHfov = viewerInstance.getHfov();
-        if (typeof targetPitch === 'number' && typeof targetYaw === 'number') {
-          viewerInstance.lookAt(targetPitch, targetYaw, Math.max(46, curHfov - 22), 420);
-        } else {
-          viewerInstance.setHfov(Math.max(46, curHfov - 18), 420);
-        }
-      } catch (e) {}
+      showSceneSwitchIndicator(scObj.panorama);
 
-      // A mitad del zoom activamos suavemente el velo difuminado para cubrir el desmontaje de hotspots
-      setTimeout(() => {
-        showSceneSwitchIndicator();
-      }, 220);
-
-      // Cargamos la escena una vez completado el acercamiento suave
+      // Esperamos 300ms a que el fundido cubra completamente la pantalla antes de que Pannellum desmonte los hotspots
       setTimeout(() => {
         viewerInstance.loadScene(targetSceneId);
-        // Seguro por si la escena ya estaba en caché de GPU y dispara rápido
-        setTimeout(hideSceneSwitchIndicator, 1800);
-      }, 430);
+        clearTimeout(transitionFallbackTimer);
+        transitionFallbackTimer = setTimeout(hideSceneSwitchIndicator, 8000);
+      }, 310);
     }
 
     // Precarga en RAM (Blob) de todas las escenas conectadas del proyecto para cambios instantáneos

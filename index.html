@@ -358,33 +358,21 @@
     #panorama { width: 100%; height: 100%; }
     .pnlm-panorama-info, .pnlm-load-box { display: none !important; }
 
-    /* Barra fina superior + píldora discreta cuando se navega entre habitaciones/escenas */
-    .scene-switch-bar {
-      position: absolute; top: 0; left: 0; right: 0; height: 3.5px; z-index: 230;
-      background: rgba(255, 255, 255, 0.12); overflow: hidden; display: none;
+    /* Velo de transición cinematográfica: Zoom suave + Difuminado limpio sin barras ni textos */
+    .scene-blur-veil {
+      position: absolute; inset: 0; z-index: 204; pointer-events: none;
+      opacity: 0;
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+      background: rgba(10, 25, 49, 0);
+      transition: opacity 0.35s ease, backdrop-filter 0.35s ease, -webkit-backdrop-filter 0.35s ease, background 0.35s ease;
     }
-    .scene-switch-bar-fill {
-      height: 100%; width: 35%; background: linear-gradient(90deg, var(--cobalt), var(--sky));
-      animation: sceneSlide 1.1s infinite ease-in-out;
+    .scene-blur-veil.active {
+      opacity: 1;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(10, 25, 49, 0.28);
     }
-    @keyframes sceneSlide {
-      0% { transform: translateX(-100%); width: 35%; }
-      50% { transform: translateX(90%); width: 55%; }
-      100% { transform: translateX(300%); width: 35%; }
-    }
-    .scene-switch-pill {
-      position: absolute; top: 64px; left: 50%; transform: translateX(-50%); z-index: 225;
-      background: rgba(10, 25, 49, 0.85); backdrop-filter: blur(8px);
-      border: 1px solid rgba(56, 189, 248, 0.45); color: var(--sky);
-      padding: 6px 15px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
-      display: none; align-items: center; gap: 8px; box-shadow: 0 6px 20px rgba(0,0,0,0.4);
-      pointer-events: none;
-    }
-    .scene-spin-dot {
-      width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--sky);
-      border-top-color: transparent; animation: spinDot 0.7s linear infinite;
-    }
-    @keyframes spinDot { to { transform: rotate(360deg); } }
 
     .tour-preloader {
       position: absolute; inset: 0; z-index: 205; display: flex; align-items: center; justify-content: center;
@@ -898,12 +886,8 @@
 
   <!-- VISOR 360° -->
   <div id="viewer-screen">
-    <!-- BARRA SUTIL SUPERIOR + PÍLDORA DE CAMBIO DE VISTA -->
-    <div id="scene-switch-bar" class="scene-switch-bar"><div class="scene-switch-bar-fill"></div></div>
-    <div id="scene-switch-pill" class="scene-switch-pill">
-      <span class="scene-spin-dot"></span>
-      <span id="scene-switch-txt">Cargando siguiente vista...</span>
-    </div>
+    <!-- VELO DIFUMINADO SUAVE PARA TRANSICIÓN ENTRE ESCENAS -->
+    <div id="scene-blur-veil" class="scene-blur-veil"></div>
 
     <div id="tour-preloader" class="tour-preloader">
       <div id="tour-preloader-bg" class="tour-preloader-bg"></div>
@@ -1258,31 +1242,27 @@
     let carouselIndex = 0;
     let touchStartX = 0;
 
-    function showSceneSwitchIndicator(sceneTitle) {
-      const bar = document.getElementById('scene-switch-bar');
-      const pill = document.getElementById('scene-switch-pill');
-      const txt = document.getElementById('scene-switch-txt');
-      if (txt) txt.textContent = `${t('switching_view')} ${sceneTitle || ''}`;
-      if (bar) bar.style.display = 'block';
-      if (pill) pill.style.display = 'inline-flex';
+    let isSceneTransitioning = false;
+
+    function showSceneSwitchIndicator() {
+      const veil = document.getElementById('scene-blur-veil');
+      if (veil) veil.classList.add('active');
     }
 
     function hideSceneSwitchIndicator() {
-      const bar = document.getElementById('scene-switch-bar');
-      const pill = document.getElementById('scene-switch-pill');
-      if (bar) bar.style.display = 'none';
-      if (pill) pill.style.display = 'none';
+      isSceneTransitioning = false;
+      const veil = document.getElementById('scene-blur-veil');
+      if (veil) veil.classList.remove('active');
     }
 
-    // Cambio de habitación / escena con efecto suave de acercamiento y barra sutil
+    // Opción B: Zoom lento y fluido (420 ms) + difuminado limpio mientras entra la nueva toma
     function smoothTransitionToScene(targetSceneId, targetPitch, targetYaw) {
       if (!viewerInstance || !currentScenesConfig || !currentScenesConfig[targetSceneId]) return;
-      if (targetSceneId === activeSceneId) return;
+      if (targetSceneId === activeSceneId || isSceneTransitioning) return;
 
+      isSceneTransitioning = true;
       const scObj = currentScenesConfig[targetSceneId];
-      showSceneSwitchIndicator(scObj.title);
 
-      // Si ya tenemos la imagen precargada en RAM como Blob URL, la asignamos antes de cambiar
       if (sceneBlobCache[targetSceneId]) {
         scObj.panorama = sceneBlobCache[targetSceneId];
       }
@@ -1290,15 +1270,23 @@
       try {
         const curHfov = viewerInstance.getHfov();
         if (typeof targetPitch === 'number' && typeof targetYaw === 'number') {
-          viewerInstance.lookAt(targetPitch, targetYaw, Math.max(48, curHfov - 16), 240);
+          viewerInstance.lookAt(targetPitch, targetYaw, Math.max(46, curHfov - 22), 420);
         } else {
-          viewerInstance.setHfov(Math.max(48, curHfov - 14), 240);
+          viewerInstance.setHfov(Math.max(46, curHfov - 18), 420);
         }
       } catch (e) {}
 
+      // A mitad del zoom activamos suavemente el velo difuminado para cubrir el desmontaje de hotspots
+      setTimeout(() => {
+        showSceneSwitchIndicator();
+      }, 220);
+
+      // Cargamos la escena una vez completado el acercamiento suave
       setTimeout(() => {
         viewerInstance.loadScene(targetSceneId);
-      }, 180);
+        // Seguro por si la escena ya estaba en caché de GPU y dispara rápido
+        setTimeout(hideSceneSwitchIndicator, 1800);
+      }, 430);
     }
 
     // Precarga en RAM (Blob) de todas las escenas conectadas del proyecto para cambios instantáneos

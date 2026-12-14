@@ -47,9 +47,9 @@
     }
     .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; text-decoration: none; color: var(--navy); }
     .brand-logo-box {
-      width: 50px; height: 50px; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      height: 52px; max-width: 175px; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .brand-logo-box img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .brand-logo-box img { height: 100%; width: auto; max-width: 100%; object-fit: contain; object-position: center; }
     .brand-text h1 { font-size: 1.25rem; font-weight: 900; letter-spacing: 0.6px; color: var(--navy); }
     .brand-text span { font-size: 0.68rem; color: var(--cobalt); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; display: block; }
 
@@ -109,12 +109,16 @@
       padding: 78px 20px 92px;
       text-align: center;
     }
-    .btn-change-hero-cover {
+    .hero-master-tools {
       display: none;
       position: absolute; top: 16px; right: 18px; z-index: 20;
-      background: rgba(255, 255, 255, 0.92); color: var(--navy);
+      gap: 8px; flex-wrap: wrap; justify-content: flex-end;
+    }
+    .btn-change-hero-cover {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.94); color: var(--navy);
       border: 1px solid rgba(10, 25, 49, 0.15); border-radius: 10px;
-      padding: 8px 14px; font-size: 0.78rem; font-weight: 800; cursor: pointer;
+      padding: 8px 13px; font-size: 0.78rem; font-weight: 800; cursor: pointer;
       align-items: center; gap: 7px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
     }
     .btn-change-hero-cover:hover { background: #fff; color: var(--cobalt); }
@@ -376,9 +380,8 @@
     /* ================= VISOR 360°, PRELOADER INICIAL Y BARRA SUTIL DE CAMBIO DE ESCENA ================= */
     #viewer-screen { display: none; position: fixed; inset: 0; background: var(--navy); z-index: 200; }
     #panorama { width: 100%; height: 100%; }
-    .pnlm-panorama-info, .pnlm-load-box { display: none !important; }
+    .pnlm-panorama-info, .pnlm-load-box, .pnlm-controls-container { display: none !important; }
 
-    /* Fundido cruzado limpio hacia vista previa desenfocada de la escena destino (cero zoom brusco y cero cuadros congelados) */
     .scene-crossfade-veil {
       position: absolute; inset: -24px; z-index: 204; pointer-events: none;
       background-size: cover; background-position: center;
@@ -406,10 +409,10 @@
       box-shadow: 0 24px 55px rgba(10, 25, 49, 0.35);
     }
     .preload-logo-wrap {
-      width: 104px; height: 104px; margin: 0 auto 10px; overflow: hidden;
+      height: 88px; max-width: 240px; margin: 0 auto 12px; overflow: hidden;
       display: flex; align-items: center; justify-content: center;
     }
-    .preload-logo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .preload-logo-wrap img { height: 100%; width: auto; max-width: 100%; object-fit: contain; object-position: center; }
     .tour-preloader-card h4 { font-size: 1.22rem; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
     .tour-preloader-card p { font-size: 0.84rem; color: var(--slate-600); margin-bottom: 18px; }
     .preload-bar-track { width: 100%; height: 8px; background: var(--slate-200); border-radius: 999px; overflow: hidden; margin-bottom: 9px; }
@@ -417,7 +420,7 @@
     .preload-status-txt { font-size: 0.76rem; color: var(--cobalt); font-weight: 700; }
 
     .viewer-topbar {
-      position: absolute; top: 14px; left: 54px; right: 14px; z-index: 210;
+      position: absolute; top: 14px; left: 16px; right: 16px; z-index: 210;
       display: flex; justify-content: space-between; align-items: center; gap: 8px; pointer-events: none;
     }
     .viewer-topbar > * { pointer-events: auto; }
@@ -653,7 +656,7 @@
   <header class="navbar">
     <a class="brand" href="#inicio">
       <div class="brand-logo-box">
-        <img src="https://raw.githubusercontent.com/IRE360/TOURS/main/Logo_IRE.png.png" alt="IRE" onerror="this.style.display='none'">
+        <img class="ire-dynamic-logo" src="https://raw.githubusercontent.com/IRE360/TOURS/main/Logo_IRE.png.png" alt="IRE" onerror="this.style.display='none'">
       </div>
       <div class="brand-text">
         <h1>IRE</h1>
@@ -676,11 +679,18 @@
   </header>
 
   <section id="inicio" class="hero">
-    <label id="btn-change-hero-cover" class="btn-change-hero-cover" title="Subir nueva imagen de portada">
-      <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-      <span id="hero-cover-btn-txt">Cambiar Portada</span>
-      <input type="file" id="hero-cover-input" accept="image/*" style="display:none;" onchange="handleHeroCoverUpload(this)">
-    </label>
+    <div id="hero-master-tools" class="hero-master-tools">
+      <label class="btn-change-hero-cover" title="Subir nuevo logo de IRE (PNG o JPG)">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+        <span id="brand-logo-btn-txt">Cambiar Logo</span>
+        <input type="file" id="brand-logo-input" accept="image/*" style="display:none;" onchange="handleBrandLogoUpload(this)">
+      </label>
+      <label class="btn-change-hero-cover" title="Subir nueva imagen de portada">
+        <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+        <span id="hero-cover-btn-txt">Cambiar Portada</span>
+        <input type="file" id="hero-cover-input" accept="image/*" style="display:none;" onchange="handleHeroCoverUpload(this)">
+      </label>
+    </div>
     <div class="hero-eyebrow" data-i18n="hero_eyebrow">Masterplans Interactivos y Producción Aérea 360°</div>
     <h2 id="hero-title">Vende y explora propiedades con <span>precisión aérea en 360°</span></h2>
     <p data-i18n="hero_desc">
@@ -917,14 +927,13 @@
 
   <!-- VISOR 360° -->
   <div id="viewer-screen">
-    <!-- VELO DE FUNDIDO CRUZADO SUAVE ENTRE ESCENAS -->
     <div id="scene-crossfade-veil" class="scene-crossfade-veil"></div>
 
     <div id="tour-preloader" class="tour-preloader">
       <div id="tour-preloader-bg" class="tour-preloader-bg"></div>
       <div class="tour-preloader-card">
         <div class="preload-logo-wrap">
-          <img src="https://raw.githubusercontent.com/IRE360/TOURS/main/Logo_IRE.png.png" alt="IRE" onerror="this.style.display='none'">
+          <img class="ire-dynamic-logo" src="https://raw.githubusercontent.com/IRE360/TOURS/main/Logo_IRE.png.png" alt="IRE" onerror="this.style.display='none'">
         </div>
         <h4 id="preload-proj-title">Cargando recorrido 360°</h4>
         <p data-i18n="preload_sub">Preparando vista interactiva en alta definición...</p>
@@ -1304,7 +1313,6 @@
       if (veil) veil.classList.remove('active');
     }
 
-    // Fundido cruzado puro (sin zoom brusco): cubre el cambio con vista previa desenfocada destino y revela al cargar
     function smoothTransitionToScene(targetSceneId) {
       if (!viewerInstance || !currentScenesConfig || !currentScenesConfig[targetSceneId]) return;
       if (targetSceneId === activeSceneId || isSceneTransitioning) return;
@@ -1318,7 +1326,6 @@
 
       showSceneSwitchIndicator(scObj.panorama);
 
-      // Esperamos 300ms a que el fundido cubra completamente la pantalla antes de que Pannellum desmonte los hotspots
       setTimeout(() => {
         viewerInstance.loadScene(targetSceneId);
         clearTimeout(transitionFallbackTimer);
@@ -1326,7 +1333,6 @@
       }, 310);
     }
 
-    // Precarga en RAM (Blob) de todas las escenas conectadas del proyecto para cambios instantáneos
     async function prefetchConnectedScenesAsBlobs(scenesConfig) {
       const ids = Object.keys(scenesConfig);
       for (let i = 0; i < ids.length; i++) {
@@ -1357,8 +1363,8 @@
         MASTER_EMAIL = savedEmail;
         MASTER_TOKEN = savedToken;
         document.getElementById('master-home-bar').style.display = 'flex';
-        const coverBtn = document.getElementById('btn-change-hero-cover');
-        if (coverBtn) coverBtn.style.display = 'inline-flex';
+        const toolsBox = document.getElementById('hero-master-tools');
+        if (toolsBox) toolsBox.style.display = 'flex';
         const navBtn = document.getElementById('btn-gestores-nav');
         navBtn.classList.add('master-logged');
         navBtn.textContent = CURRENT_LANG === 'es' ? 'Panel Admin (IRE)' : 'Admin Panel (IRE)';
@@ -1471,6 +1477,151 @@
       return u;
     }
 
+    function applyHeroBackgroundUrl(url) {
+      if (!url) return;
+      const clean = normalizeGitHubUrl(url);
+      const heroEl = document.getElementById('inicio');
+      if (heroEl && clean) {
+        heroEl.style.backgroundImage = `linear-gradient(180deg, rgba(10, 25, 49, 0.56) 0%, rgba(10, 25, 49, 0.78) 100%), url('${clean}')`;
+      }
+    }
+
+    function applyBrandLogoUrl(url) {
+      if (!url) return;
+      const clean = normalizeGitHubUrl(url);
+      if (!clean) return;
+      document.querySelectorAll('.ire-dynamic-logo').forEach(img => { img.src = clean; });
+    }
+
+    // Optimiza imágenes pesadas (como tomas de dron de 20 MB) antes de subirlas para que carguen rápido y sin fallos
+    function compressBrandImage(file, maxDim, preservePng) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            if (preservePng && file.type === 'image/png') {
+              const pngUrl = canvas.toDataURL('image/png');
+              resolve({ base64: pngUrl.split(',')[1], mimetype: 'image/png', ext: 'png' });
+            } else {
+              const jpgUrl = canvas.toDataURL('image/jpeg', 0.9);
+              resolve({ base64: jpgUrl.split(',')[1], mimetype: 'image/jpeg', ext: 'jpg' });
+            }
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleBrandLogoUpload(input) {
+      const file = (input.files || [])[0];
+      if (!file || !IS_MASTER_LOGGED) return;
+      const lbl = document.getElementById('brand-logo-btn-txt');
+      if (lbl) lbl.textContent = 'Subiendo logo...';
+
+      try {
+        const opt = await compressBrandImage(file, 900, true);
+        const upRes = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            email: MASTER_EMAIL,
+            token: MASTER_TOKEN,
+            action: 'upload_media',
+            proyecto_id: 'logo_ire',
+            filename: 'logo_ire_' + Date.now() + '.' + opt.ext,
+            mimetype: opt.mimetype,
+            base64: opt.base64
+          })
+        });
+        const upData = await upRes.json();
+        if (upData && upData.ok && upData.url) {
+          applyBrandLogoUrl(upData.url);
+          await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              email: MASTER_EMAIL,
+              token: MASTER_TOKEN,
+              action: 'update_brand_config',
+              config_key: 'Brand_Logo_URL',
+              config_value: upData.url
+            })
+          });
+          if (lbl) lbl.textContent = '¡Logo actualizado!';
+          setTimeout(() => { if (lbl) lbl.textContent = 'Cambiar Logo'; }, 2800);
+        } else {
+          if (lbl) lbl.textContent = 'Error al subir';
+          setTimeout(() => { if (lbl) lbl.textContent = 'Cambiar Logo'; }, 2800);
+        }
+      } catch (err) {
+        if (lbl) lbl.textContent = 'Error de conexión';
+        setTimeout(() => { if (lbl) lbl.textContent = 'Cambiar Logo'; }, 2800);
+      }
+      input.value = '';
+    }
+
+    async function handleHeroCoverUpload(input) {
+      const file = (input.files || [])[0];
+      if (!file || !IS_MASTER_LOGGED) return;
+      const lbl = document.getElementById('hero-cover-btn-txt');
+      if (lbl) lbl.textContent = 'Optimizando y subiendo...';
+
+      try {
+        const opt = await compressBrandImage(file, 2200, false);
+        const upRes = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            email: MASTER_EMAIL,
+            token: MASTER_TOKEN,
+            action: 'upload_media',
+            proyecto_id: 'portada_ire',
+            filename: 'portada_ire_' + Date.now() + '.jpg',
+            mimetype: opt.mimetype,
+            base64: opt.base64
+          })
+        });
+        const upData = await upRes.json();
+        if (upData && upData.ok && upData.url) {
+          applyHeroBackgroundUrl(upData.url);
+          await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              email: MASTER_EMAIL,
+              token: MASTER_TOKEN,
+              action: 'update_hero_banner',
+              banner_url: upData.url
+            })
+          });
+          if (lbl) lbl.textContent = '¡Portada actualizada!';
+          setTimeout(() => { if (lbl) lbl.textContent = 'Cambiar Portada'; }, 2800);
+        } else {
+          if (lbl) lbl.textContent = 'Error al subir';
+          setTimeout(() => { if (lbl) lbl.textContent = 'Cambiar Portada'; }, 2800);
+        }
+      } catch (err) {
+        if (lbl) lbl.textContent = 'Error de conexión';
+        setTimeout(() => { if (lbl) lbl.textContent = 'Cambiar Portada'; }, 2800);
+      }
+      input.value = '';
+    }
+
     async function fetchRawRows(tabName) {
       const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&headers=0&sheet=${encodeURIComponent(tabName)}&_t=${Date.now()}`;
       const res = await fetch(url);
@@ -1485,63 +1636,6 @@
       checkMasterSession();
       setupBrandLinks();
       applyTranslations();
-    function applyHeroBackgroundUrl(url) {
-      if (!url) return;
-      const clean = normalizeGitHubUrl(url);
-      const heroEl = document.getElementById('inicio');
-      if (heroEl && clean) {
-        heroEl.style.backgroundImage = `linear-gradient(180deg, rgba(10, 25, 49, 0.54) 0%, rgba(10, 25, 49, 0.78) 100%), url('${clean}')`;
-      }
-    }
-
-    async function handleHeroCoverUpload(input) {
-      const file = (input.files || [])[0];
-      if (!file || !IS_MASTER_LOGGED) return;
-      const lbl = document.getElementById('hero-cover-btn-txt');
-      if (lbl) lbl.textContent = 'Subiendo portada...';
-
-      const reader = new FileReader();
-      reader.onload = async (ev) => {
-        try {
-          const base64 = ev.target.result.split(',')[1];
-          const upRes = await fetch(APPS_SCRIPT_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              email: MASTER_EMAIL,
-              token: MASTER_TOKEN,
-              action: 'upload_media',
-              proyecto_id: 'portada_ire',
-              filename: file.name,
-              mimetype: file.type || 'image/jpeg',
-              base64: base64
-            })
-          });
-          const upData = await upRes.json();
-          if (upData && upData.ok && upData.url) {
-            applyHeroBackgroundUrl(upData.url);
-            await fetch(APPS_SCRIPT_URL, {
-              method: 'POST',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify({
-                email: MASTER_EMAIL,
-                token: MASTER_TOKEN,
-                action: 'update_hero_banner',
-                banner_url: upData.url
-              })
-            });
-            if (lbl) lbl.textContent = '¡Portada actualizada!';
-            setTimeout(() => { if (lbl) lbl.textContent = 'Cambiar Portada'; }, 2800);
-          } else {
-            if (lbl) lbl.textContent = 'Error al subir';
-          }
-        } catch (err) {
-          if (lbl) lbl.textContent = 'Error de red';
-        }
-      };
-      reader.readAsDataURL(file);
-      input.value = '';
-    }
 
       try {
         const [rawProjs, rawLotes, rawRotulos, rawEscenas, rawConfig] = await Promise.all([
@@ -1555,6 +1649,10 @@
         const heroCfgRow = rawConfig.find(r => String(r[0] || '').trim() === 'Hero_Banner_URL');
         if (heroCfgRow && heroCfgRow[1]) {
           applyHeroBackgroundUrl(heroCfgRow[1]);
+        }
+        const logoCfgRow = rawConfig.find(r => String(r[0] || '').trim() === 'Brand_Logo_URL');
+        if (logoCfgRow && logoCfgRow[1]) {
+          applyBrandLogoUrl(logoCfgRow[1]);
         }
 
         ALL_PROJECTS = rawProjs
@@ -1977,7 +2075,7 @@
               inner.className = 'hs-glass-icon';
               inner.innerHTML = `${svgCode}${tipHtml}`;
               if (destScene) {
-                inner.onclick = () => smoothTransitionToScene(destScene, Number(rot.Pitch || 0), Number(rot.Yaw || 0));
+                inner.onclick = () => smoothTransitionToScene(destScene);
               } else {
                 inner.style.cursor = 'default';
               }

@@ -36,9 +36,9 @@
     }
     .brand { display: flex; align-items: center; gap: 12px; color: var(--navy); text-decoration: none; }
     .brand-logo-box {
-      width: 48px; height: 48px; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      height: 52px; max-width: 170px; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .brand-logo-box img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .brand-logo-box img { height: 100%; width: auto; max-width: 100%; object-fit: contain; object-position: center; }
     .brand h1 { font-size: 1.2rem; font-weight: 900; color: var(--navy); letter-spacing: 0.5px; }
     .brand span { font-size: 0.68rem; color: var(--cobalt); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; display: block; }
 
@@ -78,7 +78,7 @@
       background: #fff; width: 100%; max-width: 420px; border-radius: 20px; padding: 34px 28px;
       text-align: center; box-shadow: 0 24px 50px rgba(0,0,0,0.4);
     }
-    .login-card img { width: 92px; height: 92px; object-fit: cover; margin: 0 auto 12px; display: block; }
+    .login-card img { height: 84px; width: auto; max-width: 220px; object-fit: contain; margin: 0 auto 14px; display: block; }
     .login-card h2 { font-size: 1.45rem; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
     .login-card p { font-size: 0.88rem; color: var(--slate-600); line-height: 1.5; margin-bottom: 22px; }
     .login-input {
@@ -415,7 +415,7 @@
   <header class="topbar">
     <a class="brand" href="index.html">
       <div class="brand-logo-box">
-        <img src="https://raw.githubusercontent.com/IRE360/TOURS/main/Logo_IRE.png.png" alt="IRE" onerror="this.style.display='none'">
+        <img class="ire-dynamic-logo" src="https://raw.githubusercontent.com/IRE360/TOURS/main/Logo_IRE.png.png" alt="IRE" onerror="this.style.display='none'">
       </div>
       <div>
         <h1>IRE • Panel Administrativo</h1>
@@ -436,7 +436,7 @@
 
   <div id="login-screen" class="login-wrap">
     <div class="login-card">
-      <img src="https://raw.githubusercontent.com/IRE360/TOURS/main/Logo_IRE.png.png" alt="IRE" onerror="this.style.display='none'">
+      <img class="ire-dynamic-logo" src="https://raw.githubusercontent.com/IRE360/TOURS/main/Logo_IRE.png.png" alt="IRE" onerror="this.style.display='none'">
       <h2>Acceso a Gestores</h2>
       <p id="login-subtitle">Ingresa tu correo electrónico autorizado. Te enviaremos un código de seguridad de 4 dígitos para verificar tu identidad.</p>
 
@@ -1041,7 +1041,6 @@
       }));
     }
 
-    // ================= PUBLICAR / OCULTAR PROYECTO + CREAR PROYECTO NUEVO =================
     function updatePublishToggleUI() {
       const btn = document.getElementById('btn-publish-toggle');
       if (!btn || USER_ROLE !== 'superadmin' || !CURRENT_PROJ) return;
@@ -1476,7 +1475,6 @@
       if (tab === 'rotulos') setTimeout(initRotulosViewer, 100);
     }
 
-    // ================= BANDEJA DE LOTES SIN UBICAR + COLOCACIÓN EN SERIE =================
     function renderUnplacedLotsTray() {
       const tray = document.getElementById('unplaced-tray');
       const chipsBox = document.getElementById('unplaced-chips');
@@ -1515,7 +1513,6 @@
       document.getElementById('btn-series-mode').textContent = SERIES_MODE_ACTIVE ? 'Ubicar en Serie: ACTIVO' : 'Ubicar en Serie: PAUSADO';
     }
 
-    // ================= PESTAÑA 1: LOTES =================
     function renderLotsScenesBar() {
       const bar = document.getElementById('lots-scenes-bar');
       bar.innerHTML = PROJ_ESCENAS.map(sc => `
@@ -2000,7 +1997,6 @@
       }
     }
 
-    // ================= PESTAÑA 2: GALERÍA Y AVANCES DE OBRA =================
     function renderGalleryTab() {
       const bar = document.getElementById('gal-scenes-bar');
       bar.innerHTML = PROJ_ESCENAS.map(sc => `
@@ -2300,7 +2296,6 @@
       }
     }
 
-    // ================= PESTAÑA 3: NAVEGACIÓN, PUERTAS, PORTONES Y RÓTULOS =================
     function buildIconPickerGrid() {
       const grid = document.getElementById('icon-picker-grid');
       if (!grid) return;
@@ -2613,6 +2608,17 @@
         switchTab('rotulos');
       }
     }
+
+    (async function loadBrandConfigAdmin() {
+      try {
+        const rows = await fetchSheetTab('Config');
+        const logoRow = rows.find(r => r.rowNumber > 1 && String(r.cells[0] || '').trim() === 'Brand_Logo_URL');
+        if (logoRow && logoRow.cells[1]) {
+          const cleanUrl = normalizeGitHubUrl(logoRow.cells[1]);
+          document.querySelectorAll('.ire-dynamic-logo').forEach(img => { img.src = cleanUrl; });
+        }
+      } catch (e) {}
+    })();
 
     (async function restoreSession() {
       const savedEmail = localStorage.getItem('ire_admin_email');

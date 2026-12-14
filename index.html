@@ -45,13 +45,18 @@
       border-bottom: 1px solid var(--slate-200);
       box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
     }
-    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; text-decoration: none; color: var(--navy); }
+    .brand { display: flex; align-items: center; gap: 11px; cursor: pointer; text-decoration: none; color: var(--navy); }
     .brand-logo-box {
-      height: 52px; max-width: 175px; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      height: 46px; max-width: 150px; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .brand-logo-box img { height: 100%; width: auto; max-width: 100%; object-fit: contain; object-position: center; }
-    .brand-text h1 { font-size: 1.25rem; font-weight: 900; letter-spacing: 0.6px; color: var(--navy); }
-    .brand-text span { font-size: 0.68rem; color: var(--cobalt); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; display: block; }
+    .brand-text span { font-size: 1.02rem; color: var(--navy); font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; display: block; line-height: 1.15; }
+    .mobile-menu-toggle {
+      display: none;
+      background: var(--slate-50); color: var(--navy); border: 1.5px solid var(--slate-200);
+      width: 36px; height: 34px; border-radius: 8px; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .mobile-menu-toggle svg { width: 18px; height: 18px; stroke: var(--navy); stroke-width: 2.3; fill: none; }
 
     .nav-links { display: flex; align-items: center; gap: 22px; }
     .nav-links a {
@@ -627,12 +632,26 @@
       .steps-grid, .pillars-grid { grid-template-columns: 1fr 1fr; }
     }
 
-    @media (max-width: 680px) {
-      .navbar { padding: 12px 16px; }
-      .nav-links { order: 3; width: 100%; justify-content: space-around; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 8px; gap: 8px; }
-      .nav-links a { font-size: 0.8rem; }
-      .btn-gestores { font-size: 0.74rem; padding: 6px 10px; }
-      .btn-cta-wa { font-size: 0.78rem; padding: 8px 12px; }
+    @media (max-width: 760px) {
+      .navbar { padding: 8px 14px; gap: 8px; }
+      .brand { gap: 8px; max-width: calc(100% - 115px); }
+      .brand-logo-box { height: 34px; max-width: 85px; }
+      .brand-text span { font-size: 0.72rem; letter-spacing: 0.4px; }
+      .btn-lang-toggle { padding: 5px 8px; font-size: 0.74rem; gap: 5px; }
+      .btn-lang-toggle span { display: none; }
+      .mobile-menu-toggle { display: inline-flex; }
+      .nav-links {
+        display: none; order: 3; width: 100%; flex-direction: column; align-items: stretch;
+        border-top: 1px solid var(--slate-200); padding-top: 8px; gap: 4px;
+      }
+      .nav-links.mobile-open { display: flex; }
+      .nav-links a { font-size: 0.86rem; padding: 7px 6px; border-radius: 7px; }
+      .nav-links a:hover { background: var(--slate-50); }
+      .nav-actions { gap: 6px; }
+      .nav-actions .btn-gestores, .nav-actions .btn-cta-wa { display: none; }
+      .navbar.menu-expanded .nav-actions { width: 100%; order: 4; padding-top: 4px; }
+      .navbar.menu-expanded .nav-actions .btn-gestores,
+      .navbar.menu-expanded .nav-actions .btn-cta-wa { display: inline-flex; flex: 1; justify-content: center; font-size: 0.78rem; padding: 8px 10px; }
       .search-row-filters { grid-template-columns: 1fr; }
       .steps-grid, .pillars-grid { grid-template-columns: 1fr; }
 
@@ -653,26 +672,28 @@
 </head>
 <body>
 
-  <header class="navbar">
-    <a class="brand" href="#inicio">
+  <header id="main-navbar" class="navbar">
+    <a class="brand" href="#inicio" onclick="closeMobileMenu()">
       <div class="brand-logo-box">
         <img class="ire-dynamic-logo" src="https://raw.githubusercontent.com/IRE360/TOURS/main/Logo_IRE.png.png" alt="IRE" onerror="this.style.display='none'">
       </div>
       <div class="brand-text">
-        <h1>IRE</h1>
         <span>Innovations in Real Estate</span>
       </div>
     </a>
 
-    <nav class="nav-links">
-      <a href="#inicio" data-i18n="nav_home">Inicio</a>
-      <a href="#proyectos" data-i18n="nav_projects">Proyectos</a>
-      <a href="#como-funciona" data-i18n="nav_how">¿Cómo funciona?</a>
-      <a href="#nosotros" data-i18n="nav_about">Nosotros</a>
+    <nav id="main-nav-links" class="nav-links">
+      <a href="#inicio" data-i18n="nav_home" onclick="closeMobileMenu()">Inicio</a>
+      <a href="#proyectos" data-i18n="nav_projects" onclick="closeMobileMenu()">Proyectos</a>
+      <a href="#como-funciona" data-i18n="nav_how" onclick="closeMobileMenu()">¿Cómo funciona?</a>
+      <a href="#nosotros" data-i18n="nav_about" onclick="closeMobileMenu()">Nosotros</a>
     </nav>
 
     <div class="nav-actions">
       <button id="btn-lang-toggle" class="btn-lang-toggle" onclick="toggleLanguage()" title="Cambiar idioma / Switch language"></button>
+      <button id="btn-mobile-menu" class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Menú">
+        <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
       <a id="btn-gestores-nav" class="btn-gestores" href="admin.html" data-i18n="nav_managers">Acceso Gestores</a>
       <a id="nav-wa-btn" class="btn-cta-wa" target="_blank" href="#" data-i18n="nav_publish">Publicar proyecto</a>
     </div>
@@ -1249,6 +1270,20 @@
       if (ALL_PROJECTS.length > 0) {
         applyFiltersAndRender();
       }
+    }
+
+    function toggleMobileMenu() {
+      const nav = document.getElementById('main-navbar');
+      const links = document.getElementById('main-nav-links');
+      if (nav) nav.classList.toggle('menu-expanded');
+      if (links) links.classList.toggle('mobile-open');
+    }
+
+    function closeMobileMenu() {
+      const nav = document.getElementById('main-navbar');
+      const links = document.getElementById('main-nav-links');
+      if (nav) nav.classList.remove('menu-expanded');
+      if (links) links.classList.remove('mobile-open');
     }
 
     function toggleLanguage() {

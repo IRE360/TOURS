@@ -45,14 +45,19 @@
       border-bottom: 1px solid var(--slate-200);
       box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
     }
-    .brand-cluster { display: flex; align-items: center; gap: 14px; }
-    .brand { display: flex; align-items: center; gap: 11px; cursor: pointer; text-decoration: none; color: var(--navy); }
+    .brand-cluster { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 11px; cursor: pointer; text-decoration: none; color: var(--navy); min-width: 0; }
     .brand-logo-box {
-      height: 46px; max-width: 150px; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      height: 44px; max-width: 140px; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .brand-logo-box img { height: 100%; width: auto; max-width: 100%; object-fit: contain; object-position: center; }
-    .brand-text span { font-size: 1.02rem; color: var(--navy); font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; display: block; line-height: 1.15; }
-    .header-socials {
+    .brand-text span {
+      font-size: 0.98rem; color: var(--navy); font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.7px; display: block; line-height: 1.15;
+    }
+
+    /* REDES SOCIALES EN ENCABEZADO (SOLO ESCRITORIO) */
+    .desktop-header-socials {
       display: flex; align-items: center; gap: 7px; padding-left: 12px; border-left: 1px solid var(--slate-200);
     }
     .header-social-link {
@@ -61,10 +66,11 @@
     }
     .header-social-link:hover { background: #EFF6FF; color: var(--cobalt); border-color: var(--cobalt); transform: translateY(-1px); }
     .header-social-link svg { width: 15px; height: 15px; fill: currentColor; }
+
     .mobile-menu-toggle {
       display: none;
       background: var(--slate-50); color: var(--navy); border: 1.5px solid var(--slate-200);
-      width: 34px; height: 34px; border-radius: 8px; align-items: center; justify-content: center; cursor: pointer;
+      width: 34px; height: 34px; border-radius: 8px; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
     }
     .mobile-menu-toggle svg { width: 18px; height: 18px; stroke: var(--navy); stroke-width: 2.3; fill: none; }
 
@@ -75,7 +81,7 @@
     }
     .nav-links a:hover { color: var(--cobalt); }
 
-    .nav-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .nav-actions { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
     .btn-lang-toggle {
       background: var(--slate-50); color: var(--navy); border: 1.5px solid var(--slate-200);
       padding: 7px 12px; border-radius: 9px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
@@ -109,8 +115,60 @@
       box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
       cursor: pointer;
       border: none;
+      white-space: nowrap;
     }
     .btn-cta-wa:hover { background: var(--cobalt-hover); transform: translateY(-1px); }
+
+    /* PANEL DESPLEGABLE LIMPIO SOLO PARA MÓVIL */
+    .mobile-drawer {
+      display: none;
+      width: 100%;
+      order: 10;
+      border-top: 1px solid var(--slate-200);
+      padding-top: 10px;
+      margin-top: 4px;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .navbar.menu-expanded .mobile-drawer {
+      display: flex;
+    }
+    .mobile-drawer-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .mobile-drawer-links a {
+      color: var(--slate-800);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      text-align: center;
+      flex: 1 1 auto;
+    }
+    .mobile-drawer-links a:active { background: #EFF6FF; color: var(--cobalt); }
+    .mobile-drawer-gestores {
+      display: block;
+      width: 100%;
+      text-align: center;
+      color: var(--navy);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1.5px solid var(--slate-200);
+      background: #fff;
+    }
+    .mobile-drawer-gestores.master-logged {
+      background: #DCFCE7; color: #166534; border-color: #86EFAC; font-weight: 800;
+    }
 
     .hero {
       position: relative;
@@ -213,7 +271,6 @@
     .section-title { font-size: clamp(1.5rem, 2.8vw, 2.05rem); font-weight: 800; color: var(--navy); margin-bottom: 10px; }
     .section-desc { font-size: 0.96rem; color: var(--slate-600); max-width: 700px; line-height: 1.6; }
 
-    /* BARRA DE CONTROL SUPER-ADMIN EN PORTADA */
     .master-home-bar {
       display: none;
       background: #EFF6FF;
@@ -642,33 +699,24 @@
       .steps-grid, .pillars-grid { grid-template-columns: 1fr 1fr; }
     }
 
-    @media (max-width: 760px) {
-      .navbar { padding: 8px 12px; gap: 6px; }
-      .brand-cluster { max-width: calc(100% - 188px); gap: 6px; }
-      .brand { gap: 7px; }
-      .brand-logo-box { height: 30px; max-width: 68px; }
-      .brand-text span { font-size: 0.65rem; letter-spacing: 0.3px; }
-      .header-socials { display: none; }
-      .navbar.menu-expanded .header-socials {
-        display: flex; order: 5; width: 100%; padding: 8px 0 2px; border-left: none;
-        border-top: 1px solid var(--slate-100); justify-content: flex-start; gap: 10px;
+    @media (max-width: 780px) {
+      .navbar { padding: 8px 12px; gap: 6px; flex-wrap: wrap; }
+      .brand-cluster { flex: 1; min-width: 0; gap: 7px; }
+      .brand { gap: 7px; flex: 1; min-width: 0; }
+      .brand-logo-box { height: 32px; max-width: 72px; }
+      .brand-text span {
+        font-size: 0.64rem; letter-spacing: 0.3px;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       }
-      .btn-lang-toggle { padding: 5px 7px; font-size: 0.72rem; }
-      .btn-lang-toggle span { display: none; }
-      .mobile-menu-toggle { display: inline-flex; }
-      .nav-links {
-        display: none; order: 3; width: 100%; flex-direction: column; align-items: stretch;
-        border-top: 1px solid var(--slate-200); padding-top: 8px; gap: 4px;
-      }
-      .nav-links.mobile-open { display: flex; }
-      .nav-links a { font-size: 0.86rem; padding: 7px 6px; border-radius: 7px; }
-      .nav-links a:hover { background: var(--slate-50); }
+      .desktop-header-socials { display: none !important; }
+      .nav-links { display: none !important; }
+      .nav-actions .btn-gestores { display: none !important; }
       .nav-actions { gap: 5px; }
-      .nav-actions .btn-gestores { display: none; }
-      .nav-actions .btn-cta-wa { display: inline-flex; font-size: 0.72rem; padding: 6px 10px; border-radius: 8px; }
-      .navbar.menu-expanded .nav-actions .btn-gestores {
-        display: inline-flex; width: 100%; order: 4; justify-content: center; font-size: 0.8rem; padding: 8px 10px; margin-top: 4px;
-      }
+      .btn-lang-toggle { padding: 5px 7px; }
+      .btn-lang-toggle span { display: none; }
+      .btn-cta-wa { font-size: 0.72rem; padding: 6px 10px; border-radius: 8px; }
+      .mobile-menu-toggle { display: inline-flex; }
+
       .search-row-filters { grid-template-columns: 1fr; }
       .steps-grid, .pillars-grid { grid-template-columns: 1fr; }
 
@@ -699,7 +747,8 @@
           <span>Innovations in Real Estate</span>
         </div>
       </a>
-      <div class="header-socials">
+
+      <div class="desktop-header-socials">
         <a class="header-social-link" href="https://www.instagram.com/innovationsinrealestate" target="_blank" title="Instagram IRE" aria-label="Instagram">
           <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
         </a>
@@ -709,11 +758,11 @@
       </div>
     </div>
 
-    <nav id="main-nav-links" class="nav-links">
-      <a href="#inicio" data-i18n="nav_home" onclick="closeMobileMenu()">Inicio</a>
-      <a href="#proyectos" data-i18n="nav_projects" onclick="closeMobileMenu()">Proyectos</a>
-      <a href="#como-funciona" data-i18n="nav_how" onclick="closeMobileMenu()">¿Cómo funciona?</a>
-      <a href="#nosotros" data-i18n="nav_about" onclick="closeMobileMenu()">Nosotros</a>
+    <nav class="nav-links">
+      <a href="#inicio" data-i18n="nav_home">Inicio</a>
+      <a href="#proyectos" data-i18n="nav_projects">Proyectos</a>
+      <a href="#como-funciona" data-i18n="nav_how">¿Cómo funciona?</a>
+      <a href="#nosotros" data-i18n="nav_about">Nosotros</a>
     </nav>
 
     <div class="nav-actions">
@@ -723,6 +772,16 @@
       <button id="btn-mobile-menu" class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Menú">
         <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
       </button>
+    </div>
+
+    <div class="mobile-drawer">
+      <div class="mobile-drawer-links">
+        <a href="#inicio" data-i18n="nav_home" onclick="closeMobileMenu()">Inicio</a>
+        <a href="#proyectos" data-i18n="nav_projects" onclick="closeMobileMenu()">Proyectos</a>
+        <a href="#como-funciona" data-i18n="nav_how" onclick="closeMobileMenu()">¿Cómo funciona?</a>
+        <a href="#nosotros" data-i18n="nav_about" onclick="closeMobileMenu()">Nosotros</a>
+      </div>
+      <a id="btn-gestores-mobile" class="mobile-drawer-gestores" href="admin.html" data-i18n="nav_managers" onclick="closeMobileMenu()">Acceso Gestores</a>
     </div>
   </header>
 
@@ -1291,7 +1350,10 @@
       if (ctOpt) ctOpt.textContent = t('all_cities');
 
       if (IS_MASTER_LOGGED) {
-        document.getElementById('btn-gestores-nav').textContent = CURRENT_LANG === 'es' ? 'Panel Admin (IRE)' : 'Admin Panel (IRE)';
+        const txt = CURRENT_LANG === 'es' ? 'Panel Admin (IRE)' : 'Admin Panel (IRE)';
+        document.getElementById('btn-gestores-nav').textContent = txt;
+        const mobGest = document.getElementById('btn-gestores-mobile');
+        if (mobGest) mobGest.textContent = txt;
       }
 
       if (ALL_PROJECTS.length > 0) {
@@ -1301,16 +1363,12 @@
 
     function toggleMobileMenu() {
       const nav = document.getElementById('main-navbar');
-      const links = document.getElementById('main-nav-links');
       if (nav) nav.classList.toggle('menu-expanded');
-      if (links) links.classList.toggle('mobile-open');
     }
 
     function closeMobileMenu() {
       const nav = document.getElementById('main-navbar');
-      const links = document.getElementById('main-nav-links');
       if (nav) nav.classList.remove('menu-expanded');
-      if (links) links.classList.remove('mobile-open');
     }
 
     function toggleLanguage() {
@@ -1427,9 +1485,15 @@
         document.getElementById('master-home-bar').style.display = 'flex';
         const toolsBox = document.getElementById('hero-master-tools');
         if (toolsBox) toolsBox.style.display = 'flex';
+        const txt = CURRENT_LANG === 'es' ? 'Panel Admin (IRE)' : 'Admin Panel (IRE)';
         const navBtn = document.getElementById('btn-gestores-nav');
         navBtn.classList.add('master-logged');
-        navBtn.textContent = CURRENT_LANG === 'es' ? 'Panel Admin (IRE)' : 'Admin Panel (IRE)';
+        navBtn.textContent = txt;
+        const mobGest = document.getElementById('btn-gestores-mobile');
+        if (mobGest) {
+          mobGest.classList.add('master-logged');
+          mobGest.textContent = txt;
+        }
       }
     }
 

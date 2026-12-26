@@ -16,6 +16,7 @@
       --emerald: #10B981;
       --emerald-dark: #059669;
       --amber: #D97706;
+      --rose: #DC2626;
       --slate-50: #F8FAFC;
       --slate-100: #F1F5F9;
       --slate-200: #E2E8F0;
@@ -93,6 +94,7 @@
       display: flex; align-items: center; justify-content: center; gap: 10px;
     }
     .btn-login-primary:hover { background: var(--cobalt-hover); }
+    .btn-login-primary:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-link-secondary {
       background: none; border: none; color: var(--slate-500); font-size: 0.8rem;
       font-weight: 600; margin-top: 12px; cursor: pointer; text-decoration: underline;
@@ -130,10 +132,22 @@
 
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
     .tab-btn {
-      padding: 9px 16px; border-radius: 10px; border: 1px solid var(--slate-200);
-      background: var(--slate-50); color: var(--slate-600); font-weight: 700; font-size: 0.84rem; cursor: pointer;
+      padding: 9px 15px; border-radius: 10px; border: 1px solid var(--slate-200);
+      background: var(--slate-50); color: var(--slate-600); font-weight: 700; font-size: 0.83rem; cursor: pointer;
     }
     .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    /* BARRA KPI DE INVENTARIO EN VIVO */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: #fff; border: 1px solid var(--slate-200); border-radius: 12px; padding: 13px 16px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03);
+    }
+    .kpi-lbl { font-size: 0.72rem; font-weight: 700; color: var(--slate-500); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .kpi-val { font-size: 1.35rem; font-weight: 900; color: var(--navy); line-height: 1.15; }
+    .kpi-sub { font-size: 0.72rem; color: var(--slate-500); margin-top: 3px; font-weight: 600; }
 
     .client-sheet-banner {
       background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 14px; padding: 13px 18px;
@@ -154,12 +168,13 @@
 
     .settings-bar {
       background: #fff; border: 1px solid var(--slate-200); border-radius: 14px; padding: 16px 20px;
-      display: grid; grid-template-columns: 1.2fr 0.8fr auto; align-items: end; gap: 14px;
+      display: grid; grid-template-columns: 1.1fr 0.8fr 1fr auto; align-items: end; gap: 14px;
       margin-bottom: 22px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
+    .settings-bar.gestor-layout { grid-template-columns: 1.2fr 0.8fr auto; }
     .settings-field-group { display: flex; flex-direction: column; gap: 5px; }
     .settings-field-label {
-      display: flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 700; color: var(--navy);
+      display: flex; align-items: center; gap: 6px; font-size: 0.79rem; font-weight: 700; color: var(--navy);
     }
     .settings-field-label svg { width: 15px; height: 15px; stroke: var(--cobalt); fill: none; stroke-width: 2.2; flex-shrink: 0; }
 
@@ -215,11 +230,13 @@
     .st-vendido { background: #FEE2E2; color: #991B1B; border-color: #FCA5A5; }
 
     .cell-input { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--slate-200); font-size: 0.84rem; width: 100%; }
+    .cell-input.warn-missing { border-color: #F59E0B; background: #FFFBEB; }
     .btn-save-row {
       background: var(--cobalt); color: #fff; border: none; padding: 8px 13px; border-radius: 8px;
       font-weight: 700; font-size: 0.78rem; cursor: pointer; white-space: nowrap;
     }
     .btn-save-row:hover { background: var(--cobalt-hover); }
+    .btn-save-row:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .editor-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 20px; }
     .pano-shell { position: relative; width: 100%; height: 470px; border-radius: 14px; overflow: hidden; background: #000; }
@@ -234,6 +251,16 @@
     }
     .btn-expand-pano:hover { background: var(--cobalt); border-color: var(--sky); }
     .btn-expand-pano svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.2; fill: none; }
+
+    .btn-fix-cam-overlay {
+      position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 40;
+      background: rgba(10, 25, 49, 0.88); backdrop-filter: blur(6px); color: #fff;
+      border: 1.5px solid var(--sky); border-radius: 999px;
+      padding: 9px 18px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 8px 22px rgba(0,0,0,0.45);
+    }
+    .btn-fix-cam-overlay:hover { background: var(--cobalt); }
+    .btn-fix-cam-overlay svg { width: 15px; height: 15px; stroke: var(--sky); stroke-width: 2.2; fill: none; }
 
     .editor-grid.expanded-mode {
       position: fixed; inset: 0; z-index: 550; background: #0A1931;
@@ -258,6 +285,39 @@
     }
     .btn-new-lot-pill:hover { background: #047857; }
 
+    /* TARJETAS VISUALES DE ESCENAS 360 */
+    .scenes-cards-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px;
+    }
+    .scene-mgr-card {
+      background: var(--slate-50); border: 1.5px solid var(--slate-200); border-radius: 12px; overflow: hidden;
+      display: flex; flex-direction: column; transition: border-color 0.2s;
+    }
+    .scene-mgr-card.active { border-color: var(--cobalt); background: #EFF6FF; }
+    .scene-mgr-thumb { position: relative; height: 105px; background: var(--navy); overflow: hidden; cursor: pointer; }
+    .scene-mgr-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .scene-mgr-tag {
+      position: absolute; top: 7px; left: 7px; background: rgba(10, 25, 49, 0.85); color: var(--sky);
+      font-size: 0.65rem; font-weight: 800; padding: 3px 7px; border-radius: 6px; text-transform: uppercase;
+    }
+    .scene-mgr-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; }
+    .scene-mgr-title { font-size: 0.86rem; font-weight: 800; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .scene-mgr-meta { font-size: 0.7rem; color: var(--slate-500); }
+    .scene-mgr-actions { display: flex; gap: 6px; }
+
+    .bandeja-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px;
+      max-height: 360px; overflow-y: auto; padding: 4px 2px;
+    }
+    .bandeja-card {
+      border: 1.5px solid var(--slate-200); border-radius: 11px; overflow: hidden; background: var(--slate-50);
+      display: flex; flex-direction: column;
+    }
+    .bandeja-card img { width: 100%; height: 92px; object-fit: cover; background: var(--navy); }
+    .bandeja-card-body { padding: 8px 10px; display: flex; flex-direction: column; gap: 5px; }
+    .bandeja-name { font-size: 0.76rem; font-weight: 700; color: var(--navy); word-break: break-word; }
+    .bandeja-meta { font-size: 0.68rem; color: var(--slate-500); }
+
     .side-form { display: flex; flex-direction: column; gap: 11px; }
     .field-lbl { font-size: 0.77rem; font-weight: 700; color: var(--slate-600); margin-bottom: 3px; display: block; }
     .form-ctrl { width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--slate-200); font-size: 0.85rem; }
@@ -269,7 +329,13 @@
     .upload-zone {
       border: 2px dashed var(--cobalt); background: rgba(29, 78, 216, 0.04); border-radius: 12px;
       padding: 13px; text-align: center; cursor: pointer; font-size: 0.82rem; font-weight: 700; color: var(--cobalt);
+      display: block;
     }
+    .btn-drive-bandeja {
+      width: 100%; background: #EFF6FF; color: var(--navy); border: 1.5px solid #93C5FD;
+      padding: 9px 12px; border-radius: 9px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+    }
+    .btn-drive-bandeja:hover { background: #DBEAFE; color: var(--cobalt); border-color: var(--cobalt); }
     .thumbs-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
     .thumb-item {
       position: relative; width: 62px; height: 62px; border-radius: 8px; overflow: hidden; border: 1px solid var(--slate-200);
@@ -366,7 +432,7 @@
       align-items: center; justify-content: center; padding: 16px;
     }
     .modal-card {
-      background: #fff; width: 100%; max-width: 560px; border-radius: 18px; padding: 26px;
+      background: #fff; width: 100%; max-width: 580px; border-radius: 18px; padding: 26px;
       box-shadow: 0 24px 50px rgba(0,0,0,0.4); position: relative; max-height: 92vh; overflow-y: auto;
       display: flex; flex-direction: column; gap: 12px;
     }
@@ -398,11 +464,15 @@
     .toast {
       position: fixed; bottom: 20px; right: 20px; background: var(--navy); color: #fff;
       padding: 12px 18px; border-radius: 10px; font-size: 0.85rem; font-weight: 700;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.3); z-index: 750; display: none;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3); z-index: 750; display: none; max-width: 90vw;
     }
 
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .settings-bar, .settings-bar.gestor-layout { grid-template-columns: 1fr; }
+    }
     @media (max-width: 860px) {
-      .settings-bar, .editor-grid, .editor-grid.expanded-mode { grid-template-columns: 1fr; }
+      .editor-grid, .editor-grid.expanded-mode { grid-template-columns: 1fr; }
       .editor-grid.expanded-mode .pano-shell { height: 52vh; }
       .editor-grid.expanded-mode .side-form { height: 48vh; }
       .pano-shell { height: 340px; }
@@ -466,22 +536,52 @@
       </div>
       <div class="tabs">
         <button id="tab-lotes" class="tab-btn active" onclick="switchTab('lotes')">Disponibilidad de Lotes</button>
-        <button id="tab-galeria" class="tab-btn" onclick="switchTab('galeria')">Galería y Avances de Obra 360°</button>
+        <button id="tab-galeria" class="tab-btn" onclick="switchTab('galeria')">Galería 2D</button>
+        <button id="tab-escenas" class="tab-btn" style="display:none;" onclick="switchTab('escenas')">Escenas 360° (Admin)</button>
         <button id="tab-rotulos" class="tab-btn" style="display:none;" onclick="switchTab('rotulos')">Navegación y Puntos (Admin)</button>
+      </div>
+    </div>
+
+    <!-- TARJETAS KPI EN VIVO -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-lbl">Total Lotes</div>
+        <div id="kpi-total" class="kpi-val">0</div>
+        <div id="kpi-unplaced" class="kpi-sub">0 sin ubicar</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">Disponibles</div>
+        <div id="kpi-avail" class="kpi-val" style="color:var(--emerald-dark);">0</div>
+        <div id="kpi-avail-pct" class="kpi-sub">0% del inventario</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">Reservados</div>
+        <div id="kpi-res" class="kpi-val" style="color:var(--amber);">0</div>
+        <div id="kpi-res-pct" class="kpi-sub">En negociación</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">Vendidos</div>
+        <div id="kpi-sold" class="kpi-val" style="color:var(--rose);">0</div>
+        <div id="kpi-sold-pct" class="kpi-sub">0% colocado</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-lbl">Inventario Disponible</div>
+        <div id="kpi-val-avail" class="kpi-val" style="color:var(--cobalt);font-size:1.15rem;">$0</div>
+        <div id="kpi-val-sold" class="kpi-sub">Vendido: $0</div>
       </div>
     </div>
 
     <div id="client-sheet-banner" class="client-sheet-banner" style="display:none;">
       <div class="client-sheet-info">
-        Hoja de Excel individual vinculada para este proyecto (puedes editar precios y estados allá; se sincroniza automáticamente):
+        Hoja de Excel individual vinculada para este proyecto (puedes editar precios y estados allá; se sincroniza automáticamente cada 5 min):
       </div>
       <div class="client-sheet-actions">
         <a id="client-sheet-link" class="btn-sheet-link" href="#" target="_blank">Abrir Excel del Proyecto</a>
-        <button class="btn-sheet-sync" onclick="syncFromClientSheet()">Sincronizar Ahora</button>
+        <button id="btn-sync-sheet" class="btn-sheet-sync" onclick="syncFromClientSheet()">Sincronizar Ahora</button>
       </div>
     </div>
 
-    <div class="settings-bar">
+    <div id="settings-bar" class="settings-bar gestor-layout">
       <div class="settings-field-group">
         <label class="settings-field-label">
           <svg viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"></path><circle cx="12" cy="11" r="2.2"></circle></svg>
@@ -493,12 +593,20 @@
       <div class="settings-field-group">
         <label class="settings-field-label">
           <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-          <span>WhatsApp Principal del Proyecto (predeterminado)</span>
+          <span>WhatsApp Principal del Proyecto</span>
         </label>
         <input type="tel" id="proj-whatsapp" class="cell-input" placeholder="Ej. 50499209833" />
       </div>
 
-      <button class="btn-save-row" style="height:36px;" onclick="saveProjectSettings()">Guardar Configuración</button>
+      <div id="settings-editors-wrap" class="settings-field-group" style="display:none;">
+        <label class="settings-field-label">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <span>Correos de Gestores Autorizados (separados por coma)</span>
+        </label>
+        <input type="text" id="proj-editors-email" class="cell-input" placeholder="gestor1@gmail.com, gestor2@gmail.com" />
+      </div>
+
+      <button id="btn-save-settings" class="btn-save-row" style="height:36px;" onclick="saveProjectSettings()">Guardar Configuración</button>
     </div>
 
     <!-- PESTAÑA 1: DISPONIBILIDAD DE LOTES -->
@@ -593,7 +701,7 @@
             </div>
 
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn-login-primary" style="padding:10px;font-size:0.84rem;flex:1;" onclick="saveQuickLotFromMap()">Guardar Lote</button>
+              <button id="btn-save-quick-lot" class="btn-login-primary" style="padding:10px;font-size:0.84rem;flex:1;" onclick="saveQuickLotFromMap()">Guardar Lote</button>
               <button id="btn-del-lot-map" class="btn-logout" style="background:#FEE2E2;color:#B91C1C;border:none;" onclick="deleteSelectedLot()">Eliminar</button>
               <button class="btn-logout" style="background:var(--slate-200);color:var(--slate-800);border:none;" onclick="cancelLotSelection()">Cerrar</button>
             </div>
@@ -650,7 +758,7 @@
       <div class="panel-header">
         <div>
           <h3>Puntos de Galería y Avances de Obra</h3>
-          <p style="font-size:0.82rem;color:var(--slate-500);">Arrastra libremente para explorar. Pulsa <strong>+ Colocar Nueva Cámara</strong> (o toca una existente) y haz clic donde quieras ubicarla.</p>
+          <p style="font-size:0.82rem;color:var(--slate-500);">Las fotografías se suben en <strong>calidad original</strong> en parejas ordenadas y se guardan en la carpeta <code>Galeria_2D</code> de este proyecto en Drive.</p>
         </div>
       </div>
 
@@ -678,8 +786,8 @@
           </div>
 
           <div>
-            <label class="field-lbl">Subir fotografías (soporta selección múltiple de 10+ fotos)</label>
-            <label class="upload-zone">
+            <label class="field-lbl">Subir fotografías en calidad original (selección múltiple)</label>
+            <label class="upload-zone" id="gal-upload-label">
               Seleccionar fotos 2D / Renders (JPG / PNG)
               <input type="file" id="gal-file-input" accept="image/*" multiple style="display:none;" onchange="handleMediaFilesUpload(this)">
             </label>
@@ -692,7 +800,7 @@
           </div>
 
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn-login-primary" style="padding:10px;font-size:0.84rem;flex:1;" onclick="saveGalleryPoint()">Guardar Punto</button>
+            <button id="btn-save-gal" class="btn-login-primary" style="padding:10px;font-size:0.84rem;flex:1;" onclick="saveGalleryPoint()">Guardar Punto</button>
             <button id="btn-gal-del-active" class="btn-logout" style="display:none;background:#FEE2E2;color:#B91C1C;border:none;" onclick="deleteActiveGalleryPoint()">Borrar</button>
             <button class="btn-logout" style="background:var(--slate-200);color:var(--slate-800);border:none;" onclick="cancelGallerySelection()">Quitar / Limpiar</button>
           </div>
@@ -705,7 +813,65 @@
       </div>
     </div>
 
-    <!-- PESTAÑA 3: NAVEGACIÓN, PUERTAS, PORTONES Y RÓTULOS -->
+    <!-- PESTAÑA 3: GESTOR VISUAL DE ESCENAS 360° Y CÁMARA INICIAL (ADMIN IRE) -->
+    <div id="view-escenas" class="panel-box" style="display:none;">
+      <div class="panel-header">
+        <div>
+          <h3>Gestor Visual de Escenas 360° y Cámara Inicial</h3>
+          <p style="font-size:0.82rem;color:var(--slate-500);">Administra la vista aérea principal y todas las escenas secundarias del tour. Apunta el visor hacia donde quieras que arranque el cliente y pulsa <strong>Fijar Vista Inicial Aquí</strong>.</p>
+        </div>
+      </div>
+
+      <div id="scenes-cards-grid" class="scenes-cards-grid"></div>
+
+      <div id="grid-escenas" class="editor-grid">
+        <div class="pano-shell">
+          <button class="btn-expand-pano" onclick="toggleExpandGrid('grid-escenas', this)">
+            <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+            <span>Expandir</span>
+          </button>
+          <button id="btn-fix-cam-scene" class="btn-fix-cam-overlay" onclick="saveCurrentSceneInitialCamera()">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+            <span>Fijar Vista Inicial Aquí</span>
+          </button>
+          <div id="admin-pano-scenes"></div>
+        </div>
+
+        <div class="side-form">
+          <button class="btn-new-lot-pill" onclick="startNewSceneForm()">+ Nueva Escena 360° Secundaria</button>
+          <div id="sc-mode-pill" class="coord-pill">Editando vista activa</div>
+          <input type="hidden" id="sc-edit-id" value="">
+
+          <div>
+            <label class="field-lbl">Nombre de la Escena (ej. Portón de Entrada, Calle Principal)</label>
+            <input type="text" id="sc-nombre" class="form-ctrl" placeholder="Ej. Portón de Entrada">
+          </div>
+
+          <div>
+            <label class="field-lbl">Panorámica 360° en Calidad Original</label>
+            <label class="upload-zone" id="sc-upload-zone">
+              Subir Panorámica 360° desde PC o Teléfono (sin comprimir)
+              <input type="file" id="sc-file-input" accept="image/*" style="display:none;" onchange="handleScenePanoUpload(this)">
+            </label>
+            <button type="button" class="btn-drive-bandeja" style="margin-top:8px;" onclick="openBandejaModal('scene')">
+              Importar panorámica pesada desde Bandeja_360 (Drive)
+            </button>
+            <input type="url" id="sc-img-url" class="form-ctrl" style="margin-top:7px;" placeholder="O pega enlace directo (GitHub / Drive)...">
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="btn-save-scene" class="btn-login-primary" style="padding:10px;font-size:0.84rem;flex:1;" onclick="saveSceneAdmin()">Guardar Escena</button>
+            <button id="btn-del-scene" class="btn-logout" style="display:none;background:#FEE2E2;color:#B91C1C;border:none;" onclick="deleteActiveSceneAdmin()">Eliminar</button>
+          </div>
+
+          <div style="background:var(--slate-50);border:1px solid var(--slate-200);border-radius:10px;padding:10px 12px;font-size:0.76rem;color:var(--slate-600);line-height:1.45;">
+            <strong>Consejo para archivos 8K/12K (&gt;25 MB):</strong> Arrastra tus panorámicas originales a la carpeta <code>IRE360_Sistema/Bandeja_360</code> en Google Drive y pulsa el botón azul de arriba para importarlas en segundos sin pasar por límites del navegador.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PESTAÑA 4: NAVEGACIÓN, PUERTAS, PORTONES Y RÓTULOS -->
     <div id="view-rotulos" class="panel-box" style="display:none;">
       <div class="panel-header">
         <div>
@@ -762,7 +928,7 @@
           </div>
 
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn-login-primary" style="padding:10px;font-size:0.84rem;flex:1;" onclick="saveRotuloAdmin()">Guardar Elemento</button>
+            <button id="btn-save-rot" class="btn-login-primary" style="padding:10px;font-size:0.84rem;flex:1;" onclick="saveRotuloAdmin()">Guardar Elemento</button>
             <button id="btn-rot-del-active" class="btn-logout" style="display:none;background:#FEE2E2;color:#B91C1C;border:none;" onclick="deleteActiveRotuloAdmin()">Borrar</button>
             <button class="btn-logout" style="background:var(--slate-200);color:var(--slate-800);border:none;" onclick="cancelRotuloSelection()">Quitar / Limpiar</button>
           </div>
@@ -781,7 +947,7 @@
     <div class="modal-card">
       <button class="modal-close" onclick="closeNewProjectModal()">×</button>
       <h3 style="font-size:1.25rem;font-weight:800;color:var(--navy);">Crear Proyecto Nuevo en IRE</h3>
-      <p style="font-size:0.82rem;color:var(--slate-600);">Se creará en modo <strong>Borrador (Oculto)</strong> para que ubiques los lotes y rótulos antes de liberarlo al público, junto con su Excel individual.</p>
+      <p style="font-size:0.82rem;color:var(--slate-600);">Se creará en modo <strong>Borrador (Oculto)</strong> junto con su carpeta exclusiva en Drive (<code>360</code>, <code>Galeria_2D</code>, <code>Inventario</code>) y su Excel individual.</p>
 
       <div>
         <label class="field-lbl">Nombre del Proyecto *</label>
@@ -800,11 +966,14 @@
       </div>
 
       <div>
-        <label class="field-lbl">Imagen Esfera 360° Principal *</label>
-        <label class="upload-zone" style="display:block;">
-          Subir Foto Esfera 360° desde PC o Teléfono
+        <label class="field-lbl">Imagen Esfera 360° Principal (Calidad Original) *</label>
+        <label class="upload-zone" id="np-upload-zone">
+          Subir Foto Esfera 360° desde PC o Teléfono (sin comprimir)
           <input type="file" id="np-pano-file" accept="image/*" style="display:none;" onchange="handleNewProjectPanoUpload(this)">
         </label>
+        <button type="button" class="btn-drive-bandeja" style="margin-top:7px;" onclick="openBandejaModal('new_project')">
+          Seleccionar panorámica pesada desde Bandeja_360 (Drive)
+        </button>
         <input type="url" id="np-imagen-360" class="form-ctrl" style="margin-top:6px;" placeholder="O pega enlace directo de GitHub / Drive..." />
       </div>
 
@@ -839,6 +1008,24 @@
       </div>
 
       <button id="btn-create-proj-submit" class="btn-login-primary" onclick="submitNewProject()">Crear Proyecto en Borrador</button>
+    </div>
+  </div>
+
+  <!-- MODAL BANDEJA_360 (IMPORTADOR DRIVE-A-DRIVE) -->
+  <div id="bandeja-modal" class="modal-backdrop" onclick="if(event.target===this) closeBandejaModal()">
+    <div class="modal-card" style="max-width:640px;">
+      <button class="modal-close" onclick="closeBandejaModal()">×</button>
+      <h3 style="font-size:1.18rem;font-weight:800;color:var(--navy);">Importar Panorámica desde Bandeja_360</h3>
+      <p id="bandeja-subtitle" style="font-size:0.82rem;color:var(--slate-600);">
+        Arrastra panorámicas 8K/12K a <code>IRE360_Sistema/Bandeja_360</code> en tu Google Drive y selecciona una aquí para moverla sin pérdida de calidad.
+      </p>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a id="bandeja-drive-link" class="btn-home-link" href="#" target="_blank" style="display:none;">Abrir Bandeja_360 en Drive</a>
+        <button class="btn-save-row" onclick="loadBandejaFiles()">Actualizar lista</button>
+      </div>
+      <div id="bandeja-list" class="bandeja-grid">
+        <div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--slate-500);font-size:0.84rem;">Consultando carpeta en Drive...</div>
+      </div>
     </div>
   </div>
 
@@ -911,6 +1098,8 @@
     let ACTIVE_SCENE = 'principal';
     let LOTS_ACTIVE_SCENE = 'principal';
     let ROT_ACTIVE_SCENE = 'principal';
+    let SCENES_ACTIVE_ID = 'principal';
+    let BANDEJA_TARGET_MODE = 'scene';
 
     let SELECTED_LOT_IDX = -1;
     let IS_CREATING_NEW_LOT = false;
@@ -926,12 +1115,39 @@
     let lotsViewer = null;
     let galViewer = null;
     let rotViewer = null;
+    let scenesViewer = null;
 
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.style.display = 'block';
-      setTimeout(() => { t.style.display = 'none'; }, 3600);
+      clearTimeout(window._ireToastTimer);
+      window._ireToastTimer = setTimeout(() => { t.style.display = 'none'; }, 4200);
+    }
+
+    // Helper seguro con bloqueo de botón y cronómetro en vivo
+    async function runWithTimer(btnOrId, workingText, asyncFn) {
+      const btn = typeof btnOrId === 'string' ? document.getElementById(btnOrId) : btnOrId;
+      const origText = btn ? btn.textContent : '';
+      let sec = 0;
+      let timer = null;
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = `${workingText} (0s)`;
+        timer = setInterval(() => {
+          sec++;
+          btn.textContent = `${workingText} (${sec}s)`;
+        }, 1000);
+      }
+      try {
+        return await asyncFn();
+      } finally {
+        if (timer) clearInterval(timer);
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = origText;
+        }
+      }
     }
 
     function normalizeGitHubUrl(url) {
@@ -953,6 +1169,7 @@
         if (lotsViewer) lotsViewer.resize();
         if (galViewer) galViewer.resize();
         if (rotViewer) rotViewer.resize();
+        if (scenesViewer) scenesViewer.resize();
       }, 80);
     }
 
@@ -989,6 +1206,34 @@
 
     function isLotUnplaced(lot) {
       return Number(lot.Pitch || 0) === 0 && Number(lot.Yaw || 0) === 0;
+    }
+
+    function updateKpiBar() {
+      const total = PROJ_LOTES.length;
+      let avail = 0, res = 0, sold = 0, unplaced = 0;
+      let valAvail = 0, valSold = 0;
+      const curr = (CURRENT_PROJ && CURRENT_PROJ.Moneda === 'HNL') ? 'L ' : '$';
+
+      PROJ_LOTES.forEach(l => {
+        if (isLotUnplaced(l)) unplaced++;
+        const st = String(l.Estado || 'Disponible').toLowerCase();
+        const price = Number(l.Precio || 0);
+        if (st === 'vendido') { sold++; valSold += price; }
+        else if (st === 'reservado') { res++; }
+        else { avail++; valAvail += price; }
+      });
+
+      const pct = (n) => total ? Math.round((n / total) * 100) : 0;
+      document.getElementById('kpi-total').textContent = total;
+      document.getElementById('kpi-unplaced').textContent = unplaced === 0 ? 'Todos ubicados en mapa' : `${unplaced} pendiente(s) de ubicar`;
+      document.getElementById('kpi-avail').textContent = avail;
+      document.getElementById('kpi-avail-pct').textContent = `${pct(avail)}% del inventario`;
+      document.getElementById('kpi-res').textContent = res;
+      document.getElementById('kpi-res-pct').textContent = `${pct(res)}% en negociación`;
+      document.getElementById('kpi-sold').textContent = sold;
+      document.getElementById('kpi-sold-pct').textContent = `${pct(sold)}% colocado`;
+      document.getElementById('kpi-val-avail').textContent = `${curr}${valAvail.toLocaleString()}`;
+      document.getElementById('kpi-val-sold').textContent = `Vendido: ${curr}${valSold.toLocaleString()}`;
     }
 
     function buildReadonlyLotsHotspots(sceneId) {
@@ -1059,20 +1304,31 @@
       if (!CURRENT_PROJ || USER_ROLE !== 'superadmin') return;
       const isLive = String(CURRENT_PROJ.Estado || '').trim().toLowerCase() === 'activo';
       const nextStatus = isLive ? 'Borrador' : 'Activo';
-      showToast(nextStatus === 'Activo' ? 'Publicando proyecto en catálogo...' : 'Ocultando proyecto (modo Borrador)...');
-      const res = await apiCall({
-        action: 'toggle_project_status',
-        proyecto_id: CURRENT_PROJ.ID,
-        estado: nextStatus
-      });
-      if (res.ok) {
-        CURRENT_PROJ.Estado = nextStatus;
-        updatePublishToggleUI();
-        renderProjectSelectOptions();
-        showToast(nextStatus === 'Activo' ? '¡Proyecto publicado y visible al público!' : 'Proyecto ocultado en modo Borrador');
-      } else {
-        showToast('Error: ' + (res.error || 'No se pudo cambiar el estado'));
+
+      if (nextStatus === 'Activo') {
+        const missingPrice = PROJ_LOTES.filter(l => String(l.Estado).toLowerCase() === 'disponible' && Number(l.Precio || 0) <= 0).length;
+        if (missingPrice > 0) {
+          if (!confirm(`Aviso: hay ${missingPrice} lote(s) disponibles sin precio asignado. ¿Deseas publicar el proyecto de todos modos?`)) {
+            return;
+          }
+        }
       }
+
+      await runWithTimer('btn-publish-toggle', 'Actualizando', async () => {
+        const res = await apiCall({
+          action: 'toggle_project_status',
+          proyecto_id: CURRENT_PROJ.ID,
+          estado: nextStatus
+        });
+        if (res.ok) {
+          CURRENT_PROJ.Estado = nextStatus;
+          renderProjectSelectOptions();
+          showToast(nextStatus === 'Activo' ? '¡Proyecto publicado y visible al público!' : 'Proyecto ocultado en modo Borrador');
+        } else {
+          showToast('Error: ' + (res.error || 'No se pudo cambiar el estado'));
+        }
+      });
+      updatePublishToggleUI();
     }
 
     function renderProjectSelectOptions() {
@@ -1101,44 +1357,90 @@
       document.getElementById('new-project-modal').style.display = 'none';
     }
 
+    // Lectura del archivo original intacto sin recomprimir
+    function readFileOriginalBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => resolve({
+          base64: ev.target.result.split(',')[1],
+          mimetype: file.type || 'image/jpeg'
+        });
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Solo se usa como respaldo de emergencia si una foto 2D supera 10 MB
+    function emergencyResizeUltraHD(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 3200;
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.95);
+            resolve({ base64: dataUrl.split(',')[1], mimetype: 'image/jpeg' });
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
     async function handleNewProjectPanoUpload(input) {
       const file = (input.files || [])[0];
       if (!file) return;
-      showToast('Subiendo esfera 360° a Google Drive...');
-      const reader = new FileReader();
-      reader.onload = async (ev) => {
-        const base64 = ev.target.result.split(',')[1];
+      const sizeMB = file.size / (1024 * 1024);
+      if (sizeMB > 28) {
+        showToast(`Esta panorámica pesa ${sizeMB.toFixed(1)} MB. Súbela a Bandeja_360 en Drive e impórtala con el botón azul para mantener 100% de calidad.`);
+        input.value = '';
+        return;
+      }
+
+      const zone = document.getElementById('np-upload-zone');
+      showToast(`Subiendo panorámica original (${sizeMB.toFixed(1)} MB) a Drive...`);
+      try {
+        const raw = await readFileOriginalBase64(file);
         const res = await apiCall({
           action: 'upload_media',
           proyecto_id: 'tour360',
+          category: '360',
           filename: file.name,
-          mimetype: file.type || 'image/jpeg',
-          base64: base64
+          mimetype: raw.mimetype,
+          base64: raw.base64
         });
         if (res.ok && res.url) {
           document.getElementById('np-imagen-360').value = res.url;
-          showToast('Esfera 360° cargada correctamente');
+          showToast('Esfera 360° cargada en calidad original intacta');
         } else {
           showToast('Error al subir esfera 360°: ' + (res.error || ''));
         }
-      };
-      reader.readAsDataURL(file);
-      input.value = '';
+      } catch (err) {
+        showToast('Error leyendo archivo: ' + err.message);
+      }
+      if (zone) input.value = '';
     }
 
     async function submitNewProject() {
       const nombre = document.getElementById('np-nombre').value.trim();
       const imagen360 = document.getElementById('np-imagen-360').value.trim();
       if (!nombre || !imagen360) {
-        showToast('Ingresa el nombre del proyecto y sube o pega la imagen esfera 360°.');
+        showToast('Ingresa el nombre del proyecto y sube o selecciona la imagen esfera 360°.');
         return;
       }
-      const btn = document.getElementById('btn-create-proj-submit');
-      btn.disabled = true;
-      btn.textContent = 'Creando proyecto y Excel...';
-      showToast('Creando proyecto en modo Borrador y generando Excel individual...');
 
-      try {
+      await runWithTimer('btn-create-proj-submit', 'Creando proyecto y carpetas', async () => {
         const res = await apiCall({
           action: 'create_project_admin',
           nombre: nombre,
@@ -1158,29 +1460,27 @@
           closeNewProjectModal();
           await selectProject(res.project_id);
           renderProjectSelectOptions();
-          showToast(`¡Proyecto "${nombre}" creado en Borrador! Cuando termines, pulsa "Estado: Borrador (Publicar)".`);
+          showToast(`¡Proyecto "${nombre}" creado en Borrador con carpetas en Drive y Excel listo!`);
         } else {
           showToast('Error: ' + (res.error || 'No se pudo crear el proyecto'));
         }
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Crear Proyecto en Borrador';
-      }
+      });
     }
 
     async function syncFromClientSheet() {
       if (!CURRENT_PROJ) return;
-      showToast('Sincronizando precios y estados desde el Excel del proyecto...');
-      const res = await apiCall({
-        action: 'sync_from_client_sheet',
-        proyecto_id: CURRENT_PROJ.ID
+      await runWithTimer('btn-sync-sheet', 'Sincronizando', async () => {
+        const res = await apiCall({
+          action: 'sync_from_client_sheet',
+          proyecto_id: CURRENT_PROJ.ID
+        });
+        if (res.ok) {
+          showToast(res.message || 'Sincronizado correctamente');
+          await selectProject(CURRENT_PROJ.ID);
+        } else {
+          showToast('Error: ' + (res.error || 'No se pudo sincronizar'));
+        }
       });
-      if (res.ok) {
-        showToast(res.message || 'Sincronizado correctamente');
-        await selectProject(CURRENT_PROJ.ID);
-      } else {
-        showToast('Error: ' + (res.error || 'No se pudo sincronizar'));
-      }
     }
 
     function openClientPreview() {
@@ -1206,16 +1506,30 @@
       else iframe.classList.remove('mobile-sim');
     }
 
+    // Cliente HTTP resiliente ante timeouts o respuestas HTML de Apps Script
     async function apiCall(payload) {
       const fullPayload = Object.assign({ email: USER_EMAIL, token: SESSION_TOKEN }, payload);
-      const res = await fetch(APPS_SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(fullPayload)
-      });
-      const data = await res.json();
-      if (data && data.auth_expired) logout();
-      return data;
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(fullPayload)
+        });
+        const rawText = await res.text();
+        let data;
+        try {
+          data = JSON.parse(rawText);
+        } catch (parseErr) {
+          return {
+            ok: false,
+            error: `El servidor devolvió una respuesta inesperada (HTTP ${res.status}). Intenta de nuevo en unos segundos.`
+          };
+        }
+        if (data && data.auth_expired) logout();
+        return data;
+      } catch (netErr) {
+        return { ok: false, error: 'Error de red o conexión con Google Apps Script. Verifica tu internet.' };
+      }
     }
 
     async function fetchSheetTab(tabName) {
@@ -1233,7 +1547,6 @@
       const email = document.getElementById('email-input').value.trim().toLowerCase();
       const errBox = document.getElementById('login-error');
       const infoBox = document.getElementById('login-info');
-      const btn = document.getElementById('btn-request-otp');
       errBox.style.display = 'none';
       infoBox.style.display = 'none';
 
@@ -1243,10 +1556,7 @@
         return;
       }
 
-      btn.disabled = true;
-      btn.textContent = 'Enviando código...';
-
-      try {
+      await runWithTimer('btn-request-otp', 'Enviando código', async () => {
         const data = await apiCall({ action: 'request_otp', email: email });
         if (!data.ok) {
           errBox.textContent = data.error || 'Correo no autorizado.';
@@ -1259,19 +1569,12 @@
         infoBox.textContent = `Enviamos un código de 4 dígitos a ${email}. Revisa tu bandeja de entrada o spam.`;
         infoBox.style.display = 'block';
         document.getElementById('otp-input').focus();
-      } catch (err) {
-        errBox.textContent = 'Error de conexión con el servidor. Verifica tu internet e intenta de nuevo.';
-        errBox.style.display = 'block';
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Enviar código de verificación';
-      }
+      });
     }
 
     async function verifyOtpCode() {
       const code = document.getElementById('otp-input').value.trim();
       const errBox = document.getElementById('login-error');
-      const btn = document.getElementById('btn-verify-otp');
       errBox.style.display = 'none';
 
       if (code.length !== 4) {
@@ -1280,10 +1583,7 @@
         return;
       }
 
-      btn.disabled = true;
-      btn.textContent = 'Verificando...';
-
-      try {
+      await runWithTimer('btn-verify-otp', 'Verificando', async () => {
         const data = await apiCall({ action: 'verify_otp', email: USER_EMAIL, code: code });
         if (!data.ok) {
           errBox.textContent = data.error || 'Código incorrecto.';
@@ -1293,13 +1593,7 @@
         localStorage.setItem('ire_admin_email', data.email);
         localStorage.setItem('ire_admin_token', data.token);
         await enterWorkspace(data);
-      } catch (err) {
-        errBox.textContent = 'Error al verificar el código.';
-        errBox.style.display = 'block';
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Verificar e ingresar';
-      }
+      });
     }
 
     function backToEmailStep() {
@@ -1323,9 +1617,15 @@
       document.getElementById('role-badge').textContent = USER_ROLE === 'superadmin' ? 'Admin IRE' : 'Gestor';
 
       if (USER_ROLE === 'superadmin') {
+        document.getElementById('tab-escenas').style.display = 'inline-block';
         document.getElementById('tab-rotulos').style.display = 'inline-block';
         document.getElementById('btn-open-new-proj').style.display = 'inline-block';
+        document.getElementById('settings-editors-wrap').style.display = 'flex';
+        document.getElementById('settings-bar').classList.remove('gestor-layout');
         buildIconPickerGrid();
+      } else {
+        document.getElementById('settings-editors-wrap').style.display = 'none';
+        document.getElementById('settings-bar').classList.add('gestor-layout');
       }
 
       renderProjectSelectOptions();
@@ -1359,6 +1659,7 @@
       ACTIVE_SCENE = 'principal';
       LOTS_ACTIVE_SCENE = 'principal';
       ROT_ACTIVE_SCENE = 'principal';
+      SCENES_ACTIVE_ID = 'principal';
       SELECTED_LOT_IDX = -1;
       IS_CREATING_NEW_LOT = false;
       GAL_PLACING_ACTIVE = false;
@@ -1369,6 +1670,9 @@
 
       document.getElementById('proj-maps-url').value = String(CURRENT_PROJ.Maps_URL || '').trim();
       document.getElementById('proj-whatsapp').value = String(CURRENT_PROJ.WhatsApp || '').trim();
+      if (USER_ROLE === 'superadmin') {
+        document.getElementById('proj-editors-email').value = String(CURRENT_PROJ.Editor_Email || '').trim();
+      }
 
       const sheetBanner = document.getElementById('client-sheet-banner');
       const clientSheetUrl = String(CURRENT_PROJ.Client_Sheet_URL || '').trim();
@@ -1418,7 +1722,7 @@
         }));
 
       PROJ_ESCENAS = [
-        { Escena_ID: 'principal', Nombre: 'Vista Aérea', Imagen_360: CURRENT_PROJ.Imagen_360, Pitch: CURRENT_PROJ.Init_Pitch || -25, Yaw: CURRENT_PROJ.Init_Yaw || 0 },
+        { Escena_ID: 'principal', Nombre: 'Vista Aérea (Principal)', Imagen_360: CURRENT_PROJ.Imagen_360, Pitch: Number(CURRENT_PROJ.Init_Pitch !== undefined ? CURRENT_PROJ.Init_Pitch : -25), Yaw: Number(CURRENT_PROJ.Init_Yaw || 0) },
         ...rawEscenas
           .filter(r => r.rowNumber > 1 && String(r.cells[0]).trim() === CURRENT_PROJ.ID)
           .map(r => ({
@@ -1430,12 +1734,14 @@
           }))
       ];
 
+      updateKpiBar();
       renderUnplacedLotsTray();
       renderLotsScenesBar();
       renderLotsTable();
       initLotsViewer();
       renderGalleryTab();
       if (USER_ROLE === 'superadmin') {
+        renderScenesManagerTab();
         populateDestSceneDropdown();
         renderRotulosTab();
       }
@@ -1445,36 +1751,329 @@
       if (!CURRENT_PROJ) return;
       const mapsUrl = document.getElementById('proj-maps-url').value.trim();
       const whatsapp = document.getElementById('proj-whatsapp').value.trim();
-      showToast('Guardando configuración del proyecto...');
-      const res = await apiCall({
+      const payload = {
         action: 'update_project_settings',
         proyecto_id: CURRENT_PROJ.ID,
         maps_url: mapsUrl,
         whatsapp: whatsapp
-      });
-      if (res.ok) {
-        CURRENT_PROJ.Maps_URL = mapsUrl;
-        CURRENT_PROJ.WhatsApp = whatsapp.replace(/\D/g, '');
-        showToast('Ubicación y WhatsApp principal actualizados');
-      } else {
-        showToast('Error: ' + (res.error || 'No se pudo guardar'));
+      };
+      if (USER_ROLE === 'superadmin') {
+        payload.editor_email = document.getElementById('proj-editors-email').value.trim();
       }
+
+      await runWithTimer('btn-save-settings', 'Guardando', async () => {
+        const res = await apiCall(payload);
+        if (res.ok) {
+          CURRENT_PROJ.Maps_URL = mapsUrl;
+          CURRENT_PROJ.WhatsApp = whatsapp.replace(/\D/g, '');
+          if (USER_ROLE === 'superadmin') {
+            CURRENT_PROJ.Editor_Email = payload.editor_email;
+          }
+          showToast('Configuración del proyecto y accesos actualizados');
+        } else {
+          showToast('Error: ' + (res.error || 'No se pudo guardar'));
+        }
+      });
     }
 
     function switchTab(tab) {
-      document.getElementById('tab-lotes').classList.toggle('active', tab === 'lotes');
-      document.getElementById('tab-galeria').classList.toggle('active', tab === 'galeria');
-      document.getElementById('tab-rotulos').classList.toggle('active', tab === 'rotulos');
-
-      document.getElementById('view-lotes').style.display = tab === 'lotes' ? 'block' : 'none';
-      document.getElementById('view-galeria').style.display = tab === 'galeria' ? 'block' : 'none';
-      document.getElementById('view-rotulos').style.display = tab === 'rotulos' ? 'block' : 'none';
+      ['lotes', 'galeria', 'escenas', 'rotulos'].forEach(k => {
+        const tb = document.getElementById('tab-' + k);
+        const vw = document.getElementById('view-' + k);
+        if (tb) tb.classList.toggle('active', tab === k);
+        if (vw) vw.style.display = tab === k ? 'block' : 'none';
+      });
 
       if (tab === 'lotes') setTimeout(initLotsViewer, 100);
       if (tab === 'galeria') setTimeout(initGalleryViewer, 100);
+      if (tab === 'escenas') setTimeout(() => { renderScenesManagerTab(); initScenesViewer(); }, 100);
       if (tab === 'rotulos') setTimeout(initRotulosViewer, 100);
     }
 
+    // =========================================================================
+    // PESTAÑA 3: GESTOR VISUAL DE ESCENAS 360°, CÁMARA INICIAL Y BANDEJA_360
+    // =========================================================================
+    function renderScenesManagerTab() {
+      const grid = document.getElementById('scenes-cards-grid');
+      if (!grid) return;
+      grid.innerHTML = PROJ_ESCENAS.map(sc => {
+        const isMain = sc.Escena_ID === 'principal';
+        const isActive = sc.Escena_ID === SCENES_ACTIVE_ID;
+        const thumb = normalizeGitHubUrl(sc.Imagen_360);
+        return `
+          <div class="scene-mgr-card ${isActive ? 'active' : ''}">
+            <div class="scene-mgr-thumb" onclick="selectSceneForEditing('${sc.Escena_ID}')">
+              <img src="${thumb}" alt="${sc.Nombre}">
+              <span class="scene-mgr-tag">${isMain ? 'Principal' : 'Escena'}</span>
+            </div>
+            <div class="scene-mgr-body">
+              <div class="scene-mgr-title" title="${sc.Nombre}">${sc.Nombre}</div>
+              <div class="scene-mgr-meta">Inicio: Pitch ${Number(sc.Pitch).toFixed(1)}°, Yaw ${Number(sc.Yaw).toFixed(1)}°</div>
+              <div class="scene-mgr-actions">
+                <button class="btn-mini" style="background:var(--cobalt);color:#fff;flex:1;" onclick="selectSceneForEditing('${sc.Escena_ID}')">Abrir / Editar</button>
+                ${!isMain ? `<button class="btn-mini" style="background:#FEE2E2;color:#B91C1C;" onclick="deleteSceneById('${sc.Escena_ID}')">Borrar</button>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const activeObj = PROJ_ESCENAS.find(s => s.Escena_ID === SCENES_ACTIVE_ID) || PROJ_ESCENAS[0];
+      if (activeObj && document.getElementById('sc-edit-id').value !== '__NEW__') {
+        fillSceneFormFromObj(activeObj);
+      }
+    }
+
+    function fillSceneFormFromObj(sc) {
+      document.getElementById('sc-edit-id').value = sc.Escena_ID;
+      document.getElementById('sc-nombre').value = sc.Nombre;
+      document.getElementById('sc-img-url').value = sc.Imagen_360 || '';
+      document.getElementById('sc-mode-pill').textContent = sc.Escena_ID === 'principal'
+        ? 'Editando Vista Aérea Principal'
+        : `Editando Escena: ${sc.Nombre}`;
+      document.getElementById('btn-del-scene').style.display = sc.Escena_ID === 'principal' ? 'none' : 'inline-block';
+    }
+
+    function selectSceneForEditing(sceneId) {
+      SCENES_ACTIVE_ID = sceneId;
+      const sc = PROJ_ESCENAS.find(s => s.Escena_ID === sceneId);
+      if (sc) fillSceneFormFromObj(sc);
+      renderScenesManagerTab();
+      initScenesViewer();
+    }
+
+    function startNewSceneForm() {
+      document.getElementById('sc-edit-id').value = '__NEW__';
+      document.getElementById('sc-nombre').value = '';
+      document.getElementById('sc-img-url').value = '';
+      document.getElementById('sc-mode-pill').textContent = 'Nueva Escena 360° (sube o importa de Drive)';
+      document.getElementById('btn-del-scene').style.display = 'none';
+      document.getElementById('sc-nombre').focus();
+    }
+
+    function initScenesViewer() {
+      const sc = PROJ_ESCENAS.find(s => s.Escena_ID === SCENES_ACTIVE_ID) || PROJ_ESCENAS[0];
+      if (!sc) return;
+      if (scenesViewer) { try { scenesViewer.destroy(); } catch (e) {} }
+
+      scenesViewer = pannellum.viewer('admin-pano-scenes', {
+        type: 'equirectangular',
+        panorama: normalizeGitHubUrl(sc.Imagen_360),
+        autoLoad: true,
+        pitch: Number(sc.Pitch || -20),
+        yaw: Number(sc.Yaw || 0),
+        hotSpots: [...buildReadonlyLotsHotspots(sc.Escena_ID), ...buildReadonlyRotuloHotspots(sc.Escena_ID)]
+      });
+    }
+
+    async function saveCurrentSceneInitialCamera() {
+      if (!scenesViewer || !CURRENT_PROJ) return;
+      const pitch = Number(scenesViewer.getPitch().toFixed(2));
+      const yaw = Number(scenesViewer.getYaw().toFixed(2));
+
+      await runWithTimer('btn-fix-cam-scene', 'Guardando vista', async () => {
+        const res = await apiCall({
+          action: 'save_initial_camera',
+          proyecto_id: CURRENT_PROJ.ID,
+          escena_id: SCENES_ACTIVE_ID,
+          pitch: pitch,
+          yaw: yaw
+        });
+        if (res.ok) {
+          const sc = PROJ_ESCENAS.find(s => s.Escena_ID === SCENES_ACTIVE_ID);
+          if (sc) { sc.Pitch = pitch; sc.Yaw = yaw; }
+          if (SCENES_ACTIVE_ID === 'principal') {
+            CURRENT_PROJ.Init_Pitch = pitch;
+            CURRENT_PROJ.Init_Yaw = yaw;
+          }
+          renderScenesManagerTab();
+          showToast(`Ángulo inicial fijado en Pitch ${pitch}°, Yaw ${yaw}°`);
+        } else {
+          showToast('Error: ' + (res.error || 'No se pudo fijar la cámara'));
+        }
+      });
+    }
+
+    async function handleScenePanoUpload(input) {
+      const file = (input.files || [])[0];
+      if (!file || !CURRENT_PROJ) return;
+      const sizeMB = file.size / (1024 * 1024);
+      if (sizeMB > 28) {
+        showToast(`Esta panorámica pesa ${sizeMB.toFixed(1)} MB. Usa "Importar desde Bandeja_360 (Drive)" para subirla en calidad original sin límite.`);
+        input.value = '';
+        return;
+      }
+
+      showToast(`Subiendo panorámica original (${sizeMB.toFixed(1)} MB) a /360...`);
+      try {
+        const raw = await readFileOriginalBase64(file);
+        const res = await apiCall({
+          action: 'upload_media',
+          proyecto_id: CURRENT_PROJ.ID,
+          category: '360',
+          filename: file.name,
+          mimetype: raw.mimetype,
+          base64: raw.base64
+        });
+        if (res.ok && res.url) {
+          document.getElementById('sc-img-url').value = res.url;
+          if (!document.getElementById('sc-nombre').value.trim()) {
+            document.getElementById('sc-nombre').value = file.name.replace(/\.[^.]+$/, '');
+          }
+          showToast('Panorámica 360° subida en calidad original. Pulsa "Guardar Escena".');
+        } else {
+          showToast('Error al subir: ' + (res.error || ''));
+        }
+      } catch (err) {
+        showToast('Error leyendo archivo: ' + err.message);
+      }
+      input.value = '';
+    }
+
+    async function saveSceneAdmin() {
+      const editIdRaw = document.getElementById('sc-edit-id').value;
+      const escenaId = editIdRaw === '__NEW__' ? '' : editIdRaw;
+      const nombre = document.getElementById('sc-nombre').value.trim();
+      const imgUrl = document.getElementById('sc-img-url').value.trim();
+
+      if (!nombre) {
+        showToast('Escribe un nombre para la escena.');
+        return;
+      }
+      if (!escenaId && !imgUrl) {
+        showToast('Sube una panorámica 360° o impórtala desde Drive.');
+        return;
+      }
+
+      const pitch = scenesViewer ? Number(scenesViewer.getPitch().toFixed(2)) : -10;
+      const yaw = scenesViewer ? Number(scenesViewer.getYaw().toFixed(2)) : 0;
+
+      await runWithTimer('btn-save-scene', 'Guardando escena', async () => {
+        const res = await apiCall({
+          action: 'save_scene_admin',
+          proyecto_id: CURRENT_PROJ.ID,
+          escena_id: escenaId,
+          nombre: nombre,
+          imagen_360: imgUrl,
+          init_pitch: pitch,
+          init_yaw: yaw
+        });
+        if (res.ok) {
+          if (escenaId === 'principal' && imgUrl) CURRENT_PROJ.Imagen_360 = imgUrl;
+          showToast(res.message || 'Escena guardada');
+          await selectProject(CURRENT_PROJ.ID);
+          SCENES_ACTIVE_ID = res.escena_id || 'principal';
+          switchTab('escenas');
+        } else {
+          showToast('Error: ' + (res.error || 'No se pudo guardar'));
+        }
+      });
+    }
+
+    async function deleteActiveSceneAdmin() {
+      const scId = document.getElementById('sc-edit-id').value;
+      if (scId && scId !== 'principal' && scId !== '__NEW__') {
+        await deleteSceneById(scId);
+      }
+    }
+
+    async function deleteSceneById(scId) {
+      if (!confirm('¿Eliminar esta escena 360° del proyecto (y enviar su archivo a papelera si no se usa en otro lado)?')) return;
+      showToast('Eliminando escena...');
+      const res = await apiCall({
+        action: 'delete_scene_admin',
+        proyecto_id: CURRENT_PROJ.ID,
+        escena_id: scId
+      });
+      if (res.ok) {
+        showToast('Escena eliminada');
+        await selectProject(CURRENT_PROJ.ID);
+        switchTab('escenas');
+      } else {
+        showToast('Error: ' + (res.error || ''));
+      }
+    }
+
+    function openBandejaModal(mode) {
+      BANDEJA_TARGET_MODE = mode;
+      document.getElementById('bandeja-modal').style.display = 'flex';
+      loadBandejaFiles();
+    }
+
+    function closeBandejaModal() {
+      document.getElementById('bandeja-modal').style.display = 'none';
+    }
+
+    async function loadBandejaFiles() {
+      const box = document.getElementById('bandeja-list');
+      box.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--slate-500);font-size:0.84rem;">Leyendo carpeta IRE360_Sistema/Bandeja_360 en Drive...</div>';
+      const res = await apiCall({ action: 'list_bandeja_360' });
+      if (!res.ok) {
+        box.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:20px;color:#B91C1C;font-size:0.84rem;">${res.error || 'Error al leer Drive'}</div>`;
+        return;
+      }
+      const linkBtn = document.getElementById('bandeja-drive-link');
+      if (res.folderUrl && linkBtn) {
+        linkBtn.href = res.folderUrl;
+        linkBtn.style.display = 'inline-block';
+      }
+
+      const files = res.files || [];
+      if (!files.length) {
+        box.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--slate-500);font-size:0.84rem;">No hay imágenes en <strong>${res.folderName}</strong> todavía. Sube tus panorámicas ahí en Google Drive y pulsa "Actualizar lista".</div>`;
+        return;
+      }
+
+      box.innerHTML = files.map(f => `
+        <div class="bandeja-card">
+          <img src="${f.thumbUrl}" alt="${f.name}">
+          <div class="bandeja-card-body">
+            <div class="bandeja-name">${f.name}</div>
+            <div class="bandeja-meta">${f.folder} • ${f.sizeMB} MB</div>
+            <button class="btn-save-row" style="width:100%;padding:6px 8px;font-size:0.74rem;" onclick="importFromBandeja('${f.fileId}', '${f.name.replace(/'/g, "\\'")}', this)">
+              Importar aquí
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function importFromBandeja(fileId, fileName, btnEl) {
+      if (BANDEJA_TARGET_MODE === 'new_project') {
+        document.getElementById('np-imagen-360').value = 'https://lh3.googleusercontent.com/d/' + fileId;
+        closeBandejaModal();
+        showToast(`Panorámica "${fileName}" seleccionada. Al crear el proyecto se moverá automáticamente a su carpeta /360.`);
+        return;
+      }
+
+      if (!CURRENT_PROJ) return;
+      const cleanName = fileName.replace(/\.[^.]+$/, '');
+      const customName = prompt('Nombre para esta escena en el recorrido 360°:', cleanName);
+      if (customName === null) return;
+
+      await runWithTimer(btnEl, 'Importando', async () => {
+        const res = await apiCall({
+          action: 'import_scene_from_bandeja',
+          proyecto_id: CURRENT_PROJ.ID,
+          file_id: fileId,
+          nombre: customName.trim() || cleanName,
+          as_principal: false
+        });
+        if (res.ok) {
+          closeBandejaModal();
+          showToast(res.message || 'Escena importada en calidad original');
+          await selectProject(CURRENT_PROJ.ID);
+          SCENES_ACTIVE_ID = res.escena_id || 'principal';
+          switchTab('escenas');
+        } else {
+          showToast('Error: ' + (res.error || 'No se pudo importar'));
+        }
+      });
+    }
+
+    // =========================================================================
+    // PESTAÑA 1: LOTES EN MAPA Y TABLA
+    // =========================================================================
     function renderUnplacedLotsTray() {
       const tray = document.getElementById('unplaced-tray');
       const chipsBox = document.getElementById('unplaced-chips');
@@ -1658,6 +2257,7 @@
           markRowDirty(placedIdx);
           refreshSingleLotMarker(placedIdx);
           renderUnplacedLotsTray();
+          updateKpiBar();
           if (ACTIVE_UNPLACED_IDX >= 0) {
             showToast(`Lote ${PROJ_LOTES[placedIdx].Lote} ubicado. Ahora haz clic para el Lote ${PROJ_LOTES[ACTIVE_UNPLACED_IDX].Lote}`);
           } else {
@@ -1744,83 +2344,85 @@
       const area_v2 = Number(document.getElementById('ql-v2').value || 0);
       const descripcion = document.getElementById('ql-desc').value;
 
-      if (IS_CREATING_NEW_LOT) {
-        showToast(`Creando Lote ${loteNum}...`);
+      await runWithTimer('btn-save-quick-lot', 'Guardando', async () => {
+        if (IS_CREATING_NEW_LOT) {
+          const res = await apiCall({
+            action: 'create_lote',
+            proyecto_id: CURRENT_PROJ.ID,
+            escena_id: LOTS_ACTIVE_SCENE,
+            lote: loteNum,
+            bloque: bloque,
+            estado: estado,
+            precio: precio,
+            whatsapp: whatsapp,
+            area_m2: area_m2,
+            area_v2: area_v2,
+            pitch: NEW_LOT_PITCH,
+            yaw: NEW_LOT_YAW,
+            descripcion: descripcion
+          });
+          if (res.ok) {
+            showToast(`Lote ${loteNum} creado y publicado en el mapa`);
+            IS_CREATING_NEW_LOT = false;
+            await selectProject(CURRENT_PROJ.ID);
+          } else {
+            showToast('Error: ' + (res.error || 'No se pudo crear'));
+          }
+          return;
+        }
+
+        if (SELECTED_LOT_IDX < 0) return;
+        const lot = PROJ_LOTES[SELECTED_LOT_IDX];
         const res = await apiCall({
-          action: 'create_lote',
+          action: 'update_lote',
           proyecto_id: CURRENT_PROJ.ID,
-          escena_id: LOTS_ACTIVE_SCENE,
-          lote: loteNum,
+          lote: lot.Lote,
           bloque: bloque,
           estado: estado,
           precio: precio,
           whatsapp: whatsapp,
           area_m2: area_m2,
           area_v2: area_v2,
-          pitch: NEW_LOT_PITCH,
-          yaw: NEW_LOT_YAW,
+          pitch: lot.Pitch,
+          yaw: lot.Yaw,
           descripcion: descripcion
         });
+
         if (res.ok) {
-          showToast(`Lote ${loteNum} creado y publicado en el mapa`);
-          IS_CREATING_NEW_LOT = false;
-          await selectProject(CURRENT_PROJ.ID);
+          lot.Bloque = bloque;
+          lot.Estado = estado;
+          lot.Precio = precio;
+          lot.WhatsApp = whatsapp;
+          lot.Area_m2 = area_m2;
+          lot.Area_v2 = area_v2;
+          lot.Descripcion = descripcion;
+          updateKpiBar();
+          renderLotsTable();
+          refreshAllLotsMarkersInPlace();
+          showToast(`Lote ${lot.Lote} actualizado al instante`);
         } else {
-          showToast('Error: ' + (res.error || 'No se pudo crear'));
+          showToast('Error: ' + (res.error || 'No se pudo guardar'));
         }
-        return;
-      }
-
-      if (SELECTED_LOT_IDX < 0) return;
-      const lot = PROJ_LOTES[SELECTED_LOT_IDX];
-      showToast(`Guardando Lote ${lot.Lote}...`);
-      const res = await apiCall({
-        action: 'update_lote',
-        proyecto_id: CURRENT_PROJ.ID,
-        lote: lot.Lote,
-        bloque: bloque,
-        estado: estado,
-        precio: precio,
-        whatsapp: whatsapp,
-        area_m2: area_m2,
-        area_v2: area_v2,
-        pitch: lot.Pitch,
-        yaw: lot.Yaw,
-        descripcion: descripcion
       });
-
-      if (res.ok) {
-        lot.Bloque = bloque;
-        lot.Estado = estado;
-        lot.Precio = precio;
-        lot.WhatsApp = whatsapp;
-        lot.Area_m2 = area_m2;
-        lot.Area_v2 = area_v2;
-        lot.Descripcion = descripcion;
-        renderLotsTable();
-        refreshAllLotsMarkersInPlace();
-        showToast(`Lote ${lot.Lote} actualizado al instante`);
-      } else {
-        showToast('Error: ' + (res.error || 'No se pudo guardar'));
-      }
     }
 
     async function deleteSelectedLot() {
       if (SELECTED_LOT_IDX < 0) return;
       const lot = PROJ_LOTES[SELECTED_LOT_IDX];
       if (!confirm(`¿Eliminar definitivamente el Lote ${lot.Lote} de este proyecto?`)) return;
-      showToast(`Eliminando Lote ${lot.Lote}...`);
-      const res = await apiCall({
-        action: 'delete_lote',
-        proyecto_id: CURRENT_PROJ.ID,
-        lote: lot.Lote
+      await runWithTimer('btn-del-lot-map', 'Eliminando', async () => {
+        const res = await apiCall({
+          action: 'delete_lote',
+          proyecto_id: CURRENT_PROJ.ID,
+          lote: lot.Lote
+        });
+        if (res.ok) {
+          showToast(`Lote ${lot.Lote} eliminado`);
+          await selectProject(CURRENT_PROJ.ID);
+        } else {
+          showToast('Error: ' + (res.error || 'No se pudo eliminar'));
+        }
       });
-      if (res.ok) {
-        showToast(`Lote ${lot.Lote} eliminado`);
-        await selectProject(CURRENT_PROJ.ID);
-      } else {
-        showToast('Error: ' + (res.error || 'No se pudo eliminar'));
-      }
     }
 
     function markRowDirty(idx) {
@@ -1869,11 +2471,6 @@
 
     async function saveAllLotsBulk() {
       if (!PROJ_LOTES.length) return;
-      const btn = document.getElementById('btn-bulk-save');
-      btn.disabled = true;
-      btn.textContent = 'Guardando todos...';
-      showToast('Guardando todos los lotes y posiciones en Google Sheets...');
-
       const updates = PROJ_LOTES.map((lot, idx) => ({
         lote: lot.Lote,
         area_m2: Number(document.getElementById(`m2-${idx}`).value || 0),
@@ -1887,7 +2484,7 @@
         descripcion: document.getElementById(`desc-${idx}`).value
       }));
 
-      try {
+      await runWithTimer('btn-bulk-save', 'Guardando todos', async () => {
         const res = await apiCall({
           action: 'bulk_update_lotes',
           proyecto_id: CURRENT_PROJ.ID,
@@ -1905,16 +2502,15 @@
             const tr = document.getElementById(`lot-row-${idx}`);
             if (tr) tr.classList.remove('row-dirty');
           });
+          updateKpiBar();
+          renderLotsTable();
           renderUnplacedLotsTray();
           refreshAllLotsMarkersInPlace();
           showToast(`¡Listo! ${res.updated || updates.length} lotes guardados y sincronizados.`);
         } else {
           showToast('Error: ' + (res.error || 'No se pudo guardar'));
         }
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Guardar Todos los Cambios';
-      }
+      });
     }
 
     function renderLotsTable() {
@@ -1929,20 +2525,22 @@
       tbody.innerHTML = PROJ_LOTES.map((l, idx) => {
         const stLow = l.Estado.toLowerCase();
         const stClass = stLow === 'vendido' ? 'st-vendido' : (stLow === 'reservado' ? 'st-reservado' : 'st-disponible');
+        const warnPrice = (stLow === 'disponible' && Number(l.Precio || 0) <= 0) ? 'warn-missing' : '';
+        const warnArea = (stLow === 'disponible' && Number(l.Area_m2 || 0) <= 0) ? 'warn-missing' : '';
         return `
           <tr id="lot-row-${idx}">
             <td><strong>Lote ${l.Lote}</strong></td>
             <td>${l.Bloque || '—'}</td>
             <td>
               <div style="display:flex;gap:4px;align-items:center;">
-                <input type="number" step="0.01" id="m2-${idx}" class="cell-input" style="width:70px;" value="${l.Area_m2}" oninput="markRowDirty(${idx})"> <span style="font-size:0.72rem;color:var(--slate-500);">m²</span>
+                <input type="number" step="0.01" id="m2-${idx}" class="cell-input ${warnArea}" style="width:70px;" value="${l.Area_m2}" oninput="markRowDirty(${idx})"> <span style="font-size:0.72rem;color:var(--slate-500);">m²</span>
                 <input type="number" step="0.01" id="v2-${idx}" class="cell-input" style="width:70px;" value="${l.Area_v2}" oninput="markRowDirty(${idx})"> <span style="font-size:0.72rem;color:var(--slate-500);">v²</span>
               </div>
             </td>
             <td>
               <div style="display:flex;gap:4px;align-items:center;">
                 <span style="font-weight:700;color:var(--slate-500);">${curr === 'HNL' ? 'L' : '$'}</span>
-                <input type="number" id="price-${idx}" class="cell-input" style="width:88px;" value="${l.Precio}" oninput="markRowDirty(${idx})">
+                <input type="number" id="price-${idx}" class="cell-input ${warnPrice}" style="width:88px;" value="${l.Precio}" oninput="markRowDirty(${idx})">
               </div>
             </td>
             <td>
@@ -1954,13 +2552,13 @@
             </td>
             <td><input type="tel" id="wa-${idx}" class="cell-input" style="width:125px;" value="${l.WhatsApp || ''}" placeholder="General" oninput="markRowDirty(${idx})"></td>
             <td><input type="text" id="desc-${idx}" class="cell-input" value="${l.Descripcion}" placeholder="Notas..." oninput="markRowDirty(${idx})"></td>
-            <td><button class="btn-save-row" onclick="saveLotRow(${idx})">Guardar</button></td>
+            <td><button class="btn-save-row" onclick="saveLotRow(${idx}, this)">Guardar</button></td>
           </tr>
         `;
       }).join('');
     }
 
-    async function saveLotRow(idx) {
+    async function saveLotRow(idx, btnEl) {
       const lot = PROJ_LOTES[idx];
       const estado = document.getElementById(`st-${idx}`).value;
       const precio = Number(document.getElementById(`price-${idx}`).value || 0);
@@ -1969,34 +2567,40 @@
       const whatsapp = document.getElementById(`wa-${idx}`).value.trim().replace(/\D/g, '');
       const descripcion = document.getElementById(`desc-${idx}`).value;
 
-      showToast(`Guardando Lote ${lot.Lote}...`);
-      const res = await apiCall({
-        action: 'update_lote',
-        proyecto_id: CURRENT_PROJ.ID,
-        lote: lot.Lote,
-        estado: estado,
-        precio: precio,
-        area_m2: area_m2,
-        area_v2: area_v2,
-        whatsapp: whatsapp,
-        descripcion: descripcion
+      await runWithTimer(btnEl, 'Guardando', async () => {
+        const res = await apiCall({
+          action: 'update_lote',
+          proyecto_id: CURRENT_PROJ.ID,
+          lote: lot.Lote,
+          estado: estado,
+          precio: precio,
+          area_m2: area_m2,
+          area_v2: area_v2,
+          whatsapp: whatsapp,
+          descripcion: descripcion
+        });
+        if (res.ok) {
+          lot.Estado = estado;
+          lot.Precio = precio;
+          lot.Area_m2 = area_m2;
+          lot.Area_v2 = area_v2;
+          lot.WhatsApp = whatsapp;
+          lot.Descripcion = descripcion;
+          const tr = document.getElementById(`lot-row-${idx}`);
+          if (tr) tr.classList.remove('row-dirty');
+          updateKpiBar();
+          renderLotsTable();
+          refreshSingleLotMarker(idx);
+          showToast(`Lote ${lot.Lote} actualizado correctamente`);
+        } else {
+          showToast('Error: ' + (res.error || 'No se pudo guardar'));
+        }
       });
-      if (res.ok) {
-        lot.Estado = estado;
-        lot.Precio = precio;
-        lot.Area_m2 = area_m2;
-        lot.Area_v2 = area_v2;
-        lot.WhatsApp = whatsapp;
-        lot.Descripcion = descripcion;
-        const tr = document.getElementById(`lot-row-${idx}`);
-        if (tr) tr.classList.remove('row-dirty');
-        refreshSingleLotMarker(idx);
-        showToast(`Lote ${lot.Lote} actualizado correctamente`);
-      } else {
-        showToast('Error: ' + (res.error || 'No se pudo guardar'));
-      }
     }
 
+    // =========================================================================
+    // PESTAÑA 2: GALERÍA 2D (CALIDAD ORIGINAL + COLA CONCURRENTE DE 2 EN 2)
+    // =========================================================================
     function renderGalleryTab() {
       const bar = document.getElementById('gal-scenes-bar');
       bar.innerHTML = PROJ_ESCENAS.map(sc => `
@@ -2135,63 +2739,51 @@
       });
     }
 
-    function optimizeImageHighQuality(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            const maxDim = 2048;
-            let w = img.width;
-            let h = img.height;
-            if (w > maxDim || h > maxDim) {
-              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
-              else { w = Math.round((w * maxDim) / h); h = maxDim; }
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
-            resolve({ base64: dataUrl.split(',')[1], mimetype: 'image/jpeg' });
-          };
-          img.onerror = reject;
-          img.src = ev.target.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
     async function handleMediaFilesUpload(input) {
       const files = Array.from(input.files || []);
       if (!files.length) return;
 
       const urlsField = document.getElementById('gal-urls');
       const currentUrls = urlsField.value.split(',').map(s => s.trim()).filter(Boolean);
+      let completed = 0;
+      let uploadedOk = 0;
 
-      for (let i = 0; i < files.length; i++) {
-        const file = files[i];
-        showToast(`Subiendo foto ${i + 1} de ${files.length} (${file.name})...`);
-        const opt = await optimizeImageHighQuality(file);
-        const res = await apiCall({
-          action: 'upload_media',
-          proyecto_id: CURRENT_PROJ.ID,
-          filename: file.name.replace(/\.[^.]+$/, '.jpg'),
-          mimetype: opt.mimetype,
-          base64: opt.base64
-        });
-        if (res.ok && res.url) {
-          currentUrls.push(res.url);
-          urlsField.value = currentUrls.join(', ');
-          renderGalleryThumbs();
-        } else {
-          showToast('Error al subir foto: ' + (res.error || ''));
-        }
+      // Cola concurrente controlada de 2 en 2 preservando calidad original
+      for (let i = 0; i < files.length; i += 2) {
+        const batch = files.slice(i, i + 2);
+        showToast(`Subiendo fotos ${Math.min(i + batch.length, files.length)} de ${files.length} en calidad original...`);
+        await Promise.all(batch.map(async (file) => {
+          try {
+            const sizeMB = file.size / (1024 * 1024);
+            const prepared = sizeMB <= 10
+              ? await readFileOriginalBase64(file)
+              : await emergencyResizeUltraHD(file);
+
+            const res = await apiCall({
+              action: 'upload_media',
+              proyecto_id: CURRENT_PROJ.ID,
+              category: 'Galeria_2D',
+              filename: sizeMB <= 10 ? file.name : file.name.replace(/\.[^.]+$/, '.jpg'),
+              mimetype: prepared.mimetype,
+              base64: prepared.base64
+            });
+            completed++;
+            if (res.ok && res.url) {
+              currentUrls.push(res.url);
+              uploadedOk++;
+              urlsField.value = currentUrls.join(', ');
+              renderGalleryThumbs();
+            } else {
+              showToast(`Error con ${file.name}: ${res.error || ''}`);
+            }
+          } catch (e) {
+            completed++;
+          }
+        }));
       }
-      if (!GAL_PLACING_ACTIVE) startNewGalleryPlacement();
-      showToast(`¡${files.length} foto(s) cargadas en alta definición! Ubica la cámara y pulsa "Guardar Punto".`);
+
+      if (!GAL_PLACING_ACTIVE && uploadedOk > 0) startNewGalleryPlacement();
+      showToast(`¡${uploadedOk} de ${files.length} foto(s) cargadas en calidad original! Ubica la cámara y pulsa "Guardar Punto".`);
       input.value = '';
     }
 
@@ -2253,26 +2845,27 @@
         return;
       }
 
-      showToast('Guardando punto de galería...');
-      const res = await apiCall({
-        action: 'save_gallery_hotspot',
-        proyecto_id: CURRENT_PROJ.ID,
-        escena_id: ACTIVE_SCENE,
-        row_index: Number(document.getElementById('gal-row-index').value),
-        texto: texto,
-        pitch: Number(document.getElementById('gal-pitch').value),
-        yaw: Number(document.getElementById('gal-yaw').value),
-        media_url: mediaUrl
-      });
+      await runWithTimer('btn-save-gal', 'Guardando', async () => {
+        const res = await apiCall({
+          action: 'save_gallery_hotspot',
+          proyecto_id: CURRENT_PROJ.ID,
+          escena_id: ACTIVE_SCENE,
+          row_index: Number(document.getElementById('gal-row-index').value),
+          texto: texto,
+          pitch: Number(document.getElementById('gal-pitch').value),
+          yaw: Number(document.getElementById('gal-yaw').value),
+          media_url: mediaUrl
+        });
 
-      if (res.ok) {
-        showToast('Punto de galería guardado');
-        cancelGallerySelection();
-        await selectProject(CURRENT_PROJ.ID);
-        switchTab('galeria');
-      } else {
-        showToast('Error: ' + (res.error || ''));
-      }
+        if (res.ok) {
+          showToast('Punto de galería guardado');
+          cancelGallerySelection();
+          await selectProject(CURRENT_PROJ.ID);
+          switchTab('galeria');
+        } else {
+          showToast('Error: ' + (res.error || ''));
+        }
+      });
     }
 
     async function deleteActiveGalleryPoint() {
@@ -2281,21 +2874,26 @@
     }
 
     async function deleteGalleryPoint(rowNumber) {
-      if (!confirm('¿Eliminar este punto de galería y sus fotos del mapa?')) return;
-      showToast('Eliminando punto...');
+      if (!confirm('¿Eliminar este punto de galería y enviar sus fotos a la papelera de Drive?')) return;
+      showToast('Eliminando punto y limpiando Drive...');
       const res = await apiCall({
         action: 'delete_gallery_hotspot',
         proyecto_id: CURRENT_PROJ.ID,
         row_index: rowNumber
       });
       if (res.ok) {
-        showToast('Punto eliminado');
+        showToast(res.message || 'Punto eliminado');
         cancelGallerySelection();
         await selectProject(CURRENT_PROJ.ID);
         switchTab('galeria');
+      } else {
+        showToast('Error: ' + (res.error || ''));
       }
     }
 
+    // =========================================================================
+    // PESTAÑA 4: RÓTULOS, PUERTAS, PORTONES Y FLECHAS
+    // =========================================================================
     function buildIconPickerGrid() {
       const grid = document.getElementById('icon-picker-grid');
       if (!grid) return;
@@ -2564,28 +3162,29 @@
       }
       const destinoVal = iconVal ? document.getElementById('rot-destino').value : '';
 
-      showToast('Guardando elemento...');
-      const res = await apiCall({
-        action: 'save_rotulo_admin',
-        proyecto_id: CURRENT_PROJ.ID,
-        escena_id: ROT_ACTIVE_SCENE,
-        row_index: Number(document.getElementById('rot-row-index').value),
-        texto: texto,
-        icono: iconVal,
-        destino_escena_id: destinoVal,
-        distancia: iconVal ? '' : document.getElementById('rot-distancia').value.trim(),
-        altura: Number(document.getElementById('rot-altura').value || 28),
-        pitch: Number(document.getElementById('rot-pitch').value),
-        yaw: Number(document.getElementById('rot-yaw').value)
+      await runWithTimer('btn-save-rot', 'Guardando', async () => {
+        const res = await apiCall({
+          action: 'save_rotulo_admin',
+          proyecto_id: CURRENT_PROJ.ID,
+          escena_id: ROT_ACTIVE_SCENE,
+          row_index: Number(document.getElementById('rot-row-index').value),
+          texto: texto,
+          icono: iconVal,
+          destino_escena_id: destinoVal,
+          distancia: iconVal ? '' : document.getElementById('rot-distancia').value.trim(),
+          altura: Number(document.getElementById('rot-altura').value || 28),
+          pitch: Number(document.getElementById('rot-pitch').value),
+          yaw: Number(document.getElementById('rot-yaw').value)
+        });
+        if (res.ok) {
+          showToast('Elemento guardado correctamente');
+          cancelRotuloSelection();
+          await selectProject(CURRENT_PROJ.ID);
+          switchTab('rotulos');
+        } else {
+          showToast('Error: ' + (res.error || 'No se pudo guardar'));
+        }
       });
-      if (res.ok) {
-        showToast('Elemento guardado correctamente');
-        cancelRotuloSelection();
-        await selectProject(CURRENT_PROJ.ID);
-        switchTab('rotulos');
-      } else {
-        showToast('Error: ' + (res.error || 'No se pudo guardar'));
-      }
     }
 
     async function deleteActiveRotuloAdmin() {
@@ -2606,6 +3205,8 @@
         cancelRotuloSelection();
         await selectProject(CURRENT_PROJ.ID);
         switchTab('rotulos');
+      } else {
+        showToast('Error: ' + (res.error || ''));
       }
     }
 

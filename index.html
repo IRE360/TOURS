@@ -493,6 +493,10 @@
       display: flex; align-items: center; justify-content: center;
     }
     .preload-logo-wrap img { height: 100%; width: auto; max-width: 100%; object-fit: contain; object-position: center; }
+    .preload-agency-name {
+      font-size: 0.72rem; font-weight: 800; color: var(--cobalt); text-transform: uppercase;
+      letter-spacing: 1px; margin-bottom: 4px;
+    }
     .tour-preloader-card h4 { font-size: 1.22rem; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
     .tour-preloader-card p { font-size: 0.84rem; color: var(--slate-600); margin-bottom: 18px; }
     .preload-bar-track { width: 100%; height: 8px; background: var(--slate-200); border-radius: 999px; overflow: hidden; margin-bottom: 9px; }
@@ -1069,8 +1073,9 @@
       <div id="tour-preloader-bg" class="tour-preloader-bg"></div>
       <div class="tour-preloader-card">
         <div class="preload-logo-wrap">
-          <img class="ire-dynamic-logo" src="https://raw.githubusercontent.com/IRE360/TOURS/main/Logo_IRE.png.png" alt="IRE" onerror="this.style.display='none'">
+          <img id="preload-project-logo" src="https://raw.githubusercontent.com/IRE360/TOURS/main/Logo_IRE.png.png" alt="Logo del Proyecto">
         </div>
+        <div id="preload-agency-name" class="preload-agency-name" style="display:none;"></div>
         <h4 id="preload-proj-title">Cargando recorrido 360°</h4>
         <p data-i18n="preload_sub">Preparando vista interactiva en alta definición...</p>
         <div class="preload-bar-track">
@@ -1683,11 +1688,18 @@
       }
     }
 
+    let GLOBAL_BRAND_LOGO_URL = 'https://raw.githubusercontent.com/IRE360/TOURS/main/Logo_IRE.png.png';
+
     function applyBrandLogoUrl(url) {
       if (!url) return;
       const clean = normalizeGitHubUrl(url);
       if (!clean) return;
+      GLOBAL_BRAND_LOGO_URL = clean;
       document.querySelectorAll('.ire-dynamic-logo').forEach(img => { img.src = clean; });
+      if (!currentProject) {
+        const pLogo = document.getElementById('preload-project-logo');
+        if (pLogo) pLogo.src = clean;
+      }
     }
 
     function prepareBrandImageOriginal(file, maxDimFallback, preservePng) {
@@ -2131,12 +2143,40 @@
       return isPortraitMobile ? 76 : 105;
     }
 
-    function showPreloader(title, bgUrl) {
+    function showPreloader(title, bgUrl, customLogoUrl, agencyName) {
       clearInterval(preloadTimer);
       const box = document.getElementById('tour-preloader');
       const bg = document.getElementById('tour-preloader-bg');
       const fill = document.getElementById('preload-bar-fill');
       const status = document.getElementById('preload-status-txt');
+      const logoEl = document.getElementById('preload-project-logo');
+      const agencyEl = document.getElementById('preload-agency-name');
+
+      const cleanCustomLogo = normalizeGitHubUrl(customLogoUrl || '');
+      if (logoEl) {
+        logoEl.style.display = '';
+        logoEl.onerror = () => {
+          if (logoEl.src !== GLOBAL_BRAND_LOGO_URL) {
+            logoEl.src = GLOBAL_BRAND_LOGO_URL;
+          } else {
+            logoEl.style.display = 'none';
+          }
+        };
+        logoEl.src = cleanCustomLogo || GLOBAL_BRAND_LOGO_URL;
+        logoEl.alt = agencyName || title || 'IRE';
+      }
+
+      if (agencyEl) {
+        const cleanAgency = String(agencyName || '').trim();
+        const cleanTitle = String(title || '').trim();
+        if (cleanAgency && cleanAgency.toLowerCase() !== cleanTitle.toLowerCase()) {
+          agencyEl.textContent = cleanAgency;
+          agencyEl.style.display = 'block';
+        } else {
+          agencyEl.textContent = '';
+          agencyEl.style.display = 'none';
+        }
+      }
 
       document.getElementById('preload-proj-title').textContent = title;
       bg.style.backgroundImage = bgUrl ? `url('${bgUrl}')` : 'none';
@@ -2196,7 +2236,7 @@
       }
 
       const thumbUrl = normalizeGitHubUrl(proj.Miniatura_2D || proj.Imagen_360);
-      showPreloader(proj.Nombre, thumbUrl);
+      showPreloader(proj.Nombre, thumbUrl, proj.Inmobiliaria_Logo, proj.Inmobiliaria_Nombre);
 
       const url = new URL(window.location);
       url.searchParams.set('proyecto', proj.ID);

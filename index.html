@@ -529,6 +529,7 @@
     .btn-pdf-top:hover { background: var(--cobalt-hover); border-color: #fff; }
     .btn-pdf-top:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-pdf-top svg { width: 15px; height: 15px; stroke: #FFFFFF; stroke-width: 2.2; fill: none; flex-shrink: 0; }
+    .pdf-lbl-short { display: none; }
 
     .legend-bar {
       background: rgba(10, 25, 49, 0.9); color: #fff; padding: 7px 14px; border-radius: 999px;
@@ -754,17 +755,54 @@
       .steps-grid, .pillars-grid { grid-template-columns: 1fr; }
 
       .pnlm-controls-container { display: none !important; }
-      .viewer-topbar { left: 10px; right: 10px; top: 10px; flex-wrap: wrap; justify-content: center; gap: 6px; }
-      .btn-back, .btn-vr, .btn-maps-top, .btn-pdf-top { padding: 7px 10px; font-size: 0.73rem; }
-      .legend-bar { font-size: 0.68rem; padding: 5px 11px; gap: 10px; }
+      .viewer-topbar {
+        left: 8px; right: 8px; top: 8px;
+        flex-direction: column; align-items: center; gap: 5px;
+      }
+      .topbar-left-group {
+        width: 100%; justify-content: center; flex-wrap: nowrap; gap: 5px;
+      }
+      .btn-back, .btn-vr, .btn-maps-top, .btn-pdf-top {
+        padding: 5px 8px; font-size: 0.65rem; border-radius: 8px; gap: 4px;
+        white-space: nowrap; line-height: 1.1;
+      }
+      .btn-back, .btn-vr, .btn-maps-top {
+        background: rgba(10, 25, 49, 0.72); border-color: rgba(255, 255, 255, 0.2);
+      }
+      .btn-pdf-top {
+        background: rgba(29, 78, 216, 0.78); border-color: rgba(56, 189, 248, 0.48);
+      }
+      .btn-vr { padding: 5px 7px; }
+      .btn-vr svg { width: 14px; height: 14px; }
+      .btn-maps-top svg, .btn-pdf-top svg { width: 12px; height: 12px; }
+      .pdf-lbl-full { display: none; }
+      .pdf-lbl-short { display: inline; }
+
+      .legend-bar {
+        font-size: 0.59rem; padding: 3px 9px; gap: 9px;
+        background: rgba(10, 25, 49, 0.62); border-color: rgba(255, 255, 255, 0.14);
+      }
+      .legend-bar .dot { width: 6.5px; height: 6.5px; }
       .project-pill-header { display: none; }
 
-      .hs-lot-inner { width: 17px; height: 17px; margin-left: -8.5px; margin-top: -8.5px; font-size: 0.58rem; }
-      .pin-rotulo-box { padding: 2px 6px; } .pin-rotulo-text { font-size: 0.54rem; letter-spacing: 0.4px; } .pin-rotulo-dist { font-size: 0.48rem; }
-      .hs-glass-icon { width: 28px; height: 28px; margin-left: -14px; margin-top: -14px; }
-      .scenes-strip { bottom: 38px; padding: 4px; }
-      .scene-thumb-card { width: 78px; height: 44px; }
-      .ire-watermark { right: 50%; transform: translateX(50%); bottom: 8px; font-size: 0.64rem; padding: 4px 10px; white-space: nowrap; }
+      .hs-lot-inner { width: 16px; height: 16px; margin-left: -8px; margin-top: -8px; font-size: 0.55rem; }
+      .pin-rotulo-box { padding: 2px 6px; }
+      .pin-rotulo-text { font-size: 0.52rem; letter-spacing: 0.4px; }
+      .pin-rotulo-dist { font-size: 0.46rem; }
+      .hs-glass-icon { width: 24px; height: 24px; margin-left: -12px; margin-top: -12px; }
+      .hs-glass-icon svg { width: 12px; height: 12px; }
+
+      .scenes-strip {
+        bottom: 24px; padding: 3px; gap: 5px; border-radius: 9px;
+        background: rgba(10, 25, 49, 0.66);
+      }
+      .scene-thumb-card { width: 62px; height: 36px; border-radius: 6px; border-width: 1.5px; }
+      .scene-thumb-label { font-size: 0.54rem; padding: 2px 3px; }
+      .ire-watermark {
+        right: 50%; transform: translateX(50%); bottom: 5px;
+        font-size: 0.56rem; padding: 2px 8px; white-space: nowrap;
+        background: rgba(10, 25, 49, 0.56);
+      }
     }
   </style>
 </head>
@@ -1097,7 +1135,7 @@
         </a>
         <button id="btn-proj-pdf-top" type="button" class="btn-pdf-top" style="display:none;" onclick="downloadFullProjectPdf()">
           <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><polyline points="9 15 12 18 15 15"></polyline></svg>
-          <span id="btn-proj-pdf-txt" data-i18n="v_proj_pdf">Ficha Proyecto PDF</span>
+          <span id="btn-proj-pdf-txt" class="pdf-lbl-full" data-i18n="v_proj_pdf">Ficha Proyecto PDF</span><span id="btn-proj-pdf-short" class="pdf-lbl-short" data-i18n="v_proj_pdf_short">Ficha PDF</span>
         </button>
       </div>
 
@@ -1249,6 +1287,7 @@
         v_vr: 'Lentes VR',
         v_maps: 'Ubicación',
         v_proj_pdf: 'Ficha Proyecto PDF',
+        v_proj_pdf_short: 'Ficha PDF',
         st_avail: 'Disponible',
         st_res: 'Reservado',
         st_sold: 'Vendido',
@@ -1333,6 +1372,7 @@
         v_vr: 'VR Headset',
         v_maps: 'Location',
         v_proj_pdf: 'Project Sheet PDF',
+        v_proj_pdf_short: 'PDF',
         st_avail: 'Available',
         st_res: 'Reserved',
         st_sold: 'Sold',
@@ -2152,7 +2192,7 @@
 
     function getResponsiveHfov() {
       const isPortraitMobile = window.innerWidth < 680 && window.innerHeight > window.innerWidth;
-      return isPortraitMobile ? 76 : 105;
+      return isPortraitMobile ? 92 : 105;
     }
 
     function showPreloader(title, bgUrl, customLogoUrl, agencyName) {
@@ -3050,10 +3090,13 @@
       const proj = currentProject;
       const btn = document.getElementById('btn-proj-pdf-top');
       const txtEl = document.getElementById('btn-proj-pdf-txt');
+      const shortEl = document.getElementById('btn-proj-pdf-short');
       const origTxt = txtEl ? txtEl.textContent : '';
+      const origShort = shortEl ? shortEl.textContent : '';
 
       if (btn) btn.disabled = true;
       if (txtEl) txtEl.textContent = CURRENT_LANG === 'es' ? 'Generando PDF...' : 'Building PDF...';
+      if (shortEl) shortEl.textContent = '...';
 
       try {
         const jsPDFCtor = window.jspdf && window.jspdf.jsPDF;
@@ -3271,6 +3314,7 @@
       } finally {
         if (btn) btn.disabled = false;
         if (txtEl) txtEl.textContent = origTxt;
+        if (shortEl) shortEl.textContent = origShort;
       }
     }
 

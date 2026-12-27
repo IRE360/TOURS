@@ -1133,12 +1133,12 @@
       <h3 id="m-title" class="modal-title">Lote 1</h3>
       <p id="m-location" class="modal-sub">Proyecto</p>
 
-      <div class="modal-grid">
+      <div id="m-grid" class="modal-grid">
         <div class="m-box">
           <span data-i18n="m_area_lbl">Área Total</span>
           <strong id="m-area">0 m² / 0 v²</strong>
         </div>
-        <div class="m-box">
+        <div id="m-price-box" class="m-box">
           <span data-i18n="m_price_lbl">Inversión</span>
           <strong id="m-price">$0 USD</strong>
         </div>
@@ -1361,6 +1361,12 @@
       if (low === 'vendido' || low === 'sold') return t('st_sold');
       if (low === 'reservado' || low === 'reserved') return t('st_res');
       return t('st_avail');
+    }
+
+    function shouldShowPriceForLot(lot, proj) {
+      const stLow = String((lot && lot.Estado) || 'Disponible').trim().toLowerCase();
+      if (stLow !== 'vendido' && stLow !== 'sold') return true;
+      return String((proj && proj.Mostrar_Precio_Vendido) || 'NO').trim().toUpperCase() === 'SI';
     }
 
     const FLAG_ES_SVG = '<svg class="flag-svg" viewBox="0 0 60 40"><rect width="60" height="40" fill="#AA151B"/><rect y="10" width="60" height="20" fill="#F1BF00"/></svg>';
@@ -1884,6 +1890,7 @@
         const idxInmInfo = pColIdx('inmobiliaria_info', -1);
         const idxCenUrl = pColIdx('cenital_url', -1);
         const idxCenCfg = pColIdx('cenital_config', -1);
+        const idxShowSold = pColIdx('mostrar_precio_vendido', -1);
 
         ALL_PROJECTS_RAW = rawProjs
           .filter(r => r[0] && String(r[0]).trim().toLowerCase() !== 'id' && String(r[0]).trim().toLowerCase() !== 'proyecto_id')
@@ -1907,7 +1914,8 @@
               Inmobiliaria_Logo: idxInmLogo >= 0 ? String(r[idxInmLogo] || '').trim() : '',
               Inmobiliaria_Info: idxInmInfo >= 0 ? String(r[idxInmInfo] || '').trim() : '',
               Cenital_URL: idxCenUrl >= 0 ? String(r[idxCenUrl] || '').trim() : '',
-              Cenital_Config: idxCenCfg >= 0 ? String(r[idxCenCfg] || '').trim() : ''
+              Cenital_Config: idxCenCfg >= 0 ? String(r[idxCenCfg] || '').trim() : '',
+              Mostrar_Precio_Vendido: idxShowSold >= 0 ? String(r[idxShowSold] || 'NO').trim() : 'NO'
             };
             const geo = parseGeography(pObj);
             pObj._country = geo.country;
@@ -2317,9 +2325,12 @@
 
             const currency = proj.Moneda || 'USD';
             const price = Number(lot.Precio_USD || lot.Precio || 0).toLocaleString();
+            const showPrice = shouldShowPriceForLot(lot, proj);
             const tip = document.createElement('div');
             tip.className = 'lot-tooltip';
-            tip.textContent = `${t('lot_word')} ${lot.Lote} • ${translateLotStatus(lot.Estado)} • ${currency === 'HNL' ? 'L ' : '$'}${price}`;
+            tip.textContent = showPrice
+              ? `${t('lot_word')} ${lot.Lote} • ${translateLotStatus(lot.Estado)} • ${currency === 'HNL' ? 'L ' : '$'}${price}`
+              : `${t('lot_word')} ${lot.Lote} • ${translateLotStatus(lot.Estado)}`;
             inner.appendChild(tip);
 
             inner.onclick = () => openLotModal(lot, proj);
@@ -2496,7 +2507,17 @@
 
       const currency = proj.Moneda || 'USD';
       const priceVal = Number(lot.Precio_USD || lot.Precio || 0).toLocaleString();
-      document.getElementById('m-price').textContent = `${currency === 'HNL' ? 'L ' : '$'}${priceVal} ${currency}`;
+      const showPrice = shouldShowPriceForLot(lot, proj);
+      const priceBox = document.getElementById('m-price-box');
+      const modalGrid = document.getElementById('m-grid');
+      if (showPrice) {
+        document.getElementById('m-price').textContent = `${currency === 'HNL' ? 'L ' : '$'}${priceVal} ${currency}`;
+        if (priceBox) priceBox.style.display = 'block';
+        if (modalGrid) modalGrid.style.gridTemplateColumns = '1fr 1fr';
+      } else {
+        if (priceBox) priceBox.style.display = 'none';
+        if (modalGrid) modalGrid.style.gridTemplateColumns = '1fr';
+      }
 
       const descBox = document.getElementById('m-desc');
       if (lot.Descripcion && String(lot.Descripcion).trim() !== '') {
@@ -3130,7 +3151,8 @@
           doc.setTextColor(71, 85, 105);
           doc.text(String(lot.Bloque || '—'), 38, ty + 4.9);
           doc.text(`${m2} m² / ${v2} v²`, 56, ty + 4.9);
-          doc.text(pr > 0 ? `${currSym}${pr.toLocaleString()}` : '—', 94, ty + 4.9);
+          const showLotPrice = shouldShowPriceForLot(lot, proj);
+          doc.text((showLotPrice && pr > 0) ? `${currSym}${pr.toLocaleString()}` : '—', 94, ty + 4.9);
 
           doc.setFont('helvetica', 'bold');
           if (stLow === 'vendido') doc.setTextColor(185, 28, 28);

@@ -172,6 +172,17 @@
       color: var(--slate-400); font-size: 0.74rem; text-align: center; padding: 8px; margin-bottom: 8px;
     }
     .cenital-thumb-box img { width: 100%; height: 100%; object-fit: cover; }
+    .pdf-color-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-top: 4px; }
+    .pdf-color-input {
+      width: 36px; height: 32px; border: 1.5px solid var(--slate-200); border-radius: 7px;
+      padding: 2px; background: #fff; cursor: pointer; flex-shrink: 0;
+    }
+    .color-swatch-btn {
+      width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff;
+      box-shadow: 0 0 0 1.5px var(--slate-200); cursor: pointer; transition: transform 0.15s;
+    }
+    .color-swatch-btn:hover { transform: scale(1.15); }
+    .color-swatch-btn.active { box-shadow: 0 0 0 2.5px var(--cobalt); transform: scale(1.1); }
 
     .pano-bottom-actions {
       position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 40;
@@ -717,6 +728,27 @@
           <div>
             <label class="field-lbl">Datos de Contacto / Eslogan en la Ficha PDF</label>
             <textarea id="pdf-inm-info" class="form-ctrl" rows="2" placeholder="Ej. Tel: +504 9999-0000 • ventas@inmueblesymas.com • www.inmueblesymas.com"></textarea>
+          </div>
+          <div class="two-cols" style="margin-top:9px;">
+            <div>
+              <label class="field-lbl">Estilo de Encabezado PDF</label>
+              <select id="pdf-tema-select" class="form-ctrl">
+                <option value="claro">Claro (Blanco — Recomendado)</option>
+                <option value="oscuro">Oscuro (Color de marca)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-lbl">Color Principal del PDF</label>
+              <div class="pdf-color-row">
+                <input type="color" id="pdf-color-picker" class="pdf-color-input" value="#0A1931" oninput="syncPdfColorSwatches(this.value)" />
+                <button type="button" class="color-swatch-btn" style="background:#0A1931;" title="Azul Marino IRE" data-hex="#0A1931" onclick="setPdfPresetColor('#0A1931')"></button>
+                <button type="button" class="color-swatch-btn" style="background:#1D4ED8;" title="Azul Cobalto" data-hex="#1D4ED8" onclick="setPdfPresetColor('#1D4ED8')"></button>
+                <button type="button" class="color-swatch-btn" style="background:#0F766E;" title="Verde Residencial" data-hex="#0F766E" onclick="setPdfPresetColor('#0F766E')"></button>
+                <button type="button" class="color-swatch-btn" style="background:#1F2937;" title="Carbón Elegante" data-hex="#1F2937" onclick="setPdfPresetColor('#1F2937')"></button>
+                <button type="button" class="color-swatch-btn" style="background:#9A3412;" title="Terracota" data-hex="#9A3412" onclick="setPdfPresetColor('#9A3412')"></button>
+                <button type="button" class="color-swatch-btn" style="background:#881337;" title="Vino Corporativo" data-hex="#881337" onclick="setPdfPresetColor('#881337')"></button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -2117,8 +2149,31 @@
       document.getElementById('pdf-inm-info').value = String(CURRENT_PROJ.Inmobiliaria_Info || '').trim();
       const logoUrl = String(CURRENT_PROJ.Inmobiliaria_Logo || '').trim();
       document.getElementById('pdf-inm-logo').value = logoUrl;
+      const pdfColor = /^#[0-9A-Fa-f]{6}$/.test(String(CURRENT_PROJ.PDF_Color || '').trim())
+        ? String(CURRENT_PROJ.PDF_Color).trim()
+        : '#0A1931';
+      const pdfTema = String(CURRENT_PROJ.PDF_Tema || 'claro').trim().toLowerCase() === 'oscuro' ? 'oscuro' : 'claro';
+      const colorInp = document.getElementById('pdf-color-picker');
+      const temaSel = document.getElementById('pdf-tema-select');
+      if (colorInp) colorInp.value = pdfColor;
+      if (temaSel) temaSel.value = pdfTema;
+      syncPdfColorSwatches(pdfColor);
       renderAgencyLogoPreview(logoUrl);
       renderCenitalThumbBox();
+    }
+
+    function setPdfPresetColor(hex) {
+      const inp = document.getElementById('pdf-color-picker');
+      if (inp) inp.value = hex;
+      syncPdfColorSwatches(hex);
+    }
+
+    function syncPdfColorSwatches(hex) {
+      const norm = String(hex || '').trim().toUpperCase();
+      document.querySelectorAll('.color-swatch-btn').forEach(btn => {
+        const bHex = String(btn.getAttribute('data-hex') || '').toUpperCase();
+        btn.classList.toggle('active', bHex === norm);
+      });
     }
 
     function renderAgencyLogoPreview(url) {
@@ -2193,6 +2248,8 @@
       const inmNombre = document.getElementById('pdf-inm-nombre').value.trim();
       const inmInfo = document.getElementById('pdf-inm-info').value.trim();
       const inmLogo = document.getElementById('pdf-inm-logo').value.trim();
+      const pdfColor = (document.getElementById('pdf-color-picker') && document.getElementById('pdf-color-picker').value) || '#0A1931';
+      const pdfTema = (document.getElementById('pdf-tema-select') && document.getElementById('pdf-tema-select').value) || 'claro';
 
       await runWithTimer('btn-save-pdf-brand', 'Guardando', async () => {
         const res = await apiCall({
@@ -2201,15 +2258,19 @@
           pdf_activo: pdfActivo,
           inmobiliaria_nombre: inmNombre,
           inmobiliaria_info: inmInfo,
-          inmobiliaria_logo: inmLogo
+          inmobiliaria_logo: inmLogo,
+          pdf_color: pdfColor,
+          pdf_tema: pdfTema
         });
         if (res.ok) {
           CURRENT_PROJ.PDF_Activo = pdfActivo;
           CURRENT_PROJ.Inmobiliaria_Nombre = inmNombre;
           CURRENT_PROJ.Inmobiliaria_Info = inmInfo;
           CURRENT_PROJ.Inmobiliaria_Logo = inmLogo;
+          CURRENT_PROJ.PDF_Color = pdfColor;
+          CURRENT_PROJ.PDF_Tema = pdfTema;
           updatePdfPillPreview();
-          showToast('Configuración de Ficha PDF e Inmobiliaria guardada');
+          showToast('Configuración de Ficha PDF, color y encabezado guardada');
         } else {
           showToast('Error: ' + (res.error || 'No se pudo guardar'));
         }

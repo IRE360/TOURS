@@ -129,6 +129,66 @@
     }
     .btn-publish-draft { background: #FEF3C7; color: #92400E; border: 1.5px solid #F59E0B; }
     .btn-publish-live { background: #DCFCE7; color: #166534; border: 1.5px solid #10B981; }
+    .vis-select {
+      padding: 9px 13px; border-radius: 10px; font-size: 0.82rem; font-weight: 800; cursor: pointer; outline: none;
+    }
+    .vis-draft { background: #FEF3C7; color: #92400E; border: 1.5px solid #F59E0B; }
+    .vis-hidden { background: #EDE9FE; color: #5B21B6; border: 1.5px solid #8B5CF6; }
+    .vis-live { background: #DCFCE7; color: #166534; border: 1.5px solid #10B981; }
+
+    .pdf-brand-card {
+      background: #fff; border: 1px solid var(--slate-200); border-radius: 14px;
+      margin-bottom: 22px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04); overflow: hidden;
+    }
+    .pdf-brand-header {
+      padding: 13px 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      cursor: pointer; background: var(--slate-50); border-bottom: 1px solid transparent; flex-wrap: wrap;
+    }
+    .pdf-brand-card.open .pdf-brand-header { border-bottom-color: var(--slate-200); }
+    .pdf-brand-title { display: flex; align-items: center; gap: 9px; font-size: 0.86rem; font-weight: 800; color: var(--navy); }
+    .pdf-brand-title svg { width: 17px; height: 17px; stroke: var(--cobalt); fill: none; stroke-width: 2.2; }
+    .pdf-status-pill {
+      font-size: 0.7rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; text-transform: uppercase;
+    }
+    .pdf-status-on { background: #DCFCE7; color: #166534; }
+    .pdf-status-off { background: var(--slate-200); color: var(--slate-600); }
+    .pdf-brand-body {
+      display: none; padding: 18px 20px; grid-template-columns: 1.2fr 1fr 0.9fr; gap: 16px; align-items: start;
+    }
+    .pdf-brand-card.open .pdf-brand-body { display: grid; }
+    .pdf-switch-row {
+      display: flex; align-items: center; gap: 9px; background: #EFF6FF; border: 1px solid #BFDBFE;
+      padding: 10px 12px; border-radius: 10px; margin-bottom: 10px; font-size: 0.82rem; font-weight: 700; color: var(--navy); cursor: pointer;
+    }
+    .pdf-switch-row input { width: 17px; height: 17px; accent-color: var(--cobalt); cursor: pointer; }
+    .agency-logo-preview {
+      height: 54px; max-width: 170px; border: 1px solid var(--slate-200); border-radius: 8px;
+      background: #fff; padding: 5px 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;
+    }
+    .agency-logo-preview img { max-height: 100%; max-width: 100%; object-fit: contain; }
+    .cenital-thumb-box {
+      width: 100%; height: 112px; border-radius: 10px; border: 1px solid var(--slate-200);
+      background: var(--navy); overflow: hidden; display: flex; align-items: center; justify-content: center;
+      color: var(--slate-400); font-size: 0.74rem; text-align: center; padding: 8px; margin-bottom: 8px;
+    }
+    .cenital-thumb-box img { width: 100%; height: 100%; object-fit: cover; }
+
+    .pano-bottom-actions {
+      position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 40;
+      display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; max-width: 94%;
+    }
+    .btn-pano-action {
+      background: rgba(10, 25, 49, 0.88); backdrop-filter: blur(6px); color: #fff;
+      border: 1.5px solid var(--sky); border-radius: 999px;
+      padding: 8px 15px; font-size: 0.77rem; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px; box-shadow: 0 8px 22px rgba(0,0,0,0.45);
+      white-space: nowrap;
+    }
+    .btn-pano-action:hover { background: var(--cobalt); }
+    .btn-pano-action:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-pano-action svg { width: 15px; height: 15px; stroke: var(--sky); stroke-width: 2.2; fill: none; }
+    .btn-pano-action.zenithal-btn { border-color: #10B981; }
+    .btn-pano-action.zenithal-btn svg { stroke: #34D399; }
 
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
     .tab-btn {
@@ -469,7 +529,7 @@
 
     @media (max-width: 960px) {
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .settings-bar, .settings-bar.gestor-layout { grid-template-columns: 1fr; }
+      .settings-bar, .settings-bar.gestor-layout, .pdf-brand-body { grid-template-columns: 1fr; }
     }
     @media (max-width: 860px) {
       .editor-grid, .editor-grid.expanded-mode { grid-template-columns: 1fr; }
@@ -531,7 +591,11 @@
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <span style="font-size:0.82rem;font-weight:700;color:var(--slate-500);">PROYECTO ACTIVO:</span>
         <select id="proj-select" class="proj-select" onchange="selectProject(this.value)"></select>
-        <button id="btn-publish-toggle" class="btn-publish-toggle btn-publish-live" style="display:none;" onclick="toggleCurrentProjectVisibility()">Publicado (Activo)</button>
+        <select id="proj-visibility-select" class="vis-select vis-live" style="display:none;" onchange="changeProjectVisibility(this.value)">
+          <option value="Borrador">Borrador (En proceso / Solo Admin)</option>
+          <option value="Oculto">Oculto (Solo enlace / Zoom)</option>
+          <option value="Activo">Público (Visible en catálogo)</option>
+        </select>
         <button id="btn-open-new-proj" class="btn-new-project" style="display:none;" onclick="openNewProjectModal()">+ Crear Proyecto Nuevo</button>
       </div>
       <div class="tabs">
@@ -573,7 +637,7 @@
 
     <div id="client-sheet-banner" class="client-sheet-banner" style="display:none;">
       <div class="client-sheet-info">
-        Hoja de Excel individual vinculada para este proyecto (puedes editar precios y estados allá; se sincroniza automáticamente cada 5 min):
+        Hoja de Excel individual vinculada (sincronización instantánea al editar + respaldo cada 1 min):
       </div>
       <div class="client-sheet-actions">
         <a id="client-sheet-link" class="btn-sheet-link" href="#" target="_blank">Abrir Excel del Proyecto</a>
@@ -601,12 +665,66 @@
       <div id="settings-editors-wrap" class="settings-field-group" style="display:none;">
         <label class="settings-field-label">
           <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-          <span>Correos de Gestores Autorizados (separados por coma)</span>
+          <span>Correos de Gestores Autorizados (quitar un correo revoca todo acceso)</span>
         </label>
         <input type="text" id="proj-editors-email" class="cell-input" placeholder="gestor1@gmail.com, gestor2@gmail.com" />
       </div>
 
       <button id="btn-save-settings" class="btn-save-row" style="height:36px;" onclick="saveProjectSettings()">Guardar Configuración</button>
+    </div>
+
+    <!-- PANEL FICHA PDF, MARCA DE INMOBILIARIA Y VISTA CENITAL (SOLO SUPER-ADMIN) -->
+    <div id="pdf-brand-panel" class="pdf-brand-card" style="display:none;">
+      <div class="pdf-brand-header" onclick="togglePdfBrandPanel()">
+        <div class="pdf-brand-title">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          <span>Ficha Técnica PDF, Marca de Inmobiliaria y Mapa Cenital (Admin)</span>
+          <span id="pdf-status-pill" class="pdf-status-pill pdf-status-off">Desactivado</span>
+        </div>
+        <span id="pdf-panel-chevron" style="font-size:0.78rem;font-weight:700;color:var(--cobalt);">Configurar ▼</span>
+      </div>
+
+      <div class="pdf-brand-body">
+        <div>
+          <label class="pdf-switch-row">
+            <input type="checkbox" id="pdf-activo-chk" onchange="updatePdfPillPreview()" />
+            <span>Activar botones de Ficha PDF (Individual y Total) en este proyecto</span>
+          </label>
+          <div style="margin-bottom:9px;">
+            <label class="field-lbl">Nombre de la Inmobiliaria / Desarrolladora</label>
+            <input type="text" id="pdf-inm-nombre" class="form-ctrl" placeholder="Ej. Inmuebles y Más" />
+          </div>
+          <div>
+            <label class="field-lbl">Datos de Contacto / Eslogan en la Ficha PDF</label>
+            <textarea id="pdf-inm-info" class="form-ctrl" rows="2" placeholder="Ej. Tel: +504 9999-0000 • ventas@inmueblesymas.com • www.inmueblesymas.com"></textarea>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-lbl">Logotipo de la Inmobiliaria (PNG / JPG sin comprimir)</label>
+          <div id="agency-logo-preview-box" class="agency-logo-preview" style="display:none;">
+            <img id="agency-logo-preview-img" src="" alt="Logo Inmobiliaria" />
+          </div>
+          <input type="hidden" id="pdf-inm-logo" value="" />
+          <label class="upload-zone" style="padding:10px;font-size:0.78rem;">
+            Subir Logo de la Inmobiliaria
+            <input type="file" id="pdf-logo-file" accept="image/*" style="display:none;" onchange="handleAgencyLogoUpload(this)">
+          </label>
+          <div style="display:flex;gap:8px;margin-top:8px;">
+            <button type="button" class="btn-logout" style="flex:1;font-size:0.74rem;" onclick="clearAgencyLogo()">Quitar Logo</button>
+            <button id="btn-save-pdf-brand" type="button" class="btn-save-row" style="flex:1.6;" onclick="savePdfBrandSettings()">Guardar Ficha PDF</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-lbl">Mapa Cenital Automático para Fichas PDF</label>
+          <div id="cenital-thumb-box" class="cenital-thumb-box">
+            <span>Sin vista cenital configurada.<br>Apunta hacia abajo en el mapa de Lotes o Escenas y pulsa "Fijar Vista Cenital PDF".</span>
+          </div>
+          <div id="cenital-meta-lbl" style="font-size:0.71rem;color:var(--slate-500);margin-bottom:7px;">Los colores de los lotes se dibujan en vivo al descargar cada PDF.</div>
+          <button type="button" class="btn-drive-bandeja" style="padding:7px 10px;font-size:0.76rem;" onclick="previewSavedZenithalWithLiveLots()">Ver Vista Cenital con Lotes en Vivo</button>
+        </div>
+      </div>
     </div>
 
     <!-- PESTAÑA 1: DISPONIBILIDAD DE LOTES -->
@@ -637,6 +755,12 @@
             <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
             <span>Expandir</span>
           </button>
+          <div id="lots-cenital-bar" class="pano-bottom-actions" style="display:none;">
+            <button id="btn-fix-cenital-lots" type="button" class="btn-pano-action zenithal-btn" onclick="captureZenithalFromViewer(lotsViewer, LOTS_ACTIVE_SCENE, 'btn-fix-cenital-lots')">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="12" cy="12" r="3"></circle></svg>
+              <span>Fijar Vista Cenital PDF</span>
+            </button>
+          </div>
           <div id="admin-pano-lots"></div>
         </div>
 
@@ -830,10 +954,16 @@
             <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
             <span>Expandir</span>
           </button>
-          <button id="btn-fix-cam-scene" class="btn-fix-cam-overlay" onclick="saveCurrentSceneInitialCamera()">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle></svg>
-            <span>Fijar Vista Inicial Aquí</span>
-          </button>
+          <div class="pano-bottom-actions">
+            <button id="btn-fix-cam-scene" type="button" class="btn-pano-action" onclick="saveCurrentSceneInitialCamera()">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+              <span>Fijar Vista Inicial Aquí</span>
+            </button>
+            <button id="btn-fix-cenital-scene" type="button" class="btn-pano-action zenithal-btn" onclick="captureZenithalFromViewer(scenesViewer, SCENES_ACTIVE_ID, 'btn-fix-cenital-scene')">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="12" cy="12" r="3"></circle></svg>
+              <span>Fijar Vista Cenital PDF</span>
+            </button>
+          </div>
           <div id="admin-pano-scenes"></div>
         </div>
 
@@ -1025,6 +1155,18 @@
       </div>
       <div id="bandeja-list" class="bandeja-grid">
         <div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--slate-500);font-size:0.84rem;">Consultando carpeta en Drive...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PREVISUALIZACIÓN DE MAPA CENITAL PARA PDF -->
+  <div id="zenithal-preview-modal" class="modal-backdrop" onclick="if(event.target===this) closeZenithalPreviewModal()">
+    <div class="modal-card" style="max-width:740px;">
+      <button class="modal-close" onclick="closeZenithalPreviewModal()">×</button>
+      <h3 style="font-size:1.18rem;font-weight:800;color:var(--navy);">Vista Cenital con Lotes en Tiempo Real (Preview PDF)</h3>
+      <p style="font-size:0.81rem;color:var(--slate-600);">Así se incrustará automáticamente el plano de disponibilidad dentro de las Fichas PDF de este proyecto. Cada vez que cambie un lote, los círculos se actualizan solos.</p>
+      <div style="width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--slate-200);background:#0A1931;">
+        <img id="zenithal-live-preview-img" src="" alt="Vista Cenital" style="width:100%;display:block;" />
       </div>
     </div>
   </div>
@@ -1287,54 +1429,68 @@
     }
 
     function updatePublishToggleUI() {
-      const btn = document.getElementById('btn-publish-toggle');
-      if (!btn || USER_ROLE !== 'superadmin' || !CURRENT_PROJ) return;
-      btn.style.display = 'inline-block';
-      const isLive = String(CURRENT_PROJ.Estado || '').trim().toLowerCase() === 'activo';
-      if (isLive) {
-        btn.textContent = 'Estado: Público (Ocultar)';
-        btn.className = 'btn-publish-toggle btn-publish-live';
+      const sel = document.getElementById('proj-visibility-select');
+      if (!sel || USER_ROLE !== 'superadmin' || !CURRENT_PROJ) return;
+      sel.style.display = 'inline-block';
+      const stLow = String(CURRENT_PROJ.Estado || 'Borrador').trim().toLowerCase();
+      if (stLow === 'activo') {
+        sel.value = 'Activo';
+        sel.className = 'vis-select vis-live';
+      } else if (stLow === 'oculto') {
+        sel.value = 'Oculto';
+        sel.className = 'vis-select vis-hidden';
       } else {
-        btn.textContent = 'Estado: Borrador (Publicar)';
-        btn.className = 'btn-publish-toggle btn-publish-draft';
+        sel.value = 'Borrador';
+        sel.className = 'vis-select vis-draft';
       }
     }
 
-    async function toggleCurrentProjectVisibility() {
+    async function changeProjectVisibility(nextStatus) {
       if (!CURRENT_PROJ || USER_ROLE !== 'superadmin') return;
-      const isLive = String(CURRENT_PROJ.Estado || '').trim().toLowerCase() === 'activo';
-      const nextStatus = isLive ? 'Borrador' : 'Activo';
-
-      if (nextStatus === 'Activo') {
+      const prevStatus = CURRENT_PROJ.Estado || 'Borrador';
+      if (nextStatus === 'Activo' || nextStatus === 'Oculto') {
         const missingPrice = PROJ_LOTES.filter(l => String(l.Estado).toLowerCase() === 'disponible' && Number(l.Precio || 0) <= 0).length;
         if (missingPrice > 0) {
-          if (!confirm(`Aviso: hay ${missingPrice} lote(s) disponibles sin precio asignado. ¿Deseas publicar el proyecto de todos modos?`)) {
+          if (!confirm(`Aviso: hay ${missingPrice} lote(s) disponibles sin precio asignado. ¿Deseas pasar el proyecto a "${nextStatus}" de todos modos?`)) {
+            updatePublishToggleUI();
             return;
           }
         }
       }
 
-      await runWithTimer('btn-publish-toggle', 'Actualizando', async () => {
+      const sel = document.getElementById('proj-visibility-select');
+      if (sel) sel.disabled = true;
+      showToast(`Cambiando visibilidad a ${nextStatus}...`);
+      try {
         const res = await apiCall({
           action: 'toggle_project_status',
           proyecto_id: CURRENT_PROJ.ID,
           estado: nextStatus
         });
         if (res.ok) {
-          CURRENT_PROJ.Estado = nextStatus;
+          CURRENT_PROJ.Estado = res.estado || nextStatus;
           renderProjectSelectOptions();
-          showToast(nextStatus === 'Activo' ? '¡Proyecto publicado y visible al público!' : 'Proyecto ocultado en modo Borrador');
+          const msgMap = {
+            'Activo': '¡Proyecto publicado y visible en el catálogo público!',
+            'Oculto': 'Proyecto en modo Oculto: fuera del catálogo, pero su enlace directo funciona para Zoom o compartir en privado.',
+            'Borrador': 'Proyecto en modo Borrador: oculto para todos excepto Admin IRE.'
+          };
+          showToast(msgMap[CURRENT_PROJ.Estado] || 'Visibilidad actualizada');
         } else {
+          CURRENT_PROJ.Estado = prevStatus;
           showToast('Error: ' + (res.error || 'No se pudo cambiar el estado'));
         }
-      });
-      updatePublishToggleUI();
+      } finally {
+        if (sel) sel.disabled = false;
+        updatePublishToggleUI();
+      }
     }
 
     function renderProjectSelectOptions() {
       const sel = document.getElementById('proj-select');
       sel.innerHTML = PROJECTS.map(p => {
-        const tag = String(p.Estado || '').trim().toLowerCase() === 'activo' ? '' : ' [BORRADOR]';
+        const stLow = String(p.Estado || '').trim().toLowerCase();
+        const tag = stLow === 'activo' ? '' : (stLow === 'oculto' ? ' [OCULTO]' : ' [BORRADOR]');
         return `<option value="${p.ID}">${p.Nombre}${tag} (${p.ID})</option>`;
       }).join('');
       if (CURRENT_PROJ) sel.value = CURRENT_PROJ.ID;
@@ -1622,10 +1778,14 @@
         document.getElementById('btn-open-new-proj').style.display = 'inline-block';
         document.getElementById('settings-editors-wrap').style.display = 'flex';
         document.getElementById('settings-bar').classList.remove('gestor-layout');
+        document.getElementById('pdf-brand-panel').style.display = 'block';
+        document.getElementById('lots-cenital-bar').style.display = 'flex';
         buildIconPickerGrid();
       } else {
         document.getElementById('settings-editors-wrap').style.display = 'none';
         document.getElementById('settings-bar').classList.add('gestor-layout');
+        document.getElementById('pdf-brand-panel').style.display = 'none';
+        document.getElementById('lots-cenital-bar').style.display = 'none';
       }
 
       renderProjectSelectOptions();
@@ -1672,6 +1832,7 @@
       document.getElementById('proj-whatsapp').value = String(CURRENT_PROJ.WhatsApp || '').trim();
       if (USER_ROLE === 'superadmin') {
         document.getElementById('proj-editors-email').value = String(CURRENT_PROJ.Editor_Email || '').trim();
+        populatePdfBrandFields();
       }
 
       const sheetBanner = document.getElementById('client-sheet-banner');
@@ -1769,11 +1930,383 @@
           if (USER_ROLE === 'superadmin') {
             CURRENT_PROJ.Editor_Email = payload.editor_email;
           }
-          showToast('Configuración del proyecto y accesos actualizados');
+          showToast(res.message || 'Configuración del proyecto y accesos actualizados');
         } else {
           showToast('Error: ' + (res.error || 'No se pudo guardar'));
         }
       });
+    }
+
+    // =========================================================================
+    // CONFIGURACIÓN DE FICHA PDF, MARCA DE INMOBILIARIA Y VISTA CENITAL
+    // =========================================================================
+    function togglePdfBrandPanel() {
+      const card = document.getElementById('pdf-brand-panel');
+      const chev = document.getElementById('pdf-panel-chevron');
+      const isOpen = card.classList.toggle('open');
+      if (chev) chev.textContent = isOpen ? 'Ocultar ▲' : 'Configurar ▼';
+    }
+
+    function updatePdfPillPreview() {
+      const on = document.getElementById('pdf-activo-chk').checked;
+      const pill = document.getElementById('pdf-status-pill');
+      if (!pill) return;
+      pill.textContent = on ? 'Activo en PDF' : 'Desactivado';
+      pill.className = 'pdf-status-pill ' + (on ? 'pdf-status-on' : 'pdf-status-off');
+    }
+
+    function populatePdfBrandFields() {
+      if (!CURRENT_PROJ) return;
+      const isOn = String(CURRENT_PROJ.PDF_Activo || 'NO').trim().toUpperCase() === 'SI';
+      document.getElementById('pdf-activo-chk').checked = isOn;
+      updatePdfPillPreview();
+
+      document.getElementById('pdf-inm-nombre').value = String(CURRENT_PROJ.Inmobiliaria_Nombre || '').trim();
+      document.getElementById('pdf-inm-info').value = String(CURRENT_PROJ.Inmobiliaria_Info || '').trim();
+      const logoUrl = String(CURRENT_PROJ.Inmobiliaria_Logo || '').trim();
+      document.getElementById('pdf-inm-logo').value = logoUrl;
+      renderAgencyLogoPreview(logoUrl);
+      renderCenitalThumbBox();
+    }
+
+    function renderAgencyLogoPreview(url) {
+      const box = document.getElementById('agency-logo-preview-box');
+      const img = document.getElementById('agency-logo-preview-img');
+      if (url) {
+        img.src = normalizeGitHubUrl(url);
+        box.style.display = 'flex';
+      } else {
+        img.src = '';
+        box.style.display = 'none';
+      }
+    }
+
+    function renderCenitalThumbBox() {
+      const box = document.getElementById('cenital-thumb-box');
+      const meta = document.getElementById('cenital-meta-lbl');
+      const cenUrl = String((CURRENT_PROJ && CURRENT_PROJ.Cenital_URL) || '').trim();
+      const cenCfgRaw = String((CURRENT_PROJ && CURRENT_PROJ.Cenital_Config) || '').trim();
+      if (cenUrl) {
+        box.innerHTML = `<img src="${normalizeGitHubUrl(cenUrl)}" alt="Vista Cenital Base" />`;
+        try {
+          const cfg = JSON.parse(cenCfgRaw);
+          meta.textContent = `Escena: ${cfg.escena || 'principal'} • Pitch ${Number(cfg.pitch).toFixed(1)}°, Yaw ${Number(cfg.yaw).toFixed(1)}° (lotes se dibujan en vivo).`;
+        } catch (e) {
+          meta.textContent = 'Vista cenital guardada. Los lotes se dibujan en vivo al generar PDF.';
+        }
+      } else {
+        box.innerHTML = '<span>Sin vista cenital configurada.<br>Apunta hacia abajo en el mapa de Lotes o Escenas y pulsa "Fijar Vista Cenital PDF".</span>';
+        meta.textContent = 'Los colores de los lotes se dibujan en vivo al descargar cada PDF.';
+      }
+    }
+
+    async function handleAgencyLogoUpload(input) {
+      const file = (input.files || [])[0];
+      if (!file || !CURRENT_PROJ) return;
+      const sizeMB = file.size / (1024 * 1024);
+      showToast('Subiendo logo de la inmobiliaria en calidad original...');
+      try {
+        const prepared = sizeMB <= 8 ? await readFileOriginalBase64(file) : await emergencyResizeUltraHD(file);
+        const ext = (file.type === 'image/png') ? 'png' : 'jpg';
+        const res = await apiCall({
+          action: 'upload_media',
+          proyecto_id: CURRENT_PROJ.ID,
+          category: 'Branding',
+          filename: 'logo_inmobiliaria_' + Date.now() + '.' + ext,
+          mimetype: prepared.mimetype,
+          base64: prepared.base64
+        });
+        if (res.ok && res.url) {
+          document.getElementById('pdf-inm-logo').value = res.url;
+          renderAgencyLogoPreview(res.url);
+          showToast('Logo cargado. Pulsa "Guardar Ficha PDF" para aplicarlo.');
+        } else {
+          showToast('Error al subir logo: ' + (res.error || ''));
+        }
+      } catch (err) {
+        showToast('Error leyendo logo: ' + err.message);
+      }
+      input.value = '';
+    }
+
+    function clearAgencyLogo() {
+      document.getElementById('pdf-inm-logo').value = '';
+      renderAgencyLogoPreview('');
+      showToast('Logo quitado. Pulsa "Guardar Ficha PDF" para confirmar.');
+    }
+
+    async function savePdfBrandSettings() {
+      if (!CURRENT_PROJ || USER_ROLE !== 'superadmin') return;
+      const pdfActivo = document.getElementById('pdf-activo-chk').checked ? 'SI' : 'NO';
+      const inmNombre = document.getElementById('pdf-inm-nombre').value.trim();
+      const inmInfo = document.getElementById('pdf-inm-info').value.trim();
+      const inmLogo = document.getElementById('pdf-inm-logo').value.trim();
+
+      await runWithTimer('btn-save-pdf-brand', 'Guardando', async () => {
+        const res = await apiCall({
+          action: 'update_project_settings',
+          proyecto_id: CURRENT_PROJ.ID,
+          pdf_activo: pdfActivo,
+          inmobiliaria_nombre: inmNombre,
+          inmobiliaria_info: inmInfo,
+          inmobiliaria_logo: inmLogo
+        });
+        if (res.ok) {
+          CURRENT_PROJ.PDF_Activo = pdfActivo;
+          CURRENT_PROJ.Inmobiliaria_Nombre = inmNombre;
+          CURRENT_PROJ.Inmobiliaria_Info = inmInfo;
+          CURRENT_PROJ.Inmobiliaria_Logo = inmLogo;
+          updatePdfPillPreview();
+          showToast('Configuración de Ficha PDF e Inmobiliaria guardada');
+        } else {
+          showToast('Error: ' + (res.error || 'No se pudo guardar'));
+        }
+      });
+    }
+
+    // Proyección rectilínea exacta desde equirectangular 360° a canvas 2D (sin manchas CORS de WebGL)
+    async function renderRectilinearFromEquirect(panoUrl, pitchDeg, yawDeg, hfovDeg, outW, outH) {
+      let fetchUrl = normalizeGitHubUrl(panoUrl);
+      if (fetchUrl.includes('lh3.googleusercontent.com/d/') && !/=([sw]\d+)/.test(fetchUrl)) {
+        fetchUrl = fetchUrl + '=w4096';
+      }
+      const resp = await fetch(fetchUrl, { mode: 'cors' });
+      if (!resp.ok) throw new Error('No se pudo leer la imagen panorámica 360°.');
+      const blob = await resp.blob();
+      const objUrl = URL.createObjectURL(blob);
+
+      try {
+        const img = await new Promise((resolve, reject) => {
+          const im = new Image();
+          im.onload = () => resolve(im);
+          im.onerror = reject;
+          im.src = objUrl;
+        });
+
+        // Limitar textura fuente a 4096x2048 máx para proyección veloz (~50ms) y súper nítida
+        const srcW = Math.min(img.width, 4096);
+        const srcH = Math.min(img.height, 2048);
+        const srcCanvas = document.createElement('canvas');
+        srcCanvas.width = srcW;
+        srcCanvas.height = srcH;
+        const srcCtx = srcCanvas.getContext('2d');
+        srcCtx.drawImage(img, 0, 0, srcW, srcH);
+        const srcData = srcCtx.getImageData(0, 0, srcW, srcH).data;
+
+        const outCanvas = document.createElement('canvas');
+        outCanvas.width = outW;
+        outCanvas.height = outH;
+        const outCtx = outCanvas.getContext('2d');
+        const outImgData = outCtx.createImageData(outW, outH);
+        const dst = outImgData.data;
+
+        const rad = Math.PI / 180;
+        const p0 = pitchDeg * rad;
+        const y0 = yawDeg * rad;
+        const cosP0 = Math.cos(p0), sinP0 = Math.sin(p0);
+        const cosY0 = Math.cos(y0), sinY0 = Math.sin(y0);
+        const f = (outW / 2) / Math.tan((hfovDeg * rad) / 2);
+        const halfW = outW / 2;
+        const halfH = outH / 2;
+        const invTwoPi = 1 / (2 * Math.PI);
+        const invPi = 1 / Math.PI;
+
+        for (let py = 0; py < outH; py++) {
+          const yc = halfH - py;
+          const y1Base = yc * cosP0 + f * sinP0;
+          const z1Base = -yc * sinP0 + f * cosP0;
+          const rowOff = py * outW * 4;
+
+          for (let px = 0; px < outW; px++) {
+            const xc = px - halfW;
+            const xw = xc * cosY0 + z1Base * sinY0;
+            const yw = y1Base;
+            const zw = -xc * sinY0 + z1Base * cosY0;
+
+            const r = Math.sqrt(xw * xw + yw * yw + zw * zw);
+            const phi = Math.asin(Math.max(-1, Math.min(1, yw / r)));
+            const theta = Math.atan2(xw, zw);
+
+            let u = ((theta * invTwoPi) + 0.5) * srcW;
+            if (u < 0) u += srcW;
+            if (u >= srcW) u -= srcW;
+            let v = (0.5 - (phi * invPi)) * srcH;
+            if (v < 0) v = 0;
+            if (v >= srcH - 1) v = srcH - 1;
+
+            const sx = u | 0;
+            const sy = v | 0;
+            const sIdx = (sy * srcW + sx) * 4;
+            const dIdx = rowOff + px * 4;
+            dst[dIdx] = srcData[sIdx];
+            dst[dIdx + 1] = srcData[sIdx + 1];
+            dst[dIdx + 2] = srcData[sIdx + 2];
+            dst[dIdx + 3] = 255;
+          }
+        }
+
+        outCtx.putImageData(outImgData, 0, 0);
+        return outCanvas;
+      } finally {
+        URL.revokeObjectURL(objUrl);
+      }
+    }
+
+    function drawLiveLotsOnZenithalCanvas(ctx, w, h, cfg, lotsArr) {
+      const rad = Math.PI / 180;
+      const p0 = Number(cfg.pitch) * rad;
+      const y0 = Number(cfg.yaw) * rad;
+      const cosP0 = Math.cos(p0), sinP0 = Math.sin(p0);
+      const cosY0 = Math.cos(y0), sinY0 = Math.sin(y0);
+      const f = (w / 2) / Math.tan((Number(cfg.hfov) * rad) / 2);
+      const targetScene = cfg.escena || 'principal';
+
+      lotsArr.forEach(lot => {
+        if ((lot.Escena_ID || 'principal') !== targetScene) return;
+        if (Number(lot.Pitch || 0) === 0 && Number(lot.Yaw || 0) === 0) return;
+
+        const phi = Number(lot.Pitch) * rad;
+        const theta = Number(lot.Yaw) * rad;
+        const xw = Math.cos(phi) * Math.sin(theta);
+        const yw = Math.sin(phi);
+        const zw = Math.cos(phi) * Math.cos(theta);
+
+        const x1 = xw * cosY0 - zw * sinY0;
+        const y1 = yw;
+        const z1 = xw * sinY0 + zw * cosY0;
+
+        const xc = x1;
+        const yc = y1 * cosP0 - z1 * sinP0;
+        const zc = y1 * sinP0 + z1 * cosP0;
+        if (zc <= 0.05) return;
+
+        const px = (w / 2) + f * (xc / zc);
+        const py = (h / 2) - f * (yc / zc);
+        if (px < -20 || px > w + 20 || py < -20 || py > h + 20) return;
+
+        const st = String(lot.Estado || 'Disponible').toLowerCase();
+        const radius = Math.max(13, Math.round(w * 0.0125));
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(px, py, radius, 0, Math.PI * 2);
+        ctx.shadowColor = 'rgba(0,0,0,0.55)';
+        ctx.shadowBlur = 6;
+        ctx.fillStyle = st === 'vendido' ? '#F21B1B' : (st === 'reservado' ? '#FFFFFF' : '#4EB828');
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.lineWidth = st === 'reservado' ? 2.5 : 1.8;
+        ctx.strokeStyle = st === 'reservado' ? '#0A1931' : '#FFFFFF';
+        ctx.stroke();
+
+        ctx.fillStyle = st === 'reservado' ? '#0A1931' : '#FFFFFF';
+        ctx.font = `800 ${Math.round(radius * 0.92)}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(lot.Lote), px, py + 0.5);
+        ctx.restore();
+      });
+    }
+
+    async function captureZenithalFromViewer(viewerObj, sceneId, btnId) {
+      if (!viewerObj || !CURRENT_PROJ || USER_ROLE !== 'superadmin') return;
+      const sc = PROJ_ESCENAS.find(s => s.Escena_ID === sceneId) || PROJ_ESCENAS[0];
+      if (!sc || !sc.Imagen_360) {
+        showToast('No se encontró la imagen 360° de esta escena.');
+        return;
+      }
+
+      const pitch = Number(viewerObj.getPitch().toFixed(2));
+      const yaw = Number(viewerObj.getYaw().toFixed(2));
+      const hfov = Number(viewerObj.getHfov().toFixed(2));
+      const outW = 1200;
+      const outH = 675;
+
+      await runWithTimer(btnId, 'Capturando cenital', async () => {
+        try {
+          const cleanCanvas = await renderRectilinearFromEquirect(sc.Imagen_360, pitch, yaw, hfov, outW, outH);
+          const cleanDataUrl = cleanCanvas.toDataURL('image/jpeg', 0.92);
+
+          // 1. Subir imagen base limpia (sin puntos) a Proyectos/{ID}/Branding
+          const upRes = await apiCall({
+            action: 'upload_media',
+            proyecto_id: CURRENT_PROJ.ID,
+            category: 'Branding',
+            filename: 'cenital_base_' + Date.now() + '.jpg',
+            mimetype: 'image/jpeg',
+            base64: cleanDataUrl.split(',')[1]
+          });
+          if (!upRes.ok || !upRes.url) {
+            showToast('Error subiendo imagen cenital: ' + (upRes.error || ''));
+            return;
+          }
+
+          // 2. Guardar URL y parámetros exactos de cámara en Proyectos
+          const cfgObj = { escena: sceneId, pitch: pitch, yaw: yaw, hfov: hfov, w: outW, h: outH };
+          const saveRes = await apiCall({
+            action: 'save_zenithal_config',
+            proyecto_id: CURRENT_PROJ.ID,
+            cenital_url: upRes.url,
+            cenital_config: JSON.stringify(cfgObj)
+          });
+
+          if (!saveRes.ok) {
+            showToast('Error guardando configuración cenital: ' + (saveRes.error || ''));
+            return;
+          }
+
+          CURRENT_PROJ.Cenital_URL = upRes.url;
+          CURRENT_PROJ.Cenital_Config = JSON.stringify(cfgObj);
+          renderCenitalThumbBox();
+
+          // 3. Dibujar vista previa en vivo con los círculos proyectados para confirmación visual
+          const ctx = cleanCanvas.getContext('2d');
+          drawLiveLotsOnZenithalCanvas(ctx, outW, outH, cfgObj, PROJ_LOTES);
+          document.getElementById('zenithal-live-preview-img').src = cleanCanvas.toDataURL('image/jpeg', 0.92);
+          document.getElementById('zenithal-preview-modal').style.display = 'flex';
+          showToast('¡Vista cenital guardada! Las Fichas PDF mostrarán los lotes actualizados sobre esta vista.');
+        } catch (err) {
+          showToast('Error al capturar vista cenital: ' + err.message);
+        }
+      });
+    }
+
+    async function previewSavedZenithalWithLiveLots() {
+      if (!CURRENT_PROJ || !CURRENT_PROJ.Cenital_URL || !CURRENT_PROJ.Cenital_Config) {
+        showToast('Aún no has fijado una vista cenital. Apunta hacia abajo en el mapa de Lotes y pulsa "Fijar Vista Cenital PDF".');
+        return;
+      }
+      showToast('Renderizando vista cenital con inventario actual...');
+      try {
+        const cfg = JSON.parse(CURRENT_PROJ.Cenital_Config);
+        const resp = await fetch(normalizeGitHubUrl(CURRENT_PROJ.Cenital_URL), { mode: 'cors' });
+        const blob = await resp.blob();
+        const objUrl = URL.createObjectURL(blob);
+        const img = await new Promise((resolve, reject) => {
+          const im = new Image();
+          im.onload = () => resolve(im);
+          im.onerror = reject;
+          im.src = objUrl;
+        });
+        const w = cfg.w || 1200;
+        const h = cfg.h || 675;
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(objUrl);
+
+        drawLiveLotsOnZenithalCanvas(ctx, w, h, cfg, PROJ_LOTES);
+        document.getElementById('zenithal-live-preview-img').src = c.toDataURL('image/jpeg', 0.92);
+        document.getElementById('zenithal-preview-modal').style.display = 'flex';
+      } catch (err) {
+        showToast('No se pudo previsualizar la imagen cenital.');
+      }
+    }
+
+    function closeZenithalPreviewModal() {
+      document.getElementById('zenithal-preview-modal').style.display = 'none';
     }
 
     function switchTab(tab) {

@@ -237,6 +237,19 @@
       display: flex; align-items: center; gap: 6px; font-size: 0.79rem; font-weight: 700; color: var(--navy);
     }
     .settings-field-label svg { width: 15px; height: 15px; stroke: var(--cobalt); fill: none; stroke-width: 2.2; flex-shrink: 0; }
+    .settings-toggle-row {
+      grid-column: 1 / -1; padding-top: 10px; border-top: 1px solid var(--slate-100);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    .settings-inline-switch {
+      display: inline-flex; align-items: center; gap: 9px; font-size: 0.81rem; font-weight: 700;
+      color: var(--navy); cursor: pointer; flex-wrap: wrap;
+    }
+    .settings-inline-switch input { width: 17px; height: 17px; accent-color: var(--cobalt); cursor: pointer; }
+    .settings-hint-tag {
+      font-size: 0.72rem; font-weight: 600; color: var(--slate-500); background: var(--slate-100);
+      padding: 3px 9px; border-radius: 999px;
+    }
 
     .panel-box {
       background: #fff; border: 1px solid var(--slate-200); border-radius: 16px; padding: 22px;
@@ -671,6 +684,13 @@
       </div>
 
       <button id="btn-save-settings" class="btn-save-row" style="height:36px;" onclick="saveProjectSettings()">Guardar Configuración</button>
+      <div class="settings-toggle-row">
+        <label class="settings-inline-switch">
+          <input type="checkbox" id="proj-show-sold-price" onchange="toggleShowSoldPriceSetting(this)" />
+          <span>Mostrar precio al público en lotes <strong>Vendidos</strong></span>
+          <span id="sold-price-hint-tag" class="settings-hint-tag">Oculto por defecto (recomendado)</span>
+        </label>
+      </div>
     </div>
 
     <!-- PANEL FICHA PDF, MARCA DE INMOBILIARIA Y VISTA CENITAL (SOLO SUPER-ADMIN) -->
@@ -1913,6 +1933,10 @@
 
       document.getElementById('proj-maps-url').value = String(CURRENT_PROJ.Maps_URL || '').trim();
       document.getElementById('proj-whatsapp').value = String(CURRENT_PROJ.WhatsApp || '').trim();
+      const showSoldOn = String(CURRENT_PROJ.Mostrar_Precio_Vendido || 'NO').trim().toUpperCase() === 'SI';
+      const showSoldChk = document.getElementById('proj-show-sold-price');
+      if (showSoldChk) showSoldChk.checked = showSoldOn;
+      updateSoldPriceHintTag(showSoldOn);
       if (USER_ROLE === 'superadmin') {
         document.getElementById('proj-editors-email').value = String(CURRENT_PROJ.Editor_Email || '').trim();
         populatePdfBrandFields();
@@ -1991,15 +2015,58 @@
       }
     }
 
+    function updateSoldPriceHintTag(isOn) {
+      const tag = document.getElementById('sold-price-hint-tag');
+      if (!tag) return;
+      if (isOn) {
+        tag.textContent = 'Visible al público en lotes vendidos';
+        tag.style.background = '#FEF3C7';
+        tag.style.color = '#92400E';
+      } else {
+        tag.textContent = 'Oculto por defecto (recomendado)';
+        tag.style.background = 'var(--slate-100)';
+        tag.style.color = 'var(--slate-500)';
+      }
+    }
+
+    async function toggleShowSoldPriceSetting(chk) {
+      if (!CURRENT_PROJ) return;
+      const isOn = Boolean(chk.checked);
+      const flag = isOn ? 'SI' : 'NO';
+      updateSoldPriceHintTag(isOn);
+      chk.disabled = true;
+      showToast(isOn ? 'Habilitando precio en lotes vendidos...' : 'Ocultando precio en lotes vendidos...');
+      try {
+        const res = await apiCall({
+          action: 'update_project_settings',
+          proyecto_id: CURRENT_PROJ.ID,
+          mostrar_precio_vendido: flag
+        });
+        if (res.ok) {
+          CURRENT_PROJ.Mostrar_Precio_Vendido = flag;
+          showToast(isOn ? 'Los lotes vendidos ahora mostrarán su precio al público' : 'Precios de lotes vendidos ocultados al público (siguen visibles en tu panel)');
+        } else {
+          chk.checked = !isOn;
+          updateSoldPriceHintTag(!isOn);
+          showToast('Error: ' + (res.error || 'No se pudo actualizar'));
+        }
+      } finally {
+        chk.disabled = false;
+      }
+    }
+
     async function saveProjectSettings() {
       if (!CURRENT_PROJ) return;
       const mapsUrl = document.getElementById('proj-maps-url').value.trim();
       const whatsapp = document.getElementById('proj-whatsapp').value.trim();
+      const showSoldChk = document.getElementById('proj-show-sold-price');
+      const showSoldFlag = (showSoldChk && showSoldChk.checked) ? 'SI' : 'NO';
       const payload = {
         action: 'update_project_settings',
         proyecto_id: CURRENT_PROJ.ID,
         maps_url: mapsUrl,
-        whatsapp: whatsapp
+        whatsapp: whatsapp,
+        mostrar_precio_vendido: showSoldFlag
       };
       if (USER_ROLE === 'superadmin') {
         payload.editor_email = document.getElementById('proj-editors-email').value.trim();
@@ -2010,6 +2077,8 @@
         if (res.ok) {
           CURRENT_PROJ.Maps_URL = mapsUrl;
           CURRENT_PROJ.WhatsApp = whatsapp.replace(/\D/g, '');
+          CURRENT_PROJ.Mostrar_Precio_Vendido = showSoldFlag;
+          updateSoldPriceHintTag(showSoldFlag === 'SI');
           if (USER_ROLE === 'superadmin') {
             CURRENT_PROJ.Editor_Email = payload.editor_email;
           }

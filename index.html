@@ -1891,6 +1891,8 @@
         const idxCenUrl = pColIdx('cenital_url', -1);
         const idxCenCfg = pColIdx('cenital_config', -1);
         const idxShowSold = pColIdx('mostrar_precio_vendido', -1);
+        const idxPdfColor = pColIdx('pdf_color', -1);
+        const idxPdfTema = pColIdx('pdf_tema', -1);
 
         ALL_PROJECTS_RAW = rawProjs
           .filter(r => r[0] && String(r[0]).trim().toLowerCase() !== 'id' && String(r[0]).trim().toLowerCase() !== 'proyecto_id')
@@ -1915,7 +1917,9 @@
               Inmobiliaria_Info: idxInmInfo >= 0 ? String(r[idxInmInfo] || '').trim() : '',
               Cenital_URL: idxCenUrl >= 0 ? String(r[idxCenUrl] || '').trim() : '',
               Cenital_Config: idxCenCfg >= 0 ? String(r[idxCenCfg] || '').trim() : '',
-              Mostrar_Precio_Vendido: idxShowSold >= 0 ? String(r[idxShowSold] || 'NO').trim() : 'NO'
+              Mostrar_Precio_Vendido: idxShowSold >= 0 ? String(r[idxShowSold] || 'NO').trim() : 'NO',
+              PDF_Color: idxPdfColor >= 0 ? (String(r[idxPdfColor] || '').trim() || '#0A1931') : '#0A1931',
+              PDF_Tema: idxPdfTema >= 0 ? (String(r[idxPdfTema] || '').trim() || 'claro') : 'claro'
             };
             const geo = parseGeography(pObj);
             pObj._country = geo.country;
@@ -2710,46 +2714,105 @@
       }
     }
 
+    function hexToRgbArray(hexStr, fallback) {
+      const clean = String(hexStr || '').trim();
+      const m = clean.match(/^#([0-9a-fA-F]{6})$/);
+      if (!m) return fallback || [10, 25, 49];
+      const n = parseInt(m[1], 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
+
+    function formatCleanProjectLocation(proj) {
+      const ubic = String((proj && proj.Ubicacion) || '').trim();
+      const zona = String((proj && proj.Zona) || '').trim();
+      if (!ubic) return zona;
+      if (!zona) return ubic;
+      const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      if (norm(ubic).includes(norm(zona))) return ubic;
+      if (norm(zona).includes(norm(ubic))) return zona;
+      return `${ubic} — ${zona}`;
+    }
+
+    function hasDistinctAgencyName(proj) {
+      const ag = String((proj && proj.Inmobiliaria_Nombre) || '').trim();
+      const pr = String((proj && proj.Nombre) || '').trim();
+      return Boolean(ag && ag.toLowerCase() !== pr.toLowerCase());
+    }
+
     async function drawPdfBrandedHeader(doc, proj, subtitleText, todayStr) {
       const pageW = doc.internal.pageSize.getWidth();
+      const accentRgb = hexToRgbArray(proj.PDF_Color, [10, 25, 49]);
+      const isDark = String(proj.PDF_Tema || 'claro').trim().toLowerCase() === 'oscuro';
+      const cleanLoc = formatCleanProjectLocation(proj);
+
       const brandName = (proj.Inmobiliaria_Nombre && proj.Inmobiliaria_Nombre.trim())
         ? proj.Inmobiliaria_Nombre.trim().toUpperCase()
         : proj.Nombre.toUpperCase();
       const brandInfo = (proj.Inmobiliaria_Info && proj.Inmobiliaria_Info.trim())
         ? proj.Inmobiliaria_Info.trim()
-        : (proj.Ubicacion || '');
-
-      doc.setFillColor(10, 25, 49);
-      doc.rect(0, 0, pageW, 38, 'F');
-      doc.setFillColor(56, 189, 248);
-      doc.rect(0, 38, pageW, 2, 'F');
+        : cleanLoc;
 
       const hasLogo = Boolean(proj.Inmobiliaria_Logo && proj.Inmobiliaria_Logo.trim());
-      const maxTxtW = hasLogo ? (pageW - 68) : (pageW - 32);
+      const maxTxtW = hasLogo ? (pageW - 72) : (pageW - 32);
 
-      doc.setTextColor(255, 255, 255);
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(16);
-      const nameLines = doc.splitTextToSize(brandName, maxTxtW);
-      doc.text(nameLines[0] || brandName, 16, 14);
+      if (isDark) {
+        // ENCABEZADO OSCURO (OPCIONAL: ideal para logos PNG transparentes de letras blancas)
+        doc.setFillColor(accentRgb[0], accentRgb[1], accentRgb[2]);
+        doc.rect(0, 0, pageW, 38, 'F');
+        doc.setFillColor(203, 213, 225);
+        doc.rect(0, 38, pageW, 1.2, 'F');
 
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(9);
-      doc.setTextColor(56, 189, 248);
-      doc.text(subtitleText, 16, 21.5);
+        doc.setTextColor(255, 255, 255);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(16);
+        const nameLines = doc.splitTextToSize(brandName, maxTxtW);
+        doc.text(nameLines[0] || brandName, 16, 14);
 
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(8.2);
-      doc.setTextColor(203, 213, 225);
-      const infoLines = doc.splitTextToSize(brandInfo, maxTxtW);
-      if (infoLines[0]) doc.text(infoLines[0], 16, 28);
-      doc.text(todayStr, 16, 33.8);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(8.8);
+        doc.setTextColor(226, 232, 240);
+        doc.text(subtitleText, 16, 21);
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.2);
+        doc.setTextColor(203, 213, 225);
+        const infoLines = doc.splitTextToSize(brandInfo, maxTxtW);
+        if (infoLines[0]) doc.text(infoLines[0], 16, 27.5);
+        doc.text(todayStr, 16, 33.2);
+      } else {
+        // ENCABEZADO CLARO / BLANCO (POR DEFECTO: integra logos con fondo blanco o PNG sin parches)
+        doc.setFillColor(accentRgb[0], accentRgb[1], accentRgb[2]);
+        doc.rect(0, 0, pageW, 4.5, 'F');
+
+        doc.setFillColor(255, 255, 255);
+        doc.rect(0, 4.5, pageW, 34, 'F');
+
+        doc.setFillColor(accentRgb[0], accentRgb[1], accentRgb[2]);
+        doc.rect(16, 38.5, pageW - 32, 0.9, 'F');
+
+        doc.setTextColor(accentRgb[0], accentRgb[1], accentRgb[2]);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(16.5);
+        const nameLines = doc.splitTextToSize(brandName, maxTxtW);
+        doc.text(nameLines[0] || brandName, 16, 15.5);
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(8.6);
+        doc.setTextColor(100, 116, 139);
+        doc.text(subtitleText, 16, 22);
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.3);
+        doc.setTextColor(71, 85, 105);
+        const infoLines = doc.splitTextToSize(brandInfo, maxTxtW);
+        if (infoLines[0]) doc.text(infoLines[0], 16, 28);
+        doc.setTextColor(100, 116, 139);
+        doc.text(todayStr, 16, 33.6);
+      }
 
       if (hasLogo) {
         const logoDataUrl = await fetchImageAsDataUrl(proj.Inmobiliaria_Logo);
         if (logoDataUrl) {
-          doc.setFillColor(255, 255, 255);
-          doc.roundedRect(pageW - 48, 5, 34, 28, 3, 3, 'F');
           try {
             const tmpImg = await new Promise((res, rej) => {
               const im = new Image();
@@ -2757,15 +2820,20 @@
               im.onerror = rej;
               im.src = logoDataUrl;
             });
+            const boxX = pageW - 54;
+            const boxY = isDark ? 5 : 7.5;
+            const boxW = 38;
+            const boxH = 27.5;
             const ratio = tmpImg.width / Math.max(1, tmpImg.height);
-            let dw = 30, dh = 24;
+            let dw = boxW, dh = boxH;
             if (ratio > dw / dh) { dh = dw / ratio; } else { dw = dh * ratio; }
-            const dx = (pageW - 48) + (34 - dw) / 2;
-            const dy = 5 + (28 - dh) / 2;
+            const dx = boxX + (boxW - dw); // alineado limpio al margen derecho
+            const dy = boxY + (boxH - dh) / 2;
             doc.addImage(logoDataUrl, getImgFormatFromDataUrl(logoDataUrl), dx, dy, dw, dh);
           } catch (e) {}
         }
       }
+      return { accentRgb, isDark, brandInfo, cleanLoc };
     }
 
     function drawPdfFooter(doc, pageNum, totalPages) {
@@ -2809,14 +2877,16 @@
         const tourUrl = `${window.location.origin}${window.location.pathname}?proyecto=${encodeURIComponent(proj.ID)}`;
         const todayStr = (isEs ? 'Emitido: ' : 'Issued: ') + new Date().toLocaleDateString(isEs ? 'es-HN' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
-        await drawPdfBrandedHeader(
+        const hdrMeta = await drawPdfBrandedHeader(
           doc,
           proj,
           isEs ? 'FICHA TÉCNICA Y COTIZACIÓN DE LOTE' : 'LOT SPECIFICATION & QUOTE SHEET',
           todayStr
         );
+        const accentRgb = hdrMeta.accentRgb;
+        const cleanLoc = hdrMeta.cleanLoc;
 
-        // Estado + Título
+        // Estado + Título del Lote
         if (isRes) { doc.setFillColor(254, 243, 199); doc.setTextColor(146, 64, 14); }
         else { doc.setFillColor(220, 252, 231); doc.setTextColor(22, 101, 52); }
         doc.roundedRect(16, 46, 36, 7.5, 2, 2, 'F');
@@ -2829,46 +2899,53 @@
         doc.setFontSize(20);
         doc.text(`${t('lot_word')} ${lot.Lote}${bloqueTxt}`, 16, 62);
 
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(11);
-        doc.setTextColor(29, 78, 216);
-        doc.text(proj.Nombre, 16, 69);
-
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(9.5);
-        doc.setTextColor(71, 85, 105);
-        doc.text(`${proj.Ubicacion || ''}${proj.Zona ? ' — ' + proj.Zona : ''}`, 16, 74.5);
+        let subY = 68.5;
+        if (hasDistinctAgencyName(proj)) {
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(11);
+          doc.setTextColor(accentRgb[0], accentRgb[1], accentRgb[2]);
+          doc.text(proj.Nombre, 16, subY);
+          subY += 5.5;
+        }
+        if (cleanLoc) {
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(9.5);
+          doc.setTextColor(71, 85, 105);
+          doc.text(cleanLoc, 16, subY);
+          subY += 5.5;
+        }
 
         // Área e Inversión
+        const boxY = Math.max(76, subY + 1);
         doc.setDrawColor(226, 232, 240);
         doc.setFillColor(248, 250, 252);
-        doc.roundedRect(16, 80, 88, 23, 3, 3, 'FD');
-        doc.roundedRect(111, 80, 88, 23, 3, 3, 'FD');
+        doc.roundedRect(16, boxY, 88, 23, 3, 3, 'FD');
+        doc.roundedRect(111, boxY, 88, 23, 3, 3, 'FD');
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(8);
         doc.setTextColor(100, 116, 139);
-        doc.text(isEs ? 'ÁREA TOTAL DEL TERRENO' : 'TOTAL LAND AREA', 21, 87);
-        doc.text(isEs ? 'VALOR DE INVERSIÓN' : 'INVESTMENT PRICE', 116, 87);
+        doc.text(isEs ? 'ÁREA TOTAL DEL TERRENO' : 'TOTAL LAND AREA', 21, boxY + 7);
+        doc.text(isEs ? 'VALOR DE INVERSIÓN' : 'INVESTMENT PRICE', 116, boxY + 7);
 
         doc.setFontSize(13.5);
         doc.setTextColor(10, 25, 49);
-        doc.text(`${m2} m²  /  ${v2} v²`, 21, 97);
+        doc.text(`${m2} m²  /  ${v2} v²`, 21, boxY + 17);
         doc.setTextColor(5, 150, 105);
-        doc.text(`${currSym}${priceNum.toLocaleString()} ${curr}`, 116, 97);
+        doc.text(`${currSym}${priceNum.toLocaleString()} ${curr}`, 116, boxY + 17);
 
-        let curY = 109;
+        let curY = boxY + 29;
 
         // Notas del lote
         if (lot.Descripcion && String(lot.Descripcion).trim() !== '') {
-          doc.setFillColor(239, 246, 255);
-          doc.setDrawColor(147, 197, 253);
+          doc.setFillColor(248, 250, 252);
+          doc.setDrawColor(accentRgb[0], accentRgb[1], accentRgb[2]);
           const descLines = doc.splitTextToSize(String(lot.Descripcion).trim(), pageW - 42);
           const boxH = Math.max(15, descLines.length * 4.8 + 10);
           doc.roundedRect(16, curY, pageW - 32, boxH, 3, 3, 'FD');
           doc.setFont('helvetica', 'bold');
           doc.setFontSize(8.2);
-          doc.setTextColor(29, 78, 216);
+          doc.setTextColor(accentRgb[0], accentRgb[1], accentRgb[2]);
           doc.text(isEs ? 'NOTAS Y CARACTERÍSTICAS' : 'LOT HIGHLIGHTS', 21, curY + 5.8);
           doc.setFont('helvetica', 'normal');
           doc.setFontSize(9);
@@ -2882,7 +2959,7 @@
         if (zenithalImg) {
           doc.setFont('helvetica', 'bold');
           doc.setFontSize(9.5);
-          doc.setTextColor(10, 25, 49);
+          doc.setTextColor(accentRgb[0], accentRgb[1], accentRgb[2]);
           doc.text(isEs ? 'Ubicación del Lote en el Masterplan (Estado en Vivo)' : 'Lot Location on Masterplan (Live Status)', 16, curY + 4);
           curY += 6.5;
           const mapW = pageW - 32;
@@ -2892,7 +2969,6 @@
           doc.rect(16, curY, mapW, mapH, 'S');
           curY += mapH + 6;
         } else if (priceNum > 0) {
-          // Referencia de prima si no hay mapa cenital para aprovechar espacio
           const prima20 = Math.round(priceNum * 0.20);
           const saldo80 = priceNum - prima20;
           doc.setFillColor(248, 250, 252);
@@ -2915,20 +2991,19 @@
           curY += 30;
         }
 
-        // Si el bloque de contacto + QR no cabe en esta hoja, agregar página
         if (curY + 42 > 265) {
           doc.addPage();
           curY = 20;
         }
 
         // Contacto y QR
-        doc.setFillColor(241, 245, 249);
+        doc.setFillColor(248, 250, 252);
         doc.setDrawColor(203, 213, 225);
         doc.roundedRect(16, curY, pageW - 32, 40, 3, 3, 'FD');
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(10);
-        doc.setTextColor(10, 25, 49);
+        doc.setTextColor(accentRgb[0], accentRgb[1], accentRgb[2]);
         doc.text(isEs ? 'Explora este lote en 360° y cotiza directo' : 'Explore this lot in 360° & contact advisor', 21, curY + 8.5);
 
         doc.setFont('helvetica', 'normal');
@@ -3005,27 +3080,43 @@
           else cntAvail++;
         });
 
-        // PÁGINA 1: ENCABEZADO INMOBILIARIA + RESUMEN + MAPA CENITAL EN VIVO + QR
-        await drawPdfBrandedHeader(
+        // PÁGINA 1: ENCABEZADO + RESUMEN + MAPA CENITAL EN VIVO + QR
+        const hdrMeta = await drawPdfBrandedHeader(
           doc,
           proj,
           isEs ? 'REPORTE GENERAL DE DISPONIBILIDAD E INVENTARIO' : 'MASTER AVAILABILITY & INVENTORY REPORT',
           todayStr
         );
+        const accentRgb = hdrMeta.accentRgb;
+        const cleanLoc = hdrMeta.cleanLoc;
 
-        doc.setTextColor(10, 25, 49);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(17);
-        doc.text(proj.Nombre, 16, 51);
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(9.5);
-        doc.setTextColor(71, 85, 105);
-        doc.text(`${proj.Ubicacion || ''}${proj.Zona ? ' — ' + proj.Zona : ''}`, 16, 57);
+        let curY = 47;
+        // Evitar repetir el título del proyecto cuando ya es el encabezado principal
+        if (hasDistinctAgencyName(proj)) {
+          doc.setTextColor(accentRgb[0], accentRgb[1], accentRgb[2]);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(16.5);
+          doc.text(proj.Nombre, 16, curY + 3);
+          curY += 8.5;
+          if (cleanLoc) {
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(9.5);
+            doc.setTextColor(71, 85, 105);
+            doc.text(cleanLoc, 16, curY);
+            curY += 6;
+          }
+        } else if (cleanLoc && hdrMeta.brandInfo !== cleanLoc) {
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(9.5);
+          doc.setTextColor(71, 85, 105);
+          doc.text(cleanLoc, 16, curY + 1);
+          curY += 6.5;
+        }
 
         // 4 Tarjetas KPI
         const kpiW = (pageW - 32 - 12) / 4;
         const kpis = [
-          { lbl: isEs ? 'TOTAL LOTES' : 'TOTAL LOTS', val: String(projLots.length), col: [10, 25, 49] },
+          { lbl: isEs ? 'TOTAL LOTES' : 'TOTAL LOTS', val: String(projLots.length), col: accentRgb },
           { lbl: isEs ? 'DISPONIBLES' : 'AVAILABLE', val: String(cntAvail), col: [5, 150, 105] },
           { lbl: isEs ? 'RESERVADOS' : 'RESERVED', val: String(cntRes), col: [217, 119, 6] },
           { lbl: isEs ? 'VENDIDOS' : 'SOLD', val: String(cntSold), col: [220, 38, 38] }
@@ -3034,24 +3125,24 @@
           const x = 16 + i * (kpiW + 4);
           doc.setFillColor(248, 250, 252);
           doc.setDrawColor(226, 232, 240);
-          doc.roundedRect(x, 62, kpiW, 20, 2.5, 2.5, 'FD');
+          doc.roundedRect(x, curY, kpiW, 20, 2.5, 2.5, 'FD');
           doc.setFont('helvetica', 'bold');
           doc.setFontSize(7.2);
           doc.setTextColor(100, 116, 139);
-          doc.text(k.lbl, x + kpiW / 2, 68, { align: 'center' });
+          doc.text(k.lbl, x + kpiW / 2, curY + 6, { align: 'center' });
           doc.setFontSize(15);
           doc.setTextColor(k.col[0], k.col[1], k.col[2]);
-          doc.text(k.val, x + kpiW / 2, 77.5, { align: 'center' });
+          doc.text(k.val, x + kpiW / 2, curY + 15.5, { align: 'center' });
         });
 
-        let curY = 89;
+        curY += 27;
 
         // Mapa Cenital completo con todos los lotes en vivo
         const zenithalImg = await renderLiveZenithalMapDataUrl(proj, null);
         if (zenithalImg) {
           doc.setFont('helvetica', 'bold');
           doc.setFontSize(10);
-          doc.setTextColor(10, 25, 49);
+          doc.setTextColor(accentRgb[0], accentRgb[1], accentRgb[2]);
           doc.text(isEs ? 'Plano Cenital de Disponibilidad en Tiempo Real' : 'Live Zenithal Availability Masterplan', 16, curY);
           curY += 4;
           const mapW = pageW - 32;
@@ -3064,13 +3155,13 @@
 
         // Contacto general + QR del tour 360°
         const agentPhone = String(proj.WhatsApp || ADMIN_WA).replace(/\D/g, '');
-        doc.setFillColor(241, 245, 249);
+        doc.setFillColor(248, 250, 252);
         doc.setDrawColor(203, 213, 225);
         doc.roundedRect(16, curY, pageW - 32, 40, 3, 3, 'FD');
 
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(10);
-        doc.setTextColor(10, 25, 49);
+        doc.setTextColor(accentRgb[0], accentRgb[1], accentRgb[2]);
         doc.text(isEs ? 'Recorrido Aéreo 360° Interactivo y Contacto' : 'Interactive 360° Aerial Tour & Contact', 21, curY + 9);
 
         doc.setFont('helvetica', 'normal');
@@ -3101,11 +3192,11 @@
         const drawTableHeader = () => {
           doc.setFont('helvetica', 'bold');
           doc.setFontSize(12);
-          doc.setTextColor(10, 25, 49);
+          doc.setTextColor(accentRgb[0], accentRgb[1], accentRgb[2]);
           doc.text(`${proj.Nombre} — ${isEs ? 'Detalle de Lotes' : 'Lots Inventory'}`, 16, ty);
           ty += 6;
 
-          doc.setFillColor(10, 25, 49);
+          doc.setFillColor(accentRgb[0], accentRgb[1], accentRgb[2]);
           doc.rect(16, ty, pageW - 32, 8, 'F');
           doc.setFontSize(8);
           doc.setTextColor(255, 255, 255);

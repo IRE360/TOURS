@@ -678,7 +678,7 @@
       <div class="pdf-brand-header" onclick="togglePdfBrandPanel()">
         <div class="pdf-brand-title">
           <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-          <span>Ficha Técnica PDF, Marca de Inmobiliaria y Mapa Cenital (Admin)</span>
+          <span>Logo del Proyecto (Carga 360° y PDF), Marca Inmobiliaria y Mapa Cenital</span>
           <span id="pdf-status-pill" class="pdf-status-pill pdf-status-off">Desactivado</span>
         </div>
         <span id="pdf-panel-chevron" style="font-size:0.78rem;font-weight:700;color:var(--cobalt);">Configurar ▼</span>
@@ -701,7 +701,7 @@
         </div>
 
         <div>
-          <label class="field-lbl">Logotipo de la Inmobiliaria (PNG / JPG sin comprimir)</label>
+          <label class="field-lbl">Logotipo de la Residencial / Inmobiliaria (Pantalla de Carga 360° y PDF)</label>
           <div id="agency-logo-preview-box" class="agency-logo-preview" style="display:none;">
             <img id="agency-logo-preview-img" src="" alt="Logo Inmobiliaria" />
           </div>
@@ -1137,6 +1137,40 @@
         <input type="url" id="np-maps" class="form-ctrl" placeholder="https://maps.app.goo.gl/..." />
       </div>
 
+      <div style="background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:9px;">
+        <div style="font-size:0.8rem;font-weight:800;color:var(--navy);">Identidad de la Residencial / Inmobiliaria (Pantalla de Carga 360° y Ficha PDF)</div>
+
+        <div>
+          <label class="field-lbl">Nombre de la Inmobiliaria o Residencial (opcional)</label>
+          <input type="text" id="np-inm-nombre" class="form-ctrl" placeholder="Ej. Inmuebles y Más / Brisas del Bosque" />
+        </div>
+
+        <div>
+          <label class="field-lbl">Logo de la Residencial / Inmobiliaria (PNG / JPG sin comprimir)</label>
+          <div id="np-logo-preview-box" class="agency-logo-preview" style="display:none;">
+            <img id="np-logo-preview-img" src="" alt="Vista previa logo" />
+          </div>
+          <input type="hidden" id="np-inm-logo" value="" />
+          <div style="display:flex;gap:8px;align-items:center;">
+            <label class="upload-zone" style="padding:9px;font-size:0.78rem;flex:1;">
+              Subir Logo (se usará al cargar el 360° y en el PDF)
+              <input type="file" id="np-logo-file" accept="image/*" style="display:none;" onchange="handleNewProjectLogoUpload(this)">
+            </label>
+            <button id="np-btn-clear-logo" type="button" class="btn-logout" style="display:none;font-size:0.74rem;" onclick="clearNewProjectLogo()">Quitar</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-lbl">Datos de Contacto / Eslogan para Ficha PDF (opcional)</label>
+          <input type="text" id="np-inm-info" class="form-ctrl" placeholder="Ej. Tel: +504 9999-0000 • ventas@inmueblesymas.com" />
+        </div>
+
+        <label class="pdf-switch-row" style="margin-bottom:0;padding:8px 10px;font-size:0.78rem;">
+          <input type="checkbox" id="np-pdf-activo" />
+          <span>Activar botones de Ficha PDF (Individual y Total) desde el inicio</span>
+        </label>
+      </div>
+
       <button id="btn-create-proj-submit" class="btn-login-primary" onclick="submitNewProject()">Crear Proyecto en Borrador</button>
     </div>
   </div>
@@ -1506,7 +1540,52 @@
       document.getElementById('np-editor').value = '';
       document.getElementById('np-wa').value = '';
       document.getElementById('np-maps').value = '';
+      document.getElementById('np-inm-nombre').value = '';
+      document.getElementById('np-inm-logo').value = '';
+      document.getElementById('np-inm-info').value = '';
+      document.getElementById('np-pdf-activo').checked = false;
+      document.getElementById('np-logo-preview-img').src = '';
+      document.getElementById('np-logo-preview-box').style.display = 'none';
+      document.getElementById('np-btn-clear-logo').style.display = 'none';
       document.getElementById('new-project-modal').style.display = 'flex';
+    }
+
+    async function handleNewProjectLogoUpload(input) {
+      const file = (input.files || [])[0];
+      if (!file) return;
+      const sizeMB = file.size / (1024 * 1024);
+      showToast('Subiendo logo de la residencial / inmobiliaria en calidad original...');
+      try {
+        const prepared = sizeMB <= 8 ? await readFileOriginalBase64(file) : await emergencyResizeUltraHD(file);
+        const ext = (file.type === 'image/png') ? 'png' : 'jpg';
+        const res = await apiCall({
+          action: 'upload_media',
+          proyecto_id: 'nuevo',
+          category: 'Branding',
+          filename: 'logo_proyecto_' + Date.now() + '.' + ext,
+          mimetype: prepared.mimetype,
+          base64: prepared.base64
+        });
+        if (res.ok && res.url) {
+          document.getElementById('np-inm-logo').value = res.url;
+          document.getElementById('np-logo-preview-img').src = normalizeGitHubUrl(res.url);
+          document.getElementById('np-logo-preview-box').style.display = 'flex';
+          document.getElementById('np-btn-clear-logo').style.display = 'inline-block';
+          showToast('Logo cargado. Se guardará en la carpeta del proyecto al crearlo.');
+        } else {
+          showToast('Error al subir logo: ' + (res.error || ''));
+        }
+      } catch (err) {
+        showToast('Error leyendo logo: ' + err.message);
+      }
+      input.value = '';
+    }
+
+    function clearNewProjectLogo() {
+      document.getElementById('np-inm-logo').value = '';
+      document.getElementById('np-logo-preview-img').src = '';
+      document.getElementById('np-logo-preview-box').style.display = 'none';
+      document.getElementById('np-btn-clear-logo').style.display = 'none';
     }
 
     function closeNewProjectModal() {
@@ -1608,6 +1687,10 @@
           editor_email: document.getElementById('np-editor').value.trim(),
           whatsapp: document.getElementById('np-wa').value.trim(),
           maps_url: document.getElementById('np-maps').value.trim(),
+          inmobiliaria_nombre: document.getElementById('np-inm-nombre').value.trim(),
+          inmobiliaria_logo: document.getElementById('np-inm-logo').value.trim(),
+          inmobiliaria_info: document.getElementById('np-inm-info').value.trim(),
+          pdf_activo: document.getElementById('np-pdf-activo').checked ? 'SI' : 'NO',
           estado: 'Borrador'
         });
 

@@ -303,6 +303,7 @@
       display: flex; flex-direction: column;
     }
     .card.card-draft { border: 2px dashed #F59E0B; background: #FFFBEB; }
+    .card.card-hidden { border: 2px dashed #8B5CF6; background: #F5F3FF; }
     .card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(15, 23, 42, 0.1); }
     .card-img-wrap { position: relative; height: 205px; background: var(--navy); overflow: hidden; }
     .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s; }
@@ -316,6 +317,12 @@
     .badge-draft {
       position: absolute; top: 12px; left: 12px;
       background: #F59E0B; color: #fff;
+      padding: 5px 10px; border-radius: 8px; font-size: 0.7rem; font-weight: 800;
+      letter-spacing: 0.6px;
+    }
+    .badge-hidden {
+      position: absolute; top: 12px; left: 12px;
+      background: #7C3AED; color: #fff;
       padding: 5px 10px; border-radius: 8px; font-size: 0.7rem; font-weight: 800;
       letter-spacing: 0.6px;
     }
@@ -509,6 +516,15 @@
     .btn-vr svg { width: 19px; height: 19px; stroke: #E2E8F0; stroke-width: 1.9; fill: none; display: block; }
     .btn-maps-top { color: #FFFFFF; }
     .btn-maps-top svg { width: 15px; height: 15px; stroke: #FFFFFF; stroke-width: 2.2; fill: none; flex-shrink: 0; }
+    .btn-pdf-top {
+      background: rgba(29, 78, 216, 0.92); color: #FFFFFF; border: 1px solid rgba(56, 189, 248, 0.55);
+      padding: 8px 13px; border-radius: 10px; font-weight: 700; font-size: 0.8rem; cursor: pointer;
+      backdrop-filter: blur(6px); display: inline-flex; align-items: center; gap: 6px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-pdf-top:hover { background: var(--cobalt-hover); border-color: #fff; }
+    .btn-pdf-top:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-pdf-top svg { width: 15px; height: 15px; stroke: #FFFFFF; stroke-width: 2.2; fill: none; flex-shrink: 0; }
 
     .legend-bar {
       background: rgba(10, 25, 49, 0.9); color: #fff; padding: 7px 14px; border-radius: 999px;
@@ -735,7 +751,7 @@
 
       .pnlm-controls-container { display: none !important; }
       .viewer-topbar { left: 10px; right: 10px; top: 10px; flex-wrap: wrap; justify-content: center; gap: 6px; }
-      .btn-back, .btn-vr, .btn-maps-top { padding: 7px 11px; font-size: 0.74rem; }
+      .btn-back, .btn-vr, .btn-maps-top, .btn-pdf-top { padding: 7px 10px; font-size: 0.73rem; }
       .legend-bar { font-size: 0.68rem; padding: 5px 11px; gap: 10px; }
       .project-pill-header { display: none; }
 
@@ -1074,6 +1090,10 @@
           <svg viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"></path><circle cx="12" cy="11" r="2.2"></circle></svg>
           <span data-i18n="v_maps">Ubicación</span>
         </a>
+        <button id="btn-proj-pdf-top" type="button" class="btn-pdf-top" style="display:none;" onclick="downloadFullProjectPdf()">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><polyline points="9 15 12 18 15 15"></polyline></svg>
+          <span id="btn-proj-pdf-txt" data-i18n="v_proj_pdf">Ficha Proyecto PDF</span>
+        </button>
       </div>
 
       <div class="legend-bar">
@@ -1223,6 +1243,7 @@
         v_back: '← Catálogo',
         v_vr: 'Lentes VR',
         v_maps: 'Ubicación',
+        v_proj_pdf: 'Ficha Proyecto PDF',
         st_avail: 'Disponible',
         st_res: 'Reservado',
         st_sold: 'Vendido',
@@ -1306,6 +1327,7 @@
         v_back: '← Catalog',
         v_vr: 'VR Headset',
         v_maps: 'Location',
+        v_proj_pdf: 'Project Sheet PDF',
         st_avail: 'Available',
         st_res: 'Reserved',
         st_sold: 'Sold',
@@ -1416,6 +1438,7 @@
     let MASTER_TOKEN = '';
 
     let ALL_PROJECTS = [];
+    let ALL_PROJECTS_RAW = [];
     let ALL_LOTES = [];
     let ALL_ROTULOS = [];
     let ALL_ESCENAS = [];
@@ -1544,9 +1567,8 @@
       }
     }
 
-    async function toggleProjectVisibilityFromHome(projId, currentStatus) {
+    async function changeProjectVisibilityFromHome(projId, nextStatus) {
       if (!IS_MASTER_LOGGED) return;
-      const nextStatus = String(currentStatus).toLowerCase() === 'activo' ? 'Borrador' : 'Activo';
       try {
         const res = await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
@@ -1562,7 +1584,9 @@
         const data = await res.json();
         if (data && data.ok) {
           const proj = ALL_PROJECTS.find(p => p.ID === projId);
-          if (proj) proj.Estado = nextStatus;
+          if (proj) proj.Estado = data.estado || nextStatus;
+          const projRaw = ALL_PROJECTS_RAW.find(p => p.ID === projId);
+          if (projRaw) projRaw.Estado = data.estado || nextStatus;
           applyFiltersAndRender();
         }
       } catch (e) {}
@@ -1835,7 +1859,21 @@
           applyBrandLogoUrl(logoCfgRow[1]);
         }
 
-        ALL_PROJECTS = rawProjs
+        const projHeaderRow = (rawProjs[0] || []).map(h => String(h || '').trim().toLowerCase());
+        const pColIdx = (name, fallbackIdx) => {
+          const i = projHeaderRow.indexOf(name.toLowerCase());
+          return i !== -1 ? i : fallbackIdx;
+        };
+
+        const idxMaps = pColIdx('maps_url', 12);
+        const idxPdfAct = pColIdx('pdf_activo', -1);
+        const idxInmNom = pColIdx('inmobiliaria_nombre', -1);
+        const idxInmLogo = pColIdx('inmobiliaria_logo', -1);
+        const idxInmInfo = pColIdx('inmobiliaria_info', -1);
+        const idxCenUrl = pColIdx('cenital_url', -1);
+        const idxCenCfg = pColIdx('cenital_config', -1);
+
+        ALL_PROJECTS_RAW = rawProjs
           .filter(r => r[0] && String(r[0]).trim().toLowerCase() !== 'id' && String(r[0]).trim().toLowerCase() !== 'proyecto_id')
           .map(r => {
             const pObj = {
@@ -1851,7 +1889,13 @@
               Init_Pitch: r[9] !== '' ? Number(r[9]) : -25,
               Init_Yaw: r[10] !== '' ? Number(r[10]) : 0,
               Miniatura_2D: String(r[11] || '').trim(),
-              Maps_URL: String(r[12] || '').trim()
+              Maps_URL: idxMaps >= 0 ? String(r[idxMaps] || '').trim() : '',
+              PDF_Activo: idxPdfAct >= 0 ? String(r[idxPdfAct] || 'NO').trim() : 'NO',
+              Inmobiliaria_Nombre: idxInmNom >= 0 ? String(r[idxInmNom] || '').trim() : '',
+              Inmobiliaria_Logo: idxInmLogo >= 0 ? String(r[idxInmLogo] || '').trim() : '',
+              Inmobiliaria_Info: idxInmInfo >= 0 ? String(r[idxInmInfo] || '').trim() : '',
+              Cenital_URL: idxCenUrl >= 0 ? String(r[idxCenUrl] || '').trim() : '',
+              Cenital_Config: idxCenCfg >= 0 ? String(r[idxCenCfg] || '').trim() : ''
             };
             const geo = parseGeography(pObj);
             pObj._country = geo.country;
@@ -1859,7 +1903,10 @@
             pObj._city = geo.city;
             return pObj;
           })
-          .filter(p => p.ID && (p.Estado.toLowerCase() === 'activo' || IS_MASTER_LOGGED));
+          .filter(p => p.ID);
+
+        // Catálogo público: solo Activo (o todos si el Admin Maestro tiene sesión iniciada)
+        ALL_PROJECTS = ALL_PROJECTS_RAW.filter(p => p.Estado.toLowerCase() === 'activo' || IS_MASTER_LOGGED);
 
         ALL_LOTES = rawLotes
           .filter(r => r[0] && String(r[0]).trim().toLowerCase() !== 'proyecto_id')
@@ -1915,8 +1962,13 @@
         const params = new URLSearchParams(window.location.search);
         const targetId = params.get('proyecto');
         if (targetId) {
-          const found = ALL_PROJECTS.find(p => p.ID.toLowerCase() === targetId.trim().toLowerCase());
-          if (found) openProject(found.ID);
+          const found = ALL_PROJECTS_RAW.find(p => p.ID.toLowerCase() === targetId.trim().toLowerCase());
+          if (found) {
+            const stLow = String(found.Estado || '').trim().toLowerCase();
+            if (stLow === 'activo' || stLow === 'oculto' || IS_MASTER_LOGGED) {
+              openProject(found.ID);
+            }
+          }
         }
       } catch (err) {
         document.getElementById('projects-grid').innerHTML =
@@ -2030,22 +2082,26 @@
         const pLots = ALL_LOTES.filter(l => String(l.Proyecto_ID || '').trim() === p.ID);
         const disp = pLots.filter(l => String(l.Estado || '').toLowerCase() === 'disponible').length;
         const thumb = normalizeGitHubUrl(p.Miniatura_2D || p.Imagen_360);
-        const isDraft = String(p.Estado || '').trim().toLowerCase() !== 'activo';
+        const stLow = String(p.Estado || '').trim().toLowerCase();
+        const isDraft = (stLow !== 'activo' && stLow !== 'oculto');
+        const isHidden = (stLow === 'oculto');
 
         const adminStrip = IS_MASTER_LOGGED ? `
           <div class="card-admin-strip">
             <a class="btn-card-mini" style="background:var(--cobalt);color:#fff;" href="admin.html?proyecto=${encodeURIComponent(p.ID)}">Editar 360°</a>
-            <button class="btn-card-mini" style="background:${isDraft ? '#10B981' : '#FEF3C7'};color:${isDraft ? '#fff' : '#92400E'};" onclick="toggleProjectVisibilityFromHome('${p.ID}', '${p.Estado}')">
-              ${isDraft ? 'Publicar Ahora' : 'Ocultar (Borrador)'}
-            </button>
+            <select class="btn-card-mini" style="background:${isDraft ? '#FEF3C7' : (isHidden ? '#EDE9FE' : '#DCFCE7')};color:${isDraft ? '#92400E' : (isHidden ? '#5B21B6' : '#166534')};border:1px solid rgba(0,0,0,0.12);" onchange="changeProjectVisibilityFromHome('${p.ID}', this.value)">
+              <option value="Borrador" ${isDraft ? 'selected' : ''}>Borrador</option>
+              <option value="Oculto" ${isHidden ? 'selected' : ''}>Oculto (Link)</option>
+              <option value="Activo" ${stLow === 'activo' ? 'selected' : ''}>Público</option>
+            </select>
           </div>
         ` : '';
 
         return `
-          <article class="card ${isDraft ? 'card-draft' : ''}">
+          <article class="card ${isDraft ? 'card-draft' : (isHidden ? 'card-hidden' : '')}">
             <div class="card-img-wrap">
               <img src="${thumb}" alt="${p.Nombre}">
-              ${isDraft ? '<span class="badge-draft">BORRADOR / OCULTO</span>' : ''}
+              ${isDraft ? '<span class="badge-draft">BORRADOR</span>' : (isHidden ? '<span class="badge-hidden">OCULTO • SOLO ENLACE</span>' : '')}
               <span class="badge-360">TOUR 360°</span>
             </div>
             <div class="card-body">
@@ -2114,7 +2170,7 @@
     }
 
     function openProject(projectId) {
-      const proj = ALL_PROJECTS.find(p => p.ID === projectId);
+      const proj = ALL_PROJECTS_RAW.find(p => p.ID === projectId) || ALL_PROJECTS.find(p => p.ID === projectId);
       if (!proj) return;
       currentProject = proj;
       activeSceneId = 'principal';
@@ -2131,6 +2187,12 @@
         mapsBtn.style.display = 'inline-flex';
       } else {
         mapsBtn.style.display = 'none';
+      }
+
+      const projPdfBtn = document.getElementById('btn-proj-pdf-top');
+      if (projPdfBtn) {
+        const pdfOn = String(proj.PDF_Activo || 'NO').trim().toUpperCase() === 'SI';
+        projPdfBtn.style.display = pdfOn ? 'inline-flex' : 'none';
       }
 
       const thumbUrl = normalizeGitHubUrl(proj.Miniatura_2D || proj.Imagen_360);
@@ -2417,7 +2479,8 @@
       } else {
         soldBox.style.display = 'none';
         waBtn.style.display = 'flex';
-        if (pdfBtn) pdfBtn.style.display = 'flex';
+        const pdfOn = String(proj.PDF_Activo || 'NO').trim().toUpperCase() === 'SI';
+        if (pdfBtn) pdfBtn.style.display = pdfOn ? 'flex' : 'none';
         const rawPhone = (lot.WhatsApp && String(lot.WhatsApp).trim() !== '') ? lot.WhatsApp : (proj.WhatsApp || ADMIN_WA);
         const agentPhone = String(rawPhone).replace(/\D/g, '');
         const msg = CURRENT_LANG === 'es'
@@ -2435,8 +2498,9 @@
     }
 
     async function fetchImageAsDataUrl(url) {
+      if (!url) return null;
       try {
-        const resp = await fetch(url, { mode: 'cors' });
+        const resp = await fetch(normalizeGitHubUrl(url), { mode: 'cors' });
         if (!resp.ok) return null;
         const blob = await resp.blob();
         return await new Promise((resolve) => {
@@ -2450,6 +2514,210 @@
       }
     }
 
+    function getImgFormatFromDataUrl(dataUrl) {
+      if (!dataUrl) return 'JPEG';
+      return dataUrl.startsWith('data:image/png') ? 'PNG' : 'JPEG';
+    }
+
+    // Dibuja el mapa cenital base + los lotes con sus colores actualizados al instante (y opcionalmente resalta un lote)
+    async function renderLiveZenithalMapDataUrl(proj, highlightLotNum) {
+      if (!proj || !proj.Cenital_URL || !proj.Cenital_Config) return null;
+      try {
+        const cfg = JSON.parse(proj.Cenital_Config);
+        const resp = await fetch(normalizeGitHubUrl(proj.Cenital_URL), { mode: 'cors' });
+        if (!resp.ok) return null;
+        const blob = await resp.blob();
+        const objUrl = URL.createObjectURL(blob);
+        const img = await new Promise((resolve, reject) => {
+          const im = new Image();
+          im.onload = () => resolve(im);
+          im.onerror = reject;
+          im.src = objUrl;
+        });
+
+        const w = cfg.w || 1200;
+        const h = cfg.h || 675;
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(objUrl);
+
+        const rad = Math.PI / 180;
+        const p0 = Number(cfg.pitch) * rad;
+        const y0 = Number(cfg.yaw) * rad;
+        const cosP0 = Math.cos(p0), sinP0 = Math.sin(p0);
+        const cosY0 = Math.cos(y0), sinY0 = Math.sin(y0);
+        const f = (w / 2) / Math.tan((Number(cfg.hfov) * rad) / 2);
+        const targetScene = cfg.escena || 'principal';
+
+        const projLots = ALL_LOTES.filter(l =>
+          String(l.Proyecto_ID || '').trim() === proj.ID &&
+          getSceneId(l) === targetScene &&
+          !(Number(l.Pitch || 0) === 0 && Number(l.Yaw || 0) === 0)
+        );
+
+        let highlightedPos = null;
+
+        projLots.forEach(lot => {
+          const phi = Number(lot.Pitch) * rad;
+          const theta = Number(lot.Yaw) * rad;
+          const xw = Math.cos(phi) * Math.sin(theta);
+          const yw = Math.sin(phi);
+          const zw = Math.cos(phi) * Math.cos(theta);
+
+          const x1 = xw * cosY0 - zw * sinY0;
+          const y1 = yw;
+          const z1 = xw * sinY0 + zw * cosY0;
+
+          const xc = x1;
+          const yc = y1 * cosP0 - z1 * sinP0;
+          const zc = y1 * sinP0 + z1 * cosP0;
+          if (zc <= 0.05) return;
+
+          const px = (w / 2) + f * (xc / zc);
+          const py = (h / 2) - f * (yc / zc);
+          if (px < -20 || px > w + 20 || py < -20 || py > h + 20) return;
+
+          const isTarget = highlightLotNum !== null && highlightLotNum !== undefined && String(lot.Lote).trim() === String(highlightLotNum).trim();
+          const st = String(lot.Estado || 'Disponible').toLowerCase();
+          const radius = isTarget ? Math.round(w * 0.017) : Math.max(13, Math.round(w * 0.0125));
+
+          if (isTarget) {
+            highlightedPos = { px, py, radius, label: lot.Lote };
+          }
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(px, py, radius, 0, Math.PI * 2);
+          ctx.shadowColor = 'rgba(0,0,0,0.6)';
+          ctx.shadowBlur = 6;
+          ctx.fillStyle = st === 'vendido' ? '#F21B1B' : (st === 'reservado' ? '#FFFFFF' : '#4EB828');
+          ctx.fill();
+          ctx.shadowBlur = 0;
+          ctx.lineWidth = isTarget ? 4 : (st === 'reservado' ? 2.5 : 1.8);
+          ctx.strokeStyle = isTarget ? '#38BDF8' : (st === 'reservado' ? '#0A1931' : '#FFFFFF');
+          ctx.stroke();
+
+          ctx.fillStyle = st === 'reservado' ? '#0A1931' : '#FFFFFF';
+          ctx.font = `800 ${Math.round(radius * 0.92)}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(String(lot.Lote), px, py + 0.5);
+          ctx.restore();
+        });
+
+        // Aro exterior llamativo en el lote cotizado (para Ficha Individual)
+        if (highlightedPos) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(highlightedPos.px, highlightedPos.py, highlightedPos.radius + 9, 0, Math.PI * 2);
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = '#FACC15';
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Leyenda limpia en la esquina inferior izquierda
+        ctx.save();
+        ctx.fillStyle = 'rgba(10, 25, 49, 0.86)';
+        ctx.fillRect(16, h - 48, 395, 34);
+        const legendItems = [
+          { color: '#4EB828', stroke: '#fff', label: t('st_avail'), x: 34 },
+          { color: '#FFFFFF', stroke: '#0A1931', label: t('st_res'), x: 162 },
+          { color: '#F21B1B', stroke: '#fff', label: t('st_sold'), x: 292 }
+        ];
+        ctx.font = '700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.textBaseline = 'middle';
+        legendItems.forEach(it => {
+          ctx.beginPath();
+          ctx.arc(it.x, h - 31, 7, 0, Math.PI * 2);
+          ctx.fillStyle = it.color;
+          ctx.fill();
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = it.stroke;
+          ctx.stroke();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillText(it.label, it.x + 14, h - 30);
+        });
+        ctx.restore();
+
+        return canvas.toDataURL('image/jpeg', 0.9);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function drawPdfBrandedHeader(doc, proj, subtitleText, todayStr) {
+      const pageW = doc.internal.pageSize.getWidth();
+      const brandName = (proj.Inmobiliaria_Nombre && proj.Inmobiliaria_Nombre.trim())
+        ? proj.Inmobiliaria_Nombre.trim().toUpperCase()
+        : proj.Nombre.toUpperCase();
+      const brandInfo = (proj.Inmobiliaria_Info && proj.Inmobiliaria_Info.trim())
+        ? proj.Inmobiliaria_Info.trim()
+        : (proj.Ubicacion || '');
+
+      doc.setFillColor(10, 25, 49);
+      doc.rect(0, 0, pageW, 38, 'F');
+      doc.setFillColor(56, 189, 248);
+      doc.rect(0, 38, pageW, 2, 'F');
+
+      const hasLogo = Boolean(proj.Inmobiliaria_Logo && proj.Inmobiliaria_Logo.trim());
+      const maxTxtW = hasLogo ? (pageW - 68) : (pageW - 32);
+
+      doc.setTextColor(255, 255, 255);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(16);
+      const nameLines = doc.splitTextToSize(brandName, maxTxtW);
+      doc.text(nameLines[0] || brandName, 16, 14);
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9);
+      doc.setTextColor(56, 189, 248);
+      doc.text(subtitleText, 16, 21.5);
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.2);
+      doc.setTextColor(203, 213, 225);
+      const infoLines = doc.splitTextToSize(brandInfo, maxTxtW);
+      if (infoLines[0]) doc.text(infoLines[0], 16, 28);
+      doc.text(todayStr, 16, 33.8);
+
+      if (hasLogo) {
+        const logoDataUrl = await fetchImageAsDataUrl(proj.Inmobiliaria_Logo);
+        if (logoDataUrl) {
+          doc.setFillColor(255, 255, 255);
+          doc.roundedRect(pageW - 48, 5, 34, 28, 3, 3, 'F');
+          try {
+            const tmpImg = await new Promise((res, rej) => {
+              const im = new Image();
+              im.onload = () => res(im);
+              im.onerror = rej;
+              im.src = logoDataUrl;
+            });
+            const ratio = tmpImg.width / Math.max(1, tmpImg.height);
+            let dw = 30, dh = 24;
+            if (ratio > dw / dh) { dh = dw / ratio; } else { dw = dh * ratio; }
+            const dx = (pageW - 48) + (34 - dw) / 2;
+            const dy = 5 + (28 - dh) / 2;
+            doc.addImage(logoDataUrl, getImgFormatFromDataUrl(logoDataUrl), dx, dy, dw, dh);
+          } catch (e) {}
+        }
+      }
+    }
+
+    function drawPdfFooter(doc, pageNum, totalPages) {
+      const pageW = doc.internal.pageSize.getWidth();
+      const pageH = doc.internal.pageSize.getHeight();
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(7.8);
+      doc.setTextColor(148, 163, 184);
+      doc.text('Tecnología 360° por IRE — Innovations in Real Estate', 16, pageH - 8);
+      doc.text(`${pageNum} / ${totalPages}`, pageW - 16, pageH - 8, { align: 'right' });
+    }
+
+    // 1. FICHA INDIVIDUAL DEL LOTE (CON MARCA DE INMOBILIARIA + MAPA CENITAL RESALTADO)
     async function downloadCurrentLotPdf() {
       if (!activeModalLot || !activeModalProj) return;
       const lot = activeModalLot;
@@ -2463,10 +2731,7 @@
 
       try {
         const jsPDFCtor = window.jspdf && window.jspdf.jsPDF;
-        if (!jsPDFCtor) {
-          window.print();
-          return;
-        }
+        if (!jsPDFCtor) { window.print(); return; }
 
         const doc = new jsPDFCtor({ orientation: 'portrait', unit: 'mm', format: 'letter' });
         const pageW = doc.internal.pageSize.getWidth();
@@ -2481,171 +2746,375 @@
         const rawPhone = (lot.WhatsApp && String(lot.WhatsApp).trim() !== '') ? lot.WhatsApp : (proj.WhatsApp || ADMIN_WA);
         const agentPhone = String(rawPhone).replace(/\D/g, '');
         const tourUrl = `${window.location.origin}${window.location.pathname}?proyecto=${encodeURIComponent(proj.ID)}`;
-        const todayStr = new Date().toLocaleDateString(isEs ? 'es-HN' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+        const todayStr = (isEs ? 'Emitido: ' : 'Issued: ') + new Date().toLocaleDateString(isEs ? 'es-HN' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
-        // Encabezado corporativo azul marino
-        doc.setFillColor(10, 25, 49);
-        doc.rect(0, 0, pageW, 38, 'F');
-        doc.setFillColor(56, 189, 248);
-        doc.rect(0, 38, pageW, 2, 'F');
+        await drawPdfBrandedHeader(
+          doc,
+          proj,
+          isEs ? 'FICHA TÉCNICA Y COTIZACIÓN DE LOTE' : 'LOT SPECIFICATION & QUOTE SHEET',
+          todayStr
+        );
 
-        doc.setTextColor(255, 255, 255);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(18);
-        doc.text('IRE — INNOVATIONS IN REAL ESTATE', 16, 16);
-
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(10);
-        doc.setTextColor(203, 213, 225);
-        doc.text(isEs ? 'FICHA TÉCNICA Y COTIZACIÓN REFERENCIAL DE LOTE' : 'LOT SPECIFICATION & REFERENCE QUOTE SHEET', 16, 24);
-        doc.text(`${isEs ? 'Fecha de emisión' : 'Issued'}: ${todayStr}`, 16, 31);
-
-        // Badge de estado
-        if (isRes) {
-          doc.setFillColor(254, 243, 199);
-          doc.setTextColor(146, 64, 14);
-        } else {
-          doc.setFillColor(220, 252, 231);
-          doc.setTextColor(22, 101, 52);
-        }
-        doc.roundedRect(16, 48, 38, 8, 2, 2, 'F');
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(9);
-        doc.text(stTxt, 35, 53.3, { align: 'center' });
-
-        // Título principal del Lote y Proyecto
-        const bloqueTxt = lot.Bloque ? `  •  ${t('block_word')} ${lot.Bloque}` : '';
-        doc.setTextColor(10, 25, 49);
-        doc.setFontSize(22);
-        doc.text(`${t('lot_word')} ${lot.Lote}${bloqueTxt}`, 16, 67);
-
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(12);
-        doc.setTextColor(29, 78, 216);
-        doc.text(proj.Nombre, 16, 75);
-
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(10);
-        doc.setTextColor(71, 85, 105);
-        doc.text(`${proj.Ubicacion || ''}${proj.Zona ? ' — ' + proj.Zona : ''}`, 16, 81);
-
-        // Tarjetas de Área e Inversión
-        doc.setDrawColor(226, 232, 240);
-        doc.setFillColor(248, 250, 252);
-        doc.roundedRect(16, 89, 88, 28, 3, 3, 'FD');
-        doc.roundedRect(111, 89, 88, 28, 3, 3, 'FD');
-
+        // Estado + Título
+        if (isRes) { doc.setFillColor(254, 243, 199); doc.setTextColor(146, 64, 14); }
+        else { doc.setFillColor(220, 252, 231); doc.setTextColor(22, 101, 52); }
+        doc.roundedRect(16, 46, 36, 7.5, 2, 2, 'F');
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(8.5);
-        doc.setTextColor(100, 116, 139);
-        doc.text(isEs ? 'ÁREA TOTAL DEL TERRENO' : 'TOTAL LAND AREA', 22, 97);
-        doc.text(isEs ? 'VALOR DE INVERSIÓN' : 'INVESTMENT PRICE', 117, 97);
+        doc.text(stTxt, 34, 51, { align: 'center' });
 
-        doc.setFontSize(14.5);
+        const bloqueTxt = lot.Bloque ? `  •  ${t('block_word')} ${lot.Bloque}` : '';
         doc.setTextColor(10, 25, 49);
-        doc.text(`${m2} m²  /  ${v2} v²`, 22, 108);
+        doc.setFontSize(20);
+        doc.text(`${t('lot_word')} ${lot.Lote}${bloqueTxt}`, 16, 62);
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(11);
+        doc.setTextColor(29, 78, 216);
+        doc.text(proj.Nombre, 16, 69);
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9.5);
+        doc.setTextColor(71, 85, 105);
+        doc.text(`${proj.Ubicacion || ''}${proj.Zona ? ' — ' + proj.Zona : ''}`, 16, 74.5);
+
+        // Área e Inversión
+        doc.setDrawColor(226, 232, 240);
+        doc.setFillColor(248, 250, 252);
+        doc.roundedRect(16, 80, 88, 23, 3, 3, 'FD');
+        doc.roundedRect(111, 80, 88, 23, 3, 3, 'FD');
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(8);
+        doc.setTextColor(100, 116, 139);
+        doc.text(isEs ? 'ÁREA TOTAL DEL TERRENO' : 'TOTAL LAND AREA', 21, 87);
+        doc.text(isEs ? 'VALOR DE INVERSIÓN' : 'INVESTMENT PRICE', 116, 87);
+
+        doc.setFontSize(13.5);
+        doc.setTextColor(10, 25, 49);
+        doc.text(`${m2} m²  /  ${v2} v²`, 21, 97);
         doc.setTextColor(5, 150, 105);
-        doc.text(`${currSym}${priceNum.toLocaleString()} ${curr}`, 117, 108);
+        doc.text(`${currSym}${priceNum.toLocaleString()} ${curr}`, 116, 97);
 
-        let curY = 128;
+        let curY = 109;
 
-        // Descripción / Notas del lote
+        // Notas del lote
         if (lot.Descripcion && String(lot.Descripcion).trim() !== '') {
           doc.setFillColor(239, 246, 255);
           doc.setDrawColor(147, 197, 253);
           const descLines = doc.splitTextToSize(String(lot.Descripcion).trim(), pageW - 42);
-          const boxH = Math.max(18, descLines.length * 5.5 + 12);
+          const boxH = Math.max(15, descLines.length * 4.8 + 10);
           doc.roundedRect(16, curY, pageW - 32, boxH, 3, 3, 'FD');
           doc.setFont('helvetica', 'bold');
-          doc.setFontSize(9);
+          doc.setFontSize(8.2);
           doc.setTextColor(29, 78, 216);
-          doc.text(isEs ? 'NOTAS Y CARACTERÍSTICAS DEL LOTE' : 'LOT NOTES & HIGHLIGHTS', 21, curY + 7);
+          doc.text(isEs ? 'NOTAS Y CARACTERÍSTICAS' : 'LOT HIGHLIGHTS', 21, curY + 5.8);
           doc.setFont('helvetica', 'normal');
-          doc.setFontSize(9.5);
+          doc.setFontSize(9);
           doc.setTextColor(30, 41, 59);
-          doc.text(descLines, 21, curY + 13.5);
-          curY += boxH + 10;
+          doc.text(descLines, 21, curY + 11.2);
+          curY += boxH + 6;
         }
 
-        // Referencia de Prima 20% / Saldo 80%
-        if (priceNum > 0) {
+        // Mapa Cenital con lote resaltado (si está configurado en el proyecto)
+        const zenithalImg = await renderLiveZenithalMapDataUrl(proj, lot.Lote);
+        if (zenithalImg) {
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(9.5);
+          doc.setTextColor(10, 25, 49);
+          doc.text(isEs ? 'Ubicación del Lote en el Masterplan (Estado en Vivo)' : 'Lot Location on Masterplan (Live Status)', 16, curY + 4);
+          curY += 6.5;
+          const mapW = pageW - 32;
+          const mapH = mapW * (675 / 1200);
+          doc.setDrawColor(203, 213, 225);
+          doc.addImage(zenithalImg, 'JPEG', 16, curY, mapW, mapH);
+          doc.rect(16, curY, mapW, mapH, 'S');
+          curY += mapH + 6;
+        } else if (priceNum > 0) {
+          // Referencia de prima si no hay mapa cenital para aprovechar espacio
           const prima20 = Math.round(priceNum * 0.20);
           const saldo80 = priceNum - prima20;
-          doc.setFont('helvetica', 'bold');
-          doc.setFontSize(10.5);
-          doc.setTextColor(10, 25, 49);
-          doc.text(isEs ? 'Referencia Estimada de Reserva y Saldo' : 'Estimated Down Payment & Balance Reference', 16, curY);
-          curY += 5;
-
           doc.setFillColor(248, 250, 252);
           doc.setDrawColor(226, 232, 240);
-          doc.roundedRect(16, curY, pageW - 32, 26, 3, 3, 'FD');
-
+          doc.roundedRect(16, curY, pageW - 32, 24, 3, 3, 'FD');
           doc.setFont('helvetica', 'normal');
-          doc.setFontSize(9.5);
+          doc.setFontSize(9);
           doc.setTextColor(51, 65, 85);
-          doc.text(`${isEs ? 'Prima referencial (20%)' : 'Reference Down Payment (20%)'}:`, 22, curY + 9);
+          doc.text(`${isEs ? 'Prima referencial (20%)' : 'Reference Down Payment (20%)'}:`, 22, curY + 8);
           doc.setFont('helvetica', 'bold');
-          doc.text(`${currSym}${prima20.toLocaleString()} ${curr}`, 192, curY + 9, { align: 'right' });
-
+          doc.text(`${currSym}${prima20.toLocaleString()} ${curr}`, pageW - 22, curY + 8, { align: 'right' });
           doc.setFont('helvetica', 'normal');
-          doc.text(`${isEs ? 'Saldo estimado a financiar (80%)' : 'Estimated Balance (80%)'}:`, 22, curY + 16);
+          doc.text(`${isEs ? 'Saldo estimado (80%)' : 'Estimated Balance (80%)'}:`, 22, curY + 15);
           doc.setFont('helvetica', 'bold');
-          doc.text(`${currSym}${saldo80.toLocaleString()} ${curr}`, 192, curY + 16, { align: 'right' });
-
+          doc.text(`${currSym}${saldo80.toLocaleString()} ${curr}`, pageW - 22, curY + 15, { align: 'right' });
           doc.setFont('helvetica', 'italic');
-          doc.setFontSize(7.8);
+          doc.setFontSize(7.5);
           doc.setTextColor(100, 116, 139);
-          doc.text(
-            isEs
-              ? '* Valores referenciales sujetos a disponibilidad en tiempo real y condiciones finales del asesor.'
-              : '* Reference estimates subject to real-time availability and final terms with the sales advisor.',
-            22, curY + 23
-          );
-          curY += 36;
+          doc.text(isEs ? '* Valores referenciales sujetos a disponibilidad en tiempo real.' : '* Reference estimates subject to live availability.', 22, curY + 21);
+          curY += 30;
         }
 
-        // Bloque de Contacto y Código QR hacia el Recorrido 360°
+        // Si el bloque de contacto + QR no cabe en esta hoja, agregar página
+        if (curY + 42 > 265) {
+          doc.addPage();
+          curY = 20;
+        }
+
+        // Contacto y QR
         doc.setFillColor(241, 245, 249);
         doc.setDrawColor(203, 213, 225);
-        doc.roundedRect(16, curY, pageW - 32, 46, 3, 3, 'FD');
+        doc.roundedRect(16, curY, pageW - 32, 40, 3, 3, 'FD');
 
         doc.setFont('helvetica', 'bold');
-        doc.setFontSize(10.5);
+        doc.setFontSize(10);
         doc.setTextColor(10, 25, 49);
-        doc.text(isEs ? 'Explora este lote en 360° y cotiza directo' : 'Explore this lot in 360° & contact advisor', 22, curY + 10);
+        doc.text(isEs ? 'Explora este lote en 360° y cotiza directo' : 'Explore this lot in 360° & contact advisor', 21, curY + 8.5);
 
         doc.setFont('helvetica', 'normal');
-        doc.setFontSize(9.5);
+        doc.setFontSize(9);
         doc.setTextColor(51, 65, 85);
-        doc.text(`${isEs ? 'Asesor WhatsApp' : 'Advisor WhatsApp'}: +${agentPhone}`, 22, curY + 18);
+        doc.text(`${isEs ? 'Asesor WhatsApp' : 'Advisor WhatsApp'}: +${agentPhone}`, 21, curY + 15.5);
         if (proj.Maps_URL) {
-          doc.text(`${isEs ? 'Ubicación GPS' : 'GPS Location'}: ${proj.Maps_URL}`, 22, curY + 25);
+          const mapsLine = doc.splitTextToSize(`${isEs ? 'Google Maps' : 'GPS'}: ${proj.Maps_URL}`, pageW - 82)[0];
+          doc.text(mapsLine, 21, curY + 22);
         }
-        doc.setFontSize(8.2);
-        doc.setTextColor(29, 78, 216);
-        doc.textWithLink(tourUrl, 22, curY + 34, { url: tourUrl });
         doc.setFontSize(8);
+        doc.setTextColor(29, 78, 216);
+        doc.textWithLink(tourUrl, 21, curY + 29.5, { url: tourUrl });
+        doc.setFontSize(7.6);
         doc.setTextColor(100, 116, 139);
-        doc.text(isEs ? 'Escanea el código QR para abrir el Masterplan 360°' : 'Scan the QR code to open the 360° Masterplan', 22, curY + 41);
+        doc.text(isEs ? 'Escanea el código QR para abrir el Masterplan 360°' : 'Scan the QR code to open the 360° Masterplan', 21, curY + 35.5);
 
-        // Intentar incrustar QR escaneable
         const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&data=${encodeURIComponent(tourUrl)}`;
         const qrDataUrl = await fetchImageAsDataUrl(qrApiUrl);
         if (qrDataUrl) {
-          doc.addImage(qrDataUrl, 'PNG', pageW - 55, curY + 5, 36, 36);
+          doc.addImage(qrDataUrl, 'PNG', pageW - 52, curY + 3.5, 33, 33);
         }
 
-        // Pie de página
-        doc.setFontSize(8);
-        doc.setTextColor(148, 163, 184);
-        doc.text('IRE — Innovations in Real Estate  |  Masterplans Interactivos 360°', pageW / 2, 268, { align: 'center' });
+        const totalPages = doc.internal.getNumberOfPages();
+        for (let p = 1; p <= totalPages; p++) {
+          doc.setPage(p);
+          drawPdfFooter(doc, p, totalPages);
+        }
 
         const safeProj = String(proj.ID || 'Proyecto').replace(/[^a-zA-Z0-9_-]/g, '_');
         const safeLot = String(lot.Lote || '1').replace(/[^a-zA-Z0-9_-]/g, '_');
         doc.save(`Ficha_${safeProj}_Lote_${safeLot}.pdf`);
       } catch (err) {
         alert(CURRENT_LANG === 'es' ? 'No se pudo generar el PDF en este momento.' : 'Could not generate PDF right now.');
+      } finally {
+        if (btn) btn.disabled = false;
+        if (txtEl) txtEl.textContent = origTxt;
+      }
+    }
+
+    // 2. FICHA TOTAL DEL PROYECTO (RESUMEN KPI + MAPA CENITAL EN VIVO + TABLA COMPLETA DE LOTES)
+    async function downloadFullProjectPdf() {
+      if (!currentProject) return;
+      const proj = currentProject;
+      const btn = document.getElementById('btn-proj-pdf-top');
+      const txtEl = document.getElementById('btn-proj-pdf-txt');
+      const origTxt = txtEl ? txtEl.textContent : '';
+
+      if (btn) btn.disabled = true;
+      if (txtEl) txtEl.textContent = CURRENT_LANG === 'es' ? 'Generando PDF...' : 'Building PDF...';
+
+      try {
+        const jsPDFCtor = window.jspdf && window.jspdf.jsPDF;
+        if (!jsPDFCtor) return;
+
+        const doc = new jsPDFCtor({ orientation: 'portrait', unit: 'mm', format: 'letter' });
+        const pageW = doc.internal.pageSize.getWidth();
+        const isEs = CURRENT_LANG === 'es';
+        const curr = proj.Moneda || 'USD';
+        const currSym = curr === 'HNL' ? 'L ' : '$';
+        const tourUrl = `${window.location.origin}${window.location.pathname}?proyecto=${encodeURIComponent(proj.ID)}`;
+        const todayStr = (isEs ? 'Disponibilidad al: ' : 'Live Availability: ') + new Date().toLocaleDateString(isEs ? 'es-HN' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+        const projLots = ALL_LOTES
+          .filter(l => String(l.Proyecto_ID || '').trim() === proj.ID)
+          .slice()
+          .sort((a, b) => String(a.Lote).localeCompare(String(b.Lote), undefined, { numeric: true, sensitivity: 'base' }));
+
+        let cntAvail = 0, cntRes = 0, cntSold = 0;
+        projLots.forEach(l => {
+          const st = String(l.Estado || 'Disponible').toLowerCase();
+          if (st === 'vendido') cntSold++;
+          else if (st === 'reservado') cntRes++;
+          else cntAvail++;
+        });
+
+        // PÁGINA 1: ENCABEZADO INMOBILIARIA + RESUMEN + MAPA CENITAL EN VIVO + QR
+        await drawPdfBrandedHeader(
+          doc,
+          proj,
+          isEs ? 'REPORTE GENERAL DE DISPONIBILIDAD E INVENTARIO' : 'MASTER AVAILABILITY & INVENTORY REPORT',
+          todayStr
+        );
+
+        doc.setTextColor(10, 25, 49);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(17);
+        doc.text(proj.Nombre, 16, 51);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9.5);
+        doc.setTextColor(71, 85, 105);
+        doc.text(`${proj.Ubicacion || ''}${proj.Zona ? ' — ' + proj.Zona : ''}`, 16, 57);
+
+        // 4 Tarjetas KPI
+        const kpiW = (pageW - 32 - 12) / 4;
+        const kpis = [
+          { lbl: isEs ? 'TOTAL LOTES' : 'TOTAL LOTS', val: String(projLots.length), col: [10, 25, 49] },
+          { lbl: isEs ? 'DISPONIBLES' : 'AVAILABLE', val: String(cntAvail), col: [5, 150, 105] },
+          { lbl: isEs ? 'RESERVADOS' : 'RESERVED', val: String(cntRes), col: [217, 119, 6] },
+          { lbl: isEs ? 'VENDIDOS' : 'SOLD', val: String(cntSold), col: [220, 38, 38] }
+        ];
+        kpis.forEach((k, i) => {
+          const x = 16 + i * (kpiW + 4);
+          doc.setFillColor(248, 250, 252);
+          doc.setDrawColor(226, 232, 240);
+          doc.roundedRect(x, 62, kpiW, 20, 2.5, 2.5, 'FD');
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(7.2);
+          doc.setTextColor(100, 116, 139);
+          doc.text(k.lbl, x + kpiW / 2, 68, { align: 'center' });
+          doc.setFontSize(15);
+          doc.setTextColor(k.col[0], k.col[1], k.col[2]);
+          doc.text(k.val, x + kpiW / 2, 77.5, { align: 'center' });
+        });
+
+        let curY = 89;
+
+        // Mapa Cenital completo con todos los lotes en vivo
+        const zenithalImg = await renderLiveZenithalMapDataUrl(proj, null);
+        if (zenithalImg) {
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(10);
+          doc.setTextColor(10, 25, 49);
+          doc.text(isEs ? 'Plano Cenital de Disponibilidad en Tiempo Real' : 'Live Zenithal Availability Masterplan', 16, curY);
+          curY += 4;
+          const mapW = pageW - 32;
+          const mapH = mapW * (675 / 1200);
+          doc.setDrawColor(203, 213, 225);
+          doc.addImage(zenithalImg, 'JPEG', 16, curY, mapW, mapH);
+          doc.rect(16, curY, mapW, mapH, 'S');
+          curY += mapH + 8;
+        }
+
+        // Contacto general + QR del tour 360°
+        const agentPhone = String(proj.WhatsApp || ADMIN_WA).replace(/\D/g, '');
+        doc.setFillColor(241, 245, 249);
+        doc.setDrawColor(203, 213, 225);
+        doc.roundedRect(16, curY, pageW - 32, 40, 3, 3, 'FD');
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(10);
+        doc.setTextColor(10, 25, 49);
+        doc.text(isEs ? 'Recorrido Aéreo 360° Interactivo y Contacto' : 'Interactive 360° Aerial Tour & Contact', 21, curY + 9);
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9);
+        doc.setTextColor(51, 65, 85);
+        doc.text(`WhatsApp: +${agentPhone}`, 21, curY + 16);
+        if (proj.Maps_URL) {
+          const mapsLine = doc.splitTextToSize(`Google Maps: ${proj.Maps_URL}`, pageW - 82)[0];
+          doc.text(mapsLine, 21, curY + 22.5);
+        }
+        doc.setFontSize(8);
+        doc.setTextColor(29, 78, 216);
+        doc.textWithLink(tourUrl, 21, curY + 29.5, { url: tourUrl });
+        doc.setFontSize(7.6);
+        doc.setTextColor(100, 116, 139);
+        doc.text(isEs ? 'Escanea el QR para recorrer el proyecto en vivo' : 'Scan the QR code to explore live in 360°', 21, curY + 35.5);
+
+        const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&data=${encodeURIComponent(tourUrl)}`;
+        const qrDataUrl = await fetchImageAsDataUrl(qrApiUrl);
+        if (qrDataUrl) {
+          doc.addImage(qrDataUrl, 'PNG', pageW - 52, curY + 3.5, 33, 33);
+        }
+
+        // PÁGINA 2+: TABLA DETALLADA DE TODOS LOS LOTES
+        doc.addPage();
+        let ty = 18;
+
+        const drawTableHeader = () => {
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(12);
+          doc.setTextColor(10, 25, 49);
+          doc.text(`${proj.Nombre} — ${isEs ? 'Detalle de Lotes' : 'Lots Inventory'}`, 16, ty);
+          ty += 6;
+
+          doc.setFillColor(10, 25, 49);
+          doc.rect(16, ty, pageW - 32, 8, 'F');
+          doc.setFontSize(8);
+          doc.setTextColor(255, 255, 255);
+          doc.text(isEs ? 'Lote' : 'Lot', 19, ty + 5.3);
+          doc.text(isEs ? 'Bloque' : 'Block', 38, ty + 5.3);
+          doc.text(isEs ? 'Área (m² / v²)' : 'Area (m² / v²)', 56, ty + 5.3);
+          doc.text(isEs ? 'Precio' : 'Price', 94, ty + 5.3);
+          doc.text(isEs ? 'Estado' : 'Status', 124, ty + 5.3);
+          doc.text(isEs ? 'Notas' : 'Notes', 150, ty + 5.3);
+          ty += 8;
+        };
+
+        drawTableHeader();
+
+        projLots.forEach((lot, idxRow) => {
+          if (ty > 256) {
+            doc.addPage();
+            ty = 18;
+            drawTableHeader();
+          }
+          const rowH = 7.2;
+          if (idxRow % 2 === 1) {
+            doc.setFillColor(248, 250, 252);
+            doc.rect(16, ty, pageW - 32, rowH, 'F');
+          }
+          doc.setDrawColor(226, 232, 240);
+          doc.line(16, ty + rowH, pageW - 16, ty + rowH);
+
+          const m2 = Number(lot.Area_m2 || 0);
+          const v2 = Number(lot.Area_v2 || (m2 * 1.4342).toFixed(1));
+          const pr = Number(lot.Precio_USD || 0);
+          const stLow = String(lot.Estado || 'Disponible').toLowerCase();
+          const stDisp = translateLotStatus(lot.Estado);
+          const noteTxt = String(lot.Descripcion || '').trim();
+          const noteShort = noteTxt.length > 28 ? noteTxt.substring(0, 26) + '…' : noteTxt;
+
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(8);
+          doc.setTextColor(10, 25, 49);
+          doc.text(String(lot.Lote), 19, ty + 4.9);
+
+          doc.setFont('helvetica', 'normal');
+          doc.setTextColor(71, 85, 105);
+          doc.text(String(lot.Bloque || '—'), 38, ty + 4.9);
+          doc.text(`${m2} m² / ${v2} v²`, 56, ty + 4.9);
+          doc.text(pr > 0 ? `${currSym}${pr.toLocaleString()}` : '—', 94, ty + 4.9);
+
+          doc.setFont('helvetica', 'bold');
+          if (stLow === 'vendido') doc.setTextColor(185, 28, 28);
+          else if (stLow === 'reservado') doc.setTextColor(180, 83, 9);
+          else doc.setTextColor(22, 101, 52);
+          doc.text(stDisp, 124, ty + 4.9);
+
+          doc.setFont('helvetica', 'normal');
+          doc.setTextColor(71, 85, 105);
+          doc.text(noteShort || '—', 150, ty + 4.9);
+
+          ty += rowH;
+        });
+
+        const totalPages = doc.internal.getNumberOfPages();
+        for (let p = 1; p <= totalPages; p++) {
+          doc.setPage(p);
+          drawPdfFooter(doc, p, totalPages);
+        }
+
+        const safeProj = String(proj.ID || 'Proyecto').replace(/[^a-zA-Z0-9_-]/g, '_');
+        doc.save(`Reporte_Proyecto_${safeProj}.pdf`);
+      } catch (err) {
+        alert(CURRENT_LANG === 'es' ? 'No se pudo generar el reporte PDF en este momento.' : 'Could not generate project PDF right now.');
       } finally {
         if (btn) btn.disabled = false;
         if (txtEl) txtEl.textContent = origTxt;

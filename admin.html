@@ -183,6 +183,37 @@
     }
     .color-swatch-btn:hover { transform: scale(1.15); }
     .color-swatch-btn.active { box-shadow: 0 0 0 2.5px var(--cobalt); transform: scale(1.1); }
+    .comm-tools-body {
+      display: none; padding: 18px 20px; grid-template-columns: 1.25fr 0.95fr; gap: 18px; align-items: start;
+    }
+    .pdf-brand-card.open .comm-tools-body { display: grid; }
+    .asesor-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; max-height: 240px; overflow-y: auto; }
+    .asesor-card {
+      background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 10px; padding: 9px 11px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.8rem;
+    }
+    .asesor-meta { min-width: 0; flex: 1; }
+    .asesor-meta strong { color: var(--navy); font-size: 0.84rem; }
+    .asesor-slug-code {
+      display: inline-block; background: #EFF6FF; color: var(--cobalt); font-family: monospace;
+      font-size: 0.7rem; font-weight: 700; padding: 2px 6px; border-radius: 5px; margin-top: 2px;
+    }
+    .asesor-actions { display: flex; gap: 5px; flex-wrap: wrap; }
+    .yaw-shift-box {
+      background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 11px; padding: 11px 12px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .yaw-nudge-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+    .yaw-nudge-btn {
+      padding: 6px 4px; border-radius: 7px; border: 1px solid #93C5FD; background: #fff;
+      color: var(--navy); font-size: 0.74rem; font-weight: 800; cursor: pointer;
+    }
+    .yaw-nudge-btn:hover { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+    .btn-replace-bandeja {
+      width: 100%; background: #FEF3C7; color: #92400E; border: 1.5px solid #F59E0B;
+      padding: 9px 12px; border-radius: 9px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+    }
+    .btn-replace-bandeja:hover { background: #FDE68A; color: #78350F; }
 
     .pano-bottom-actions {
       position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 40;
@@ -553,7 +584,7 @@
 
     @media (max-width: 960px) {
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .settings-bar, .settings-bar.gestor-layout, .pdf-brand-body { grid-template-columns: 1fr; }
+      .settings-bar, .settings-bar.gestor-layout, .pdf-brand-body, .comm-tools-body { grid-template-columns: 1fr; }
     }
     @media (max-width: 860px) {
       .editor-grid, .editor-grid.expanded-mode { grid-template-columns: 1fr; }
@@ -701,6 +732,87 @@
           <span>Mostrar precio al público en lotes <strong>Vendidos</strong></span>
           <span id="sold-price-hint-tag" class="settings-hint-tag">Oculto por defecto (recomendado)</span>
         </label>
+      </div>
+    </div>
+
+    <!-- PANEL COMERCIAL: ASESORES (ENLACES POR VENDEDOR), CALCULADORA DE CUOTAS Y AGENDA -->
+    <div id="commercial-tools-panel" class="pdf-brand-card">
+      <div class="pdf-brand-header" onclick="toggleCommercialToolsPanel()">
+        <div class="pdf-brand-title">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <span>Equipo de Asesores (Enlaces por Vendedor), Calculadora de Cuotas y Agenda</span>
+          <span id="asesores-count-pill" class="pdf-status-pill pdf-status-on">0 asesores</span>
+        </div>
+        <span id="comm-panel-chevron" style="font-size:0.78rem;font-weight:700;color:var(--cobalt);">Configurar ▼</span>
+      </div>
+
+      <div class="comm-tools-body">
+        <div>
+          <div style="font-size:0.82rem;font-weight:800;color:var(--navy);margin-bottom:8px;">Enlaces Personalizados por Vendedor (<code>?asesor=nombre</code>)</div>
+          <p style="font-size:0.75rem;color:var(--slate-600);margin-bottom:10px;line-height:1.45;">
+            Cada asesor comparte su enlace único del mismo tour 360°. Automáticamente los botones de WhatsApp, Agenda y Fichas PDF salen a nombre y teléfono de ese asesor.
+          </p>
+
+          <input type="hidden" id="as-orig-slug" value="" />
+          <div class="two-cols" style="margin-bottom:7px;">
+            <div>
+              <label class="field-lbl">Nombre del Asesor *</label>
+              <input type="text" id="as-nombre" class="form-ctrl" placeholder="Ej. María López" />
+            </div>
+            <div>
+              <label class="field-lbl">WhatsApp del Asesor *</label>
+              <input type="tel" id="as-wa" class="form-ctrl" placeholder="Ej. 50498887777" />
+            </div>
+          </div>
+          <div class="two-cols" style="margin-bottom:8px;">
+            <div>
+              <label class="field-lbl">Cargo / Rol (opcional)</label>
+              <input type="text" id="as-cargo" class="form-ctrl" placeholder="Asesor de Ventas" />
+            </div>
+            <div>
+              <label class="field-lbl">Enlace Agenda / Calendly (opcional)</label>
+              <input type="url" id="as-agenda" class="form-ctrl" placeholder="https://calendly.com/..." />
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button id="btn-save-asesor" type="button" class="btn-save-row" style="flex:1.5;padding:9px 12px;" onclick="saveAsesor()">Agregar / Guardar Asesor</button>
+            <button type="button" class="btn-logout" style="flex:0.7;" onclick="clearAsesorForm()">Limpiar</button>
+          </div>
+
+          <div id="asesores-list" class="asesor-list">
+            <div style="font-size:0.77rem;color:var(--slate-500);">Aún no hay asesores registrados en este proyecto.</div>
+          </div>
+        </div>
+
+        <div style="background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:9px;">
+          <div style="font-size:0.82rem;font-weight:800;color:var(--navy);">Calculadora de Prima / Cuota y Agenda</div>
+          <label class="pdf-switch-row" style="margin-bottom:0;padding:8px 10px;font-size:0.78rem;">
+            <input type="checkbox" id="calc-activo-chk" checked />
+            <span>Mostrar simulador de Prima y Cuota Mensual en lotes</span>
+          </label>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;">
+            <div>
+              <label class="field-lbl">Prima (%)</label>
+              <input type="number" id="calc-prima-pct" class="form-ctrl" value="20" min="0" max="90" step="1" />
+            </div>
+            <div>
+              <label class="field-lbl">Tasa anual (%)</label>
+              <input type="number" id="calc-tasa-anual" class="form-ctrl" value="10" min="0" max="40" step="0.25" />
+            </div>
+            <div>
+              <label class="field-lbl">Plazo (años)</label>
+              <input type="number" id="calc-plazo-anios" class="form-ctrl" value="10" min="1" max="40" step="1" />
+            </div>
+          </div>
+
+          <div>
+            <label class="field-lbl">Enlace de Agenda General del Proyecto (Calendly / Google Calendar)</label>
+            <input type="url" id="proj-agenda-url" class="form-ctrl" placeholder="Opcional: si queda vacío, agenda directo por WhatsApp" />
+          </div>
+
+          <button id="btn-save-comm-tools" type="button" class="btn-save-row" style="padding:10px;" onclick="saveCommercialToolsSettings()">Guardar Calculadora y Agenda</button>
+        </div>
       </div>
     </div>
 
@@ -1035,8 +1147,11 @@
               Subir Panorámica 360° desde PC o Teléfono (sin comprimir)
               <input type="file" id="sc-file-input" accept="image/*" style="display:none;" onchange="handleScenePanoUpload(this)">
             </label>
-            <button type="button" class="btn-drive-bandeja" style="margin-top:8px;" onclick="openBandejaModal('scene')">
-              Importar panorámica pesada desde Bandeja_360 (Drive)
+            <button id="btn-replace-bandeja-scene" type="button" class="btn-replace-bandeja" style="margin-top:8px;" onclick="openBandejaModal('replace_scene')">
+              Reemplazar Esfera de Esta Escena desde Bandeja_360 (conserva lotes)
+            </button>
+            <button type="button" class="btn-drive-bandeja" style="margin-top:6px;" onclick="openBandejaModal('scene')">
+              Importar como Escena Nueva desde Bandeja_360 (Drive)
             </button>
             <input type="url" id="sc-img-url" class="form-ctrl" style="margin-top:7px;" placeholder="O pega enlace directo (GitHub / Drive)...">
           </div>
@@ -1044,6 +1159,26 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button id="btn-save-scene" class="btn-login-primary" style="padding:10px;font-size:0.84rem;flex:1;" onclick="saveSceneAdmin()">Guardar Escena</button>
             <button id="btn-del-scene" class="btn-logout" style="display:none;background:#FEE2E2;color:#B91C1C;border:none;" onclick="deleteActiveSceneAdmin()">Eliminar</button>
+          </div>
+
+          <div class="yaw-shift-box">
+            <div style="font-size:0.78rem;font-weight:800;color:var(--navy);">Ajuste Global de Giro Horizontal (Waypoints Dron)</div>
+            <div style="font-size:0.71rem;color:var(--slate-600);line-height:1.35;">
+              Si reemplazaste la esfera con un vuelo nuevo y los lotes quedaron rotados unos grados, ajústalos todos juntos aquí con vista previa en vivo:
+            </div>
+            <div class="yaw-nudge-grid">
+              <button type="button" class="yaw-nudge-btn" onclick="nudgeSceneYawShift(-10)">-10°</button>
+              <button type="button" class="yaw-nudge-btn" onclick="nudgeSceneYawShift(-5)">-5°</button>
+              <button type="button" class="yaw-nudge-btn" onclick="nudgeSceneYawShift(-1)">-1°</button>
+              <button type="button" class="yaw-nudge-btn" onclick="nudgeSceneYawShift(1)">+1°</button>
+              <button type="button" class="yaw-nudge-btn" onclick="nudgeSceneYawShift(5)">+5°</button>
+              <button type="button" class="yaw-nudge-btn" onclick="nudgeSceneYawShift(10)">+10°</button>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <input type="number" step="0.5" id="sc-yaw-shift" class="form-ctrl" style="width:82px;text-align:center;font-weight:800;" value="0" oninput="setSceneYawShift(Number(this.value))" />
+              <button id="btn-apply-yaw-shift" type="button" class="btn-save-row" style="flex:1;" onclick="applySceneYawShift()">Guardar Giro</button>
+              <button type="button" class="btn-logout" style="padding:7px 9px;" onclick="resetSceneYawShiftPreview()">0°</button>
+            </div>
           </div>
 
           <div style="background:var(--slate-50);border:1px solid var(--slate-200);border-radius:10px;padding:10px 12px;font-size:0.76rem;color:var(--slate-600);line-height:1.45;">
@@ -1323,6 +1458,8 @@
     let PROJ_LOTES = [];
     let PROJ_ROTULOS = [];
     let PROJ_ESCENAS = [];
+    let PROJ_ASESORES = [];
+    let PENDING_YAW_SHIFT = 0;
     let ACTIVE_SCENE = 'principal';
     let LOTS_ACTIVE_SCENE = 'principal';
     let ROT_ACTIVE_SCENE = 'principal';
@@ -1464,12 +1601,19 @@
       document.getElementById('kpi-val-sold').textContent = `Vendido: ${curr}${valSold.toLocaleString()}`;
     }
 
-    function buildReadonlyLotsHotspots(sceneId) {
+    function normYawAdmin(val) {
+      let y = Number(val || 0);
+      y = (((y + 180) % 360) + 360) % 360 - 180;
+      return Number(y.toFixed(2));
+    }
+
+    function buildReadonlyLotsHotspots(sceneId, yawOffset) {
+      const dYaw = Number(yawOffset || 0);
       return PROJ_LOTES
         .filter(l => l.Escena_ID === sceneId && !isLotUnplaced(l))
         .map(lot => ({
           pitch: lot.Pitch,
-          yaw: lot.Yaw,
+          yaw: normYawAdmin(lot.Yaw + dYaw),
           createTooltipFunc: (div) => {
             div.innerHTML = '';
             const inner = document.createElement('div');
@@ -1481,11 +1625,12 @@
         }));
     }
 
-    function buildReadonlyRotuloHotspots(sceneId) {
+    function buildReadonlyRotuloHotspots(sceneId, yawOffset) {
+      const dYaw = Number(yawOffset || 0);
       const items = PROJ_ROTULOS.filter(r => r.Media_URL === '' && r.Escena_ID === sceneId);
       return items.map(r => ({
         pitch: r.Pitch,
-        yaw: r.Yaw,
+        yaw: normYawAdmin(r.Yaw + dYaw),
         createTooltipFunc: (div) => {
           div.innerHTML = '';
           const iconKey = r.Icono || (r.Destino ? 'mirador' : '');
@@ -1983,10 +2128,15 @@
         sheetBanner.style.display = 'none';
       }
 
-      const [rawLotes, rawRotulos, rawEscenas] = await Promise.all([
+      PENDING_YAW_SHIFT = 0;
+      const yawInpReset = document.getElementById('sc-yaw-shift');
+      if (yawInpReset) yawInpReset.value = 0;
+
+      const [rawLotes, rawRotulos, rawEscenas, rawAsesores] = await Promise.all([
         fetchSheetTab('Lotes'),
         fetchSheetTab('Rotulos'),
-        fetchSheetTab('Escenas').catch(() => [])
+        fetchSheetTab('Escenas').catch(() => []),
+        fetchSheetTab('Asesores').catch(() => [])
       ]);
 
       PROJ_LOTES = rawLotes
@@ -2034,6 +2184,20 @@
           }))
       ];
 
+      PROJ_ASESORES = rawAsesores
+        .filter(r => r.rowNumber > 1 && String(r.cells[0]).trim() === CURRENT_PROJ.ID)
+        .map(r => ({
+          rowNumber: r.rowNumber,
+          Slug: String(r.cells[1] || '').trim(),
+          Nombre: String(r.cells[2] || '').trim(),
+          WhatsApp: String(r.cells[3] || '').trim(),
+          Cargo: String(r.cells[4] || '').trim(),
+          Agenda_URL: String(r.cells[5] || '').trim()
+        }))
+        .filter(a => a.Slug);
+
+      populateCommercialToolsFields();
+      renderAsesoresList();
       updateKpiBar();
       renderUnplacedLotsTray();
       renderLotsScenesBar();
@@ -2124,6 +2288,185 @@
     // =========================================================================
     // CONFIGURACIÓN DE FICHA PDF, MARCA DE INMOBILIARIA Y VISTA CENITAL
     // =========================================================================
+    // =========================================================================
+    // EQUIPO DE ASESORES (ENLACES POR VENDEDOR), CALCULADORA Y AGENDA
+    // =========================================================================
+    function toggleCommercialToolsPanel() {
+      const card = document.getElementById('commercial-tools-panel');
+      const chev = document.getElementById('comm-panel-chevron');
+      const isOpen = card.classList.toggle('open');
+      if (chev) chev.textContent = isOpen ? 'Ocultar ▲' : 'Configurar ▼';
+    }
+
+    function populateCommercialToolsFields() {
+      if (!CURRENT_PROJ) return;
+      const calcOn = String(CURRENT_PROJ.Calc_Activo || 'SI').trim().toUpperCase() !== 'NO';
+      document.getElementById('calc-activo-chk').checked = calcOn;
+      document.getElementById('calc-prima-pct').value = CURRENT_PROJ.Calc_Prima_Pct !== undefined && CURRENT_PROJ.Calc_Prima_Pct !== '' ? Number(CURRENT_PROJ.Calc_Prima_Pct) : 20;
+      document.getElementById('calc-tasa-anual').value = CURRENT_PROJ.Calc_Tasa_Anual !== undefined && CURRENT_PROJ.Calc_Tasa_Anual !== '' ? Number(CURRENT_PROJ.Calc_Tasa_Anual) : 10;
+      document.getElementById('calc-plazo-anios').value = CURRENT_PROJ.Calc_Plazo_Anios !== undefined && CURRENT_PROJ.Calc_Plazo_Anios !== '' ? Number(CURRENT_PROJ.Calc_Plazo_Anios) : 10;
+      document.getElementById('proj-agenda-url').value = String(CURRENT_PROJ.Agenda_URL || '').trim();
+      clearAsesorForm();
+    }
+
+    function getAsesorShareUrl(slug) {
+      if (!CURRENT_PROJ) return '';
+      const basePath = window.location.href.split('?')[0].replace(/admin[^/]*\.html$/i, 'index.html');
+      const cleanBase = basePath.endsWith('index.html') ? basePath.replace(/index\.html$/i, '') : basePath;
+      return `${cleanBase}?proyecto=${encodeURIComponent(CURRENT_PROJ.ID)}&asesor=${encodeURIComponent(slug)}`;
+    }
+
+    function renderAsesoresList() {
+      const box = document.getElementById('asesores-list');
+      const pill = document.getElementById('asesores-count-pill');
+      if (pill) {
+        pill.textContent = `${PROJ_ASESORES.length} ${PROJ_ASESORES.length === 1 ? 'asesor' : 'asesores'}`;
+        pill.className = 'pdf-status-pill ' + (PROJ_ASESORES.length > 0 ? 'pdf-status-on' : 'pdf-status-off');
+      }
+      if (!box) return;
+      if (!PROJ_ASESORES.length) {
+        box.innerHTML = '<div style="font-size:0.77rem;color:var(--slate-500);padding:6px 2px;">Aún no hay asesores registrados. Agrega el primero arriba para generar su enlace único.</div>';
+        return;
+      }
+
+      box.innerHTML = PROJ_ASESORES.map(a => {
+        const safeSlug = a.Slug.replace(/'/g, "\'");
+        return `
+          <div class="asesor-card">
+            <div class="asesor-meta">
+              <strong>${a.Nombre}</strong> <span style="font-size:0.72rem;color:var(--slate-500);">• +${a.WhatsApp}</span><br>
+              <span class="asesor-slug-code">?asesor=${a.Slug}</span>
+              ${a.Cargo ? `<span style="font-size:0.7rem;color:var(--slate-500);margin-left:5px;">${a.Cargo}</span>` : ''}
+            </div>
+            <div class="asesor-actions">
+              <button type="button" class="btn-mini" style="background:var(--emerald-dark);color:#fff;" onclick="copyAsesorLink('${safeSlug}')">Copiar Enlace</button>
+              <button type="button" class="btn-mini" style="background:var(--navy);color:#fff;" onclick="openAsesorLink('${safeSlug}')">Abrir</button>
+              <button type="button" class="btn-mini" style="background:var(--cobalt);color:#fff;" onclick="editAsesor('${safeSlug}')">Editar</button>
+              <button type="button" class="btn-mini" style="background:#FEE2E2;color:#B91C1C;" onclick="deleteAsesor('${safeSlug}')">Borrar</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function clearAsesorForm() {
+      document.getElementById('as-orig-slug').value = '';
+      document.getElementById('as-nombre').value = '';
+      document.getElementById('as-wa').value = '';
+      document.getElementById('as-cargo').value = '';
+      document.getElementById('as-agenda').value = '';
+    }
+
+    function editAsesor(slug) {
+      const a = PROJ_ASESORES.find(x => x.Slug === slug);
+      if (!a) return;
+      document.getElementById('as-orig-slug').value = a.Slug;
+      document.getElementById('as-nombre').value = a.Nombre;
+      document.getElementById('as-wa').value = a.WhatsApp;
+      document.getElementById('as-cargo').value = a.Cargo || '';
+      document.getElementById('as-agenda').value = a.Agenda_URL || '';
+      document.getElementById('as-nombre').focus();
+    }
+
+    async function saveAsesor() {
+      if (!CURRENT_PROJ) return;
+      const origSlug = document.getElementById('as-orig-slug').value.trim();
+      const nombre = document.getElementById('as-nombre').value.trim();
+      const whatsapp = document.getElementById('as-wa').value.trim().replace(/\D/g, '');
+      const cargo = document.getElementById('as-cargo').value.trim();
+      const agendaUrl = document.getElementById('as-agenda').value.trim();
+
+      if (!nombre || !whatsapp) {
+        showToast('Ingresa el nombre y el número de WhatsApp del asesor.');
+        return;
+      }
+
+      await runWithTimer('btn-save-asesor', 'Guardando', async () => {
+        const res = await apiCall({
+          action: 'save_asesor',
+          proyecto_id: CURRENT_PROJ.ID,
+          original_slug: origSlug,
+          nombre: nombre,
+          whatsapp: whatsapp,
+          cargo: cargo,
+          agenda_url: agendaUrl
+        });
+        if (res.ok) {
+          showToast(res.message || 'Asesor guardado');
+          clearAsesorForm();
+          await selectProject(CURRENT_PROJ.ID);
+        } else {
+          showToast('Error: ' + (res.error || 'No se pudo guardar el asesor'));
+        }
+      });
+    }
+
+    async function deleteAsesor(slug) {
+      const a = PROJ_ASESORES.find(x => x.Slug === slug);
+      if (!confirm(`¿Eliminar al asesor "${a ? a.Nombre : slug}" y desactivar su enlace personalizado?`)) return;
+      showToast('Eliminando asesor...');
+      const res = await apiCall({
+        action: 'delete_asesor',
+        proyecto_id: CURRENT_PROJ.ID,
+        slug: slug
+      });
+      if (res.ok) {
+        showToast('Asesor eliminado');
+        await selectProject(CURRENT_PROJ.ID);
+      } else {
+        showToast('Error: ' + (res.error || ''));
+      }
+    }
+
+    function copyAsesorLink(slug) {
+      const url = getAsesorShareUrl(slug);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          showToast('Enlace del asesor copiado: ' + url);
+        }).catch(() => {
+          prompt('Copia el enlace personalizado del asesor:', url);
+        });
+      } else {
+        prompt('Copia el enlace personalizado del asesor:', url);
+      }
+    }
+
+    function openAsesorLink(slug) {
+      const url = getAsesorShareUrl(slug);
+      if (url) window.open(url, '_blank');
+    }
+
+    async function saveCommercialToolsSettings() {
+      if (!CURRENT_PROJ) return;
+      const calcActivo = document.getElementById('calc-activo-chk').checked ? 'SI' : 'NO';
+      const prima = Number(document.getElementById('calc-prima-pct').value || 20);
+      const tasa = Number(document.getElementById('calc-tasa-anual').value || 10);
+      const plazo = Number(document.getElementById('calc-plazo-anios').value || 10);
+      const agendaUrl = document.getElementById('proj-agenda-url').value.trim();
+
+      await runWithTimer('btn-save-comm-tools', 'Guardando', async () => {
+        const res = await apiCall({
+          action: 'update_project_settings',
+          proyecto_id: CURRENT_PROJ.ID,
+          calc_activo: calcActivo,
+          calc_prima_pct: prima,
+          calc_tasa_anual: tasa,
+          calc_plazo_anios: plazo,
+          agenda_url: agendaUrl
+        });
+        if (res.ok) {
+          CURRENT_PROJ.Calc_Activo = calcActivo;
+          CURRENT_PROJ.Calc_Prima_Pct = prima;
+          CURRENT_PROJ.Calc_Tasa_Anual = tasa;
+          CURRENT_PROJ.Calc_Plazo_Anios = plazo;
+          CURRENT_PROJ.Agenda_URL = agendaUrl;
+          showToast('Calculadora de cuotas y enlace de agenda guardados');
+        } else {
+          showToast('Error: ' + (res.error || 'No se pudo guardar'));
+        }
+      });
+    }
+
     function togglePdfBrandPanel() {
       const card = document.getElementById('pdf-brand-panel');
       const chev = document.getElementById('pdf-panel-chevron');
@@ -2582,6 +2925,9 @@
 
     function selectSceneForEditing(sceneId) {
       SCENES_ACTIVE_ID = sceneId;
+      PENDING_YAW_SHIFT = 0;
+      const yInp = document.getElementById('sc-yaw-shift');
+      if (yInp) yInp.value = 0;
       const sc = PROJ_ESCENAS.find(s => s.Escena_ID === sceneId);
       if (sc) fillSceneFormFromObj(sc);
       renderScenesManagerTab();
@@ -2600,15 +2946,69 @@
     function initScenesViewer() {
       const sc = PROJ_ESCENAS.find(s => s.Escena_ID === SCENES_ACTIVE_ID) || PROJ_ESCENAS[0];
       if (!sc) return;
+      const keepPitch = scenesViewer ? scenesViewer.getPitch() : Number(sc.Pitch || -20);
+      const keepYaw = scenesViewer ? scenesViewer.getYaw() : Number(sc.Yaw || 0);
       if (scenesViewer) { try { scenesViewer.destroy(); } catch (e) {} }
 
       scenesViewer = pannellum.viewer('admin-pano-scenes', {
         type: 'equirectangular',
         panorama: normalizeGitHubUrl(sc.Imagen_360),
         autoLoad: true,
-        pitch: Number(sc.Pitch || -20),
-        yaw: Number(sc.Yaw || 0),
-        hotSpots: [...buildReadonlyLotsHotspots(sc.Escena_ID), ...buildReadonlyRotuloHotspots(sc.Escena_ID)]
+        pitch: keepPitch,
+        yaw: keepYaw,
+        hotSpots: [
+          ...buildReadonlyLotsHotspots(sc.Escena_ID, PENDING_YAW_SHIFT),
+          ...buildReadonlyRotuloHotspots(sc.Escena_ID, PENDING_YAW_SHIFT)
+        ]
+      });
+    }
+
+    function nudgeSceneYawShift(delta) {
+      const inp = document.getElementById('sc-yaw-shift');
+      const cur = Number((inp && inp.value) || 0);
+      const next = Number((cur + delta).toFixed(1));
+      if (inp) inp.value = next;
+      setSceneYawShift(next);
+    }
+
+    function setSceneYawShift(val) {
+      PENDING_YAW_SHIFT = isNaN(val) ? 0 : val;
+      initScenesViewer();
+    }
+
+    function resetSceneYawShiftPreview() {
+      PENDING_YAW_SHIFT = 0;
+      const inp = document.getElementById('sc-yaw-shift');
+      if (inp) inp.value = 0;
+      initScenesViewer();
+    }
+
+    async function applySceneYawShift() {
+      if (!CURRENT_PROJ) return;
+      const val = Number(document.getElementById('sc-yaw-shift').value || 0);
+      if (!val) {
+        showToast('Usa los botones (-5°, -1°, +1°, +5°) para ajustar el giro antes de guardar.');
+        return;
+      }
+      if (!confirm(`¿Aplicar un giro horizontal de ${val > 0 ? '+' : ''}${val}° a todos los lotes y rótulos de la escena "${SCENES_ACTIVE_ID}"?`)) return;
+
+      await runWithTimer('btn-apply-yaw-shift', 'Aplicando giro', async () => {
+        const res = await apiCall({
+          action: 'shift_scene_yaw',
+          proyecto_id: CURRENT_PROJ.ID,
+          escena_id: SCENES_ACTIVE_ID,
+          delta_yaw: val,
+          include_camera: true
+        });
+        if (res.ok) {
+          PENDING_YAW_SHIFT = 0;
+          document.getElementById('sc-yaw-shift').value = 0;
+          showToast(res.message || 'Giro horizontal guardado en todos los puntos');
+          await selectProject(CURRENT_PROJ.ID);
+          switchTab('escenas');
+        } else {
+          showToast('Error: ' + (res.error || 'No se pudo aplicar el giro'));
+        }
       });
     }
 
@@ -2793,6 +3193,33 @@
       }
 
       if (!CURRENT_PROJ) return;
+
+      if (BANDEJA_TARGET_MODE === 'replace_scene') {
+        const targetId = SCENES_ACTIVE_ID || 'principal';
+        const targetObj = PROJ_ESCENAS.find(s => s.Escena_ID === targetId);
+        const targetName = targetObj ? targetObj.Nombre : targetId;
+        if (!confirm(`¿Reemplazar la esfera 360° de "${targetName}" con "${fileName}"?\n\nTodos tus lotes, rótulos y galerías se mantendrán exactamente en su lugar.`)) return;
+
+        await runWithTimer(btnEl, 'Reemplazando', async () => {
+          const res = await apiCall({
+            action: 'import_scene_from_bandeja',
+            proyecto_id: CURRENT_PROJ.ID,
+            file_id: fileId,
+            replace_scene_id: targetId
+          });
+          if (res.ok) {
+            if (targetId === 'principal' && res.url) CURRENT_PROJ.Imagen_360 = res.url;
+            closeBandejaModal();
+            showToast(res.message || 'Esfera reemplazada manteniendo todos los lotes intactos');
+            await selectProject(CURRENT_PROJ.ID);
+            SCENES_ACTIVE_ID = targetId;
+            switchTab('escenas');
+          } else {
+            showToast('Error: ' + (res.error || 'No se pudo reemplazar la esfera'));
+          }
+        });
+        return;
+      }
       const cleanName = fileName.replace(/\.[^.]+$/, '');
       const customName = prompt('Nombre para esta escena en el recorrido 360°:', cleanName);
       if (customName === null) return;

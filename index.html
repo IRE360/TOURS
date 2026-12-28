@@ -530,6 +530,114 @@
     .btn-pdf-top:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-pdf-top svg { width: 15px; height: 15px; stroke: #FFFFFF; stroke-width: 2.2; fill: none; flex-shrink: 0; }
     .pdf-lbl-short { display: none; }
+    .btn-search-lots-top {
+      background: rgba(16, 185, 129, 0.9); color: #FFFFFF; border: 1px solid rgba(167, 243, 208, 0.55);
+      padding: 8px 13px; border-radius: 10px; font-weight: 700; font-size: 0.8rem; cursor: pointer;
+      backdrop-filter: blur(6px); display: inline-flex; align-items: center; gap: 6px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-search-lots-top:hover { background: var(--emerald-dark); border-color: #fff; }
+    .btn-search-lots-top svg { width: 15px; height: 15px; stroke: #FFFFFF; stroke-width: 2.3; fill: none; flex-shrink: 0; }
+    .search-lbl-short { display: none; }
+
+    /* PANEL BUSCADOR DE LOTES CON CÁMARA TELEDIRIGIDA */
+    .lot-finder-drawer {
+      display: none;
+      position: absolute; top: 62px; left: 16px; z-index: 230;
+      width: 325px; max-width: calc(100vw - 24px); max-height: calc(100vh - 135px);
+      background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(10px);
+      border: 1px solid var(--slate-200); border-radius: 16px;
+      box-shadow: 0 20px 45px rgba(10, 25, 49, 0.42);
+      flex-direction: column; overflow: hidden;
+    }
+    .lot-finder-drawer.open { display: flex; }
+    .lf-header {
+      background: var(--navy); color: #fff; padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .lf-header h4 { font-size: 0.88rem; font-weight: 800; }
+    .lf-header span { font-size: 0.72rem; color: var(--sky); font-weight: 700; }
+    .lf-close {
+      background: rgba(255,255,255,0.14); color: #fff; border: none; width: 26px; height: 26px;
+      border-radius: 50%; cursor: pointer; font-weight: 800; font-size: 1rem;
+    }
+    .lf-filters {
+      padding: 10px 12px; background: var(--slate-50); border-bottom: 1px solid var(--slate-200);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 7px;
+    }
+    .lf-ctrl {
+      width: 100%; padding: 7px 9px; border-radius: 8px; border: 1px solid var(--slate-200);
+      font-size: 0.77rem; font-weight: 600; color: var(--navy); background: #fff; outline: none;
+    }
+    .lf-ctrl:focus { border-color: var(--cobalt); }
+    .lf-list {
+      overflow-y: auto; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .lf-item {
+      background: #fff; border: 1px solid var(--slate-200); border-radius: 10px; padding: 9px 11px;
+      cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .lf-item:hover { border-color: var(--cobalt); background: #EFF6FF; }
+    .lf-item-main { min-width: 0; }
+    .lf-item-title { font-size: 0.84rem; font-weight: 800; color: var(--navy); display: flex; align-items: center; gap: 6px; }
+    .lf-item-sub { font-size: 0.73rem; color: var(--slate-600); margin-top: 2px; }
+    .lf-item-price { font-size: 0.82rem; font-weight: 800; color: var(--emerald-dark); white-space: nowrap; text-align: right; }
+    .lf-go-tag { font-size: 0.67rem; font-weight: 700; color: var(--cobalt); display: block; margin-top: 2px; }
+
+    /* ASESOR ACTIVO, CALCULADORA Y AGENDA DENTRO DEL MODAL */
+    .advisor-chip-modal {
+      display: none; align-items: center; gap: 8px; background: #EFF6FF; border: 1px solid #BFDBFE;
+      color: var(--navy); padding: 7px 11px; border-radius: 10px; font-size: 0.77rem; font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .advisor-chip-modal svg { width: 15px; height: 15px; stroke: var(--cobalt); fill: none; stroke-width: 2.2; flex-shrink: 0; }
+
+    .lot-calc-wrap {
+      display: none; border: 1px solid var(--slate-200); border-radius: 12px; margin-bottom: 14px;
+      overflow: hidden; background: var(--slate-50);
+    }
+    .lot-calc-toggle {
+      width: 100%; background: #F1F5F9; border: none; padding: 9px 12px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 0.8rem; font-weight: 800; color: var(--navy);
+    }
+    .lot-calc-body { display: none; padding: 11px 12px; flex-direction: column; gap: 9px; border-top: 1px solid var(--slate-200); }
+    .lot-calc-wrap.open .lot-calc-body { display: flex; }
+    .calc-inputs-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
+    .calc-inp-group label { font-size: 0.68rem; font-weight: 700; color: var(--slate-600); display: block; margin-bottom: 2px; }
+    .calc-inp-group input {
+      width: 100%; padding: 6px 7px; border-radius: 7px; border: 1px solid var(--slate-200);
+      font-size: 0.82rem; font-weight: 700; color: var(--navy); background: #fff; text-align: center;
+    }
+    .calc-results-row { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 6px; }
+    .calc-res-box {
+      background: #fff; border: 1px solid var(--slate-200); border-radius: 8px; padding: 7px 6px; text-align: center;
+    }
+    .calc-res-box span { font-size: 0.65rem; color: var(--slate-500); display: block; }
+    .calc-res-box strong { font-size: 0.84rem; color: var(--navy); }
+    .calc-res-box.highlight { background: #ECFDF5; border-color: #A7F3D0; }
+    .calc-res-box.highlight strong { color: var(--emerald-dark); font-size: 0.9rem; }
+
+    .btn-schedule-lot {
+      display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+      margin-top: 8px; background: var(--navy); color: #fff; border: none;
+      padding: 11px 14px; border-radius: 12px; font-weight: 800; font-size: 0.86rem;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .btn-schedule-lot:hover { background: var(--cobalt); }
+    .btn-schedule-lot svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2.1; fill: none; }
+
+    .schedule-mini-form {
+      display: none; margin-top: 9px; background: var(--slate-50); border: 1px solid #BFDBFE;
+      border-radius: 12px; padding: 12px; flex-direction: column; gap: 8px;
+    }
+    .schedule-mini-form.open { display: flex; }
+    .sched-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .sched-ctrl {
+      width: 100%; padding: 8px 9px; border-radius: 8px; border: 1px solid var(--slate-200);
+      font-size: 0.81rem; font-weight: 600; color: var(--navy); background: #fff;
+    }
 
     .legend-bar {
       background: rgba(10, 25, 49, 0.9); color: #fff; padding: 7px 14px; border-radius: 999px;
@@ -762,8 +870,8 @@
       .topbar-left-group {
         width: 100%; justify-content: center; flex-wrap: nowrap; gap: 5px;
       }
-      .btn-back, .btn-vr, .btn-maps-top, .btn-pdf-top {
-        padding: 5px 8px; font-size: 0.65rem; border-radius: 8px; gap: 4px;
+      .btn-back, .btn-vr, .btn-maps-top, .btn-pdf-top, .btn-search-lots-top {
+        padding: 5px 7px; font-size: 0.62rem; border-radius: 8px; gap: 3px;
         white-space: nowrap; line-height: 1.1;
       }
       .btn-back, .btn-vr, .btn-maps-top {
@@ -772,11 +880,15 @@
       .btn-pdf-top {
         background: rgba(29, 78, 216, 0.78); border-color: rgba(56, 189, 248, 0.48);
       }
-      .btn-vr { padding: 5px 7px; }
-      .btn-vr svg { width: 14px; height: 14px; }
-      .btn-maps-top svg, .btn-pdf-top svg { width: 12px; height: 12px; }
-      .pdf-lbl-full { display: none; }
-      .pdf-lbl-short { display: inline; }
+      .btn-search-lots-top {
+        background: rgba(16, 185, 129, 0.8); border-color: rgba(167, 243, 208, 0.45);
+      }
+      .btn-vr { padding: 5px 6px; }
+      .btn-vr svg { width: 13px; height: 13px; }
+      .btn-maps-top svg, .btn-pdf-top svg, .btn-search-lots-top svg { width: 11px; height: 11px; }
+      .pdf-lbl-full, .search-lbl-full { display: none; }
+      .pdf-lbl-short, .search-lbl-short { display: inline; }
+      .lot-finder-drawer { top: 68px; left: 8px; right: 8px; width: auto; max-height: calc(100vh - 140px); }
 
       .legend-bar {
         font-size: 0.59rem; padding: 3px 9px; gap: 9px;
@@ -1133,9 +1245,13 @@
           <svg viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"></path><circle cx="12" cy="11" r="2.2"></circle></svg>
           <span data-i18n="v_maps">Ubicación</span>
         </a>
+        <button id="btn-search-lots-top" type="button" class="btn-search-lots-top" onclick="toggleLotFinderDrawer()">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>
+          <span class="search-lbl-full" data-i18n="v_search_lots">Buscar Lote</span><span class="search-lbl-short" data-i18n="v_search_lots_short">Lotes</span>
+        </button>
         <button id="btn-proj-pdf-top" type="button" class="btn-pdf-top" style="display:none;" onclick="downloadFullProjectPdf()">
           <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><polyline points="9 15 12 18 15 15"></polyline></svg>
-          <span id="btn-proj-pdf-txt" class="pdf-lbl-full" data-i18n="v_proj_pdf">Ficha Proyecto PDF</span><span id="btn-proj-pdf-short" class="pdf-lbl-short" data-i18n="v_proj_pdf_short">Ficha PDF</span>
+          <span id="btn-proj-pdf-txt" class="pdf-lbl-full" data-i18n="v_proj_pdf">Ficha Proyecto PDF</span><span id="btn-proj-pdf-short" class="pdf-lbl-short" data-i18n="v_proj_pdf_short">PDF</span>
         </button>
       </div>
 
@@ -1149,6 +1265,29 @@
         <h4 id="v-project-name">Proyecto</h4>
         <p id="v-project-loc">Ubicación</p>
       </div>
+    </div>
+
+    <div id="lot-finder-drawer" class="lot-finder-drawer">
+      <div class="lf-header">
+        <div>
+          <h4 data-i18n="lf_title">Buscador de Lotes</h4>
+          <span id="lf-count-lbl">0 disponibles</span>
+        </div>
+        <button type="button" class="lf-close" onclick="closeLotFinderDrawer()">×</button>
+      </div>
+      <div class="lf-filters">
+        <select id="lf-status" class="lf-ctrl" onchange="renderLotFinderList()">
+          <option value="Disponible">Disponibles</option>
+          <option value="Reservado">Reservados</option>
+          <option value="ALL">Todos</option>
+        </select>
+        <select id="lf-block" class="lf-ctrl" onchange="renderLotFinderList()">
+          <option value="ALL">Todos los bloques</option>
+        </select>
+        <input type="number" id="lf-max-price" class="lf-ctrl" placeholder="Precio máx." oninput="renderLotFinderList()" />
+        <input type="number" id="lf-min-area" class="lf-ctrl" placeholder="Área mín. (m²)" oninput="renderLotFinderList()" />
+      </div>
+      <div id="lf-list" class="lf-list"></div>
     </div>
 
     <div id="panorama"></div>
@@ -1182,12 +1321,73 @@
         </div>
       </div>
 
+      <div id="m-advisor-chip" class="advisor-chip-modal">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        <span id="m-advisor-txt"></span>
+      </div>
+
       <div id="m-desc" class="modal-desc" style="display:none;"></div>
+
+      <div id="lot-calc-wrap" class="lot-calc-wrap">
+        <button type="button" class="lot-calc-toggle" onclick="toggleLotCalc()">
+          <span data-i18n="calc_toggle">Simular Prima y Cuota Mensual</span>
+          <span id="lot-calc-chev" style="color:var(--cobalt);">▼</span>
+        </button>
+        <div class="lot-calc-body">
+          <div class="calc-inputs-row">
+            <div class="calc-inp-group">
+              <label data-i18n="calc_prima_lbl">Prima (%)</label>
+              <input type="number" id="calc-in-prima" min="0" max="90" step="1" value="20" oninput="recalcLotFinancing()" />
+            </div>
+            <div class="calc-inp-group">
+              <label data-i18n="calc_tasa_lbl">Tasa anual (%)</label>
+              <input type="number" id="calc-in-tasa" min="0" max="40" step="0.25" value="10" oninput="recalcLotFinancing()" />
+            </div>
+            <div class="calc-inp-group">
+              <label data-i18n="calc_plazo_lbl">Plazo (años)</label>
+              <input type="number" id="calc-in-plazo" min="1" max="40" step="1" value="10" oninput="recalcLotFinancing()" />
+            </div>
+          </div>
+          <div class="calc-results-row">
+            <div class="calc-res-box">
+              <span data-i18n="calc_out_prima_lbl">Prima</span>
+              <strong id="calc-out-prima">$0</strong>
+            </div>
+            <div class="calc-res-box">
+              <span data-i18n="calc_out_fin_lbl">A financiar</span>
+              <strong id="calc-out-fin">$0</strong>
+            </div>
+            <div class="calc-res-box highlight">
+              <span data-i18n="calc_out_cuota_lbl">Cuota est./mes</span>
+              <strong id="calc-out-cuota">$0</strong>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <a id="m-wa-btn" class="btn-wa-lot" href="#" target="_blank">
         <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.405A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
         <span data-i18n="m_wa_btn">Cotizar este lote por WhatsApp</span>
       </a>
+
+      <button id="m-schedule-btn" type="button" class="btn-schedule-lot" onclick="handleScheduleButtonClick()">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <span data-i18n="m_schedule_btn">Agendar Visita o Videollamada</span>
+      </button>
+
+      <div id="m-schedule-form" class="schedule-mini-form">
+        <select id="sched-mode" class="sched-ctrl">
+          <option value="Visita presencial al terreno">Visita presencial al terreno</option>
+          <option value="Videollamada (Zoom / Meet)">Videollamada (Zoom / Meet)</option>
+        </select>
+        <div class="sched-row-2">
+          <input type="date" id="sched-date" class="sched-ctrl" />
+          <input type="time" id="sched-time" class="sched-ctrl" value="10:00" />
+        </div>
+        <input type="text" id="sched-name" class="sched-ctrl" placeholder="Tu nombre (opcional)" />
+        <button type="button" class="btn-wa-lot" style="padding:10px;font-size:0.84rem;" onclick="submitScheduleToWhatsApp()" data-i18n="sched_confirm_btn">Confirmar cita por WhatsApp</button>
+      </div>
+
       <button id="m-pdf-btn" type="button" class="btn-pdf-lot" onclick="downloadCurrentLotPdf()">
         <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><polyline points="9 15 12 18 15 15"></polyline></svg>
         <span id="m-pdf-btn-txt" data-i18n="m_pdf_btn">Descargar Ficha / Cotización (PDF)</span>
@@ -1287,7 +1487,19 @@
         v_vr: 'Lentes VR',
         v_maps: 'Ubicación',
         v_proj_pdf: 'Ficha Proyecto PDF',
-        v_proj_pdf_short: 'Ficha PDF',
+        v_proj_pdf_short: 'PDF',
+        v_search_lots: 'Buscar Lote',
+        v_search_lots_short: 'Lotes',
+        lf_title: 'Buscador de Lotes',
+        calc_toggle: 'Simular Prima y Cuota Mensual',
+        calc_prima_lbl: 'Prima (%)',
+        calc_tasa_lbl: 'Tasa anual (%)',
+        calc_plazo_lbl: 'Plazo (años)',
+        calc_out_prima_lbl: 'Prima',
+        calc_out_fin_lbl: 'A financiar',
+        calc_out_cuota_lbl: 'Cuota est./mes',
+        m_schedule_btn: 'Agendar Visita o Videollamada',
+        sched_confirm_btn: 'Confirmar cita por WhatsApp',
         st_avail: 'Disponible',
         st_res: 'Reservado',
         st_sold: 'Vendido',
@@ -1373,6 +1585,18 @@
         v_maps: 'Location',
         v_proj_pdf: 'Project Sheet PDF',
         v_proj_pdf_short: 'PDF',
+        v_search_lots: 'Find Lot',
+        v_search_lots_short: 'Lots',
+        lf_title: 'Lot Finder',
+        calc_toggle: 'Estimate Down Payment & Monthly',
+        calc_prima_lbl: 'Down (%)',
+        calc_tasa_lbl: 'Annual Rate (%)',
+        calc_plazo_lbl: 'Term (yrs)',
+        calc_out_prima_lbl: 'Down Pmt',
+        calc_out_fin_lbl: 'Loan Amt',
+        calc_out_cuota_lbl: 'Est. Monthly',
+        m_schedule_btn: 'Schedule Visit or Video Call',
+        sched_confirm_btn: 'Confirm via WhatsApp',
         st_avail: 'Available',
         st_res: 'Reserved',
         st_sold: 'Sold',
@@ -1493,6 +1717,11 @@
     let ALL_LOTES = [];
     let ALL_ROTULOS = [];
     let ALL_ESCENAS = [];
+    let ALL_ASESORES = [];
+    let ACTIVE_ASESOR_SLUG = (new URLSearchParams(window.location.search).get('asesor') || '').trim().toLowerCase();
+    let currentAdvisor = null;
+    let pendingFocusLot = null;
+    let calcTouchedByUser = false;
     let viewerInstance = null;
     let vrLeftViewer = null;
     let vrRightViewer = null;
@@ -1900,12 +2129,13 @@
       applyTranslations();
 
       try {
-        const [rawProjs, rawLotes, rawRotulos, rawEscenas, rawConfig] = await Promise.all([
+        const [rawProjs, rawLotes, rawRotulos, rawEscenas, rawConfig, rawAsesores] = await Promise.all([
           fetchRawRows('Proyectos'),
           fetchRawRows('Lotes'),
           fetchRawRows('Rotulos'),
           fetchRawRows('Escenas').catch(() => []),
-          fetchRawRows('Config').catch(() => [])
+          fetchRawRows('Config').catch(() => []),
+          fetchRawRows('Asesores').catch(() => [])
         ]);
 
         const heroCfgRow = rawConfig.find(r => String(r[0] || '').trim() === 'Hero_Banner_URL');
@@ -1933,6 +2163,11 @@
         const idxShowSold = pColIdx('mostrar_precio_vendido', -1);
         const idxPdfColor = pColIdx('pdf_color', -1);
         const idxPdfTema = pColIdx('pdf_tema', -1);
+        const idxCalcAct = pColIdx('calc_activo', -1);
+        const idxCalcPrima = pColIdx('calc_prima_pct', -1);
+        const idxCalcTasa = pColIdx('calc_tasa_anual', -1);
+        const idxCalcPlazo = pColIdx('calc_plazo_anios', -1);
+        const idxAgendaUrl = pColIdx('agenda_url', -1);
 
         ALL_PROJECTS_RAW = rawProjs
           .filter(r => r[0] && String(r[0]).trim().toLowerCase() !== 'id' && String(r[0]).trim().toLowerCase() !== 'proyecto_id')
@@ -1959,7 +2194,12 @@
               Cenital_Config: idxCenCfg >= 0 ? String(r[idxCenCfg] || '').trim() : '',
               Mostrar_Precio_Vendido: idxShowSold >= 0 ? String(r[idxShowSold] || 'NO').trim() : 'NO',
               PDF_Color: idxPdfColor >= 0 ? (String(r[idxPdfColor] || '').trim() || '#0A1931') : '#0A1931',
-              PDF_Tema: idxPdfTema >= 0 ? (String(r[idxPdfTema] || '').trim() || 'claro') : 'claro'
+              PDF_Tema: idxPdfTema >= 0 ? (String(r[idxPdfTema] || '').trim() || 'claro') : 'claro',
+              Calc_Activo: idxCalcAct >= 0 ? (String(r[idxCalcAct] || '').trim() || 'SI') : 'SI',
+              Calc_Prima_Pct: (idxCalcPrima >= 0 && r[idxCalcPrima] !== '') ? Number(r[idxCalcPrima]) : 20,
+              Calc_Tasa_Anual: (idxCalcTasa >= 0 && r[idxCalcTasa] !== '') ? Number(r[idxCalcTasa]) : 10,
+              Calc_Plazo_Anios: (idxCalcPlazo >= 0 && r[idxCalcPlazo] !== '') ? Number(r[idxCalcPlazo]) : 10,
+              Agenda_URL: idxAgendaUrl >= 0 ? String(r[idxAgendaUrl] || '').trim() : ''
             };
             const geo = parseGeography(pObj);
             pObj._country = geo.country;
@@ -2014,6 +2254,18 @@
             Init_Pitch: r[4] !== '' ? Number(r[4]) : -10,
             Init_Yaw: r[5] !== '' ? Number(r[5]) : 0
           }));
+
+        ALL_ASESORES = rawAsesores
+          .filter(r => r[0] && String(r[0]).trim().toLowerCase() !== 'proyecto_id')
+          .map(r => ({
+            Proyecto_ID: String(r[0] || '').trim(),
+            Slug: String(r[1] || '').trim(),
+            Nombre: String(r[2] || '').trim(),
+            WhatsApp: String(r[3] || '').replace(/\D/g, ''),
+            Cargo: String(r[4] || '').trim(),
+            Agenda_URL: String(r[5] || '').trim()
+          }))
+          .filter(a => a.Proyecto_ID && a.Slug);
 
         setupCascadingFilters();
         applyFiltersAndRender();
@@ -2261,17 +2513,41 @@
       }, 120);
     }
 
+    function getEffectivePhone(lot, proj) {
+      if (currentAdvisor && currentAdvisor.WhatsApp) return currentAdvisor.WhatsApp;
+      const rawPhone = (lot && lot.WhatsApp && String(lot.WhatsApp).trim() !== '') ? lot.WhatsApp : ((proj && proj.WhatsApp) || ADMIN_WA);
+      return String(rawPhone).replace(/\D/g, '');
+    }
+
+    function getEffectiveAgendaUrl(proj) {
+      if (currentAdvisor && currentAdvisor.Agenda_URL) return currentAdvisor.Agenda_URL;
+      return String((proj && proj.Agenda_URL) || '').trim();
+    }
+
+    function getShareableTourUrl(proj) {
+      const base = `${window.location.origin}${window.location.pathname}?proyecto=${encodeURIComponent(proj.ID)}`;
+      return (currentAdvisor && currentAdvisor.Slug) ? `${base}&asesor=${encodeURIComponent(currentAdvisor.Slug)}` : base;
+    }
+
     function openProject(projectId) {
       const proj = ALL_PROJECTS_RAW.find(p => p.ID === projectId) || ALL_PROJECTS.find(p => p.ID === projectId);
       if (!proj) return;
       currentProject = proj;
+      currentAdvisor = ACTIVE_ASESOR_SLUG
+        ? (ALL_ASESORES.find(a => a.Proyecto_ID === proj.ID && a.Slug.toLowerCase() === ACTIVE_ASESOR_SLUG) || null)
+        : null;
       activeSceneId = 'principal';
+      pendingFocusLot = null;
       sceneBlobCache = {};
       hideSceneSwitchIndicator();
+      closeLotFinderDrawer();
 
       document.getElementById('v-project-name').textContent = proj.Nombre;
-      document.getElementById('v-project-loc').textContent = proj.Ubicacion || '';
+      document.getElementById('v-project-loc').textContent = currentAdvisor
+        ? `${proj.Ubicacion || ''} • ${currentAdvisor.Nombre}`
+        : (proj.Ubicacion || '');
       document.getElementById('viewer-screen').style.display = 'block';
+      populateLotFinderFilters(proj);
 
       const mapsBtn = document.getElementById('btn-maps-top');
       if (proj.Maps_URL && proj.Maps_URL.trim() !== '') {
@@ -2292,6 +2568,9 @@
 
       const url = new URL(window.location);
       url.searchParams.set('proyecto', proj.ID);
+      if (currentAdvisor && currentAdvisor.Slug) {
+        url.searchParams.set('asesor', currentAdvisor.Slug);
+      }
       window.history.replaceState({}, '', url);
 
       const scenesConfig = {};
@@ -2330,6 +2609,11 @@
         if (!initialSceneLoaded) {
           initialSceneLoaded = true;
           prefetchConnectedScenesAsBlobs(scenesConfig);
+        }
+        if (pendingFocusLot && getSceneId(pendingFocusLot) === activeSceneId) {
+          const targetLot = pendingFocusLot;
+          pendingFocusLot = null;
+          setTimeout(() => flyCameraToLotAndOpen(targetLot), 180);
         }
       });
 
@@ -2573,29 +2857,298 @@
 
       activeModalLot = lot;
       activeModalProj = proj;
+      calcTouchedByUser = false;
+
+      const advChip = document.getElementById('m-advisor-chip');
+      const advTxt = document.getElementById('m-advisor-txt');
+      if (advChip && advTxt) {
+        if (currentAdvisor && currentAdvisor.Nombre) {
+          const roleStr = currentAdvisor.Cargo ? ` (${currentAdvisor.Cargo})` : '';
+          advTxt.textContent = (CURRENT_LANG === 'es' ? 'Atención directa: ' : 'Direct advisor: ') + currentAdvisor.Nombre + roleStr;
+          advChip.style.display = 'flex';
+        } else {
+          advChip.style.display = 'none';
+        }
+      }
+
       const waBtn = document.getElementById('m-wa-btn');
+      const schedBtn = document.getElementById('m-schedule-btn');
+      const schedForm = document.getElementById('m-schedule-form');
       const pdfBtn = document.getElementById('m-pdf-btn');
       const soldBox = document.getElementById('m-sold-locked');
+      const calcWrap = document.getElementById('lot-calc-wrap');
+
+      if (schedForm) schedForm.classList.remove('open');
 
       if (isSold) {
         waBtn.style.display = 'none';
+        if (schedBtn) schedBtn.style.display = 'none';
         if (pdfBtn) pdfBtn.style.display = 'none';
+        if (calcWrap) { calcWrap.style.display = 'none'; calcWrap.classList.remove('open'); }
         soldBox.style.display = 'block';
       } else {
         soldBox.style.display = 'none';
         waBtn.style.display = 'flex';
+        if (schedBtn) schedBtn.style.display = 'flex';
         const pdfOn = String(proj.PDF_Activo || 'NO').trim().toUpperCase() === 'SI';
         if (pdfBtn) pdfBtn.style.display = pdfOn ? 'flex' : 'none';
-        const rawPhone = (lot.WhatsApp && String(lot.WhatsApp).trim() !== '') ? lot.WhatsApp : (proj.WhatsApp || ADMIN_WA);
-        const agentPhone = String(rawPhone).replace(/\D/g, '');
-        const msg = CURRENT_LANG === 'es'
-          ? `Buenas tardes, me gustaría recibir información sobre el *Lote ${lot.Lote}*${lot.Bloque ? ` (Bloque ${lot.Bloque})` : ''}, ubicado en *${proj.Ubicacion || proj.Zona}*, correspondiente al proyecto *${proj.Nombre}* (Área: ${m2} m² / ${v2} v², Valor: ${currency === 'HNL' ? 'L ' : '$'}${priceVal} ${currency}).`
-          : `Hello, I would like to receive information about *Lot ${lot.Lote}*${lot.Bloque ? ` (Block ${lot.Bloque})` : ''}, located in *${proj.Ubicacion || proj.Zona}*, in the *${proj.Nombre}* development (Area: ${m2} m² / ${v2} v², Price: ${currency === 'HNL' ? 'L ' : '$'}${priceVal} ${currency}).`;
 
-        waBtn.href = `https://wa.me/${agentPhone}?text=${encodeURIComponent(msg)}`;
+        const priceNum = Number(lot.Precio_USD || lot.Precio || 0);
+        const calcOn = String(proj.Calc_Activo || 'SI').trim().toUpperCase() !== 'NO' && priceNum > 0;
+        if (calcWrap) {
+          calcWrap.style.display = calcOn ? 'block' : 'none';
+          calcWrap.classList.remove('open');
+          const chev = document.getElementById('lot-calc-chev');
+          if (chev) chev.textContent = '▼';
+          if (calcOn) {
+            document.getElementById('calc-in-prima').value = proj.Calc_Prima_Pct !== undefined ? proj.Calc_Prima_Pct : 20;
+            document.getElementById('calc-in-tasa').value = proj.Calc_Tasa_Anual !== undefined ? proj.Calc_Tasa_Anual : 10;
+            document.getElementById('calc-in-plazo').value = proj.Calc_Plazo_Anios !== undefined ? proj.Calc_Plazo_Anios : 10;
+            recalcLotFinancing(false);
+          }
+        }
+
+        // Prellenar fecha de mañana en formulario de agenda
+        const schedDate = document.getElementById('sched-date');
+        if (schedDate && !schedDate.value) {
+          const tom = new Date(Date.now() + 86400000);
+          schedDate.value = tom.toISOString().split('T')[0];
+        }
+
+        updateLotWhatsAppLink();
       }
 
       document.getElementById('lot-modal').style.display = 'flex';
+    }
+
+    // ---- CALCULADORA DE PRIMA Y CUOTA MENSUAL ----
+    function toggleLotCalc() {
+      const wrap = document.getElementById('lot-calc-wrap');
+      const chev = document.getElementById('lot-calc-chev');
+      if (!wrap) return;
+      const isOpen = wrap.classList.toggle('open');
+      if (chev) chev.textContent = isOpen ? '▲' : '▼';
+      if (isOpen) {
+        calcTouchedByUser = true;
+        recalcLotFinancing(true);
+      }
+    }
+
+    function computeLotFinancing() {
+      if (!activeModalLot || !activeModalProj) return null;
+      const price = Number(activeModalLot.Precio_USD || activeModalLot.Precio || 0);
+      if (price <= 0) return null;
+      const primaPct = Math.max(0, Math.min(90, Number(document.getElementById('calc-in-prima').value || 0)));
+      const tasaAnual = Math.max(0, Math.min(40, Number(document.getElementById('calc-in-tasa').value || 0)));
+      const plazoAnios = Math.max(1, Math.min(40, Number(document.getElementById('calc-in-plazo').value || 1)));
+      const primaVal = Math.round(price * (primaPct / 100));
+      const finVal = Math.max(0, price - primaVal);
+      const nMeses = Math.round(plazoAnios * 12);
+      let cuota = 0;
+      if (finVal > 0 && nMeses > 0) {
+        if (tasaAnual <= 0) {
+          cuota = finVal / nMeses;
+        } else {
+          const r = (tasaAnual / 100) / 12;
+          const pow = Math.pow(1 + r, nMeses);
+          cuota = finVal * ((r * pow) / (pow - 1));
+        }
+      }
+      return {
+        primaPct, tasaAnual, plazoAnios,
+        primaVal, finVal, cuota: Math.round(cuota),
+        curr: activeModalProj.Moneda || 'USD',
+        sym: (activeModalProj.Moneda === 'HNL') ? 'L ' : '$'
+      };
+    }
+
+    function recalcLotFinancing(markTouched) {
+      if (markTouched !== false) calcTouchedByUser = true;
+      const f = computeLotFinancing();
+      if (!f) return;
+      document.getElementById('calc-out-prima').textContent = `${f.sym}${f.primaVal.toLocaleString()}`;
+      document.getElementById('calc-out-fin').textContent = `${f.sym}${f.finVal.toLocaleString()}`;
+      document.getElementById('calc-out-cuota').textContent = `${f.sym}${f.cuota.toLocaleString()}`;
+      updateLotWhatsAppLink();
+    }
+
+    function updateLotWhatsAppLink() {
+      if (!activeModalLot || !activeModalProj) return;
+      const lot = activeModalLot;
+      const proj = activeModalProj;
+      const waBtn = document.getElementById('m-wa-btn');
+      if (!waBtn) return;
+
+      const m2 = lot.Area_m2 || lot.Area_M2 || 0;
+      const v2 = lot.Area_v2 || lot.Area_V2 || (Number(m2) * 1.4342).toFixed(2);
+      const currency = proj.Moneda || 'USD';
+      const sym = currency === 'HNL' ? 'L ' : '$';
+      const priceVal = Number(lot.Precio_USD || lot.Precio || 0).toLocaleString();
+      const agentPhone = getEffectivePhone(lot, proj);
+      const saludo = (currentAdvisor && currentAdvisor.Nombre)
+        ? (CURRENT_LANG === 'es' ? `Hola ${currentAdvisor.Nombre}, me` : `Hello ${currentAdvisor.Nombre}, I`)
+        : (CURRENT_LANG === 'es' ? 'Buenas tardes, me' : 'Hello, I');
+
+      let msg = CURRENT_LANG === 'es'
+        ? `${saludo} gustaría recibir información sobre el *Lote ${lot.Lote}*${lot.Bloque ? ` (Bloque ${lot.Bloque})` : ''}, ubicado en *${proj.Ubicacion || proj.Zona}*, correspondiente al proyecto *${proj.Nombre}* (Área: ${m2} m² / ${v2} v², Valor: ${sym}${priceVal} ${currency}).`
+        : `${saludo} would like to receive information about *Lot ${lot.Lote}*${lot.Bloque ? ` (Block ${lot.Bloque})` : ''}, located in *${proj.Ubicacion || proj.Zona}*, in the *${proj.Nombre}* development (Area: ${m2} m² / ${v2} v², Price: ${sym}${priceVal} ${currency}).`;
+
+      if (calcTouchedByUser) {
+        const f = computeLotFinancing();
+        if (f && f.cuota > 0) {
+          msg += CURRENT_LANG === 'es'
+            ? ` Simulación consultada: Prima ${f.primaPct}% (${f.sym}${f.primaVal.toLocaleString()}), Plazo ${f.plazoAnios} años, Cuota aprox. ${f.sym}${f.cuota.toLocaleString()}/mes.`
+            : ` Financing estimate: Down ${f.primaPct}% (${f.sym}${f.primaVal.toLocaleString()}), Term ${f.plazoAnios} yrs, Est. monthly ${f.sym}${f.cuota.toLocaleString()}/mo.`;
+        }
+      }
+      waBtn.href = `https://wa.me/${agentPhone}?text=${encodeURIComponent(msg)}`;
+    }
+
+    // ---- AGENDAR VISITA O VIDEOLLAMADA ----
+    function handleScheduleButtonClick() {
+      if (!activeModalProj) return;
+      const extAgenda = getEffectiveAgendaUrl(activeModalProj);
+      if (extAgenda) {
+        window.open(extAgenda, '_blank', 'noopener');
+        return;
+      }
+      const form = document.getElementById('m-schedule-form');
+      if (form) form.classList.toggle('open');
+    }
+
+    function submitScheduleToWhatsApp() {
+      if (!activeModalLot || !activeModalProj) return;
+      const mode = document.getElementById('sched-mode').value;
+      const dateVal = document.getElementById('sched-date').value || (CURRENT_LANG === 'es' ? 'a coordinar' : 'TBD');
+      const timeVal = document.getElementById('sched-time').value || '';
+      const clientName = document.getElementById('sched-name').value.trim();
+      const agentPhone = getEffectivePhone(activeModalLot, activeModalProj);
+      const greeting = (currentAdvisor && currentAdvisor.Nombre) ? `Hola ${currentAdvisor.Nombre}, ` : 'Hola, ';
+
+      const msg = CURRENT_LANG === 'es'
+        ? `${greeting}deseo agendar una *${mode}* para conocer el *Lote ${activeModalLot.Lote}* en *${activeModalProj.Nombre}*. Fecha preferida: *${dateVal}*${timeVal ? ` a las *${timeVal}*` : ''}.${clientName ? ` Mi nombre es ${clientName}.` : ''}`
+        : `${greeting}I would like to schedule a *${mode}* for *Lot ${activeModalLot.Lote}* at *${activeModalProj.Nombre}*. Preferred date: *${dateVal}*${timeVal ? ` at *${timeVal}*` : ''}.${clientName ? ` My name is ${clientName}.` : ''}`;
+
+      window.open(`https://wa.me/${agentPhone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    }
+
+    // ---- BUSCADOR RÁPIDO DE LOTES CON CÁMARA TELEDIRIGIDA ----
+    function toggleLotFinderDrawer() {
+      const dr = document.getElementById('lot-finder-drawer');
+      if (!dr) return;
+      const isOpen = dr.classList.toggle('open');
+      if (isOpen) renderLotFinderList();
+    }
+
+    function closeLotFinderDrawer() {
+      const dr = document.getElementById('lot-finder-drawer');
+      if (dr) dr.classList.remove('open');
+    }
+
+    function populateLotFinderFilters(proj) {
+      const bSel = document.getElementById('lf-block');
+      if (!bSel || !proj) return;
+      const pLots = ALL_LOTES.filter(l => String(l.Proyecto_ID || '').trim() === proj.ID);
+      const blocks = [...new Set(pLots.map(l => String(l.Bloque || '').trim()).filter(Boolean))].sort();
+      bSel.innerHTML = `<option value="ALL">${CURRENT_LANG === 'es' ? 'Todos los bloques' : 'All blocks'}</option>` +
+        blocks.map(b => `<option value="${b}">${t('block_word')} ${b}</option>`).join('');
+      document.getElementById('lf-status').value = 'Disponible';
+      document.getElementById('lf-max-price').value = '';
+      document.getElementById('lf-min-area').value = '';
+      renderLotFinderList();
+    }
+
+    function renderLotFinderList() {
+      const listEl = document.getElementById('lf-list');
+      const countEl = document.getElementById('lf-count-lbl');
+      if (!listEl || !currentProject) return;
+
+      const stFilter = document.getElementById('lf-status').value;
+      const blkFilter = document.getElementById('lf-block').value;
+      const maxPrice = Number(document.getElementById('lf-max-price').value || 0);
+      const minArea = Number(document.getElementById('lf-min-area').value || 0);
+      const curr = currentProject.Moneda || 'USD';
+      const sym = curr === 'HNL' ? 'L ' : '$';
+
+      const filtered = ALL_LOTES
+        .filter(l => {
+          if (String(l.Proyecto_ID || '').trim() !== currentProject.ID) return false;
+          if (stFilter !== 'ALL' && String(l.Estado || 'Disponible').trim().toLowerCase() !== stFilter.toLowerCase()) return false;
+          if (blkFilter !== 'ALL' && String(l.Bloque || '').trim() !== blkFilter) return false;
+          if (maxPrice > 0 && Number(l.Precio_USD || 0) > maxPrice) return false;
+          if (minArea > 0 && Number(l.Area_m2 || 0) < minArea) return false;
+          return true;
+        })
+        .sort((a, b) => String(a.Lote).localeCompare(String(b.Lote), undefined, { numeric: true, sensitivity: 'base' }));
+
+      if (countEl) {
+        countEl.textContent = CURRENT_LANG === 'es'
+          ? `${filtered.length} ${filtered.length === 1 ? 'lote encontrado' : 'lotes encontrados'}`
+          : `${filtered.length} ${filtered.length === 1 ? 'lot found' : 'lots found'}`;
+      }
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div style="padding:18px 8px;text-align:center;font-size:0.78rem;color:var(--slate-500);">${CURRENT_LANG === 'es' ? 'No hay lotes con estos filtros.' : 'No lots match these filters.'}</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(lot => {
+        const stLow = String(lot.Estado || 'Disponible').toLowerCase();
+        const dotCol = stLow === 'vendido' ? '#F21B1B' : (stLow === 'reservado' ? '#D97706' : '#4EB828');
+        const showPr = shouldShowPriceForLot(lot, currentProject);
+        const prNum = Number(lot.Precio_USD || 0);
+        const prTxt = (showPr && prNum > 0) ? `${sym}${prNum.toLocaleString()}` : translateLotStatus(lot.Estado);
+        const m2 = Number(lot.Area_m2 || 0);
+        const v2 = Number(lot.Area_v2 || (m2 * 1.4342).toFixed(1));
+        const safeLote = String(lot.Lote).replace(/'/g, "\'");
+        return `
+          <div class="lf-item" onclick="focusLotByNumber('${safeLote}')">
+            <div class="lf-item-main">
+              <div class="lf-item-title">
+                <i class="dot" style="background:${dotCol};flex-shrink:0;"></i>
+                <span>${t('lot_word')} ${lot.Lote}${lot.Bloque ? ` • ${t('block_word')} ${lot.Bloque}` : ''}</span>
+              </div>
+              <div class="lf-item-sub">${m2} m² / ${v2} v²</div>
+            </div>
+            <div class="lf-item-price">
+              ${prTxt}
+              <span class="lf-go-tag">${CURRENT_LANG === 'es' ? 'Ir al lote →' : 'Fly to lot →'}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function focusLotByNumber(loteNum) {
+      if (!currentProject) return;
+      const lot = ALL_LOTES.find(l => String(l.Proyecto_ID || '').trim() === currentProject.ID && String(l.Lote).trim() === String(loteNum).trim());
+      if (!lot) return;
+      closeLotFinderDrawer();
+
+      const hasCoords = !(Number(lot.Pitch || 0) === 0 && Number(lot.Yaw || 0) === 0);
+      if (!hasCoords || !viewerInstance) {
+        openLotModal(lot, currentProject);
+        return;
+      }
+
+      const targetScene = getSceneId(lot);
+      if (targetScene !== activeSceneId && currentScenesConfig && currentScenesConfig[targetScene]) {
+        pendingFocusLot = lot;
+        smoothTransitionToScene(targetScene);
+      } else {
+        flyCameraToLotAndOpen(lot);
+      }
+    }
+
+    function flyCameraToLotAndOpen(lot) {
+      if (!viewerInstance || !currentProject || !lot) return;
+      const targetHfov = Math.min(getResponsiveHfov(), 74);
+      try {
+        viewerInstance.lookAt(Number(lot.Pitch), Number(lot.Yaw), targetHfov, 850);
+      } catch (e) {}
+      setTimeout(() => {
+        if (currentProject) openLotModal(lot, currentProject);
+      }, 920);
     }
 
     function closeLotModal() {
@@ -2912,9 +3465,8 @@
         const v2 = Number(lot.Area_v2 || lot.Area_V2 || (m2 * 1.4342).toFixed(2));
         const stTxt = translateLotStatus(lot.Estado).toUpperCase();
         const isRes = String(lot.Estado || '').toLowerCase() === 'reservado';
-        const rawPhone = (lot.WhatsApp && String(lot.WhatsApp).trim() !== '') ? lot.WhatsApp : (proj.WhatsApp || ADMIN_WA);
-        const agentPhone = String(rawPhone).replace(/\D/g, '');
-        const tourUrl = `${window.location.origin}${window.location.pathname}?proyecto=${encodeURIComponent(proj.ID)}`;
+        const agentPhone = getEffectivePhone(lot, proj);
+        const tourUrl = getShareableTourUrl(proj);
         const todayStr = (isEs ? 'Emitido: ' : 'Issued: ') + new Date().toLocaleDateString(isEs ? 'es-HN' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
         const hdrMeta = await drawPdfBrandedHeader(
@@ -3049,7 +3601,8 @@
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9);
         doc.setTextColor(51, 65, 85);
-        doc.text(`${isEs ? 'Asesor WhatsApp' : 'Advisor WhatsApp'}: +${agentPhone}`, 21, curY + 15.5);
+        const advLabelLot = (currentAdvisor && currentAdvisor.Nombre) ? `${currentAdvisor.Nombre} • +${agentPhone}` : `+${agentPhone}`;
+        doc.text(`${isEs ? 'Asesor WhatsApp' : 'Advisor WhatsApp'}: ${advLabelLot}`, 21, curY + 15.5);
         if (proj.Maps_URL) {
           const mapsLine = doc.splitTextToSize(`${isEs ? 'Google Maps' : 'GPS'}: ${proj.Maps_URL}`, pageW - 82)[0];
           doc.text(mapsLine, 21, curY + 22);
@@ -3107,7 +3660,7 @@
         const isEs = CURRENT_LANG === 'es';
         const curr = proj.Moneda || 'USD';
         const currSym = curr === 'HNL' ? 'L ' : '$';
-        const tourUrl = `${window.location.origin}${window.location.pathname}?proyecto=${encodeURIComponent(proj.ID)}`;
+        const tourUrl = getShareableTourUrl(proj);
         const todayStr = (isEs ? 'Disponibilidad al: ' : 'Live Availability: ') + new Date().toLocaleDateString(isEs ? 'es-HN' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
         const projLots = ALL_LOTES
@@ -3197,7 +3750,7 @@
         }
 
         // Contacto general + QR del tour 360°
-        const agentPhone = String(proj.WhatsApp || ADMIN_WA).replace(/\D/g, '');
+        const agentPhone = getEffectivePhone(null, proj);
         doc.setFillColor(248, 250, 252);
         doc.setDrawColor(203, 213, 225);
         doc.roundedRect(16, curY, pageW - 32, 40, 3, 3, 'FD');
@@ -3210,7 +3763,8 @@
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9);
         doc.setTextColor(51, 65, 85);
-        doc.text(`WhatsApp: +${agentPhone}`, 21, curY + 16);
+        const advLabelProj = (currentAdvisor && currentAdvisor.Nombre) ? `${currentAdvisor.Nombre} • +${agentPhone}` : `+${agentPhone}`;
+        doc.text(`WhatsApp: ${advLabelProj}`, 21, curY + 16);
         if (proj.Maps_URL) {
           const mapsLine = doc.splitTextToSize(`Google Maps: ${proj.Maps_URL}`, pageW - 82)[0];
           doc.text(mapsLine, 21, curY + 22.5);
@@ -3411,6 +3965,7 @@
         try { viewerInstance.destroy(); } catch (e) {}
         viewerInstance = null;
       }
+      closeLotFinderDrawer();
       const url = new URL(window.location);
       url.searchParams.delete('proyecto');
       window.history.replaceState({}, '', url);

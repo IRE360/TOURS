@@ -787,8 +787,8 @@
         <div style="background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:9px;">
           <div style="font-size:0.82rem;font-weight:800;color:var(--navy);">Calculadora de Prima / Cuota y Agenda</div>
           <label class="pdf-switch-row" style="margin-bottom:0;padding:8px 10px;font-size:0.78rem;">
-            <input type="checkbox" id="calc-activo-chk" checked />
-            <span>Mostrar simulador de Prima y Cuota Mensual en lotes</span>
+            <input type="checkbox" id="calc-activo-chk" />
+            <span>Mostrar simulador de Prima y Cuota Mensual (apagado por defecto)</span>
           </label>
 
           <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;">
@@ -807,8 +807,8 @@
           </div>
 
           <div>
-            <label class="field-lbl">Enlace de Agenda General del Proyecto (Calendly / Google Calendar)</label>
-            <input type="url" id="proj-agenda-url" class="form-ctrl" placeholder="Opcional: si queda vacío, agenda directo por WhatsApp" />
+            <label class="field-lbl">Enlace de Agenda Externa (Opcional — Calendly / Google Calendar)</label>
+            <input type="url" id="proj-agenda-url" class="form-ctrl" placeholder="Si queda vacío, el botón de agendar no se muestra al cliente" />
           </div>
 
           <button id="btn-save-comm-tools" type="button" class="btn-save-row" style="padding:10px;" onclick="saveCommercialToolsSettings()">Guardar Calculadora y Agenda</button>
@@ -2300,7 +2300,7 @@
 
     function populateCommercialToolsFields() {
       if (!CURRENT_PROJ) return;
-      const calcOn = String(CURRENT_PROJ.Calc_Activo || 'SI').trim().toUpperCase() !== 'NO';
+      const calcOn = String(CURRENT_PROJ.Calc_Activo || 'NO').trim().toUpperCase() === 'SI';
       document.getElementById('calc-activo-chk').checked = calcOn;
       document.getElementById('calc-prima-pct').value = CURRENT_PROJ.Calc_Prima_Pct !== undefined && CURRENT_PROJ.Calc_Prima_Pct !== '' ? Number(CURRENT_PROJ.Calc_Prima_Pct) : 20;
       document.getElementById('calc-tasa-anual').value = CURRENT_PROJ.Calc_Tasa_Anual !== undefined && CURRENT_PROJ.Calc_Tasa_Anual !== '' ? Number(CURRENT_PROJ.Calc_Tasa_Anual) : 10;
@@ -2330,7 +2330,7 @@
       }
 
       box.innerHTML = PROJ_ASESORES.map(a => {
-        const safeSlug = a.Slug.replace(/'/g, "\'");
+        const safeSlug = a.Slug.replace(/'/g, "\\'");
         return `
           <div class="asesor-card">
             <div class="asesor-meta">

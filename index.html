@@ -628,16 +628,6 @@
     .btn-schedule-lot:hover { background: var(--cobalt); }
     .btn-schedule-lot svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2.1; fill: none; }
 
-    .schedule-mini-form {
-      display: none; margin-top: 9px; background: var(--slate-50); border: 1px solid #BFDBFE;
-      border-radius: 12px; padding: 12px; flex-direction: column; gap: 8px;
-    }
-    .schedule-mini-form.open { display: flex; }
-    .sched-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-    .sched-ctrl {
-      width: 100%; padding: 8px 9px; border-radius: 8px; border: 1px solid var(--slate-200);
-      font-size: 0.81rem; font-weight: 600; color: var(--navy); background: #fff;
-    }
 
     .legend-bar {
       background: rgba(10, 25, 49, 0.9); color: #fff; padding: 7px 14px; border-radius: 999px;
@@ -1370,23 +1360,10 @@
         <span data-i18n="m_wa_btn">Cotizar este lote por WhatsApp</span>
       </a>
 
-      <button id="m-schedule-btn" type="button" class="btn-schedule-lot" onclick="handleScheduleButtonClick()">
+      <button id="m-schedule-btn" type="button" class="btn-schedule-lot" style="display:none;" onclick="handleScheduleButtonClick()">
         <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
         <span data-i18n="m_schedule_btn">Agendar Visita o Videollamada</span>
       </button>
-
-      <div id="m-schedule-form" class="schedule-mini-form">
-        <select id="sched-mode" class="sched-ctrl">
-          <option value="Visita presencial al terreno">Visita presencial al terreno</option>
-          <option value="Videollamada (Zoom / Meet)">Videollamada (Zoom / Meet)</option>
-        </select>
-        <div class="sched-row-2">
-          <input type="date" id="sched-date" class="sched-ctrl" />
-          <input type="time" id="sched-time" class="sched-ctrl" value="10:00" />
-        </div>
-        <input type="text" id="sched-name" class="sched-ctrl" placeholder="Tu nombre (opcional)" />
-        <button type="button" class="btn-wa-lot" style="padding:10px;font-size:0.84rem;" onclick="submitScheduleToWhatsApp()" data-i18n="sched_confirm_btn">Confirmar cita por WhatsApp</button>
-      </div>
 
       <button id="m-pdf-btn" type="button" class="btn-pdf-lot" onclick="downloadCurrentLotPdf()">
         <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><polyline points="9 15 12 18 15 15"></polyline></svg>
@@ -1499,7 +1476,6 @@
         calc_out_fin_lbl: 'A financiar',
         calc_out_cuota_lbl: 'Cuota est./mes',
         m_schedule_btn: 'Agendar Visita o Videollamada',
-        sched_confirm_btn: 'Confirmar cita por WhatsApp',
         st_avail: 'Disponible',
         st_res: 'Reservado',
         st_sold: 'Vendido',
@@ -1596,7 +1572,6 @@
         calc_out_fin_lbl: 'Loan Amt',
         calc_out_cuota_lbl: 'Est. Monthly',
         m_schedule_btn: 'Schedule Visit or Video Call',
-        sched_confirm_btn: 'Confirm via WhatsApp',
         st_avail: 'Available',
         st_res: 'Reserved',
         st_sold: 'Sold',
@@ -2195,7 +2170,7 @@
               Mostrar_Precio_Vendido: idxShowSold >= 0 ? String(r[idxShowSold] || 'NO').trim() : 'NO',
               PDF_Color: idxPdfColor >= 0 ? (String(r[idxPdfColor] || '').trim() || '#0A1931') : '#0A1931',
               PDF_Tema: idxPdfTema >= 0 ? (String(r[idxPdfTema] || '').trim() || 'claro') : 'claro',
-              Calc_Activo: idxCalcAct >= 0 ? (String(r[idxCalcAct] || '').trim() || 'SI') : 'SI',
+              Calc_Activo: idxCalcAct >= 0 ? (String(r[idxCalcAct] || 'NO').trim() || 'NO') : 'NO',
               Calc_Prima_Pct: (idxCalcPrima >= 0 && r[idxCalcPrima] !== '') ? Number(r[idxCalcPrima]) : 20,
               Calc_Tasa_Anual: (idxCalcTasa >= 0 && r[idxCalcTasa] !== '') ? Number(r[idxCalcTasa]) : 10,
               Calc_Plazo_Anios: (idxCalcPlazo >= 0 && r[idxCalcPlazo] !== '') ? Number(r[idxCalcPlazo]) : 10,
@@ -2873,12 +2848,9 @@
 
       const waBtn = document.getElementById('m-wa-btn');
       const schedBtn = document.getElementById('m-schedule-btn');
-      const schedForm = document.getElementById('m-schedule-form');
       const pdfBtn = document.getElementById('m-pdf-btn');
       const soldBox = document.getElementById('m-sold-locked');
       const calcWrap = document.getElementById('lot-calc-wrap');
-
-      if (schedForm) schedForm.classList.remove('open');
 
       if (isSold) {
         waBtn.style.display = 'none';
@@ -2889,12 +2861,13 @@
       } else {
         soldBox.style.display = 'none';
         waBtn.style.display = 'flex';
-        if (schedBtn) schedBtn.style.display = 'flex';
+        const hasExtAgenda = Boolean(getEffectiveAgendaUrl(proj));
+        if (schedBtn) schedBtn.style.display = hasExtAgenda ? 'flex' : 'none';
         const pdfOn = String(proj.PDF_Activo || 'NO').trim().toUpperCase() === 'SI';
         if (pdfBtn) pdfBtn.style.display = pdfOn ? 'flex' : 'none';
 
         const priceNum = Number(lot.Precio_USD || lot.Precio || 0);
-        const calcOn = String(proj.Calc_Activo || 'SI').trim().toUpperCase() !== 'NO' && priceNum > 0;
+        const calcOn = String(proj.Calc_Activo || 'NO').trim().toUpperCase() === 'SI' && priceNum > 0;
         if (calcWrap) {
           calcWrap.style.display = calcOn ? 'block' : 'none';
           calcWrap.classList.remove('open');
@@ -2906,13 +2879,6 @@
             document.getElementById('calc-in-plazo').value = proj.Calc_Plazo_Anios !== undefined ? proj.Calc_Plazo_Anios : 10;
             recalcLotFinancing(false);
           }
-        }
-
-        // Prellenar fecha de mañana en formulario de agenda
-        const schedDate = document.getElementById('sched-date');
-        if (schedDate && !schedDate.value) {
-          const tom = new Date(Date.now() + 86400000);
-          schedDate.value = tom.toISOString().split('T')[0];
         }
 
         updateLotWhatsAppLink();
@@ -3004,32 +2970,13 @@
       waBtn.href = `https://wa.me/${agentPhone}?text=${encodeURIComponent(msg)}`;
     }
 
-    // ---- AGENDAR VISITA O VIDEOLLAMADA ----
+    // ---- AGENDAR VISITA O VIDEOLLAMADA (SOLO SI HAY AGENDA EXTERNA CONFIGURADA) ----
     function handleScheduleButtonClick() {
       if (!activeModalProj) return;
       const extAgenda = getEffectiveAgendaUrl(activeModalProj);
       if (extAgenda) {
         window.open(extAgenda, '_blank', 'noopener');
-        return;
       }
-      const form = document.getElementById('m-schedule-form');
-      if (form) form.classList.toggle('open');
-    }
-
-    function submitScheduleToWhatsApp() {
-      if (!activeModalLot || !activeModalProj) return;
-      const mode = document.getElementById('sched-mode').value;
-      const dateVal = document.getElementById('sched-date').value || (CURRENT_LANG === 'es' ? 'a coordinar' : 'TBD');
-      const timeVal = document.getElementById('sched-time').value || '';
-      const clientName = document.getElementById('sched-name').value.trim();
-      const agentPhone = getEffectivePhone(activeModalLot, activeModalProj);
-      const greeting = (currentAdvisor && currentAdvisor.Nombre) ? `Hola ${currentAdvisor.Nombre}, ` : 'Hola, ';
-
-      const msg = CURRENT_LANG === 'es'
-        ? `${greeting}deseo agendar una *${mode}* para conocer el *Lote ${activeModalLot.Lote}* en *${activeModalProj.Nombre}*. Fecha preferida: *${dateVal}*${timeVal ? ` a las *${timeVal}*` : ''}.${clientName ? ` Mi nombre es ${clientName}.` : ''}`
-        : `${greeting}I would like to schedule a *${mode}* for *Lot ${activeModalLot.Lote}* at *${activeModalProj.Nombre}*. Preferred date: *${dateVal}*${timeVal ? ` at *${timeVal}*` : ''}.${clientName ? ` My name is ${clientName}.` : ''}`;
-
-      window.open(`https://wa.me/${agentPhone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
     }
 
     // ---- BUSCADOR RÁPIDO DE LOTES CON CÁMARA TELEDIRIGIDA ----
@@ -3100,7 +3047,7 @@
         const prTxt = (showPr && prNum > 0) ? `${sym}${prNum.toLocaleString()}` : translateLotStatus(lot.Estado);
         const m2 = Number(lot.Area_m2 || 0);
         const v2 = Number(lot.Area_v2 || (m2 * 1.4342).toFixed(1));
-        const safeLote = String(lot.Lote).replace(/'/g, "\'");
+        const safeLote = String(lot.Lote).replace(/'/g, "\\'");
         return `
           <div class="lf-item" onclick="focusLotByNumber('${safeLote}')">
             <div class="lf-item-main">

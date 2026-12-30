@@ -540,6 +540,216 @@
     .btn-search-lots-top svg { width: 15px; height: 15px; stroke: #FFFFFF; stroke-width: 2.3; fill: none; flex-shrink: 0; }
     .search-lbl-short { display: none; }
 
+    /* ================= PERFIL PRIVADO DE INMOBILIARIA / DESARROLLADORA (/slug) ================= */
+    body.empresa-mode .navbar .nav-links,
+    body.empresa-mode .navbar .desktop-header-socials,
+    body.empresa-mode #btn-gestores-nav,
+    body.empresa-mode #btn-mobile-menu,
+    body.empresa-mode .mobile-drawer,
+    body.empresa-mode #inicio,
+    body.empresa-mode .foreign-hook-section,
+    body.empresa-mode #como-funciona,
+    body.empresa-mode #nosotros {
+      display: none !important;
+    }
+    .empresa-profile-hero {
+      display: none;
+      position: relative;
+      background-color: var(--navy);
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+      padding: 54px 20px 58px;
+      text-align: center;
+      overflow: hidden;
+    }
+    body.empresa-mode .empresa-profile-hero { display: block; }
+    .empresa-hero-veil {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(10, 25, 49, 0.76) 0%, rgba(10, 25, 49, 0.92) 100%);
+      z-index: 1;
+    }
+    .empresa-hero-inner {
+      position: relative; z-index: 2; max-width: 780px; margin: 0 auto;
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+    .empresa-logo-card {
+      background: #FFFFFF; border-radius: 16px; padding: 10px 18px;
+      height: 82px; max-width: 240px; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
+    }
+    .empresa-logo-card img { max-height: 100%; max-width: 100%; object-fit: contain; }
+    .empresa-initial-badge {
+      width: 68px; height: 68px; border-radius: 18px; background: rgba(255,255,255,0.14);
+      border: 2px solid rgba(56, 189, 248, 0.6); color: #fff; font-size: 1.9rem; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .empresa-profile-hero h2 {
+      font-size: clamp(1.65rem, 3.5vw, 2.35rem); font-weight: 900; letter-spacing: -0.01em; line-height: 1.15;
+    }
+    .empresa-bio-txt {
+      font-size: 0.96rem; color: #E2E8F0; max-width: 620px; line-height: 1.55;
+    }
+    .empresa-meta-strip {
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 4px;
+    }
+    .empresa-loc-pill {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22);
+      color: #F1F5F9; padding: 6px 13px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    }
+    .btn-empresa-wa {
+      background: var(--emerald); color: #fff; text-decoration: none; padding: 8px 16px;
+      border-radius: 999px; font-size: 0.82rem; font-weight: 800; display: inline-flex; align-items: center; gap: 7px;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+    }
+    .btn-empresa-wa:hover { background: var(--emerald-dark); }
+    .btn-empresa-wa svg { width: 15px; height: 15px; fill: currentColor; }
+
+    /* ================= CONTROLES RONDA 1 EN VISOR 360° ================= */
+    .btn-modelos-top {
+      background: rgba(10, 25, 49, 0.88); color: #FFFFFF; border: 1px solid rgba(56, 189, 248, 0.55);
+      padding: 8px 13px; border-radius: 10px; font-weight: 700; font-size: 0.8rem; cursor: pointer;
+      backdrop-filter: blur(6px); display: none; align-items: center; gap: 6px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-modelos-top:hover { background: var(--cobalt); border-color: #fff; }
+    .btn-modelos-top svg { width: 15px; height: 15px; stroke: var(--sky); stroke-width: 2.2; fill: none; flex-shrink: 0; }
+    .modelos-lbl-short { display: none; }
+
+    .btn-icon-top {
+      background: rgba(10, 25, 49, 0.88); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.24);
+      padding: 8px 10px; border-radius: 10px; cursor: pointer; backdrop-filter: blur(6px);
+      display: inline-flex; align-items: center; justify-content: center; transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-icon-top:hover { background: var(--cobalt); border-color: rgba(255,255,255,0.55); }
+    .btn-icon-top svg { width: 16px; height: 16px; stroke: #E2E8F0; stroke-width: 2.1; fill: none; display: block; }
+
+    .empresa-proj-switcher {
+      display: none; background: rgba(10, 25, 49, 0.9); color: #FFFFFF;
+      border: 1px solid rgba(56, 189, 248, 0.5); padding: 7px 11px; border-radius: 10px;
+      font-size: 0.78rem; font-weight: 800; cursor: pointer; backdrop-filter: blur(6px); outline: none;
+      max-width: 210px;
+    }
+    .empresa-proj-switcher option { background: #0A1931; color: #fff; }
+
+    /* MODO PRESENTACIÓN LIMPIA (#20) */
+    #viewer-screen.clean-presentation-mode .viewer-topbar,
+    #viewer-screen.clean-presentation-mode #scenes-strip,
+    #viewer-screen.clean-presentation-mode #lot-finder-drawer,
+    #viewer-screen.clean-presentation-mode #ire-watermark,
+    #viewer-screen.clean-presentation-mode #tour-quick-hint {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      transition: opacity 0.25s ease;
+    }
+    .btn-restore-clean-ui {
+      display: none; position: absolute; top: 14px; right: 16px; z-index: 235;
+      background: rgba(10, 25, 49, 0.62); backdrop-filter: blur(6px); color: #fff;
+      border: 1px solid rgba(255,255,255,0.3); border-radius: 999px; padding: 7px 13px;
+      font-size: 0.74rem; font-weight: 800; cursor: pointer; align-items: center; gap: 6px;
+    }
+    .btn-restore-clean-ui:hover { background: var(--cobalt); }
+    .btn-restore-clean-ui svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.2; fill: none; }
+    #viewer-screen.clean-presentation-mode .btn-restore-clean-ui { display: inline-flex; }
+
+    /* MINI-GUÍA ANIMADA DE 4 SEGUNDOS (#15) */
+    .tour-quick-hint {
+      display: none; position: absolute; bottom: 108px; left: 50%; transform: translateX(-50%); z-index: 218;
+      background: rgba(10, 25, 49, 0.86); backdrop-filter: blur(8px); color: #FFFFFF;
+      border: 1px solid rgba(56, 189, 248, 0.48); border-radius: 999px; padding: 9px 18px;
+      font-size: 0.8rem; font-weight: 700; white-space: nowrap; pointer-events: none;
+      align-items: center; gap: 9px; box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+      opacity: 0; transition: opacity 0.35s ease;
+    }
+    .tour-quick-hint.visible { display: inline-flex; opacity: 1; }
+    .tour-quick-hint svg { width: 17px; height: 17px; stroke: var(--sky); stroke-width: 2.1; fill: none; flex-shrink: 0; }
+
+    /* PRECIO POR V²/M² Y COTIZADOR COMBINADO EN MODAL DE LOTE */
+    .m-unit-price {
+      font-size: 0.73rem; font-weight: 700; color: var(--slate-500); margin-top: 3px; line-height: 1.25;
+    }
+    .m-price-mode-pill {
+      display: none; background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46;
+      font-size: 0.75rem; font-weight: 800; padding: 6px 11px; border-radius: 9px; margin-bottom: 12px;
+      align-items: center; gap: 6px;
+    }
+    .m-price-mode-pill svg { width: 14px; height: 14px; stroke: #059669; stroke-width: 2.3; fill: none; flex-shrink: 0; }
+
+    .lot-models-combo {
+      display: none; background: var(--slate-50); border: 1px solid var(--slate-200);
+      border-radius: 12px; padding: 11px 12px; margin-bottom: 14px; flex-direction: column; gap: 8px;
+    }
+    .combo-hdr {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 0.78rem; font-weight: 800; color: var(--navy);
+    }
+    .combo-link-btn {
+      background: none; border: none; color: var(--cobalt); font-size: 0.73rem; font-weight: 800;
+      cursor: pointer; text-decoration: underline;
+    }
+    .combo-select {
+      width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--slate-200);
+      font-size: 0.81rem; font-weight: 700; color: var(--navy); background: #fff; outline: none;
+    }
+    .combo-extras-list { display: flex; flex-direction: column; gap: 5px; }
+    .combo-extra-chk {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 0.76rem; font-weight: 700; color: var(--slate-800); background: #fff;
+      border: 1px solid var(--slate-200); border-radius: 8px; padding: 6px 9px; cursor: pointer;
+    }
+    .combo-extra-chk input { accent-color: var(--cobalt); width: 15px; height: 15px; cursor: pointer; }
+    .combo-total-bar {
+      display: none; align-items: center; justify-content: space-between; background: #EFF6FF;
+      border: 1px solid #BFDBFE; border-radius: 9px; padding: 8px 10px; font-size: 0.8rem; font-weight: 800; color: var(--navy);
+    }
+    .combo-total-bar strong { color: var(--cobalt); font-size: 0.94rem; }
+
+    /* MODAL CATÁLOGO DE MODELOS (#5) */
+    .modelos-modal-card {
+      background: #fff; width: 100%; max-width: 780px; border-radius: 18px; padding: 24px;
+      box-shadow: 0 24px 50px rgba(0,0,0,0.4); position: relative; max-height: 92vh; overflow-y: auto;
+    }
+    .mod-filter-tabs { display: flex; gap: 7px; flex-wrap: wrap; margin: 12px 0 16px; }
+    .mod-tab-pill {
+      padding: 6px 13px; border-radius: 999px; border: 1px solid var(--slate-200);
+      background: var(--slate-50); color: var(--slate-600); font-size: 0.77rem; font-weight: 800; cursor: pointer;
+    }
+    .mod-tab-pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .modelos-catalog-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 16px;
+    }
+    .modelo-item-card {
+      border: 1px solid var(--slate-200); border-radius: 14px; overflow: hidden; background: #fff;
+      display: flex; flex-direction: column; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .modelo-img-box {
+      position: relative; height: 155px; background: var(--navy); overflow: hidden; cursor: pointer;
+    }
+    .modelo-img-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+    .modelo-item-card:hover .modelo-img-box img { transform: scale(1.04); }
+    .modelo-cat-tag {
+      position: absolute; top: 9px; right: 9px; background: rgba(10, 25, 49, 0.86); color: var(--sky);
+      font-size: 0.66rem; font-weight: 800; padding: 3px 8px; border-radius: 6px; text-transform: uppercase;
+    }
+    .modelo-photos-count {
+      position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.68); color: #fff;
+      font-size: 0.66rem; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+    }
+    .modelo-item-body { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .modelo-item-title { font-size: 1rem; font-weight: 800; color: var(--navy); }
+    .modelo-item-area { font-size: 0.78rem; font-weight: 700; color: var(--slate-600); }
+    .modelo-item-desc { font-size: 0.78rem; color: var(--slate-500); line-height: 1.45; flex: 1; }
+    .modelo-item-price { font-size: 1.08rem; font-weight: 900; color: var(--cobalt); margin-top: 4px; }
+    .modelo-item-unit { font-size: 0.69rem; font-weight: 700; color: var(--slate-400); }
+    .modelo-item-actions { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+
+    .v-toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 500;
+      background: rgba(10, 25, 49, 0.94); color: #fff; border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 10px 18px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4); display: none; white-space: nowrap;
+    }
+
     /* PANEL BUSCADOR DE LOTES CON CÁMARA TELEDIRIGIDA */
     .lot-finder-drawer {
       display: none;
@@ -858,12 +1068,18 @@
         flex-direction: column; align-items: center; gap: 5px;
       }
       .topbar-left-group {
-        width: 100%; justify-content: center; flex-wrap: nowrap; gap: 5px;
+        width: 100%; justify-content: center; flex-wrap: wrap; gap: 4px;
       }
-      .btn-back, .btn-vr, .btn-maps-top, .btn-pdf-top, .btn-search-lots-top {
+      .btn-back, .btn-vr, .btn-maps-top, .btn-pdf-top, .btn-search-lots-top, .btn-modelos-top, .btn-icon-top {
         padding: 5px 7px; font-size: 0.62rem; border-radius: 8px; gap: 3px;
         white-space: nowrap; line-height: 1.1;
       }
+      .btn-icon-top { padding: 5px 6px; }
+      .btn-icon-top svg { width: 12.5px; height: 12.5px; }
+      .empresa-proj-switcher { padding: 4px 7px; font-size: 0.62rem; max-width: 135px; border-radius: 8px; }
+      .modelos-lbl-full { display: none; }
+      .modelos-lbl-short { display: inline; }
+      .tour-quick-hint { font-size: 0.68rem; padding: 7px 13px; bottom: 74px; max-width: 92vw; white-space: normal; text-align: center; }
       .btn-back, .btn-vr, .btn-maps-top {
         background: rgba(10, 25, 49, 0.72); border-color: rgba(255, 255, 255, 0.2);
       }
@@ -957,6 +1173,23 @@
       <a id="btn-gestores-mobile" class="mobile-drawer-gestores" href="admin.html" data-i18n="nav_managers" onclick="closeMobileMenu()">Acceso Gestores</a>
     </div>
   </header>
+
+  <!-- CABECERA LIMPIA DE PERFIL DE INMOBILIARIA / DESARROLLADORA (/nombre-empresa) -->
+  <section id="empresa-profile-hero" class="empresa-profile-hero">
+    <div id="empresa-hero-veil" class="empresa-hero-veil"></div>
+    <div class="empresa-hero-inner">
+      <div id="empresa-logo-wrap"></div>
+      <h2 id="empresa-hero-title">Inmobiliaria</h2>
+      <p id="empresa-hero-bio" class="empresa-bio-txt"></p>
+      <div class="empresa-meta-strip">
+        <span id="empresa-hero-loc" class="empresa-loc-pill" style="display:none;"></span>
+        <a id="empresa-hero-wa" class="btn-empresa-wa" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.405A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+          <span data-i18n="emp_contact_btn">Contactar Desarrolladora</span>
+        </a>
+      </div>
+    </div>
+  </section>
 
   <section id="inicio" class="hero">
     <div id="hero-master-tools" class="hero-master-tools">
@@ -1239,9 +1472,20 @@
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>
           <span class="search-lbl-full" data-i18n="v_search_lots">Buscar Lote</span><span class="search-lbl-short" data-i18n="v_search_lots_short">Lotes</span>
         </button>
+        <button id="btn-modelos-top" type="button" class="btn-modelos-top" onclick="openModelosModal()">
+          <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path><path d="M10 20v-6h4v6"></path></svg>
+          <span id="btn-modelos-full" class="modelos-lbl-full">Modelos</span><span id="btn-modelos-short" class="modelos-lbl-short">Modelos</span>
+        </button>
         <button id="btn-proj-pdf-top" type="button" class="btn-pdf-top" style="display:none;" onclick="downloadFullProjectPdf()">
           <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><polyline points="9 15 12 18 15 15"></polyline></svg>
           <span id="btn-proj-pdf-txt" class="pdf-lbl-full" data-i18n="v_proj_pdf">Ficha Proyecto PDF</span><span id="btn-proj-pdf-short" class="pdf-lbl-short" data-i18n="v_proj_pdf_short">PDF</span>
+        </button>
+        <select id="v-empresa-proj-switcher" class="empresa-proj-switcher" onchange="if(this.value) openProject(this.value)" title="Cambiar entre proyectos de esta desarrolladora"></select>
+        <button id="btn-share-top" type="button" class="btn-icon-top" onclick="shareCurrentTour()" title="Compartir enlace de este tour 360°" aria-label="Compartir">
+          <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+        </button>
+        <button id="btn-clean-view" type="button" class="btn-icon-top" onclick="toggleCleanPresentationMode(true)" title="Modo Presentación Limpia (ocultar botones)" aria-label="Modo Limpio">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
         </button>
       </div>
 
@@ -1280,6 +1524,16 @@
       <div id="lf-list" class="lf-list"></div>
     </div>
 
+    <button id="btn-restore-clean-ui" type="button" class="btn-restore-clean-ui" onclick="toggleCleanPresentationMode(false)">
+      <svg viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+      <span data-i18n="v_restore_ui">Mostrar controles</span>
+    </button>
+
+    <div id="tour-quick-hint" class="tour-quick-hint">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8"></path></svg>
+      <span data-i18n="v_quick_hint">Arrastra para girar en 360° • Toca cualquier lote verde para ver medidas y precio</span>
+    </div>
+
     <div id="panorama"></div>
     <div id="scenes-strip" class="scenes-strip"></div>
     <a id="ire-watermark" class="ire-watermark" href="#nosotros" onclick="exitViewer()">Tecnología 360° por <strong>IRE</strong></a>
@@ -1308,7 +1562,13 @@
         <div id="m-price-box" class="m-box">
           <span data-i18n="m_price_lbl">Inversión</span>
           <strong id="m-price">$0 USD</strong>
+          <div id="m-unit-price" class="m-unit-price"></div>
         </div>
+      </div>
+
+      <div id="m-price-mode-pill" class="m-price-mode-pill">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        <span id="m-price-mode-txt"></span>
       </div>
 
       <div id="m-advisor-chip" class="advisor-chip-modal">
@@ -1317,6 +1577,19 @@
       </div>
 
       <div id="m-desc" class="modal-desc" style="display:none;"></div>
+
+      <div id="lot-models-combo" class="lot-models-combo">
+        <div class="combo-hdr">
+          <span data-i18n="combo_title">Modelos de Construcción Disponibles</span>
+          <button type="button" class="combo-link-btn" onclick="openModelosModal()" data-i18n="combo_view_photos">Ver fotos y detalles →</button>
+        </div>
+        <select id="combo-model-select" class="combo-select" onchange="onLotComboChanged()"></select>
+        <div id="combo-extras-box" class="combo-extras-list" style="display:none;"></div>
+        <div id="combo-total-bar" class="combo-total-bar">
+          <span data-i18n="combo_total_lbl">Inversión estimada total:</span>
+          <strong id="combo-total-val">$0</strong>
+        </div>
+      </div>
 
       <div id="lot-calc-wrap" class="lot-calc-wrap">
         <button type="button" class="lot-calc-toggle" onclick="toggleLotCalc()">
@@ -1383,6 +1656,19 @@
       <div id="mv-content"></div>
     </div>
   </div>
+
+  <!-- MODAL CATÁLOGO DE MODELOS DE CASA / APARTAMENTOS / EXTRAS -->
+  <div id="modelos-modal" class="modal-backdrop" onclick="if(event.target===this) closeModelosModal()">
+    <div class="modelos-modal-card">
+      <button class="modal-close" onclick="closeModelosModal()">×</button>
+      <h3 id="mod-modal-title" class="modal-title">Modelos Disponibles</h3>
+      <p id="mod-modal-sub" class="modal-sub">Opciones de construcción y mejoras del proyecto</p>
+      <div id="mod-filter-tabs" class="mod-filter-tabs"></div>
+      <div id="modelos-catalog-grid" class="modelos-catalog-grid"></div>
+    </div>
+  </div>
+
+  <div id="v-toast" class="v-toast"></div>
 
   <script>
     const SHEET_ID = '1RBBVOxCyLuth3ged_yfVK6Pu7GfBilm0jaTpCEeHIeQ';
@@ -1476,6 +1762,13 @@
         calc_out_fin_lbl: 'A financiar',
         calc_out_cuota_lbl: 'Cuota est./mes',
         m_schedule_btn: 'Agendar Visita o Videollamada',
+        emp_contact_btn: 'Contactar Desarrolladora',
+        v_restore_ui: 'Mostrar controles',
+        v_quick_hint: 'Arrastra para girar en 360° • Toca cualquier lote verde para ver medidas y precio',
+        combo_title: 'Modelos de Construcción Disponibles',
+        combo_view_photos: 'Ver fotos y detalles →',
+        combo_total_lbl: 'Inversión estimada total:',
+        combo_none_opt: 'Solo terreno (sin modelo seleccionado)',
         st_avail: 'Disponible',
         st_res: 'Reservado',
         st_sold: 'Vendido',
@@ -1572,6 +1865,13 @@
         calc_out_fin_lbl: 'Loan Amt',
         calc_out_cuota_lbl: 'Est. Monthly',
         m_schedule_btn: 'Schedule Visit or Video Call',
+        emp_contact_btn: 'Contact Developer',
+        v_restore_ui: 'Show controls',
+        v_quick_hint: 'Drag to look around in 360° • Tap any green lot for dimensions & price',
+        combo_title: 'Available Building Models',
+        combo_view_photos: 'View renders & specs →',
+        combo_total_lbl: 'Estimated combined total:',
+        combo_none_opt: 'Land only (no building model selected)',
         st_avail: 'Available',
         st_res: 'Reserved',
         st_sold: 'Sold',
@@ -1693,7 +1993,46 @@
     let ALL_ROTULOS = [];
     let ALL_ESCENAS = [];
     let ALL_ASESORES = [];
+    let ALL_EMPRESAS = [];
+    let ALL_MODELOS = [];
+    let ACTIVE_EMPRESA = null;
+    let ACTIVE_MODEL_FILTER = 'ALL';
+    let quickHintTimer = null;
     let ACTIVE_ASESOR_SLUG = (new URLSearchParams(window.location.search).get('asesor') || '').trim().toLowerCase();
+
+    function getCleanSiteBase() {
+      const l = window.location;
+      const isGh = /\.github\.io$/i.test(l.hostname);
+      const parts = l.pathname.split('/').filter(Boolean);
+      if (isGh && parts.length > 0 && !/\.html$/i.test(parts[0])) {
+        return '/' + parts[0] + '/';
+      }
+      return '/';
+    }
+
+    function showViewerToast(msg) {
+      const el = document.getElementById('v-toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window._vToastTimer);
+      window._vToastTimer = setTimeout(() => { el.style.display = 'none'; }, 3200);
+    }
+
+    function calcUnitPrices(priceNum, m2Num, v2Num, currency) {
+      const pr = Number(priceNum || 0);
+      if (pr <= 0) return { pv2: 0, pm2: 0, text: '' };
+      const m2 = Number(m2Num || 0);
+      const v2 = Number(v2Num || 0) || (m2 > 0 ? m2 * 1.4342 : 0);
+      const effM2 = m2 > 0 ? m2 : (v2 > 0 ? v2 / 1.4342 : 0);
+      const sym = currency === 'HNL' ? 'L ' : '$';
+      const pv2 = v2 > 0 ? Math.round(pr / v2) : 0;
+      const pm2 = effM2 > 0 ? Math.round(pr / effM2) : 0;
+      const parts = [];
+      if (pv2 > 0) parts.push(`${sym}${pv2.toLocaleString()} / v²`);
+      if (pm2 > 0) parts.push(`${sym}${pm2.toLocaleString()} / m²`);
+      return { pv2, pm2, text: parts.join('  •  ') };
+    }
     let currentAdvisor = null;
     let pendingFocusLot = null;
     let calcTouchedByUser = false;
@@ -2104,13 +2443,15 @@
       applyTranslations();
 
       try {
-        const [rawProjs, rawLotes, rawRotulos, rawEscenas, rawConfig, rawAsesores] = await Promise.all([
+        const [rawProjs, rawLotes, rawRotulos, rawEscenas, rawConfig, rawAsesores, rawEmpresas, rawModelos] = await Promise.all([
           fetchRawRows('Proyectos'),
           fetchRawRows('Lotes'),
           fetchRawRows('Rotulos'),
           fetchRawRows('Escenas').catch(() => []),
           fetchRawRows('Config').catch(() => []),
-          fetchRawRows('Asesores').catch(() => [])
+          fetchRawRows('Asesores').catch(() => []),
+          fetchRawRows('Empresas').catch(() => []),
+          fetchRawRows('Modelos').catch(() => [])
         ]);
 
         const heroCfgRow = rawConfig.find(r => String(r[0] || '').trim() === 'Hero_Banner_URL');
@@ -2143,6 +2484,9 @@
         const idxCalcTasa = pColIdx('calc_tasa_anual', -1);
         const idxCalcPlazo = pColIdx('calc_plazo_anios', -1);
         const idxAgendaUrl = pColIdx('agenda_url', -1);
+        const idxEmpSlug = pColIdx('empresa_slug', -1);
+        const idxModPrecio = pColIdx('modalidad_precio', -1);
+        const idxLeyPrecio = pColIdx('leyenda_precio', -1);
 
         ALL_PROJECTS_RAW = rawProjs
           .filter(r => r[0] && String(r[0]).trim().toLowerCase() !== 'id' && String(r[0]).trim().toLowerCase() !== 'proyecto_id')
@@ -2174,7 +2518,10 @@
               Calc_Prima_Pct: (idxCalcPrima >= 0 && r[idxCalcPrima] !== '') ? Number(r[idxCalcPrima]) : 20,
               Calc_Tasa_Anual: (idxCalcTasa >= 0 && r[idxCalcTasa] !== '') ? Number(r[idxCalcTasa]) : 10,
               Calc_Plazo_Anios: (idxCalcPlazo >= 0 && r[idxCalcPlazo] !== '') ? Number(r[idxCalcPlazo]) : 10,
-              Agenda_URL: idxAgendaUrl >= 0 ? String(r[idxAgendaUrl] || '').trim() : ''
+              Agenda_URL: idxAgendaUrl >= 0 ? String(r[idxAgendaUrl] || '').trim() : '',
+              Empresa_Slug: idxEmpSlug >= 0 ? String(r[idxEmpSlug] || '').trim() : '',
+              Modalidad_Precio: idxModPrecio >= 0 ? (String(r[idxModPrecio] || 'terreno').trim() || 'terreno') : 'terreno',
+              Leyenda_Precio: idxLeyPrecio >= 0 ? String(r[idxLeyPrecio] || '').trim() : ''
             };
             const geo = parseGeography(pObj);
             pObj._country = geo.country;
@@ -2230,17 +2577,82 @@
             Init_Yaw: r[5] !== '' ? Number(r[5]) : 0
           }));
 
-        ALL_ASESORES = rawAsesores
-          .filter(r => r[0] && String(r[0]).trim().toLowerCase() !== 'proyecto_id')
-          .map(r => ({
-            Proyecto_ID: String(r[0] || '').trim(),
-            Slug: String(r[1] || '').trim(),
-            Nombre: String(r[2] || '').trim(),
-            WhatsApp: String(r[3] || '').replace(/\D/g, ''),
-            Cargo: String(r[4] || '').trim(),
-            Agenda_URL: String(r[5] || '').trim()
-          }))
-          .filter(a => a.Proyecto_ID && a.Slug);
+        const validAsesHeader = rawAsesores.length > 0 && String(rawAsesores[0][1] || '').trim().toLowerCase() === 'slug';
+        ALL_ASESORES = validAsesHeader
+          ? rawAsesores
+              .filter(r => r[0] && String(r[0]).trim().toLowerCase() !== 'proyecto_id')
+              .map(r => ({
+                Proyecto_ID: String(r[0] || '').trim(),
+                Slug: String(r[1] || '').trim(),
+                Nombre: String(r[2] || '').trim(),
+                WhatsApp: String(r[3] || '').replace(/\D/g, ''),
+                Cargo: String(r[4] || '').trim(),
+                Agenda_URL: String(r[5] || '').trim()
+              }))
+              .filter(a => a.Proyecto_ID && a.Slug)
+          : [];
+
+        const validEmpHeader = rawEmpresas.length > 0 && String(rawEmpresas[0][0] || '').trim().toLowerCase() === 'slug';
+        ALL_EMPRESAS = validEmpHeader
+          ? rawEmpresas
+              .filter(r => r[0] && String(r[0]).trim().toLowerCase() !== 'slug')
+              .map(r => ({
+                Slug: String(r[0] || '').trim(),
+                Nombre: String(r[1] || '').trim(),
+                Logo_URL: String(r[2] || '').trim(),
+                Banner_URL: String(r[3] || '').trim(),
+                Bio: String(r[4] || '').trim(),
+                WhatsApp: String(r[5] || '').replace(/\D/g, ''),
+                Color: String(r[6] || '#0A1931').trim(),
+                Ubicacion_Web: String(r[7] || '').trim()
+              }))
+              .filter(e => e.Slug)
+          : [];
+
+        const validModHeader = rawModelos.length > 0 && String(rawModelos[0][1] || '').trim().toLowerCase() === 'modelo_id';
+        ALL_MODELOS = validModHeader
+          ? rawModelos
+              .filter(r => r[0] && String(r[0]).trim().toLowerCase() !== 'proyecto_id')
+              .map(r => ({
+                Proyecto_ID: String(r[0] || '').trim(),
+                Modelo_ID: String(r[1] || '').trim(),
+                Nombre: String(r[2] || '').trim(),
+                Categoria: String(r[3] || 'Casa').trim(),
+                Area_m2: r[4] !== '' ? Number(r[4]) : 0,
+                Precio: r[5] !== '' ? Number(r[5]) : 0,
+                Fotos_URL: String(r[6] || '').trim(),
+                Descripcion: String(r[7] || '').trim(),
+                Escena_Interior_ID: String(r[8] || '').trim()
+              }))
+              .filter(m => m.Proyecto_ID && m.Modelo_ID)
+          : [];
+
+        // Detectar ruta limpia (/eliseum vía 404.html) o parámetro ?empresa=eliseum
+        const params = new URLSearchParams(window.location.search);
+        let routeSlug = (params.get('empresa') || params.get('ruta') || '').trim().toLowerCase();
+        if (!routeSlug) {
+          try {
+            const storedRoute = sessionStorage.getItem('ire_clean_route');
+            if (storedRoute) {
+              const parsedR = JSON.parse(storedRoute);
+              if (parsedR && parsedR.slug) routeSlug = String(parsedR.slug).trim().toLowerCase();
+            }
+          } catch (e) {}
+        }
+        try { sessionStorage.removeItem('ire_clean_route'); } catch (e) {}
+
+        let directProjFromSlug = null;
+        if (routeSlug) {
+          const cleanSlug = routeSlug.split('/')[0];
+          const foundEmp = ALL_EMPRESAS.find(e => e.Slug.toLowerCase() === cleanSlug);
+          if (foundEmp) {
+            activateEmpresaPortfolioMode(foundEmp);
+          } else {
+            // Si la pleca coincide con el ID directo de un proyecto (ej. /barrio-los-mangos), abrirlo directo
+            const foundProjByPath = ALL_PROJECTS_RAW.find(p => p.ID.toLowerCase() === cleanSlug);
+            if (foundProjByPath) directProjFromSlug = foundProjByPath;
+          }
+        }
 
         setupCascadingFilters();
         applyFiltersAndRender();
@@ -2250,8 +2662,7 @@
           preloadImg.src = getOptimalPanoramaUrl(ALL_PROJECTS[0].Imagen_360);
         }
 
-        const params = new URLSearchParams(window.location.search);
-        const targetId = params.get('proyecto');
+        const targetId = params.get('proyecto') || (directProjFromSlug ? directProjFromSlug.ID : '');
         if (targetId) {
           const found = ALL_PROJECTS_RAW.find(p => p.ID.toLowerCase() === targetId.trim().toLowerCase());
           if (found) {
@@ -2265,6 +2676,93 @@
         document.getElementById('projects-grid').innerHTML =
           '<div class="loader">Error al conectar con la base de datos.</div>';
       }
+    }
+
+    function activateEmpresaPortfolioMode(emp) {
+      ACTIVE_EMPRESA = emp;
+      document.body.classList.add('empresa-mode');
+      document.title = `${emp.Nombre} | Portafolio Interactivo 360°`;
+
+      // Filtrar catálogo público exclusivamente a los proyectos de esta empresa
+      ALL_PROJECTS = ALL_PROJECTS_RAW.filter(p => {
+        if (String(p.Empresa_Slug || '').trim().toLowerCase() !== emp.Slug.toLowerCase()) return false;
+        return p.Estado.toLowerCase() === 'activo' || IS_MASTER_LOGGED;
+      });
+
+      // Ajustar logo y nombre en la barra superior
+      const cleanLogo = normalizeGitHubUrl(emp.Logo_URL || '');
+      if (cleanLogo) {
+        document.querySelectorAll('.navbar .ire-dynamic-logo').forEach(img => {
+          img.style.display = '';
+          img.src = cleanLogo;
+        });
+      }
+      const brandSpan = document.querySelector('.navbar .brand-text span');
+      if (brandSpan) brandSpan.textContent = emp.Nombre;
+      const brandAnchor = document.querySelector('.navbar .brand');
+      if (brandAnchor) {
+        brandAnchor.href = '#proyectos';
+      }
+
+      // Configurar botón Contáctanos superior con el WhatsApp de la empresa
+      const empPhone = emp.WhatsApp || ADMIN_WA;
+      const empWaHref = `https://wa.me/${empPhone}?text=${encodeURIComponent('Hola buenas tardes, vi el portafolio 360° de ' + emp.Nombre + ' y me gustaría recibir información.')}`;
+      const navWa = document.getElementById('nav-wa-btn');
+      if (navWa) navWa.href = empWaHref;
+
+      // Renderizar cabecera de perfil de la empresa
+      const heroSec = document.getElementById('empresa-profile-hero');
+      const veil = document.getElementById('empresa-hero-veil');
+      const bannerClean = normalizeGitHubUrl(emp.Banner_URL || '');
+      const rgb = hexToRgbArray(emp.Color || '#0A1931', [10, 25, 49]);
+      if (heroSec) {
+        heroSec.style.backgroundColor = emp.Color || '#0A1931';
+        heroSec.style.backgroundImage = bannerClean ? `url('${bannerClean}')` : 'none';
+      }
+      if (veil) {
+        veil.style.background = bannerClean
+          ? `linear-gradient(180deg, rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0.72) 0%, rgba(10, 25, 49, 0.92) 100%)`
+          : `linear-gradient(135deg, rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]}) 0%, #0A1931 100%)`;
+      }
+
+      const logoWrap = document.getElementById('empresa-logo-wrap');
+      if (logoWrap) {
+        if (cleanLogo) {
+          logoWrap.innerHTML = `<div class="empresa-logo-card"><img src="${cleanLogo}" alt="${emp.Nombre}"></div>`;
+        } else {
+          logoWrap.innerHTML = `<div class="empresa-initial-badge">${emp.Nombre.charAt(0).toUpperCase()}</div>`;
+        }
+      }
+
+      document.getElementById('empresa-hero-title').textContent = emp.Nombre;
+      const bioEl = document.getElementById('empresa-hero-bio');
+      if (bioEl) {
+        bioEl.textContent = emp.Bio || '';
+        bioEl.style.display = emp.Bio ? 'block' : 'none';
+      }
+      const locEl = document.getElementById('empresa-hero-loc');
+      if (locEl) {
+        locEl.textContent = emp.Ubicacion_Web || '';
+        locEl.style.display = emp.Ubicacion_Web ? 'inline-block' : 'none';
+      }
+      const waHeroBtn = document.getElementById('empresa-hero-wa');
+      if (waHeroBtn) waHeroBtn.href = empWaHref;
+
+      const catTitle = document.querySelector('#proyectos .section-title');
+      if (catTitle) {
+        catTitle.removeAttribute('data-i18n');
+        catTitle.textContent = CURRENT_LANG === 'es' ? `Desarrollos de ${emp.Nombre}` : `Developments by ${emp.Nombre}`;
+      }
+
+      // Mostrar dirección limpia con pleca (/eliseum) en la barra del navegador
+      try {
+        const base = getCleanSiteBase();
+        const curParams = new URLSearchParams(window.location.search);
+        curParams.delete('ruta');
+        curParams.delete('empresa');
+        const qStr = curParams.toString();
+        window.history.replaceState({}, '', base + encodeURIComponent(emp.Slug) + (qStr ? '?' + qStr : ''));
+      } catch (e) {}
     }
 
     function setupCascadingFilters() {
@@ -2500,8 +2998,15 @@
     }
 
     function getShareableTourUrl(proj) {
-      const base = `${window.location.origin}${window.location.pathname}?proyecto=${encodeURIComponent(proj.ID)}`;
-      return (currentAdvisor && currentAdvisor.Slug) ? `${base}&asesor=${encodeURIComponent(currentAdvisor.Slug)}` : base;
+      const rootBase = window.location.origin + getCleanSiteBase();
+      if (ACTIVE_EMPRESA && ACTIVE_EMPRESA.Slug) {
+        let u = `${rootBase}${encodeURIComponent(ACTIVE_EMPRESA.Slug)}?proyecto=${encodeURIComponent(proj.ID)}`;
+        if (currentAdvisor && currentAdvisor.Slug) u += `&asesor=${encodeURIComponent(currentAdvisor.Slug)}`;
+        return u;
+      }
+      let u = `${rootBase}?proyecto=${encodeURIComponent(proj.ID)}`;
+      if (currentAdvisor && currentAdvisor.Slug) u += `&asesor=${encodeURIComponent(currentAdvisor.Slug)}`;
+      return u;
     }
 
     function openProject(projectId) {
@@ -2532,21 +3037,59 @@
         mapsBtn.style.display = 'none';
       }
 
+      toggleCleanPresentationMode(false);
+
       const projPdfBtn = document.getElementById('btn-proj-pdf-top');
       if (projPdfBtn) {
         const pdfOn = String(proj.PDF_Activo || 'NO').trim().toUpperCase() === 'SI';
         projPdfBtn.style.display = pdfOn ? 'inline-flex' : 'none';
       }
 
+      // Botón sutil de Modelos (solo visible si el proyecto tiene modelos)
+      const projModels = ALL_MODELOS.filter(m => m.Proyecto_ID === proj.ID);
+      const modBtn = document.getElementById('btn-modelos-top');
+      if (modBtn) {
+        if (projModels.length > 0) {
+          const mWord = CURRENT_LANG === 'es' ? 'Modelos' : 'Models';
+          document.getElementById('btn-modelos-full').textContent = `${mWord} (${projModels.length})`;
+          document.getElementById('btn-modelos-short').textContent = mWord;
+          modBtn.style.display = 'inline-flex';
+        } else {
+          modBtn.style.display = 'none';
+        }
+      }
+
+      // Desplegable rápido para saltar entre proyectos de la misma inmobiliaria/empresa (#13)
+      const empSwitcher = document.getElementById('v-empresa-proj-switcher');
+      if (empSwitcher) {
+        const empSlug = (ACTIVE_EMPRESA ? ACTIVE_EMPRESA.Slug : String(proj.Empresa_Slug || '')).trim().toLowerCase();
+        const siblingProjs = empSlug
+          ? ALL_PROJECTS_RAW.filter(p =>
+              String(p.Empresa_Slug || '').trim().toLowerCase() === empSlug &&
+              (p.Estado.toLowerCase() === 'activo' || IS_MASTER_LOGGED || p.ID === proj.ID)
+            )
+          : [];
+        if (siblingProjs.length >= 2) {
+          empSwitcher.innerHTML = siblingProjs.map(sp =>
+            `<option value="${sp.ID}" ${sp.ID === proj.ID ? 'selected' : ''}>${sp.Nombre}</option>`
+          ).join('');
+          empSwitcher.style.display = 'inline-block';
+        } else {
+          empSwitcher.style.display = 'none';
+        }
+      }
+
       const thumbUrl = normalizeGitHubUrl(proj.Miniatura_2D || proj.Imagen_360);
       showPreloader(proj.Nombre, thumbUrl, proj.Inmobiliaria_Logo, proj.Inmobiliaria_Nombre);
 
-      const url = new URL(window.location);
-      url.searchParams.set('proyecto', proj.ID);
-      if (currentAdvisor && currentAdvisor.Slug) {
-        url.searchParams.set('asesor', currentAdvisor.Slug);
-      }
-      window.history.replaceState({}, '', url);
+      try {
+        const base = getCleanSiteBase();
+        const pathPart = (ACTIVE_EMPRESA && ACTIVE_EMPRESA.Slug) ? (base + encodeURIComponent(ACTIVE_EMPRESA.Slug)) : base;
+        const qp = new URLSearchParams();
+        qp.set('proyecto', proj.ID);
+        if (currentAdvisor && currentAdvisor.Slug) qp.set('asesor', currentAdvisor.Slug);
+        window.history.replaceState({}, '', `${pathPart}?${qp.toString()}`);
+      } catch (e) {}
 
       const scenesConfig = {};
       const extraScenes = ALL_ESCENAS.filter(e => String(e.Proyecto_ID || '').trim() === proj.ID);
@@ -2583,6 +3126,7 @@
         hideSceneSwitchIndicator();
         if (!initialSceneLoaded) {
           initialSceneLoaded = true;
+          showTourQuickHint();
           prefetchConnectedScenesAsBlobs(scenesConfig);
         }
         if (pendingFocusLot && getSceneId(pendingFocusLot) === activeSceneId) {
@@ -2809,17 +3353,38 @@
       document.getElementById('m-area').textContent = `${m2} m² / ${v2} v²`;
 
       const currency = proj.Moneda || 'USD';
-      const priceVal = Number(lot.Precio_USD || lot.Precio || 0).toLocaleString();
+      const rawPriceNum = Number(lot.Precio_USD || lot.Precio || 0);
+      const priceVal = rawPriceNum.toLocaleString();
       const showPrice = shouldShowPriceForLot(lot, proj);
       const priceBox = document.getElementById('m-price-box');
+      const unitPriceEl = document.getElementById('m-unit-price');
+      const modePill = document.getElementById('m-price-mode-pill');
+      const modeTxt = document.getElementById('m-price-mode-txt');
       const modalGrid = document.getElementById('m-grid');
+      const isComboMode = String(proj.Modalidad_Precio || 'terreno').trim().toLowerCase() === 'terreno_casa';
+
       if (showPrice) {
         document.getElementById('m-price').textContent = `${currency === 'HNL' ? 'L ' : '$'}${priceVal} ${currency}`;
+        if (unitPriceEl) {
+          const up = calcUnitPrices(rawPriceNum, m2, v2, currency);
+          unitPriceEl.textContent = (!isComboMode && up.text) ? up.text : '';
+          unitPriceEl.style.display = (!isComboMode && up.text) ? 'block' : 'none';
+        }
         if (priceBox) priceBox.style.display = 'block';
         if (modalGrid) modalGrid.style.gridTemplateColumns = '1fr 1fr';
       } else {
         if (priceBox) priceBox.style.display = 'none';
         if (modalGrid) modalGrid.style.gridTemplateColumns = '1fr';
+      }
+
+      if (modePill && modeTxt) {
+        if (showPrice && isComboMode) {
+          const customLegend = String(proj.Leyenda_Precio || '').trim();
+          modeTxt.textContent = customLegend || (CURRENT_LANG === 'es' ? 'Incluye terreno + Casa Modelo Base' : 'Includes land + Base Home Model');
+          modePill.style.display = 'flex';
+        } else {
+          modePill.style.display = 'none';
+        }
       }
 
       const descBox = document.getElementById('m-desc');
@@ -2852,11 +3417,13 @@
       const soldBox = document.getElementById('m-sold-locked');
       const calcWrap = document.getElementById('lot-calc-wrap');
 
+      const comboWrap = document.getElementById('lot-models-combo');
       if (isSold) {
         waBtn.style.display = 'none';
         if (schedBtn) schedBtn.style.display = 'none';
         if (pdfBtn) pdfBtn.style.display = 'none';
         if (calcWrap) { calcWrap.style.display = 'none'; calcWrap.classList.remove('open'); }
+        if (comboWrap) comboWrap.style.display = 'none';
         soldBox.style.display = 'block';
       } else {
         soldBox.style.display = 'none';
@@ -2865,6 +3432,7 @@
         if (schedBtn) schedBtn.style.display = hasExtAgenda ? 'flex' : 'none';
         const pdfOn = String(proj.PDF_Activo || 'NO').trim().toUpperCase() === 'SI';
         if (pdfBtn) pdfBtn.style.display = pdfOn ? 'flex' : 'none';
+        setupLotModelsComboUI(lot, proj);
 
         const priceNum = Number(lot.Precio_USD || lot.Precio || 0);
         const calcOn = String(proj.Calc_Activo || 'NO').trim().toUpperCase() === 'SI' && priceNum > 0;
@@ -2900,9 +3468,110 @@
       }
     }
 
+    function getSelectedLotComboSummary() {
+      if (!activeModalLot || !activeModalProj) return { model: null, extras: [], addedPrice: 0, combinedTotal: 0 };
+      const lotPrice = Number(activeModalLot.Precio_USD || activeModalLot.Precio || 0);
+      const projModels = ALL_MODELOS.filter(m => m.Proyecto_ID === activeModalProj.ID);
+      if (!projModels.length) return { model: null, extras: [], addedPrice: 0, combinedTotal: lotPrice };
+
+      const selEl = document.getElementById('combo-model-select');
+      const selId = selEl ? selEl.value : '';
+      const chosenModel = selId ? (projModels.find(m => m.Modelo_ID === selId) || null) : null;
+
+      const chosenExtras = [];
+      document.querySelectorAll('.combo-extra-input:checked').forEach(chk => {
+        const ex = projModels.find(m => m.Modelo_ID === chk.value);
+        if (ex) chosenExtras.push(ex);
+      });
+
+      const added = (chosenModel ? Number(chosenModel.Precio || 0) : 0) +
+        chosenExtras.reduce((acc, ex) => acc + Number(ex.Precio || 0), 0);
+      return {
+        model: chosenModel,
+        extras: chosenExtras,
+        addedPrice: added,
+        combinedTotal: lotPrice + added
+      };
+    }
+
+    function setupLotModelsComboUI(lot, proj) {
+      const wrap = document.getElementById('lot-models-combo');
+      const sel = document.getElementById('combo-model-select');
+      const extBox = document.getElementById('combo-extras-box');
+      const totBar = document.getElementById('combo-total-bar');
+      if (!wrap || !sel || !extBox || !totBar) return;
+
+      const projModels = ALL_MODELOS.filter(m => m.Proyecto_ID === proj.ID);
+      if (!projModels.length) {
+        wrap.style.display = 'none';
+        sel.innerHTML = '';
+        extBox.innerHTML = '';
+        return;
+      }
+
+      const sym = proj.Moneda === 'HNL' ? 'L ' : '$';
+      const mainModels = projModels.filter(m => m.Categoria.toLowerCase() !== 'extra');
+      const extraModels = projModels.filter(m => m.Categoria.toLowerCase() === 'extra');
+
+      if (mainModels.length > 0) {
+        sel.style.display = 'block';
+        sel.innerHTML = `<option value="">${t('combo_none_opt')}</option>` +
+          mainModels.map(m => {
+            const aTxt = m.Area_m2 > 0 ? ` (${m.Area_m2} m²)` : '';
+            const pTxt = m.Precio > 0 ? ` — +${sym}${Number(m.Precio).toLocaleString()}` : '';
+            return `<option value="${m.Modelo_ID}">${m.Nombre}${aTxt}${pTxt}</option>`;
+          }).join('');
+      } else {
+        sel.style.display = 'none';
+        sel.innerHTML = '<option value=""></option>';
+      }
+
+      if (extraModels.length > 0) {
+        extBox.style.display = 'flex';
+        extBox.innerHTML = extraModels.map(ex => `
+          <label class="combo-extra-chk">
+            <span style="display:inline-flex;align-items:center;gap:7px;">
+              <input type="checkbox" class="combo-extra-input" value="${ex.Modelo_ID}" onchange="onLotComboChanged()" />
+              <span>${ex.Nombre}${ex.Area_m2 > 0 ? ` (${ex.Area_m2} m²)` : ''}</span>
+            </span>
+            <strong style="color:var(--cobalt);">+${sym}${Number(ex.Precio || 0).toLocaleString()}</strong>
+          </label>
+        `).join('');
+      } else {
+        extBox.style.display = 'none';
+        extBox.innerHTML = '';
+      }
+
+      totBar.style.display = 'none';
+      wrap.style.display = 'flex';
+    }
+
+    function onLotComboChanged() {
+      if (!activeModalLot || !activeModalProj) return;
+      const combo = getSelectedLotComboSummary();
+      const totBar = document.getElementById('combo-total-bar');
+      const totVal = document.getElementById('combo-total-val');
+      const sym = activeModalProj.Moneda === 'HNL' ? 'L ' : '$';
+      const curr = activeModalProj.Moneda || 'USD';
+
+      if (combo.model || combo.extras.length > 0) {
+        totVal.textContent = `${sym}${combo.combinedTotal.toLocaleString()} ${curr}`;
+        totBar.style.display = 'flex';
+      } else {
+        totBar.style.display = 'none';
+      }
+
+      if (String(activeModalProj.Calc_Activo || 'NO').trim().toUpperCase() === 'SI') {
+        recalcLotFinancing(false);
+      } else {
+        updateLotWhatsAppLink();
+      }
+    }
+
     function computeLotFinancing() {
       if (!activeModalLot || !activeModalProj) return null;
-      const price = Number(activeModalLot.Precio_USD || activeModalLot.Precio || 0);
+      const combo = getSelectedLotComboSummary();
+      const price = combo.combinedTotal > 0 ? combo.combinedTotal : Number(activeModalLot.Precio_USD || activeModalLot.Precio || 0);
       if (price <= 0) return null;
       const primaPct = Math.max(0, Math.min(90, Number(document.getElementById('calc-in-prima').value || 0)));
       const tasaAnual = Math.max(0, Math.min(40, Number(document.getElementById('calc-in-tasa').value || 0)));
@@ -2958,6 +3627,16 @@
       let msg = CURRENT_LANG === 'es'
         ? `${saludo} gustaría recibir información sobre el *Lote ${lot.Lote}*${lot.Bloque ? ` (Bloque ${lot.Bloque})` : ''}, ubicado en *${proj.Ubicacion || proj.Zona}*, correspondiente al proyecto *${proj.Nombre}* (Área: ${m2} m² / ${v2} v², Valor: ${sym}${priceVal} ${currency}).`
         : `${saludo} would like to receive information about *Lot ${lot.Lote}*${lot.Bloque ? ` (Block ${lot.Bloque})` : ''}, located in *${proj.Ubicacion || proj.Zona}*, in the *${proj.Nombre}* development (Area: ${m2} m² / ${v2} v², Price: ${sym}${priceVal} ${currency}).`;
+
+      const combo = getSelectedLotComboSummary();
+      if (combo.model || combo.extras.length > 0) {
+        const parts = [];
+        if (combo.model) parts.push(`${combo.model.Nombre} (+${sym}${Number(combo.model.Precio || 0).toLocaleString()})`);
+        combo.extras.forEach(ex => parts.push(`${ex.Nombre} (+${sym}${Number(ex.Precio || 0).toLocaleString()})`));
+        msg += CURRENT_LANG === 'es'
+          ? ` Modelo/Extras seleccionados: ${parts.join(', ')} — *Total estimado: ${sym}${combo.combinedTotal.toLocaleString()} ${currency}*.`
+          : ` Selected Model/Upgrades: ${parts.join(', ')} — *Estimated total: ${sym}${combo.combinedTotal.toLocaleString()} ${currency}*.`;
+      }
 
       if (calcTouchedByUser) {
         const f = computeLotFinancing();
@@ -3055,7 +3734,7 @@
                 <i class="dot" style="background:${dotCol};flex-shrink:0;"></i>
                 <span>${t('lot_word')} ${lot.Lote}${lot.Bloque ? ` • ${t('block_word')} ${lot.Bloque}` : ''}</span>
               </div>
-              <div class="lf-item-sub">${m2} m² / ${v2} v²</div>
+              <div class="lf-item-sub">${m2} m² / ${v2} v²${(showPr && prNum > 0 && Number(v2) > 0 && String(currentProject.Modalidad_Precio || "terreno").toLowerCase() !== "terreno_casa") ? ` • ${sym}${Math.round(prNum / Number(v2)).toLocaleString()}/v²` : ""}</div>
             </div>
             <div class="lf-item-price">
               ${prTxt}
@@ -3467,13 +4146,43 @@
         doc.text(isEs ? 'ÁREA TOTAL DEL TERRENO' : 'TOTAL LAND AREA', 21, boxY + 7);
         doc.text(isEs ? 'VALOR DE INVERSIÓN' : 'INVESTMENT PRICE', 116, boxY + 7);
 
-        doc.setFontSize(13.5);
+        doc.setFontSize(13.2);
         doc.setTextColor(10, 25, 49);
-        doc.text(`${m2} m²  /  ${v2} v²`, 21, boxY + 17);
+        doc.text(`${m2} m²  /  ${v2} v²`, 21, boxY + 15.2);
         doc.setTextColor(5, 150, 105);
-        doc.text(`${currSym}${priceNum.toLocaleString()} ${curr}`, 116, boxY + 17);
+        doc.text(`${currSym}${priceNum.toLocaleString()} ${curr}`, 116, boxY + 15.2);
 
-        let curY = boxY + 29;
+        const isComboModePdf = String(proj.Modalidad_Precio || 'terreno').trim().toLowerCase() === 'terreno_casa';
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(7.5);
+        doc.setTextColor(100, 116, 139);
+        if (isComboModePdf) {
+          const legPdf = String(proj.Leyenda_Precio || '').trim() || (isEs ? 'Incluye terreno + Casa Modelo Base' : 'Includes land + Base Home Model');
+          doc.text(doc.splitTextToSize(legPdf, 80)[0], 116, boxY + 20.4);
+        } else {
+          const upPdf = calcUnitPrices(priceNum, m2, v2, curr);
+          if (upPdf.text) doc.text(upPdf.text, 116, boxY + 20.4);
+        }
+
+        let curY = boxY + 28;
+
+        const comboPdf = getSelectedLotComboSummary();
+        if (comboPdf.model || comboPdf.extras.length > 0) {
+          const cItems = [];
+          if (comboPdf.model) cItems.push(`${comboPdf.model.Nombre} (+${currSym}${Number(comboPdf.model.Precio || 0).toLocaleString()})`);
+          comboPdf.extras.forEach(ex => cItems.push(`${ex.Nombre} (+${currSym}${Number(ex.Precio || 0).toLocaleString()})`));
+          doc.setFillColor(239, 246, 255);
+          doc.setDrawColor(191, 219, 254);
+          doc.roundedRect(16, curY, pageW - 32, 16, 2.5, 2.5, 'FD');
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(8.3);
+          doc.setTextColor(10, 25, 49);
+          doc.text(`${isEs ? 'Cotización Combinada' : 'Combined Quote'}: ${cItems.join(' + ')}`, 21, curY + 6.3);
+          doc.setFontSize(9.5);
+          doc.setTextColor(29, 78, 216);
+          doc.text(`${isEs ? 'Total Estimado' : 'Estimated Total'}: ${currSym}${comboPdf.combinedTotal.toLocaleString()} ${curr}`, 21, curY + 12.5);
+          curY += 21;
+        }
 
         // Notas del lote
         if (lot.Descripcion && String(lot.Descripcion).trim() !== '') {
@@ -3903,19 +4612,196 @@
       carouselItems = [];
     }
 
+    // ---- COMPARTIR TOUR, MODO PRESENTACIÓN LIMPIA, MINI-GUÍA 4s Y CATÁLOGO DE MODELOS ----
+    async function shareCurrentTour() {
+      if (!currentProject) return;
+      const shareUrl = getShareableTourUrl(currentProject);
+      const shareTitle = `${currentProject.Nombre} — Masterplan 360°`;
+      const shareText = CURRENT_LANG === 'es'
+        ? `Explora el recorrido aéreo 360° y disponibilidad en vivo de ${currentProject.Nombre}:`
+        : `Explore the interactive 360° aerial tour & live availability of ${currentProject.Nombre}:`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(() => {
+          showViewerToast(CURRENT_LANG === 'es' ? 'Enlace copiado al portapapeles' : 'Tour link copied to clipboard');
+        }).catch(() => {
+          prompt(CURRENT_LANG === 'es' ? 'Copia este enlace:' : 'Copy this link:', shareUrl);
+        });
+      } else {
+        prompt(CURRENT_LANG === 'es' ? 'Copia este enlace:' : 'Copy this link:', shareUrl);
+      }
+    }
+
+    function toggleCleanPresentationMode(enable) {
+      const vs = document.getElementById('viewer-screen');
+      if (!vs) return;
+      if (enable) {
+        closeLotFinderDrawer();
+        vs.classList.add('clean-presentation-mode');
+      } else {
+        vs.classList.remove('clean-presentation-mode');
+      }
+    }
+
+    function hideTourQuickHint() {
+      clearTimeout(quickHintTimer);
+      const el = document.getElementById('tour-quick-hint');
+      if (!el) return;
+      el.style.opacity = '0';
+      setTimeout(() => { el.classList.remove('visible'); el.style.opacity = ''; }, 350);
+    }
+
+    function showTourQuickHint() {
+      const el = document.getElementById('tour-quick-hint');
+      const pano = document.getElementById('panorama');
+      if (!el) return;
+      clearTimeout(quickHintTimer);
+      el.classList.add('visible');
+      if (pano && !pano._ireHintBound) {
+        pano._ireHintBound = true;
+        pano.addEventListener('pointerdown', hideTourQuickHint, { passive: true });
+        pano.addEventListener('touchstart', hideTourQuickHint, { passive: true });
+      }
+      quickHintTimer = setTimeout(hideTourQuickHint, 4200);
+    }
+
+    function openModelosModal() {
+      if (!currentProject) return;
+      const models = ALL_MODELOS.filter(m => m.Proyecto_ID === currentProject.ID);
+      if (!models.length) return;
+      ACTIVE_MODEL_FILTER = 'ALL';
+
+      document.getElementById('mod-modal-title').textContent = CURRENT_LANG === 'es'
+        ? `Modelos — ${currentProject.Nombre}`
+        : `Models — ${currentProject.Nombre}`;
+      document.getElementById('mod-modal-sub').textContent = CURRENT_LANG === 'es'
+        ? 'Opciones de vivienda, distribución y mejoras disponibles'
+        : 'Available home designs, layouts, and upgrades';
+
+      renderModelosCatalogModal();
+      document.getElementById('modelos-modal').style.display = 'flex';
+    }
+
+    function closeModelosModal() {
+      document.getElementById('modelos-modal').style.display = 'none';
+    }
+
+    function setModeloCategoryFilter(cat) {
+      ACTIVE_MODEL_FILTER = cat;
+      renderModelosCatalogModal();
+    }
+
+    function renderModelosCatalogModal() {
+      if (!currentProject) return;
+      const models = ALL_MODELOS.filter(m => m.Proyecto_ID === currentProject.ID);
+      const tabsEl = document.getElementById('mod-filter-tabs');
+      const gridEl = document.getElementById('modelos-catalog-grid');
+      const cats = [...new Set(models.map(m => m.Categoria || 'Casa'))];
+
+      if (cats.length > 1) {
+        tabsEl.style.display = 'flex';
+        const allLbl = CURRENT_LANG === 'es' ? 'Todos' : 'All';
+        tabsEl.innerHTML = `<button type="button" class="mod-tab-pill ${ACTIVE_MODEL_FILTER === 'ALL' ? 'active' : ''}" onclick="setModeloCategoryFilter('ALL')">${allLbl} (${models.length})</button>` +
+          cats.map(c => {
+            const cnt = models.filter(m => (m.Categoria || 'Casa') === c).length;
+            const safeC = c.replace(/'/g, "\\'");
+            return `<button type="button" class="mod-tab-pill ${ACTIVE_MODEL_FILTER === c ? 'active' : ''}" onclick="setModeloCategoryFilter('${safeC}')">${c} (${cnt})</button>`;
+          }).join('');
+      } else {
+        tabsEl.style.display = 'none';
+      }
+
+      const visible = ACTIVE_MODEL_FILTER === 'ALL'
+        ? models
+        : models.filter(m => (m.Categoria || 'Casa') === ACTIVE_MODEL_FILTER);
+
+      const curr = currentProject.Moneda || 'USD';
+      const sym = curr === 'HNL' ? 'L ' : '$';
+      const phone = getEffectivePhone(null, currentProject);
+
+      gridEl.innerHTML = visible.map(m => {
+        const photos = m.Fotos_URL.split(',').map(s => normalizeGitHubUrl(s)).filter(Boolean);
+        const cover = photos[0] || normalizeGitHubUrl(currentProject.Miniatura_2D || currentProject.Imagen_360);
+        const safeModId = m.Modelo_ID.replace(/'/g, "\\'");
+        const unitM2 = (m.Area_m2 > 0 && m.Precio > 0)
+          ? `${m.Area_m2} m² × ${sym}${Math.round(m.Precio / m.Area_m2).toLocaleString()} / m²`
+          : '';
+        const hasScene = m.Escena_Interior_ID && currentScenesConfig && currentScenesConfig[m.Escena_Interior_ID];
+        const greeting = (currentAdvisor && currentAdvisor.Nombre) ? `Hola ${currentAdvisor.Nombre}, ` : 'Buenas tardes, ';
+        const waMsg = CURRENT_LANG === 'es'
+          ? `${greeting}me interesa recibir información sobre *${m.Nombre}*${m.Area_m2 > 0 ? ` (${m.Area_m2} m²)` : ''} en *${currentProject.Nombre}* (${sym}${Number(m.Precio || 0).toLocaleString()} ${curr}).`
+          : `${greeting}I would like more information about *${m.Nombre}*${m.Area_m2 > 0 ? ` (${m.Area_m2} m²)` : ''} at *${currentProject.Nombre}* (${sym}${Number(m.Precio || 0).toLocaleString()} ${curr}).`;
+
+        return `
+          <div class="modelo-item-card">
+            <div class="modelo-img-box" onclick="openModeloPhotosById('${safeModId}')">
+              <img src="${cover}" alt="${m.Nombre}">
+              <span class="modelo-cat-tag">${m.Categoria}</span>
+              ${photos.length > 1 ? `<span class="modelo-photos-count">${photos.length} fotos</span>` : ''}
+            </div>
+            <div class="modelo-item-body">
+              <div class="modelo-item-title">${m.Nombre}</div>
+              ${m.Area_m2 > 0 ? `<div class="modelo-item-area">${m.Area_m2} m² ${CURRENT_LANG === 'es' ? 'de construcción' : 'construction'}</div>` : ''}
+              ${m.Descripcion ? `<div class="modelo-item-desc">${m.Descripcion}</div>` : ''}
+              <div class="modelo-item-price">${m.Precio > 0 ? `${sym}${Number(m.Precio).toLocaleString()} ${curr}` : (CURRENT_LANG === 'es' ? 'Consultar' : 'Inquire')}</div>
+              ${unitM2 ? `<div class="modelo-item-unit">${unitM2}</div>` : ''}
+              <div class="modelo-item-actions">
+                ${hasScene ? `<button type="button" class="btn-pdf-lot" style="margin-top:0;padding:8px 10px;font-size:0.78rem;" onclick="jumpToModeloInteriorScene('${m.Escena_Interior_ID.replace(/'/g, "\\'")}')">${CURRENT_LANG === 'es' ? 'Recorrer Interior 360°' : 'Tour 360° Interior'}</button>` : ''}
+                <a class="btn-wa-lot" style="padding:9px 10px;font-size:0.8rem;" href="https://wa.me/${phone}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener">
+                  ${CURRENT_LANG === 'es' ? 'Consultar por WhatsApp' : 'Inquire on WhatsApp'}
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openModeloPhotosById(modId) {
+      if (!currentProject) return;
+      const m = ALL_MODELOS.find(x => x.Proyecto_ID === currentProject.ID && x.Modelo_ID === modId);
+      if (!m || !m.Fotos_URL) return;
+      openMediaViewer(m.Nombre, m.Fotos_URL, currentProject);
+    }
+
+    function jumpToModeloInteriorScene(sceneId) {
+      closeModelosModal();
+      closeLotModal();
+      smoothTransitionToScene(sceneId);
+    }
+
     function exitViewer() {
       clearInterval(preloadTimer);
+      clearTimeout(quickHintTimer);
       hideSceneSwitchIndicator();
       exitVRMode();
+      toggleCleanPresentationMode(false);
+      closeModelosModal();
       document.getElementById('viewer-screen').style.display = 'none';
       if (viewerInstance) {
         try { viewerInstance.destroy(); } catch (e) {}
         viewerInstance = null;
       }
       closeLotFinderDrawer();
-      const url = new URL(window.location);
-      url.searchParams.delete('proyecto');
-      window.history.replaceState({}, '', url);
+      try {
+        const base = getCleanSiteBase();
+        const pathPart = (ACTIVE_EMPRESA && ACTIVE_EMPRESA.Slug) ? (base + encodeURIComponent(ACTIVE_EMPRESA.Slug)) : base;
+        const qp = new URLSearchParams(window.location.search);
+        qp.delete('proyecto');
+        qp.delete('ruta');
+        qp.delete('empresa');
+        const qStr = qp.toString();
+        window.history.replaceState({}, '', pathPart + (qStr ? '?' + qStr : ''));
+      } catch (e) {}
     }
 
     init();

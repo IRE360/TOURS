@@ -214,6 +214,34 @@
       padding: 9px 12px; border-radius: 9px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
     }
     .btn-replace-bandeja:hover { background: #FDE68A; color: #78350F; }
+    .btn-tutorial-top {
+      background: #EFF6FF; color: var(--cobalt); border: 1.5px solid #93C5FD;
+      padding: 7px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-tutorial-top:hover { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+    .btn-tutorial-top svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.2; fill: none; }
+    .empresas-body, .modelos-body {
+      display: none; padding: 18px 20px; grid-template-columns: 1.15fr 1fr; gap: 18px; align-items: start;
+    }
+    .pdf-brand-card.open .empresas-body, .pdf-brand-card.open .modelos-body { display: grid; }
+    .emp-list, .mod-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; max-height: 290px; overflow-y: auto; }
+    .emp-card, .mod-card {
+      background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 10px; padding: 9px 11px;
+      display: flex; justify-content: space-between; align-items: center; gap: 9px; flex-wrap: wrap; font-size: 0.8rem;
+    }
+    .mod-thumb-mini {
+      width: 48px; height: 38px; border-radius: 7px; object-fit: cover; background: var(--navy); flex-shrink: 0; border: 1px solid var(--slate-200);
+    }
+    .unit-price-sub {
+      font-size: 0.7rem; color: var(--slate-500); font-weight: 700; margin-top: 3px; line-height: 1.25;
+    }
+    .btn-demo-eliseum {
+      background: linear-gradient(135deg, var(--navy) 0%, #1E3A8A 100%); color: var(--sky);
+      border: 1px solid rgba(56, 189, 248, 0.45); padding: 8px 12px; border-radius: 9px;
+      font-size: 0.76rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-demo-eliseum:hover { color: #fff; border-color: #fff; }
 
     .pano-bottom-actions {
       position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 40;
@@ -584,7 +612,7 @@
 
     @media (max-width: 960px) {
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .settings-bar, .settings-bar.gestor-layout, .pdf-brand-body, .comm-tools-body { grid-template-columns: 1fr; }
+      .settings-bar, .settings-bar.gestor-layout, .pdf-brand-body, .comm-tools-body, .empresas-body, .modelos-body { grid-template-columns: 1fr; }
     }
     @media (max-width: 860px) {
       .editor-grid, .editor-grid.expanded-mode { grid-template-columns: 1fr; }
@@ -609,6 +637,10 @@
     </a>
     <div id="user-chip" class="user-chip" style="display:none;">
       <a class="btn-home-link" href="index.html">← Página Principal</a>
+      <button id="btn-tutorial-top" type="button" class="btn-tutorial-top" style="display:none;" onclick="openTutorialModal()">
+        <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        <span>Tutorial</span>
+      </button>
       <button class="btn-preview-client" onclick="openClientPreview()">
         <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
         <span>Ver como Cliente</span>
@@ -732,6 +764,196 @@
           <span>Mostrar precio al público en lotes <strong>Vendidos</strong></span>
           <span id="sold-price-hint-tag" class="settings-hint-tag">Oculto por defecto (recomendado)</span>
         </label>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:0.77rem;font-weight:800;color:var(--navy);">Modalidad de Precio:</span>
+          <select id="proj-mod-precio" class="cell-input" style="width:auto;font-weight:700;" onchange="toggleModPrecioLegendInput()">
+            <option value="terreno">Solo Terreno</option>
+            <option value="terreno_casa">Incluye Terreno + Casa</option>
+          </select>
+          <input type="text" id="proj-leyenda-precio" class="cell-input" style="width:255px;display:none;" placeholder="Ej. Incluye terreno + Casa Modelo Base" />
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL PERFILES DE INMOBILIARIA / EMPRESA (PLECA /empresa — SOLO SUPER-ADMIN) -->
+    <div id="empresas-panel" class="pdf-brand-card" style="display:none;">
+      <div class="pdf-brand-header" onclick="toggleEmpresasPanel()">
+        <div class="pdf-brand-title">
+          <svg viewBox="0 0 24 24"><path d="M3 21h18"></path><path d="M5 21V7l8-4v18"></path><path d="M19 21V11l-6-4"></path><path d="M9 9h.01M9 13h.01M9 17h.01"></path></svg>
+          <span>Perfiles y Portafolios por Inmobiliaria / Desarrolladora (<code>/nombre-empresa</code>)</span>
+          <span id="empresas-active-pill" class="pdf-status-pill pdf-status-off">Sin vincular</span>
+        </div>
+        <span id="emp-panel-chevron" style="font-size:0.78rem;font-weight:700;color:var(--cobalt);">Configurar ▼</span>
+      </div>
+
+      <div class="empresas-body">
+        <div>
+          <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:11px;padding:11px 13px;margin-bottom:12px;">
+            <div style="font-size:0.8rem;font-weight:800;color:var(--navy);margin-bottom:6px;">Vincular Proyecto Activo a una Inmobiliaria / Desarrolladora</div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+              <select id="proj-empresa-select" class="form-ctrl" style="flex:1;min-width:180px;">
+                <option value="">— Sin perfil de empresa asignado —</option>
+              </select>
+              <button id="btn-link-proj-empresa" type="button" class="btn-save-row" onclick="saveProjectEmpresaLink()">Vincular</button>
+              <button type="button" class="btn-demo-eliseum" onclick="createDemoEliseumProfile()" title="Crea el perfil demo Inmobiliaria Elíseum y le asigna este proyecto">
+                <span>★ Crear Demo Elíseum</span>
+              </button>
+            </div>
+          </div>
+
+          <div style="font-size:0.81rem;font-weight:800;color:var(--navy);margin-bottom:6px;">Perfiles de Inmobiliarias Creados:</div>
+          <div id="empresas-list" class="emp-list">
+            <div style="font-size:0.77rem;color:var(--slate-500);">Aún no hay perfiles de empresa creados.</div>
+          </div>
+        </div>
+
+        <div style="background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:8px;">
+          <div style="font-size:0.82rem;font-weight:800;color:var(--navy);" id="emp-form-title">Crear / Editar Perfil de Inmobiliaria</div>
+          <input type="hidden" id="emp-orig-slug" value="" />
+
+          <div class="two-cols">
+            <div>
+              <label class="field-lbl">Nombre de la Empresa *</label>
+              <input type="text" id="emp-nombre" class="form-ctrl" placeholder="Ej. Inmobiliaria Elíseum" oninput="autoFillEmpresaSlugPreview()" />
+            </div>
+            <div>
+              <label class="field-lbl">Enlace corto (después de /)</label>
+              <input type="text" id="emp-slug" class="form-ctrl" placeholder="Ej. eliseum" />
+            </div>
+          </div>
+
+          <div class="two-cols">
+            <div>
+              <label class="field-lbl">WhatsApp de la Empresa</label>
+              <input type="tel" id="emp-wa" class="form-ctrl" placeholder="Ej. 50499209833" />
+            </div>
+            <div>
+              <label class="field-lbl">Ciudad / Sitio Web (opcional)</label>
+              <input type="text" id="emp-web" class="form-ctrl" placeholder="San Pedro Sula • eliseum.hn" />
+            </div>
+          </div>
+
+          <div>
+            <label class="field-lbl">Presentación Breve (1 o 2 líneas bajo su nombre)</label>
+            <textarea id="emp-bio" class="form-ctrl" rows="2" placeholder="Desarrollos residenciales exclusivos y asesoría patrimonial en la zona norte."></textarea>
+          </div>
+
+          <div class="two-cols" style="align-items:center;">
+            <div>
+              <label class="field-lbl">Logo de la Empresa</label>
+              <input type="hidden" id="emp-logo-url" value="" />
+              <label class="upload-zone" style="padding:8px;font-size:0.75rem;">
+                <span id="emp-logo-lbl">Subir Logo PNG/JPG</span>
+                <input type="file" accept="image/*" style="display:none;" onchange="handleEmpresaMediaUpload(this, 'logo')" />
+              </label>
+            </div>
+            <div>
+              <label class="field-lbl">Banner Fondo (Opcional)</label>
+              <input type="hidden" id="emp-banner-url" value="" />
+              <label class="upload-zone" style="padding:8px;font-size:0.75rem;">
+                <span id="emp-banner-lbl">Subir Portada</span>
+                <input type="file" accept="image/*" style="display:none;" onchange="handleEmpresaMediaUpload(this, 'banner')" />
+              </label>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:7px;">
+              <label class="field-lbl" style="margin:0;">Color Marca:</label>
+              <input type="color" id="emp-color" class="pdf-color-input" value="#0A1931" />
+            </div>
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.76rem;font-weight:700;color:var(--navy);cursor:pointer;">
+              <input type="checkbox" id="emp-assign-current" checked style="accent-color:var(--cobalt);" />
+              <span>Asignar proyecto activo a esta empresa</span>
+            </label>
+          </div>
+
+          <div style="display:flex;gap:8px;margin-top:2px;">
+            <button id="btn-save-empresa" type="button" class="btn-save-row" style="flex:1.6;padding:9px 12px;" onclick="saveEmpresaProfile()">Guardar Perfil de Empresa</button>
+            <button type="button" class="btn-logout" style="flex:0.7;" onclick="clearEmpresaForm()">Limpiar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL CATÁLOGO DE MODELOS DE CASA, APARTAMENTOS Y EXTRAS -->
+    <div id="modelos-panel" class="pdf-brand-card">
+      <div class="pdf-brand-header" onclick="toggleModelosPanel()">
+        <div class="pdf-brand-title">
+          <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path><path d="M10 20v-6h4v6"></path></svg>
+          <span>Catálogo de Modelos de Vivienda, Apartamentos y Extras / Upgrades</span>
+          <span id="modelos-count-pill" class="pdf-status-pill pdf-status-off">0 modelos (oculto)</span>
+        </div>
+        <span id="mod-panel-chevron" style="font-size:0.78rem;font-weight:700;color:var(--cobalt);">Configurar ▼</span>
+      </div>
+
+      <div class="modelos-body">
+        <div>
+          <p style="font-size:0.75rem;color:var(--slate-600);margin-bottom:8px;line-height:1.45;">
+            Si agregas modelos aquí, en el visor 360° aparecerá sutilmente el botón <strong>Modelos</strong> y dentro de cada lote disponible el comprador podrá cotizar <strong>Terreno + Modelo de Casa</strong>. Si está en 0, no aparece nada.
+          </p>
+          <div id="modelos-list" class="mod-list">
+            <div style="font-size:0.77rem;color:var(--slate-500);">Este proyecto aún no tiene modelos registrados.</div>
+          </div>
+        </div>
+
+        <div style="background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:8px;">
+          <div style="font-size:0.82rem;font-weight:800;color:var(--navy);">Agregar / Editar Modelo o Extra</div>
+          <input type="hidden" id="mod-orig-id" value="" />
+
+          <div class="two-cols">
+            <div>
+              <label class="field-lbl">Nombre del Modelo *</label>
+              <input type="text" id="mod-nombre" class="form-ctrl" placeholder="Ej. Casa Modelo Bari" />
+            </div>
+            <div>
+              <label class="field-lbl">Categoría</label>
+              <select id="mod-categoria" class="form-ctrl">
+                <option value="Casa">Casa</option>
+                <option value="Apartamento">Apartamento</option>
+                <option value="Extra">Extra / Upgrade (Garaje, Closet)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="two-cols">
+            <div>
+              <label class="field-lbl">Construcción (m²)</label>
+              <input type="number" step="0.01" id="mod-area" class="form-ctrl" placeholder="Ej. 100" oninput="updateModeloUnitPreview()" />
+            </div>
+            <div>
+              <label class="field-lbl">Precio Base <span id="mod-unit-lbl" style="font-weight:600;color:var(--cobalt);"></span></label>
+              <input type="number" step="1" id="mod-precio" class="form-ctrl" placeholder="Ej. 65000" oninput="updateModeloUnitPreview()" />
+            </div>
+          </div>
+
+          <div>
+            <label class="field-lbl">Descripción / Especificaciones</label>
+            <textarea id="mod-desc" class="form-ctrl" rows="2" placeholder="Ej. 3 habitaciones, 2 baños, sala-comedor, cocina con top de granito."></textarea>
+          </div>
+
+          <div>
+            <label class="field-lbl">Escena 360° Interior Vinculada (Opcional)</label>
+            <select id="mod-escena-int" class="form-ctrl">
+              <option value="">Ninguna (solo renders / fotos 2D)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="field-lbl">Renders o Fotografías del Modelo</label>
+            <label class="upload-zone" style="padding:9px;font-size:0.77rem;">
+              Subir Renders / Plantas (JPG o PNG)
+              <input type="file" id="mod-files-input" accept="image/*" multiple style="display:none;" onchange="handleModeloPhotosUpload(this)" />
+            </label>
+            <div id="mod-thumbs" class="thumbs-list"></div>
+            <input type="hidden" id="mod-fotos-urls" value="" />
+          </div>
+
+          <div style="display:flex;gap:8px;">
+            <button id="btn-save-modelo" type="button" class="btn-save-row" style="flex:1.6;padding:9px 12px;" onclick="saveModeloItem()">Guardar Modelo</button>
+            <button type="button" class="btn-logout" style="flex:0.7;" onclick="clearModeloForm()">Limpiar</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -963,24 +1185,31 @@
 
             <div class="two-cols">
               <div>
-                <label class="field-lbl" id="ql-price-lbl">Precio</label>
-                <input type="number" id="ql-precio" class="form-ctrl" placeholder="5500" />
+                <label class="field-lbl" id="ql-price-lbl">Precio Total</label>
+                <input type="number" id="ql-precio" class="form-ctrl" placeholder="5500" oninput="onQuickLotPriceInput()" />
+                <div id="ql-unit-summary" class="unit-price-sub">—</div>
               </div>
               <div>
-                <label class="field-lbl">WhatsApp Asesor (opcional)</label>
-                <input type="tel" id="ql-wa" class="form-ctrl" placeholder="Usa el general" />
+                <label class="field-lbl" id="ql-pv2-lbl">Precio por v² (auto)</label>
+                <input type="number" step="0.01" id="ql-pv2" class="form-ctrl" placeholder="Ej. 340" oninput="onQuickLotPv2Input()" />
+                <div class="unit-price-sub">Cambia total o v²</div>
               </div>
             </div>
 
             <div class="two-cols">
               <div>
                 <label class="field-lbl">Área (m²)</label>
-                <input type="number" step="0.01" id="ql-m2" class="form-ctrl" placeholder="120" />
+                <input type="number" step="0.01" id="ql-m2" class="form-ctrl" placeholder="120" oninput="onQuickLotAreaInput('m2')" />
               </div>
               <div>
                 <label class="field-lbl">Área (v²)</label>
-                <input type="number" step="0.01" id="ql-v2" class="form-ctrl" placeholder="172.1" />
+                <input type="number" step="0.01" id="ql-v2" class="form-ctrl" placeholder="172.1" oninput="onQuickLotAreaInput('v2')" />
               </div>
+            </div>
+
+            <div>
+              <label class="field-lbl">WhatsApp Asesor de este Lote (opcional)</label>
+              <input type="tel" id="ql-wa" class="form-ctrl" placeholder="Dejar vacío para usar el general" />
             </div>
 
             <div>
@@ -1019,6 +1248,32 @@
           </div>
 
           <button id="btn-bulk-save" class="btn-bulk-save" onclick="saveAllLotsBulk()">Guardar Todos los Cambios</button>
+        </div>
+
+        <div class="bulk-row" style="border-top:1px solid var(--slate-200);padding-top:10px;">
+          <div class="bulk-left">
+            <span>Actualizar precio por unidad:</span>
+            <select id="bulk-rate-unit" class="cell-input" style="width:auto;padding:6px 9px;font-weight:700;">
+              <option value="v2">Precio por vara² (v²)</option>
+              <option value="m2">Precio por metro² (m²)</option>
+            </select>
+            <input type="number" step="0.01" id="bulk-rate-val" class="cell-input" style="width:105px;padding:6px 8px;" placeholder="Ej. 340" />
+            <span>aplicar a:</span>
+            <select id="bulk-rate-scope" class="cell-input" style="width:auto;padding:6px 9px;font-weight:700;" onchange="onBulkRateScopeChange()">
+              <option value="disponibles">Solo Disponibles (protege vendidos)</option>
+              <option value="no_vendidos">Disponibles y Reservados</option>
+              <option value="bloque">Por Bloque / Etapa</option>
+              <option value="rango">Rango de Lotes</option>
+            </select>
+            <input type="text" id="bulk-rate-block" class="cell-input" style="width:82px;padding:6px 8px;display:none;" placeholder="Bloque" />
+            <span id="bulk-rate-range-wrap" style="display:none;align-items:center;gap:5px;">
+              <input type="number" id="bulk-rate-from" class="cell-input" style="width:62px;padding:6px 8px;" placeholder="1" />
+              <span>al</span>
+              <input type="number" id="bulk-rate-to" class="cell-input" style="width:62px;padding:6px 8px;" placeholder="20" />
+            </span>
+            <button type="button" class="btn-save-row" style="background:var(--cobalt);" onclick="applySelectiveUnitRate()">Recalcular Precios</button>
+          </div>
+          <span style="font-size:0.73rem;color:var(--slate-500);font-weight:600;">Luego pulsa "Guardar Todos los Cambios"</span>
         </div>
       </div>
 
@@ -1392,6 +1647,25 @@
     </div>
   </div>
 
+  <!-- MODAL VIDEO-TUTORIAL PARA GESTORES -->
+  <div id="tutorial-modal" class="modal-backdrop" onclick="if(event.target===this) closeTutorialModal()">
+    <div class="modal-card" style="max-width:660px;">
+      <button class="modal-close" onclick="closeTutorialModal()">×</button>
+      <h3 style="font-size:1.18rem;font-weight:800;color:var(--navy);">Guía Rápida: Cómo Actualizar tu Inventario 360°</h3>
+      <p style="font-size:0.81rem;color:var(--slate-600);">Aprende en menos de 2 minutos cómo cambiar disponibilidad, precios, asesores y fichas PDF en tiempo real.</p>
+      <div id="tutorial-video-stage" style="width:100%;border-radius:12px;overflow:hidden;background:#0A1931;min-height:280px;display:flex;align-items:center;justify-content:center;color:#CBD5E1;font-size:0.84rem;padding:18px;text-align:center;">
+        Sin video configurado aún.
+      </div>
+      <div id="tutorial-admin-cfg" style="display:none;background:var(--slate-50);border:1px solid var(--slate-200);border-radius:10px;padding:10px 12px;margin-top:4px;">
+        <label class="field-lbl">Enlace de YouTube del Tutorial para Gestores (Solo Super-Admin IRE)</label>
+        <div style="display:flex;gap:7px;margin-top:4px;">
+          <input type="url" id="tutorial-url-inp" class="form-ctrl" placeholder="https://www.youtube.com/watch?v=..." />
+          <button id="btn-save-tutorial" type="button" class="btn-save-row" onclick="saveAdminTutorialUrl()">Guardar Video</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- VISTA PREVIA MODO CLIENTE -->
   <div id="client-preview-overlay">
     <div class="preview-bar">
@@ -1459,6 +1733,9 @@
     let PROJ_ROTULOS = [];
     let PROJ_ESCENAS = [];
     let PROJ_ASESORES = [];
+    let ALL_EMPRESAS = [];
+    let PROJ_MODELOS = [];
+    let ADMIN_TUTORIAL_URL = '';
     let PENDING_YAW_SHIFT = 0;
     let ACTIVE_SCENE = 'principal';
     let LOTS_ACTIVE_SCENE = 'principal';
@@ -2059,12 +2336,16 @@
         document.getElementById('settings-editors-wrap').style.display = 'flex';
         document.getElementById('settings-bar').classList.remove('gestor-layout');
         document.getElementById('pdf-brand-panel').style.display = 'block';
+        document.getElementById('empresas-panel').style.display = 'block';
+        document.getElementById('btn-tutorial-top').style.display = 'inline-flex';
         document.getElementById('lots-cenital-bar').style.display = 'flex';
         buildIconPickerGrid();
       } else {
         document.getElementById('settings-editors-wrap').style.display = 'none';
         document.getElementById('settings-bar').classList.add('gestor-layout');
         document.getElementById('pdf-brand-panel').style.display = 'none';
+        document.getElementById('empresas-panel').style.display = 'none';
+        document.getElementById('btn-tutorial-top').style.display = ADMIN_TUTORIAL_URL ? 'inline-flex' : 'none';
         document.getElementById('lots-cenital-bar').style.display = 'none';
       }
 
@@ -2114,6 +2395,11 @@
       const showSoldChk = document.getElementById('proj-show-sold-price');
       if (showSoldChk) showSoldChk.checked = showSoldOn;
       updateSoldPriceHintTag(showSoldOn);
+      const modPrecioSel = document.getElementById('proj-mod-precio');
+      const leyPrecioInp = document.getElementById('proj-leyenda-precio');
+      if (modPrecioSel) modPrecioSel.value = String(CURRENT_PROJ.Modalidad_Precio || 'terreno').trim().toLowerCase() === 'terreno_casa' ? 'terreno_casa' : 'terreno';
+      if (leyPrecioInp) leyPrecioInp.value = String(CURRENT_PROJ.Leyenda_Precio || '').trim();
+      toggleModPrecioLegendInput();
       if (USER_ROLE === 'superadmin') {
         document.getElementById('proj-editors-email').value = String(CURRENT_PROJ.Editor_Email || '').trim();
         populatePdfBrandFields();
@@ -2132,11 +2418,13 @@
       const yawInpReset = document.getElementById('sc-yaw-shift');
       if (yawInpReset) yawInpReset.value = 0;
 
-      const [rawLotes, rawRotulos, rawEscenas, rawAsesores] = await Promise.all([
+      const [rawLotes, rawRotulos, rawEscenas, rawAsesores, rawEmpresas, rawModelos] = await Promise.all([
         fetchSheetTab('Lotes'),
         fetchSheetTab('Rotulos'),
         fetchSheetTab('Escenas').catch(() => []),
-        fetchSheetTab('Asesores').catch(() => [])
+        fetchSheetTab('Asesores').catch(() => []),
+        fetchSheetTab('Empresas').catch(() => []),
+        fetchSheetTab('Modelos').catch(() => [])
       ]);
 
       PROJ_LOTES = rawLotes
@@ -2196,6 +2484,44 @@
         }))
         .filter(a => a.Slug);
 
+      const isValidEmpSheet = rawEmpresas.length > 0 && String((rawEmpresas[0].cells || [])[0] || '').trim().toLowerCase() === 'slug';
+      ALL_EMPRESAS = isValidEmpSheet
+        ? rawEmpresas
+            .filter(r => r.rowNumber > 1 && String(r.cells[0] || '').trim() !== '')
+            .map(r => ({
+              Slug: String(r.cells[0] || '').trim(),
+              Nombre: String(r.cells[1] || '').trim(),
+              Logo_URL: String(r.cells[2] || '').trim(),
+              Banner_URL: String(r.cells[3] || '').trim(),
+              Bio: String(r.cells[4] || '').trim(),
+              WhatsApp: String(r.cells[5] || '').trim(),
+              Color: String(r.cells[6] || '#0A1931').trim(),
+              Ubicacion_Web: String(r.cells[7] || '').trim()
+            }))
+        : [];
+
+      const isValidModSheet = rawModelos.length > 0 && String((rawModelos[0].cells || [])[1] || '').trim().toLowerCase() === 'modelo_id';
+      PROJ_MODELOS = isValidModSheet
+        ? rawModelos
+            .filter(r => r.rowNumber > 1 && String(r.cells[0] || '').trim() === CURRENT_PROJ.ID)
+            .map(r => ({
+              Modelo_ID: String(r.cells[1] || '').trim(),
+              Nombre: String(r.cells[2] || '').trim(),
+              Categoria: String(r.cells[3] || 'Casa').trim(),
+              Area_m2: Number(r.cells[4] || 0),
+              Precio: Number(r.cells[5] || 0),
+              Fotos_URL: String(r.cells[6] || '').trim(),
+              Descripcion: String(r.cells[7] || '').trim(),
+              Escena_Interior_ID: String(r.cells[8] || '').trim()
+            }))
+            .filter(m => m.Modelo_ID)
+        : [];
+
+      if (USER_ROLE === 'superadmin') {
+        renderEmpresasPanelUI();
+      }
+      populateModeloSceneDropdown();
+      renderModelosList();
       populateCommercialToolsFields();
       renderAsesoresList();
       updateKpiBar();
@@ -2257,12 +2583,16 @@
       const whatsapp = document.getElementById('proj-whatsapp').value.trim();
       const showSoldChk = document.getElementById('proj-show-sold-price');
       const showSoldFlag = (showSoldChk && showSoldChk.checked) ? 'SI' : 'NO';
+      const modPrecio = (document.getElementById('proj-mod-precio') && document.getElementById('proj-mod-precio').value) || 'terreno';
+      const leyPrecio = (document.getElementById('proj-leyenda-precio') && document.getElementById('proj-leyenda-precio').value.trim()) || '';
       const payload = {
         action: 'update_project_settings',
         proyecto_id: CURRENT_PROJ.ID,
         maps_url: mapsUrl,
         whatsapp: whatsapp,
-        mostrar_precio_vendido: showSoldFlag
+        mostrar_precio_vendido: showSoldFlag,
+        modalidad_precio: modPrecio,
+        leyenda_precio: leyPrecio
       };
       if (USER_ROLE === 'superadmin') {
         payload.editor_email = document.getElementById('proj-editors-email').value.trim();
@@ -2274,6 +2604,8 @@
           CURRENT_PROJ.Maps_URL = mapsUrl;
           CURRENT_PROJ.WhatsApp = whatsapp.replace(/\D/g, '');
           CURRENT_PROJ.Mostrar_Precio_Vendido = showSoldFlag;
+          CURRENT_PROJ.Modalidad_Precio = modPrecio;
+          CURRENT_PROJ.Leyenda_Precio = leyPrecio;
           updateSoldPriceHintTag(showSoldFlag === 'SI');
           if (USER_ROLE === 'superadmin') {
             CURRENT_PROJ.Editor_Email = payload.editor_email;
@@ -3344,6 +3676,8 @@
       document.getElementById('ql-estado').value = 'Disponible';
       document.getElementById('ql-estado').className = 'status-select st-disponible';
       document.getElementById('ql-precio').value = '';
+      document.getElementById('ql-pv2').value = '';
+      document.getElementById('ql-unit-summary').textContent = '—';
       document.getElementById('ql-wa').value = '';
       document.getElementById('ql-m2').value = '';
       document.getElementById('ql-v2').value = '';
@@ -3492,11 +3826,13 @@
       const stLow = lot.Estado.toLowerCase();
       sel.className = 'status-select ' + (stLow === 'vendido' ? 'st-vendido' : (stLow === 'reservado' ? 'st-reservado' : 'st-disponible'));
 
-      document.getElementById('ql-price-lbl').textContent = `Precio (${curr})`;
+      document.getElementById('ql-price-lbl').textContent = `Precio Total (${curr})`;
+      document.getElementById('ql-pv2-lbl').textContent = `Precio / v² (${curr})`;
       document.getElementById('ql-precio').value = lot.Precio;
       document.getElementById('ql-wa').value = lot.WhatsApp || '';
       document.getElementById('ql-m2').value = lot.Area_m2;
       document.getElementById('ql-v2').value = lot.Area_v2;
+      onQuickLotPriceInput();
       document.getElementById('ql-desc').value = lot.Descripcion || '';
       document.getElementById('btn-del-lot-map').style.display = 'inline-block';
 
@@ -3706,15 +4042,16 @@
             <td>${l.Bloque || '—'}</td>
             <td>
               <div style="display:flex;gap:4px;align-items:center;">
-                <input type="number" step="0.01" id="m2-${idx}" class="cell-input ${warnArea}" style="width:70px;" value="${l.Area_m2}" oninput="markRowDirty(${idx})"> <span style="font-size:0.72rem;color:var(--slate-500);">m²</span>
-                <input type="number" step="0.01" id="v2-${idx}" class="cell-input" style="width:70px;" value="${l.Area_v2}" oninput="markRowDirty(${idx})"> <span style="font-size:0.72rem;color:var(--slate-500);">v²</span>
+                <input type="number" step="0.01" id="m2-${idx}" class="cell-input ${warnArea}" style="width:70px;" value="${l.Area_m2}" oninput="onTableAreaInput(${idx}, 'm2')"> <span style="font-size:0.72rem;color:var(--slate-500);">m²</span>
+                <input type="number" step="0.01" id="v2-${idx}" class="cell-input" style="width:70px;" value="${l.Area_v2}" oninput="onTableAreaInput(${idx}, 'v2')"> <span style="font-size:0.72rem;color:var(--slate-500);">v²</span>
               </div>
             </td>
             <td>
               <div style="display:flex;gap:4px;align-items:center;">
                 <span style="font-weight:700;color:var(--slate-500);">${curr === 'HNL' ? 'L' : '$'}</span>
-                <input type="number" id="price-${idx}" class="cell-input ${warnPrice}" style="width:88px;" value="${l.Precio}" oninput="markRowDirty(${idx})">
+                <input type="number" id="price-${idx}" class="cell-input ${warnPrice}" style="width:92px;" value="${l.Precio}" oninput="markRowDirty(${idx}); updateTableRowUnitPrice(${idx});">
               </div>
+              <div id="uprice-${idx}" class="unit-price-sub">${formatUnitPricePairAdmin(l.Precio, l.Area_m2, l.Area_v2, curr)}</div>
             </td>
             <td>
               <select id="st-${idx}" class="status-select ${stClass}" onchange="this.className='status-select ' + (this.value==='Vendido'?'st-vendido':(this.value==='Reservado'?'st-reservado':'st-disponible')); markRowDirty(${idx});">
@@ -4383,6 +4720,693 @@
       }
     }
 
+    // =========================================================================
+    // RONDA 1: PRECIO POR V²/M², PERFILES DE EMPRESA (/slug), MODELOS Y TUTORIAL
+    // =========================================================================
+    const M2_TO_V2 = 1.4342;
+
+    function toggleModPrecioLegendInput() {
+      const sel = document.getElementById('proj-mod-precio');
+      const inp = document.getElementById('proj-leyenda-precio');
+      if (!sel || !inp) return;
+      const isCombo = sel.value === 'terreno_casa';
+      inp.style.display = isCombo ? 'inline-block' : 'none';
+      if (isCombo && !inp.value.trim()) {
+        inp.value = 'Incluye terreno + Casa Modelo Base';
+      }
+    }
+
+    function formatUnitPricePairAdmin(priceRaw, m2Raw, v2Raw, curr) {
+      const pr = Number(priceRaw || 0);
+      if (pr <= 0) return '—';
+      const m2 = Number(m2Raw || 0);
+      const v2 = Number(v2Raw || 0) || (m2 > 0 ? m2 * M2_TO_V2 : 0);
+      const effM2 = m2 > 0 ? m2 : (v2 > 0 ? v2 / M2_TO_V2 : 0);
+      if (v2 <= 0 && effM2 <= 0) return '—';
+      const sym = curr === 'HNL' ? 'L ' : '$';
+      const parts = [];
+      if (v2 > 0) parts.push(`${sym}${Math.round(pr / v2).toLocaleString()}/v²`);
+      if (effM2 > 0) parts.push(`${sym}${Math.round(pr / effM2).toLocaleString()}/m²`);
+      return parts.join(' • ');
+    }
+
+    function onQuickLotAreaInput(source) {
+      const m2Inp = document.getElementById('ql-m2');
+      const v2Inp = document.getElementById('ql-v2');
+      if (source === 'm2') {
+        const m2 = Number(m2Inp.value || 0);
+        if (m2 > 0) v2Inp.value = (m2 * M2_TO_V2).toFixed(2);
+      } else {
+        const v2 = Number(v2Inp.value || 0);
+        if (v2 > 0) m2Inp.value = (v2 / M2_TO_V2).toFixed(2);
+      }
+      onQuickLotPriceInput();
+    }
+
+    function onQuickLotPriceInput() {
+      const curr = (CURRENT_PROJ && CURRENT_PROJ.Moneda) || 'USD';
+      const pr = Number(document.getElementById('ql-precio').value || 0);
+      const m2 = Number(document.getElementById('ql-m2').value || 0);
+      const v2 = Number(document.getElementById('ql-v2').value || 0) || (m2 > 0 ? m2 * M2_TO_V2 : 0);
+      const pv2Inp = document.getElementById('ql-pv2');
+      if (pv2Inp) {
+        pv2Inp.value = (pr > 0 && v2 > 0) ? (pr / v2).toFixed(2) : '';
+      }
+      const sumEl = document.getElementById('ql-unit-summary');
+      if (sumEl) {
+        sumEl.textContent = formatUnitPricePairAdmin(pr, m2, v2, curr);
+      }
+    }
+
+    function onQuickLotPv2Input() {
+      const pv2 = Number(document.getElementById('ql-pv2').value || 0);
+      const m2 = Number(document.getElementById('ql-m2').value || 0);
+      let v2 = Number(document.getElementById('ql-v2').value || 0);
+      if (v2 <= 0 && m2 > 0) {
+        v2 = m2 * M2_TO_V2;
+        document.getElementById('ql-v2').value = v2.toFixed(2);
+      }
+      if (pv2 > 0 && v2 > 0) {
+        document.getElementById('ql-precio').value = Math.round(pv2 * v2);
+      }
+      const curr = (CURRENT_PROJ && CURRENT_PROJ.Moneda) || 'USD';
+      document.getElementById('ql-unit-summary').textContent = formatUnitPricePairAdmin(
+        document.getElementById('ql-precio').value, m2, v2, curr
+      );
+    }
+
+    function onTableAreaInput(idx, source) {
+      markRowDirty(idx);
+      const m2Inp = document.getElementById(`m2-${idx}`);
+      const v2Inp = document.getElementById(`v2-${idx}`);
+      if (source === 'm2' && m2Inp && v2Inp) {
+        const m2 = Number(m2Inp.value || 0);
+        if (m2 > 0) v2Inp.value = (m2 * M2_TO_V2).toFixed(2);
+      } else if (source === 'v2' && m2Inp && v2Inp) {
+        const v2 = Number(v2Inp.value || 0);
+        if (v2 > 0) m2Inp.value = (v2 / M2_TO_V2).toFixed(2);
+      }
+      updateTableRowUnitPrice(idx);
+    }
+
+    function updateTableRowUnitPrice(idx) {
+      const curr = (CURRENT_PROJ && CURRENT_PROJ.Moneda) || 'USD';
+      const pr = document.getElementById(`price-${idx}`) ? document.getElementById(`price-${idx}`).value : 0;
+      const m2 = document.getElementById(`m2-${idx}`) ? document.getElementById(`m2-${idx}`).value : 0;
+      const v2 = document.getElementById(`v2-${idx}`) ? document.getElementById(`v2-${idx}`).value : 0;
+      const lbl = document.getElementById(`uprice-${idx}`);
+      if (lbl) lbl.textContent = formatUnitPricePairAdmin(pr, m2, v2, curr);
+    }
+
+    function onBulkRateScopeChange() {
+      const sc = document.getElementById('bulk-rate-scope').value;
+      document.getElementById('bulk-rate-block').style.display = sc === 'bloque' ? 'inline-block' : 'none';
+      document.getElementById('bulk-rate-range-wrap').style.display = sc === 'rango' ? 'inline-flex' : 'none';
+    }
+
+    function applySelectiveUnitRate() {
+      const unit = document.getElementById('bulk-rate-unit').value; // 'v2' | 'm2'
+      const rate = Number(document.getElementById('bulk-rate-val').value || 0);
+      const scope = document.getElementById('bulk-rate-scope').value;
+      if (rate <= 0) {
+        showToast('Ingresa un precio por ' + (unit === 'v2' ? 'v²' : 'm²') + ' mayor a 0.');
+        return;
+      }
+      const targetBlock = (document.getElementById('bulk-rate-block').value || '').trim().toLowerCase();
+      const fromNum = Number(document.getElementById('bulk-rate-from').value || 0);
+      const toNum = Number(document.getElementById('bulk-rate-to').value || 0);
+
+      if (scope === 'bloque' && !targetBlock) {
+        showToast('Escribe el nombre o letra del Bloque.');
+        return;
+      }
+      if (scope === 'rango' && (!fromNum || !toNum)) {
+        showToast('Indica el lote inicial y el lote final del rango.');
+        return;
+      }
+
+      let updated = 0;
+      let skippedZeroArea = 0;
+      PROJ_LOTES.forEach((l, idx) => {
+        const stEl = document.getElementById(`st-${idx}`);
+        const stLow = String((stEl && stEl.value) || l.Estado || 'Disponible').toLowerCase();
+        if (stLow === 'vendido') return; // Proteger siempre los lotes vendidos
+
+        if (scope === 'disponibles' && stLow !== 'disponible') return;
+        if (scope === 'bloque' && String(l.Bloque || '').trim().toLowerCase() !== targetBlock) return;
+        if (scope === 'rango') {
+          const numOnly = parseInt(String(l.Lote).replace(/\D/g, ''), 10);
+          if (isNaN(numOnly) || numOnly < fromNum || numOnly > toNum) return;
+        }
+
+        const m2 = Number((document.getElementById(`m2-${idx}`) && document.getElementById(`m2-${idx}`).value) || l.Area_m2 || 0);
+        const v2 = Number((document.getElementById(`v2-${idx}`) && document.getElementById(`v2-${idx}`).value) || l.Area_v2 || (m2 * M2_TO_V2) || 0);
+        const areaToUse = unit === 'v2' ? v2 : (m2 > 0 ? m2 : (v2 / M2_TO_V2));
+
+        if (areaToUse <= 0) {
+          skippedZeroArea++;
+          return;
+        }
+
+        const newTotal = Math.round(areaToUse * rate);
+        const pInp = document.getElementById(`price-${idx}`);
+        if (pInp) {
+          pInp.value = newTotal;
+          pInp.classList.remove('warn-missing');
+          markRowDirty(idx);
+          updateTableRowUnitPrice(idx);
+          updated++;
+        }
+      });
+
+      if (updated === 0) {
+        showToast(skippedZeroArea > 0
+          ? 'Los lotes seleccionados tienen área en 0. Ingresa primero sus m² o v².'
+          : 'Ningún lote coincidió con el filtro seleccionado.');
+      } else {
+        showToast(`Precios recalculados en ${updated} lote(s) a ${rate}/${unit}. Pulsa "Guardar Todos los Cambios" para confirmar.`);
+      }
+    }
+
+    // ---- PERFILES Y PORTAFOLIOS DE INMOBILIARIA / EMPRESA (/slug) ----
+    function toggleEmpresasPanel() {
+      const card = document.getElementById('empresas-panel');
+      const chev = document.getElementById('emp-panel-chevron');
+      const isOpen = card.classList.toggle('open');
+      if (chev) chev.textContent = isOpen ? 'Ocultar ▲' : 'Configurar ▼';
+    }
+
+    function getCleanSiteRootUrl() {
+      const raw = window.location.href.split('?')[0].split('#')[0];
+      return raw.replace(/admin[^/]*\.html$/i, '').replace(/index[^/]*\.html$/i, '');
+    }
+
+    function getEmpresaPrettyUrl(slug) {
+      return getCleanSiteRootUrl() + encodeURIComponent(slug);
+    }
+
+    function autoFillEmpresaSlugPreview() {
+      const orig = document.getElementById('emp-orig-slug').value;
+      if (orig) return;
+      const nom = document.getElementById('emp-nombre').value.trim();
+      const s = nom.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      document.getElementById('emp-slug').value = s;
+    }
+
+    function renderEmpresasPanelUI() {
+      const sel = document.getElementById('proj-empresa-select');
+      const pill = document.getElementById('empresas-active-pill');
+      const listBox = document.getElementById('empresas-list');
+      if (!sel || !listBox) return;
+
+      const curEmpSlug = String((CURRENT_PROJ && CURRENT_PROJ.Empresa_Slug) || '').trim().toLowerCase();
+      sel.innerHTML = '<option value="">— Sin perfil de empresa asignado —</option>' +
+        ALL_EMPRESAS.map(e => `<option value="${e.Slug}" ${e.Slug.toLowerCase() === curEmpSlug ? 'selected' : ''}>${e.Nombre} (/${e.Slug})</option>`).join('');
+
+      const activeEmp = ALL_EMPRESAS.find(e => e.Slug.toLowerCase() === curEmpSlug);
+      if (pill) {
+        if (activeEmp) {
+          pill.textContent = '/' + activeEmp.Slug;
+          pill.className = 'pdf-status-pill pdf-status-on';
+        } else {
+          pill.textContent = `${ALL_EMPRESAS.length} ${ALL_EMPRESAS.length === 1 ? 'empresa' : 'empresas'}`;
+          pill.className = 'pdf-status-pill ' + (ALL_EMPRESAS.length > 0 ? 'pdf-status-on' : 'pdf-status-off');
+        }
+      }
+
+      if (!ALL_EMPRESAS.length) {
+        listBox.innerHTML = '<div style="font-size:0.77rem;color:var(--slate-500);padding:6px 2px;">No hay perfiles creados aún. Pulsa <strong>★ Crear Demo Elíseum</strong> arriba para generar tu primer portafolio de demostración en 1 clic.</div>';
+        return;
+      }
+
+      listBox.innerHTML = ALL_EMPRESAS.map(emp => {
+        const safeSlug = emp.Slug.replace(/'/g, "\\'");
+        const countProjs = PROJECTS.filter(p => String(p.Empresa_Slug || '').trim().toLowerCase() === emp.Slug.toLowerCase()).length;
+        return `
+          <div class="emp-card">
+            <div class="asesor-meta">
+              <strong>${emp.Nombre}</strong> <span style="font-size:0.71rem;color:var(--slate-500);">• ${countProjs} proy.</span><br>
+              <span class="asesor-slug-code">/${emp.Slug}</span>
+            </div>
+            <div class="asesor-actions">
+              <button type="button" class="btn-mini" style="background:var(--emerald-dark);color:#fff;" onclick="copyEmpresaUrl('${safeSlug}')">Copiar /${emp.Slug}</button>
+              <button type="button" class="btn-mini" style="background:var(--navy);color:#fff;" onclick="openEmpresaUrl('${safeSlug}')">Abrir</button>
+              <button type="button" class="btn-mini" style="background:var(--cobalt);color:#fff;" onclick="editEmpresaProfile('${safeSlug}')">Editar</button>
+              <button type="button" class="btn-mini" style="background:#FEE2E2;color:#B91C1C;" onclick="deleteEmpresaProfile('${safeSlug}')">Borrar</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function copyEmpresaUrl(slug) {
+      const url = getEmpresaPrettyUrl(slug);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast('Enlace de empresa copiado: ' + url)).catch(() => prompt('Copia el enlace del perfil:', url));
+      } else {
+        prompt('Copia el enlace del perfil:', url);
+      }
+    }
+
+    function openEmpresaUrl(slug) {
+      window.open(getEmpresaPrettyUrl(slug), '_blank');
+    }
+
+    function clearEmpresaForm() {
+      document.getElementById('emp-orig-slug').value = '';
+      document.getElementById('emp-nombre').value = '';
+      document.getElementById('emp-slug').value = '';
+      document.getElementById('emp-wa').value = '';
+      document.getElementById('emp-web').value = '';
+      document.getElementById('emp-bio').value = '';
+      document.getElementById('emp-logo-url').value = '';
+      document.getElementById('emp-banner-url').value = '';
+      document.getElementById('emp-logo-lbl').textContent = 'Subir Logo PNG/JPG';
+      document.getElementById('emp-banner-lbl').textContent = 'Subir Portada';
+      document.getElementById('emp-color').value = '#0A1931';
+      document.getElementById('emp-form-title').textContent = 'Crear / Editar Perfil de Inmobiliaria';
+    }
+
+    function editEmpresaProfile(slug) {
+      const emp = ALL_EMPRESAS.find(e => e.Slug === slug);
+      if (!emp) return;
+      document.getElementById('emp-orig-slug').value = emp.Slug;
+      document.getElementById('emp-nombre').value = emp.Nombre;
+      document.getElementById('emp-slug').value = emp.Slug;
+      document.getElementById('emp-wa').value = emp.WhatsApp || '';
+      document.getElementById('emp-web').value = emp.Ubicacion_Web || '';
+      document.getElementById('emp-bio').value = emp.Bio || '';
+      document.getElementById('emp-logo-url').value = emp.Logo_URL || '';
+      document.getElementById('emp-banner-url').value = emp.Banner_URL || '';
+      document.getElementById('emp-logo-lbl').textContent = emp.Logo_URL ? 'Logo cargado ✓' : 'Subir Logo PNG/JPG';
+      document.getElementById('emp-banner-lbl').textContent = emp.Banner_URL ? 'Portada cargada ✓' : 'Subir Portada';
+      document.getElementById('emp-color').value = /^#[0-9A-Fa-f]{6}$/.test(emp.Color) ? emp.Color : '#0A1931';
+      document.getElementById('emp-form-title').textContent = `Editando Perfil: ${emp.Nombre}`;
+    }
+
+    async function handleEmpresaMediaUpload(input, kind) {
+      const file = (input.files || [])[0];
+      if (!file) return;
+      const sizeMB = file.size / (1024 * 1024);
+      const lblId = kind === 'logo' ? 'emp-logo-lbl' : 'emp-banner-lbl';
+      const urlId = kind === 'logo' ? 'emp-logo-url' : 'emp-banner-url';
+      document.getElementById(lblId).textContent = 'Subiendo...';
+      try {
+        const prepared = sizeMB <= 8 ? await readFileOriginalBase64(file) : await emergencyResizeUltraHD(file);
+        const ext = file.type === 'image/png' ? 'png' : 'jpg';
+        const res = await apiCall({
+          action: 'upload_media',
+          proyecto_id: 'empresa_ire',
+          category: 'Empresas',
+          filename: `empresa_${kind}_${Date.now()}.${ext}`,
+          mimetype: prepared.mimetype,
+          base64: prepared.base64
+        });
+        if (res.ok && res.url) {
+          document.getElementById(urlId).value = res.url;
+          document.getElementById(lblId).textContent = kind === 'logo' ? 'Logo cargado ✓' : 'Portada cargada ✓';
+          showToast('Imagen subida. Pulsa "Guardar Perfil de Empresa".');
+        } else {
+          document.getElementById(lblId).textContent = 'Error al subir';
+          showToast('Error: ' + (res.error || ''));
+        }
+      } catch (err) {
+        document.getElementById(lblId).textContent = 'Error';
+      }
+      input.value = '';
+    }
+
+    async function saveEmpresaProfile() {
+      const nombre = document.getElementById('emp-nombre').value.trim();
+      if (!nombre) {
+        showToast('Escribe el nombre de la empresa o inmobiliaria.');
+        return;
+      }
+      const assignCurrent = document.getElementById('emp-assign-current').checked && CURRENT_PROJ ? CURRENT_PROJ.ID : '';
+
+      await runWithTimer('btn-save-empresa', 'Guardando perfil', async () => {
+        const res = await apiCall({
+          action: 'save_empresa_admin',
+          original_slug: document.getElementById('emp-orig-slug').value.trim(),
+          slug: document.getElementById('emp-slug').value.trim(),
+          nombre: nombre,
+          logo_url: document.getElementById('emp-logo-url').value.trim(),
+          banner_url: document.getElementById('emp-banner-url').value.trim(),
+          bio: document.getElementById('emp-bio').value.trim(),
+          whatsapp: document.getElementById('emp-wa').value.trim(),
+          ubicacion_web: document.getElementById('emp-web').value.trim(),
+          color: document.getElementById('emp-color').value,
+          assign_project_id: assignCurrent
+        });
+        if (res.ok) {
+          if (assignCurrent && CURRENT_PROJ) CURRENT_PROJ.Empresa_Slug = res.slug;
+          clearEmpresaForm();
+          showToast(res.message || 'Perfil guardado');
+          if (CURRENT_PROJ) await selectProject(CURRENT_PROJ.ID);
+        } else {
+          showToast('Error: ' + (res.error || 'No se pudo guardar'));
+        }
+      });
+    }
+
+    async function saveProjectEmpresaLink() {
+      if (!CURRENT_PROJ) return;
+      const slug = document.getElementById('proj-empresa-select').value;
+      await runWithTimer('btn-link-proj-empresa', 'Vinculando', async () => {
+        const res = await apiCall({
+          action: 'update_project_settings',
+          proyecto_id: CURRENT_PROJ.ID,
+          empresa_slug: slug
+        });
+        if (res.ok) {
+          CURRENT_PROJ.Empresa_Slug = slug;
+          renderEmpresasPanelUI();
+          showToast(slug ? `Proyecto vinculado al perfil /${slug}` : 'Proyecto desvinculado del perfil de empresa');
+        } else {
+          showToast('Error: ' + (res.error || ''));
+        }
+      });
+    }
+
+    async function deleteEmpresaProfile(slug) {
+      if (!confirm(`¿Eliminar el perfil de empresa "/${slug}"? Sus proyectos seguirán activos en el catálogo general.`)) return;
+      showToast('Eliminando perfil...');
+      const res = await apiCall({ action: 'delete_empresa_admin', slug: slug });
+      if (res.ok) {
+        PROJECTS.forEach(p => { if (String(p.Empresa_Slug || '').toLowerCase() === slug.toLowerCase()) p.Empresa_Slug = ''; });
+        showToast(res.message || 'Perfil eliminado');
+        if (CURRENT_PROJ) await selectProject(CURRENT_PROJ.ID);
+      } else {
+        showToast('Error: ' + (res.error || ''));
+      }
+    }
+
+    async function createDemoEliseumProfile() {
+      if (!CURRENT_PROJ) return;
+      // Generar emblema limpio PNG en canvas para Inmobiliaria Elíseum para que tenga logo propio inmediato
+      const c = document.createElement('canvas');
+      c.width = 480; c.height = 160;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#0A1931';
+      ctx.beginPath();
+      ctx.roundRect ? ctx.roundRect(0, 0, 480, 160, 24) : ctx.fillRect(0, 0, 480, 160);
+      ctx.fill();
+      ctx.strokeStyle = '#38BDF8';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(22, 22, 116, 116);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 56px Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('E', 80, 84);
+      ctx.textAlign = 'left';
+      ctx.font = '800 40px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      ctx.fillText('ELÍSEUM', 162, 68);
+      ctx.fillStyle = '#38BDF8';
+      ctx.font = '700 18px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      ctx.fillText('GRUPO INMOBILIARIO', 164, 108);
+      const pngBase64 = c.toDataURL('image/png').split(',')[1];
+
+      showToast('Creando demo Inmobiliaria Elíseum y subiendo su emblema...');
+      let logoUrl = '';
+      const up = await apiCall({
+        action: 'upload_media',
+        proyecto_id: 'empresa_ire',
+        category: 'Empresas',
+        filename: 'logo_demo_eliseum.png',
+        mimetype: 'image/png',
+        base64: pngBase64
+      });
+      if (up && up.ok && up.url) logoUrl = up.url;
+
+      const existingEliseum = ALL_EMPRESAS.find(e => e.Slug.toLowerCase() === 'eliseum');
+      const res = await apiCall({
+        action: 'save_empresa_admin',
+        original_slug: existingEliseum ? 'eliseum' : '',
+        slug: 'eliseum',
+        nombre: 'Inmobiliaria Elíseum',
+        logo_url: logoUrl || (existingEliseum ? existingEliseum.Logo_URL : ''),
+        banner_url: CURRENT_PROJ.Miniatura_2D || CURRENT_PROJ.Imagen_360 || '',
+        bio: 'Desarrollos residenciales de alta plusvalía y asesoría patrimonial con visualización aérea interactiva en 360°.',
+        whatsapp: CURRENT_PROJ.WhatsApp || '50499209833',
+        ubicacion_web: CURRENT_PROJ.Ubicacion || 'Cortés, Honduras',
+        color: '#0A1931',
+        assign_project_id: CURRENT_PROJ.ID
+      });
+
+      if (res.ok) {
+        CURRENT_PROJ.Empresa_Slug = res.slug;
+        await selectProject(CURRENT_PROJ.ID);
+        showToast('¡Demo Inmobiliaria Elíseum creado (/eliseum) con tu proyecto activo vinculado!');
+      } else {
+        showToast('Error al crear demo: ' + (res.error || ''));
+      }
+    }
+
+    // ---- CATÁLOGO DE MODELOS (CASAS, APARTAMENTOS Y EXTRAS) ----
+    function toggleModelosPanel() {
+      const card = document.getElementById('modelos-panel');
+      const chev = document.getElementById('mod-panel-chevron');
+      const isOpen = card.classList.toggle('open');
+      if (chev) chev.textContent = isOpen ? 'Ocultar ▲' : 'Configurar ▼';
+    }
+
+    function populateModeloSceneDropdown() {
+      const sel = document.getElementById('mod-escena-int');
+      if (!sel) return;
+      sel.innerHTML = '<option value="">Ninguna (solo renders / fotos 2D)</option>' +
+        PROJ_ESCENAS.filter(s => s.Escena_ID !== 'principal').map(sc => `<option value="${sc.Escena_ID}">Recorrido 360°: ${sc.Nombre}</option>`).join('');
+    }
+
+    function updateModeloUnitPreview() {
+      const area = Number(document.getElementById('mod-area').value || 0);
+      const pr = Number(document.getElementById('mod-precio').value || 0);
+      const lbl = document.getElementById('mod-unit-lbl');
+      if (!lbl) return;
+      const sym = (CURRENT_PROJ && CURRENT_PROJ.Moneda === 'HNL') ? 'L ' : '$';
+      lbl.textContent = (area > 0 && pr > 0) ? `(${sym}${Math.round(pr / area).toLocaleString()}/m²)` : '';
+    }
+
+    function renderModeloThumbs() {
+      const box = document.getElementById('mod-thumbs');
+      const raw = document.getElementById('mod-fotos-urls').value;
+      const urls = raw.split(',').map(s => s.trim()).filter(Boolean);
+      if (!box) return;
+      box.innerHTML = urls.map((u, idx) => `
+        <div class="thumb-item">
+          <img src="${normalizeGitHubUrl(u)}" alt="Render">
+          <button type="button" class="thumb-del" onclick="removeModeloPhoto(${idx})">×</button>
+        </div>
+      `).join('');
+    }
+
+    function removeModeloPhoto(idx) {
+      const inp = document.getElementById('mod-fotos-urls');
+      const urls = inp.value.split(',').map(s => s.trim()).filter(Boolean);
+      urls.splice(idx, 1);
+      inp.value = urls.join(', ');
+      renderModeloThumbs();
+    }
+
+    async function handleModeloPhotosUpload(input) {
+      const files = Array.from(input.files || []);
+      if (!files.length || !CURRENT_PROJ) return;
+      const inp = document.getElementById('mod-fotos-urls');
+      const current = inp.value.split(',').map(s => s.trim()).filter(Boolean);
+
+      for (let i = 0; i < files.length; i++) {
+        const f = files[i];
+        showToast(`Subiendo render ${i + 1} de ${files.length}...`);
+        try {
+          const sizeMB = f.size / (1024 * 1024);
+          const prep = sizeMB <= 8 ? await readFileOriginalBase64(f) : await emergencyResizeUltraHD(f);
+          const res = await apiCall({
+            action: 'upload_media',
+            proyecto_id: CURRENT_PROJ.ID,
+            category: 'Modelos',
+            filename: f.name,
+            mimetype: prep.mimetype,
+            base64: prep.base64
+          });
+          if (res.ok && res.url) {
+            current.push(res.url);
+            inp.value = current.join(', ');
+            renderModeloThumbs();
+          }
+        } catch (e) {}
+      }
+      showToast('Imagen(es) listas. Pulsa "Guardar Modelo".');
+      input.value = '';
+    }
+
+    function clearModeloForm() {
+      document.getElementById('mod-orig-id').value = '';
+      document.getElementById('mod-nombre').value = '';
+      document.getElementById('mod-categoria').value = 'Casa';
+      document.getElementById('mod-area').value = '';
+      document.getElementById('mod-precio').value = '';
+      document.getElementById('mod-desc').value = '';
+      document.getElementById('mod-escena-int').value = '';
+      document.getElementById('mod-fotos-urls').value = '';
+      document.getElementById('mod-unit-lbl').textContent = '';
+      renderModeloThumbs();
+    }
+
+    function renderModelosList() {
+      const box = document.getElementById('modelos-list');
+      const pill = document.getElementById('modelos-count-pill');
+      if (pill) {
+        pill.textContent = PROJ_MODELOS.length > 0
+          ? `${PROJ_MODELOS.length} ${PROJ_MODELOS.length === 1 ? 'modelo activo' : 'modelos activos'}`
+          : '0 modelos (oculto)';
+        pill.className = 'pdf-status-pill ' + (PROJ_MODELOS.length > 0 ? 'pdf-status-on' : 'pdf-status-off');
+      }
+      if (!box) return;
+      if (!PROJ_MODELOS.length) {
+        box.innerHTML = '<div style="font-size:0.77rem;color:var(--slate-500);padding:6px 2px;">Sin modelos registrados. La pestaña de Modelos permanece oculta para mantener limpia la vista del comprador.</div>';
+        return;
+      }
+
+      const sym = (CURRENT_PROJ && CURRENT_PROJ.Moneda === 'HNL') ? 'L ' : '$';
+      box.innerHTML = PROJ_MODELOS.map(m => {
+        const firstImg = m.Fotos_URL.split(',').map(s => s.trim()).filter(Boolean)[0] || '';
+        const safeId = m.Modelo_ID.replace(/'/g, "\\'");
+        const thumbHtml = firstImg ? `<img class="mod-thumb-mini" src="${normalizeGitHubUrl(firstImg)}" alt="${m.Nombre}">` : '';
+        return `
+          <div class="mod-card">
+            <div style="display:flex;align-items:center;gap:9px;min-width:0;flex:1;">
+              ${thumbHtml}
+              <div class="asesor-meta">
+                <strong>${m.Nombre}</strong> <span class="asesor-slug-code">${m.Categoria}</span><br>
+                <span style="font-size:0.74rem;color:var(--slate-600);font-weight:700;">
+                  ${m.Area_m2 > 0 ? `${m.Area_m2} m² • ` : ''}${sym}${Number(m.Precio || 0).toLocaleString()}
+                </span>
+              </div>
+            </div>
+            <div class="asesor-actions">
+              <button type="button" class="btn-mini" style="background:var(--cobalt);color:#fff;" onclick="editModeloItem('${safeId}')">Editar</button>
+              <button type="button" class="btn-mini" style="background:#FEE2E2;color:#B91C1C;" onclick="deleteModeloItem('${safeId}')">Borrar</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function editModeloItem(modId) {
+      const m = PROJ_MODELOS.find(x => x.Modelo_ID === modId);
+      if (!m) return;
+      document.getElementById('mod-orig-id').value = m.Modelo_ID;
+      document.getElementById('mod-nombre').value = m.Nombre;
+      document.getElementById('mod-categoria').value = m.Categoria || 'Casa';
+      document.getElementById('mod-area').value = m.Area_m2 || '';
+      document.getElementById('mod-precio').value = m.Precio || '';
+      document.getElementById('mod-desc').value = m.Descripcion || '';
+      document.getElementById('mod-escena-int').value = m.Escena_Interior_ID || '';
+      document.getElementById('mod-fotos-urls').value = m.Fotos_URL || '';
+      updateModeloUnitPreview();
+      renderModeloThumbs();
+    }
+
+    async function saveModeloItem() {
+      if (!CURRENT_PROJ) return;
+      const nombre = document.getElementById('mod-nombre').value.trim();
+      if (!nombre) {
+        showToast('Ingresa el nombre del modelo o extra.');
+        return;
+      }
+
+      await runWithTimer('btn-save-modelo', 'Guardando', async () => {
+        const res = await apiCall({
+          action: 'save_modelo',
+          proyecto_id: CURRENT_PROJ.ID,
+          original_id: document.getElementById('mod-orig-id').value.trim(),
+          nombre: nombre,
+          categoria: document.getElementById('mod-categoria').value,
+          area_m2: Number(document.getElementById('mod-area').value || 0),
+          precio: Number(document.getElementById('mod-precio').value || 0),
+          descripcion: document.getElementById('mod-desc').value.trim(),
+          escena_interior_id: document.getElementById('mod-escena-int').value,
+          fotos_url: document.getElementById('mod-fotos-urls').value.trim()
+        });
+        if (res.ok) {
+          showToast(res.message || 'Modelo guardado');
+          clearModeloForm();
+          await selectProject(CURRENT_PROJ.ID);
+        } else {
+          showToast('Error: ' + (res.error || 'No se pudo guardar'));
+        }
+      });
+    }
+
+    async function deleteModeloItem(modId) {
+      if (!confirm('¿Eliminar este modelo del catálogo del proyecto?')) return;
+      showToast('Eliminando modelo...');
+      const res = await apiCall({
+        action: 'delete_modelo',
+        proyecto_id: CURRENT_PROJ.ID,
+        modelo_id: modId
+      });
+      if (res.ok) {
+        showToast('Modelo eliminado');
+        await selectProject(CURRENT_PROJ.ID);
+      } else {
+        showToast('Error: ' + (res.error || ''));
+      }
+    }
+
+    // ---- VIDEO-TUTORIAL EMBEBIDO PARA GESTORES ----
+    function parseYouTubeEmbedUrlAdmin(rawUrl) {
+      if (!rawUrl) return '';
+      const u = String(rawUrl).trim();
+      let vid = '';
+      if (u.includes('youtube.com/watch?v=')) vid = u.split('v=')[1].split('&')[0];
+      else if (u.includes('youtu.be/')) vid = u.split('youtu.be/')[1].split('?')[0];
+      else if (u.includes('youtube.com/shorts/')) vid = u.split('shorts/')[1].split('?')[0];
+      else if (u.includes('youtube.com/embed/')) vid = u.split('embed/')[1].split('?')[0];
+      return vid ? `https://www.youtube.com/embed/${vid}?rel=0` : '';
+    }
+
+    function openTutorialModal() {
+      const modal = document.getElementById('tutorial-modal');
+      const stage = document.getElementById('tutorial-video-stage');
+      const cfg = document.getElementById('tutorial-admin-cfg');
+      const inp = document.getElementById('tutorial-url-inp');
+      if (cfg) cfg.style.display = USER_ROLE === 'superadmin' ? 'block' : 'none';
+      if (inp) inp.value = ADMIN_TUTORIAL_URL || '';
+
+      const embedUrl = parseYouTubeEmbedUrlAdmin(ADMIN_TUTORIAL_URL);
+      if (embedUrl) {
+        stage.innerHTML = `<iframe src="${embedUrl}" style="width:100%;height:340px;border:none;display:block;" allowfullscreen></iframe>`;
+      } else {
+        stage.innerHTML = '<div>Aún no has configurado el video-tutorial.<br>Pega abajo el enlace de tu video de YouTube (horizontal o Short) y pulsa "Guardar Video".</div>';
+      }
+      modal.style.display = 'flex';
+    }
+
+    function closeTutorialModal() {
+      document.getElementById('tutorial-modal').style.display = 'none';
+      document.getElementById('tutorial-video-stage').innerHTML = '';
+    }
+
+    async function saveAdminTutorialUrl() {
+      if (USER_ROLE !== 'superadmin') return;
+      const url = document.getElementById('tutorial-url-inp').value.trim();
+      await runWithTimer('btn-save-tutorial', 'Guardando', async () => {
+        const res = await apiCall({
+          action: 'update_brand_config',
+          config_key: 'Admin_Tutorial_URL',
+          config_value: url
+        });
+        if (res.ok) {
+          ADMIN_TUTORIAL_URL = url;
+          showToast(url ? 'Video-tutorial actualizado para todos los gestores' : 'Video-tutorial ocultado');
+          openTutorialModal();
+        } else {
+          showToast('Error: ' + (res.error || ''));
+        }
+      });
+    }
+
     (async function loadBrandConfigAdmin() {
       try {
         const rows = await fetchSheetTab('Config');
@@ -4390,6 +5414,12 @@
         if (logoRow && logoRow.cells[1]) {
           const cleanUrl = normalizeGitHubUrl(logoRow.cells[1]);
           document.querySelectorAll('.ire-dynamic-logo').forEach(img => { img.src = cleanUrl; });
+        }
+        const tutRow = rows.find(r => r.rowNumber > 1 && String(r.cells[0] || '').trim() === 'Admin_Tutorial_URL');
+        if (tutRow && tutRow.cells[1]) {
+          ADMIN_TUTORIAL_URL = String(tutRow.cells[1]).trim();
+          const tBtn = document.getElementById('btn-tutorial-top');
+          if (tBtn && USER_EMAIL) tBtn.style.display = 'inline-flex';
         }
       } catch (e) {}
     })();

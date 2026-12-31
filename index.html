@@ -493,15 +493,19 @@
       display: flex; align-items: center; justify-content: center;
     }
     .preload-logo-wrap img { height: 100%; width: auto; max-width: 100%; object-fit: contain; object-position: center; }
+    .tour-preloader {
+      --preload-primary: var(--navy);
+      --preload-accent: var(--cobalt);
+    }
     .preload-agency-name {
-      font-size: 0.72rem; font-weight: 800; color: var(--cobalt); text-transform: uppercase;
+      font-size: 0.72rem; font-weight: 800; color: var(--preload-primary); text-transform: uppercase;
       letter-spacing: 1px; margin-bottom: 4px;
     }
-    .tour-preloader-card h4 { font-size: 1.22rem; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .tour-preloader-card h4 { font-size: 1.22rem; font-weight: 800; color: var(--preload-primary); margin-bottom: 4px; }
     .tour-preloader-card p { font-size: 0.84rem; color: var(--slate-600); margin-bottom: 18px; }
     .preload-bar-track { width: 100%; height: 8px; background: var(--slate-200); border-radius: 999px; overflow: hidden; margin-bottom: 9px; }
-    .preload-bar-fill { height: 100%; width: 12%; background: linear-gradient(90deg, var(--navy), var(--cobalt)); border-radius: 999px; transition: width 0.25s ease; }
-    .preload-status-txt { font-size: 0.76rem; color: var(--cobalt); font-weight: 700; }
+    .preload-bar-fill { height: 100%; width: 12%; background: linear-gradient(90deg, var(--preload-primary), var(--preload-accent)); border-radius: 999px; transition: width 0.25s ease; }
+    .preload-status-txt { font-size: 0.76rem; color: var(--preload-accent); font-weight: 700; }
 
     .viewer-topbar {
       position: absolute; top: 14px; left: 16px; right: 16px; z-index: 210;
@@ -509,27 +513,13 @@
     }
     .viewer-topbar > * { pointer-events: auto; }
     .topbar-left-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .btn-back, .btn-vr, .btn-maps-top {
+    .btn-back {
       background: rgba(10, 25, 49, 0.88); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.24);
       padding: 8px 14px; border-radius: 10px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
       backdrop-filter: blur(6px); display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
       transition: background 0.2s, border-color 0.2s;
     }
-    .btn-back:hover, .btn-vr:hover, .btn-maps-top:hover { background: var(--cobalt); border-color: rgba(255,255,255,0.5); }
-    .btn-vr { padding: 8px 11px; color: #CBD5E1; }
-    .btn-vr svg { width: 19px; height: 19px; stroke: #E2E8F0; stroke-width: 1.9; fill: none; display: block; }
-    .btn-maps-top { color: #FFFFFF; }
-    .btn-maps-top svg { width: 15px; height: 15px; stroke: #FFFFFF; stroke-width: 2.2; fill: none; flex-shrink: 0; }
-    .btn-pdf-top {
-      background: rgba(29, 78, 216, 0.92); color: #FFFFFF; border: 1px solid rgba(56, 189, 248, 0.55);
-      padding: 8px 13px; border-radius: 10px; font-weight: 700; font-size: 0.8rem; cursor: pointer;
-      backdrop-filter: blur(6px); display: inline-flex; align-items: center; gap: 6px;
-      transition: background 0.2s, border-color 0.2s;
-    }
-    .btn-pdf-top:hover { background: var(--cobalt-hover); border-color: #fff; }
-    .btn-pdf-top:disabled { opacity: 0.65; cursor: not-allowed; }
-    .btn-pdf-top svg { width: 15px; height: 15px; stroke: #FFFFFF; stroke-width: 2.2; fill: none; flex-shrink: 0; }
-    .pdf-lbl-short { display: none; }
+    .btn-back:hover { background: var(--cobalt); border-color: rgba(255,255,255,0.5); }
     .btn-search-lots-top {
       background: rgba(16, 185, 129, 0.9); color: #FFFFFF; border: 1px solid rgba(167, 243, 208, 0.55);
       padding: 8px 13px; border-radius: 10px; font-weight: 700; font-size: 0.8rem; cursor: pointer;
@@ -656,55 +646,13 @@
     .btn-empresa-wa:hover { filter: brightness(0.92); transform: translateY(-1px); }
     .btn-empresa-wa svg { width: 15px; height: 15px; fill: currentColor; }
 
-    /* SELECTOR DE GRUPOS Y EDITOR VISUAL EN VIVO (SOLO ADMIN MAESTRO IRE) */
+    /* SELECTOR DE GRUPOS (SOLO ADMIN MAESTRO IRE) */
     .master-group-select {
       padding: 8px 11px; border-radius: 9px; border: 1.5px solid #93C5FD;
       background: #FFFFFF; color: var(--navy); font-size: 0.8rem; font-weight: 800;
-      cursor: pointer; outline: none; max-width: 245px;
+      cursor: pointer; outline: none; max-width: 265px;
     }
     .master-group-select:focus { border-color: var(--cobalt); }
-    .hero-group-select {
-      background: rgba(255, 255, 255, 0.95); color: var(--navy);
-      border: 1px solid rgba(10, 25, 49, 0.18); border-radius: 10px;
-      padding: 8px 12px; font-size: 0.78rem; font-weight: 800; cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); outline: none; max-width: 225px;
-    }
-    .btn-open-theme-editor {
-      display: none; background: #0A1931; color: #38BDF8; border: 1px solid rgba(56, 189, 248, 0.45);
-      padding: 8px 14px; border-radius: 9px; font-weight: 800; font-size: 0.81rem; cursor: pointer;
-      align-items: center; gap: 6px;
-    }
-    .btn-open-theme-editor:hover { background: var(--cobalt); color: #fff; border-color: #fff; }
-    .btn-open-theme-editor svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 2.1; fill: none; }
-
-    .empresa-theme-drawer {
-      display: none; position: fixed; top: 76px; right: 18px; z-index: 340;
-      width: 330px; max-width: calc(100vw - 24px); max-height: calc(100vh - 96px); overflow-y: auto;
-      background: #FFFFFF; border: 1.5px solid var(--slate-200); border-radius: 16px;
-      box-shadow: 0 22px 50px rgba(10, 25, 49, 0.32); padding: 18px; color: var(--slate-800);
-      flex-direction: column; gap: 12px;
-    }
-    .empresa-theme-drawer.open { display: flex; }
-    .theme-drawer-hdr {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      border-bottom: 1px solid var(--slate-200); padding-bottom: 10px;
-    }
-    .theme-drawer-hdr h4 { font-size: 0.94rem; font-weight: 800; color: var(--navy); }
-    .theme-field-lbl { font-size: 0.74rem; font-weight: 800; color: var(--slate-600); display: block; margin-bottom: 5px; }
-    .theme-color-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .theme-color-inp {
-      width: 38px; height: 32px; border: 1.5px solid var(--slate-200); border-radius: 7px;
-      padding: 2px; background: #fff; cursor: pointer;
-    }
-    .theme-swatch {
-      width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff;
-      box-shadow: 0 0 0 1.5px var(--slate-200); cursor: pointer;
-    }
-    .theme-swatch:hover { transform: scale(1.12); }
-    .theme-select {
-      width: 100%; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--slate-200);
-      font-size: 0.82rem; font-weight: 700; color: var(--navy); background: var(--slate-50);
-    }
 
     .footer-ire-home-wrap { display: none; margin-top: 14px; }
     body.empresa-mode .footer-ire-home-wrap { display: block; }
@@ -727,13 +675,7 @@
     .btn-modelos-top svg { width: 15px; height: 15px; stroke: var(--sky); stroke-width: 2.2; fill: none; flex-shrink: 0; }
     .modelos-lbl-short { display: none; }
 
-    .btn-icon-top {
-      background: rgba(10, 25, 49, 0.88); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.24);
-      padding: 8px 10px; border-radius: 10px; cursor: pointer; backdrop-filter: blur(6px);
-      display: inline-flex; align-items: center; justify-content: center; transition: background 0.2s, border-color 0.2s;
-    }
-    .btn-icon-top:hover { background: var(--cobalt); border-color: rgba(255,255,255,0.55); }
-    .btn-icon-top svg { width: 16px; height: 16px; stroke: #E2E8F0; stroke-width: 2.1; fill: none; display: block; }
+
 
     /* MENÚ DESPLEGABLE LIMPIO (3 RAYITAS) EN VISOR 360° */
     .viewer-menu-wrap { position: relative; display: inline-flex; }
@@ -1211,12 +1153,10 @@
       .topbar-left-group {
         width: 100%; justify-content: center; flex-wrap: wrap; gap: 4px;
       }
-      .btn-back, .btn-vr, .btn-maps-top, .btn-pdf-top, .btn-search-lots-top, .btn-modelos-top, .btn-icon-top {
+      .btn-back, .btn-search-lots-top, .btn-modelos-top {
         padding: 5px 7px; font-size: 0.62rem; border-radius: 8px; gap: 3px;
         white-space: nowrap; line-height: 1.1;
       }
-      .btn-icon-top { padding: 5px 6px; }
-      .btn-icon-top svg { width: 12.5px; height: 12.5px; }
       .btn-viewer-menu { padding: 5px 8px; font-size: 0.64rem; border-radius: 8px; gap: 4px; background: rgba(10, 25, 49, 0.78); }
       .btn-viewer-menu svg { width: 13px; height: 13px; }
       .viewer-menu-dropdown { left: auto; right: 0; min-width: 220px; }
@@ -1225,20 +1165,15 @@
       .modelos-lbl-full { display: none; }
       .modelos-lbl-short { display: inline; }
       .tour-quick-hint { font-size: 0.68rem; padding: 7px 13px; bottom: 74px; max-width: 92vw; white-space: normal; text-align: center; }
-      .btn-back, .btn-vr, .btn-maps-top {
+      .btn-back {
         background: rgba(10, 25, 49, 0.72); border-color: rgba(255, 255, 255, 0.2);
-      }
-      .btn-pdf-top {
-        background: rgba(29, 78, 216, 0.78); border-color: rgba(56, 189, 248, 0.48);
       }
       .btn-search-lots-top {
         background: rgba(16, 185, 129, 0.8); border-color: rgba(167, 243, 208, 0.45);
       }
-      .btn-vr { padding: 5px 6px; }
-      .btn-vr svg { width: 13px; height: 13px; }
-      .btn-maps-top svg, .btn-pdf-top svg, .btn-search-lots-top svg { width: 11px; height: 11px; }
-      .pdf-lbl-full, .search-lbl-full { display: none; }
-      .pdf-lbl-short, .search-lbl-short { display: inline; }
+      .btn-search-lots-top svg { width: 11px; height: 11px; }
+      .search-lbl-full { display: none; }
+      .search-lbl-short { display: inline; }
       .lot-finder-drawer { top: 68px; left: 8px; right: 8px; width: auto; max-height: calc(100vh - 140px); }
 
       .legend-bar {
@@ -1338,7 +1273,6 @@
 
   <section id="inicio" class="hero">
     <div id="hero-master-tools" class="hero-master-tools">
-      <select id="hero-empresa-switcher" class="hero-group-select" style="display:none;" onchange="navigateMasterToGroup(this.value)" title="Ir al perfil de una empresa"></select>
       <label class="btn-change-hero-cover" title="Subir nuevo logo de IRE (PNG o JPG)">
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
         <span id="brand-logo-btn-txt">Cambiar Logo</span>
@@ -1384,10 +1318,6 @@
         <select id="master-empresa-switcher" class="master-group-select" style="display:none;" onchange="navigateMasterToGroup(this.value)" title="Navegar entre página principal y perfiles de empresas"></select>
       </div>
       <div class="master-home-actions">
-        <button id="btn-open-theme-editor" type="button" class="btn-open-theme-editor" onclick="openEmpresaThemeDrawer()">
-          <svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path></svg>
-          <span>Personalizar Colores</span>
-        </button>
         <a class="btn-cta-wa" style="background:var(--navy);color:#fff;" href="admin.html?nuevo=1">+ Crear Proyecto Nuevo</a>
         <a class="btn-cta-wa" style="background:var(--cobalt);color:#fff;" href="admin.html">Ir al Editor 360°</a>
       </div>
@@ -1593,70 +1523,6 @@
       <a id="footer-ire-home-link" class="btn-footer-ire-home" href="./" data-i18n="footer_back_ire">Explorar plataforma y más desarrollos en IRE →</a>
     </div>
   </footer>
-
-  <!-- EDITOR VISUAL EN VIVO DE PALETA DE EMPRESA (SOLO ADMIN MAESTRO IRE) -->
-  <div id="empresa-theme-drawer" class="empresa-theme-drawer">
-    <div class="theme-drawer-hdr">
-      <h4>Personalizar Perfil en Vivo</h4>
-      <button type="button" class="lf-close" style="background:var(--slate-100);color:var(--navy);" onclick="closeEmpresaThemeDrawer(true)">×</button>
-    </div>
-
-    <div>
-      <label class="theme-field-lbl">Color Principal (Marca, Títulos y Tarjetas)</label>
-      <div class="theme-color-row">
-        <input type="color" id="live-emp-primary" class="theme-color-inp" value="#0A1931" oninput="previewLiveEmpresaTheme()" />
-        <button type="button" class="theme-swatch" style="background:#0A1931;" onclick="setLiveThemeField('live-emp-primary','#0A1931')"></button>
-        <button type="button" class="theme-swatch" style="background:#1D4ED8;" onclick="setLiveThemeField('live-emp-primary','#1D4ED8')"></button>
-        <button type="button" class="theme-swatch" style="background:#0F766E;" onclick="setLiveThemeField('live-emp-primary','#0F766E')"></button>
-        <button type="button" class="theme-swatch" style="background:#1F2937;" onclick="setLiveThemeField('live-emp-primary','#1F2937')"></button>
-        <button type="button" class="theme-swatch" style="background:#7C2D12;" onclick="setLiveThemeField('live-emp-primary','#7C2D12')"></button>
-        <button type="button" class="theme-swatch" style="background:#701A75;" onclick="setLiveThemeField('live-emp-primary','#701A75')"></button>
-      </div>
-    </div>
-
-    <div>
-      <label class="theme-field-lbl">Color de Acento (Botones de Contacto / Etiquetas)</label>
-      <div class="theme-color-row">
-        <input type="color" id="live-emp-accent" class="theme-color-inp" value="#10B981" oninput="previewLiveEmpresaTheme()" />
-        <button type="button" class="theme-swatch" style="background:#10B981;" onclick="setLiveThemeField('live-emp-accent','#10B981')"></button>
-        <button type="button" class="theme-swatch" style="background:#1D4ED8;" onclick="setLiveThemeField('live-emp-accent','#1D4ED8')"></button>
-        <button type="button" class="theme-swatch" style="background:#D97706;" onclick="setLiveThemeField('live-emp-accent','#D97706')"></button>
-        <button type="button" class="theme-swatch" style="background:#0284C7;" onclick="setLiveThemeField('live-emp-accent','#0284C7')"></button>
-        <button type="button" class="theme-swatch" style="background:#BE123C;" onclick="setLiveThemeField('live-emp-accent','#BE123C')"></button>
-        <button type="button" class="theme-swatch" style="background:#0F766E;" onclick="setLiveThemeField('live-emp-accent','#0F766E')"></button>
-      </div>
-    </div>
-
-    <div>
-      <label class="theme-field-lbl">Estilo de Cabecera (cuando no hay foto portada)</label>
-      <select id="live-emp-header-style" class="theme-select" onchange="previewLiveEmpresaTheme()">
-        <option value="blanco">Blanco limpio (ideal para logos fondo blanco o PNG)</option>
-        <option value="tinte">Tinte suave del color de marca</option>
-        <option value="oscuro">Oscuro corporativo</option>
-      </select>
-    </div>
-
-    <div>
-      <label class="theme-field-lbl">Fondo General de la Página</label>
-      <div class="theme-color-row">
-        <input type="color" id="live-emp-page-bg" class="theme-color-inp" value="#F8FAFC" oninput="previewLiveEmpresaTheme()" />
-        <button type="button" class="theme-swatch" style="background:#FFFFFF;" title="Blanco puro" onclick="setLiveThemeField('live-emp-page-bg','#FFFFFF')"></button>
-        <button type="button" class="theme-swatch" style="background:#F8FAFC;" title="Gris perla" onclick="setLiveThemeField('live-emp-page-bg','#F8FAFC')"></button>
-        <button type="button" class="theme-swatch" style="background:#FAF9F6;" title="Arena suave" onclick="setLiveThemeField('live-emp-page-bg','#FAF9F6')"></button>
-        <button type="button" class="theme-swatch" style="background:#F1F5F9;" title="Gris claro" onclick="setLiveThemeField('live-emp-page-bg','#F1F5F9')"></button>
-      </div>
-    </div>
-
-    <label id="live-emp-banner-clear-wrap" style="display:none;align-items:center;gap:7px;font-size:0.76rem;font-weight:700;color:#B91C1C;background:#FEF2F2;border:1px solid #FECACA;padding:8px 10px;border-radius:9px;cursor:pointer;">
-      <input type="checkbox" id="live-emp-clear-banner" onchange="previewLiveEmpresaTheme()" style="accent-color:#DC2626;" />
-      <span>Quitar foto de portada (usar cabecera limpia)</span>
-    </label>
-
-    <div style="display:flex;gap:8px;margin-top:4px;">
-      <button id="btn-save-live-theme" type="button" class="btn-cta-wa" style="flex:1.5;justify-content:center;background:var(--cobalt);color:#fff;" onclick="saveLiveEmpresaTheme()">Guardar Cambios</button>
-      <button type="button" class="btn-lang-toggle" style="flex:0.8;justify-content:center;" onclick="closeEmpresaThemeDrawer(true)">Cancelar</button>
-    </div>
-  </div>
 
   <!-- VISOR 360° -->
   <div id="viewer-screen">
@@ -1980,10 +1846,6 @@
         footer_sub: 'Masterplans Interactivos 360° y Producción Audiovisual Inmobiliaria para Honduras, Centroamérica y Latinoamérica.',
         preload_sub: 'Preparando vista interactiva en alta definición...',
         v_back: '← Catálogo',
-        v_vr: 'Lentes VR',
-        v_maps: 'Ubicación',
-        v_proj_pdf: 'Ficha Proyecto PDF',
-        v_proj_pdf_short: 'PDF',
         v_search_lots: 'Buscar Lote',
         v_search_lots_short: 'Lotes',
         lf_title: 'Buscador de Lotes',
@@ -2023,8 +1885,7 @@
         card_btn: 'Explorar Masterplan 360°',
         lot_word: 'Lote',
         block_word: 'Bloque',
-        aerial_view: 'Vista Aérea',
-        switching_view: 'Cargando vista:'
+        aerial_view: 'Vista Aérea'
       },
       en: {
         nav_home: 'Home',
@@ -2090,10 +1951,6 @@
         footer_sub: 'Interactive 360° Masterplans & Real Estate Audiovisual Production for Honduras, Central America & Latin America.',
         preload_sub: 'Preparing high-definition interactive view...',
         v_back: '← Catalog',
-        v_vr: 'VR Headset',
-        v_maps: 'Location',
-        v_proj_pdf: 'Project Sheet PDF',
-        v_proj_pdf_short: 'PDF',
         v_search_lots: 'Find Lot',
         v_search_lots_short: 'Lots',
         lf_title: 'Lot Finder',
@@ -2133,8 +1990,7 @@
         card_btn: 'Explore 360° Masterplan',
         lot_word: 'Lot',
         block_word: 'Block',
-        aerial_view: 'Aerial View',
-        switching_view: 'Loading view:'
+        aerial_view: 'Aerial View'
       }
     };
 
@@ -2895,7 +2751,10 @@
           const cleanSlug = routeSlug.split('/')[0];
           const foundEmp = ALL_EMPRESAS.find(e => e.Slug.toLowerCase() === cleanSlug);
           if (foundEmp) {
-            activateEmpresaPortfolioMode(foundEmp);
+            const empTh = parseEmpresaThemePublic(foundEmp);
+            if (empTh.portfolioActive !== false || IS_MASTER_LOGGED) {
+              activateEmpresaPortfolioMode(foundEmp);
+            }
           } else {
             // Si la pleca coincide con el ID directo de un proyecto (ej. /barrio-los-mangos), abrirlo directo
             const foundProjByPath = ALL_PROJECTS_RAW.find(p => p.ID.toLowerCase() === cleanSlug);
@@ -2928,7 +2787,141 @@
       }
     }
 
-    let ACTIVE_EMPRESA_SAVED_THEME = null;
+    const LOGO_PALETTE_CACHE = {};
+
+    function rgbToHslNorm(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0;
+      const l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+          case g: h = (b - r) / d + 2; break;
+          case b: h = (r - g) / d + 4; break;
+        }
+        h /= 6;
+      }
+      return [h, s, l];
+    }
+
+    function hslToHexNorm(h, s, l) {
+      const hue2rgb = (p, q, t) => {
+        if (t < 0) t += 1;
+        if (t > 1) t -= 1;
+        if (t < 1/6) return p + (q - p) * 6 * t;
+        if (t < 1/2) return q;
+        if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+        return p;
+      };
+      let r, g, b;
+      if (s === 0) {
+        r = g = b = l;
+      } else {
+        const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+        const p = 2 * l - q;
+        r = hue2rgb(p, q, h + 1/3);
+        g = hue2rgb(p, q, h);
+        b = hue2rgb(p, q, h - 1/3);
+      }
+      const toHex = x => Math.round(Math.max(0, Math.min(255, x * 255))).toString(16).padStart(2, '0');
+      return `#${toHex(r)}${toHex(g)}${toHex(b)}`.toUpperCase();
+    }
+
+    function deriveAccentFromPrimary(primaryHex) {
+      const rgb = hexToRgbArray(primaryHex, [10, 25, 49]);
+      const [h, s, l] = rgbToHslNorm(rgb[0], rgb[1], rgb[2]);
+      if (s < 0.08) return hslToHexNorm(h, 0, Math.min(0.46, l + 0.14));
+      return hslToHexNorm(h, Math.min(0.9, s * 1.12), Math.min(0.48, Math.max(0.32, l + 0.08)));
+    }
+
+    function extractPaletteFromImageElement(imgEl) {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 64; c.height = 64;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(imgEl, 0, 0, 64, 64);
+        const data = ctx.getImageData(0, 0, 64, 64).data;
+        const bins = Array.from({ length: 24 }, () => ({ w: 0, r: 0, g: 0, b: 0 }));
+        let chromCount = 0, validCount = 0;
+        let darkR = 0, darkG = 0, darkB = 0, darkW = 0;
+
+        for (let i = 0; i < data.length; i += 4) {
+          const a = data[i + 3];
+          if (a < 110) continue;
+          const r = data[i], g = data[i + 1], b = data[i + 2];
+          if (r > 236 && g > 236 && b > 236) continue;
+          validCount++;
+          const [h, s, l] = rgbToHslNorm(r, g, b);
+          if (s >= 0.14 && l >= 0.10 && l <= 0.86) {
+            const bIdx = Math.floor(h * 24) % 24;
+            const weight = (0.35 + s) * (a / 255);
+            bins[bIdx].w += weight;
+            bins[bIdx].r += r * weight;
+            bins[bIdx].g += g * weight;
+            bins[bIdx].b += b * weight;
+            chromCount++;
+          } else if (l >= 0.06 && l <= 0.65) {
+            darkR += r; darkG += g; darkB += b; darkW++;
+          }
+        }
+
+        let avgR = 10, avgG = 25, avgB = 49;
+        if (chromCount > 0 && chromCount >= validCount * 0.03) {
+          let bestIdx = 0;
+          for (let k = 1; k < 24; k++) {
+            if (bins[k].w > bins[bestIdx].w) bestIdx = k;
+          }
+          const prev = (bestIdx + 23) % 24, next = (bestIdx + 1) % 24;
+          const totW = bins[bestIdx].w + bins[prev].w * 0.5 + bins[next].w * 0.5;
+          avgR = (bins[bestIdx].r + bins[prev].r * 0.5 + bins[next].r * 0.5) / totW;
+          avgG = (bins[bestIdx].g + bins[prev].g * 0.5 + bins[next].g * 0.5) / totW;
+          avgB = (bins[bestIdx].b + bins[prev].b * 0.5 + bins[next].b * 0.5) / totW;
+        } else if (darkW > 0) {
+          avgR = darkR / darkW; avgG = darkG / darkW; avgB = darkB / darkW;
+        } else {
+          return null;
+        }
+
+        const [h, s, l] = rgbToHslNorm(avgR, avgG, avgB);
+        const primL = Math.min(0.42, Math.max(0.18, l));
+        const primS = s < 0.08 ? s : Math.min(0.86, Math.max(0.24, s));
+        const primary = hslToHexNorm(h, primS, primL);
+        const accent = deriveAccentFromPrimary(primary);
+        return { primary, accent };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function extractPaletteFromLogoUrlAsync(logoUrl) {
+      const clean = normalizeGitHubUrl(logoUrl || '');
+      if (!clean || clean === GLOBAL_BRAND_LOGO_URL) return null;
+      if (LOGO_PALETTE_CACHE[clean]) return LOGO_PALETTE_CACHE[clean];
+      try {
+        const resp = await fetch(clean, { mode: 'cors' });
+        if (!resp.ok) return null;
+        const blob = await resp.blob();
+        const objUrl = URL.createObjectURL(blob);
+        try {
+          const im = await new Promise((res, rej) => {
+            const img = new Image();
+            img.onload = () => res(img);
+            img.onerror = rej;
+            img.src = objUrl;
+          });
+          const pal = extractPaletteFromImageElement(im);
+          if (pal) LOGO_PALETTE_CACHE[clean] = pal;
+          return pal;
+        } finally {
+          URL.revokeObjectURL(objUrl);
+        }
+      } catch (e) {
+        return null;
+      }
+    }
 
     function isHexColorDark(hexStr) {
       const rgb = hexToRgbArray(hexStr, [10, 25, 49]);
@@ -2940,15 +2933,18 @@
       const defPrimary = (emp && /^#[0-9A-Fa-f]{6}$/.test(emp.Color)) ? emp.Color : '#0A1931';
       let parsed = {};
       try { if (emp && emp.Tema_JSON) parsed = JSON.parse(emp.Tema_JSON); } catch (e) {}
+      const primary = /^#[0-9A-Fa-f]{6}$/.test(parsed.primary || '') ? parsed.primary : defPrimary;
+      const accent = /^#[0-9A-Fa-f]{6}$/.test(parsed.accent || '') ? parsed.accent : deriveAccentFromPrimary(primary);
       return {
-        primary: /^#[0-9A-Fa-f]{6}$/.test(parsed.primary || '') ? parsed.primary : defPrimary,
-        accent: /^#[0-9A-Fa-f]{6}$/.test(parsed.accent || '') ? parsed.accent : '#10B981',
+        primary: primary,
+        accent: accent,
         headerStyle: ['blanco', 'tinte', 'oscuro'].includes(String(parsed.headerStyle || '').toLowerCase()) ? String(parsed.headerStyle).toLowerCase() : 'blanco',
-        pageBg: /^#[0-9A-Fa-f]{6}$/.test(parsed.pageBg || '') ? parsed.pageBg : '#F8FAFC'
+        pageBg: /^#[0-9A-Fa-f]{6}$/.test(parsed.pageBg || '') ? parsed.pageBg : '#F8FAFC',
+        portfolioActive: parsed.portfolioActive !== false
       };
     }
 
-    function applyEmpresaVisualTheme(emp, themeObj, hideBannerPreview) {
+    function applyEmpresaVisualTheme(emp, themeObj) {
       if (!emp) return;
       const th = themeObj || parseEmpresaThemePublic(emp);
       const primaryInk = isHexColorDark(th.primary) ? '#FFFFFF' : '#0A1931';
@@ -2964,7 +2960,7 @@
       const veil = document.getElementById('empresa-hero-veil');
       const logoWrap = document.getElementById('empresa-logo-wrap');
       const cleanLogo = normalizeGitHubUrl(emp.Logo_URL || '');
-      const bannerClean = hideBannerPreview ? '' : normalizeGitHubUrl(emp.Banner_URL || '');
+      const bannerClean = normalizeGitHubUrl(emp.Banner_URL || '');
       const rgb = hexToRgbArray(th.primary, [10, 25, 49]);
       const useDarkHero = Boolean(bannerClean) || (th.headerStyle === 'oscuro');
 
@@ -2983,7 +2979,6 @@
           heroSec.style.backgroundImage = 'none';
           heroSec.style.borderBottomColor = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0.16)`;
         } else {
-          // Blanco puro por defecto: logos con fondo blanco o PNG transparente se integran sin recuadro artificial
           heroSec.style.backgroundColor = '#FFFFFF';
           heroSec.style.backgroundImage = 'none';
           heroSec.style.borderBottomColor = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0.14)`;
@@ -3008,26 +3003,33 @@
           logoWrap.innerHTML = `<div class="empresa-initial-badge">${emp.Nombre.charAt(0).toUpperCase()}</div>`;
         }
       }
+
+      if (cleanLogo && th.primary.toUpperCase() === '#0A1931') {
+        extractPaletteFromLogoUrlAsync(cleanLogo).then(pal => {
+          if (pal && ACTIVE_EMPRESA && ACTIVE_EMPRESA.Slug === emp.Slug) {
+            emp.Color = pal.primary;
+            const autoTh = Object.assign({}, th, { primary: pal.primary, accent: pal.accent });
+            emp.Tema_JSON = JSON.stringify(autoTh);
+            applyEmpresaVisualTheme(emp, autoTh);
+          }
+        });
+      }
     }
 
     function populateMasterEmpresaSwitchers() {
       if (!IS_MASTER_LOGGED) return;
       const curSlug = ACTIVE_EMPRESA ? ACTIVE_EMPRESA.Slug.toLowerCase() : '__HOME__';
       const optsHtml = `<option value="__HOME__" ${curSlug === '__HOME__' ? 'selected' : ''}>Vista: Página Principal IRE</option>` +
-        ALL_EMPRESAS.map(e =>
-          `<option value="${e.Slug}" ${curSlug === e.Slug.toLowerCase() ? 'selected' : ''}>Grupo: ${e.Nombre} (/${e.Slug})</option>`
-        ).join('');
+        ALL_EMPRESAS.map(e => {
+          const th = parseEmpresaThemePublic(e);
+          const offTag = th.portfolioActive === false ? ' [Vitrina OFF]' : '';
+          return `<option value="${e.Slug}" ${curSlug === e.Slug.toLowerCase() ? 'selected' : ''}>Marca: ${e.Nombre} (/${e.Slug})${offTag}</option>`;
+        }).join('');
 
-      ['master-empresa-switcher', 'hero-empresa-switcher'].forEach(id => {
-        const sel = document.getElementById(id);
-        if (!sel) return;
+      const sel = document.getElementById('master-empresa-switcher');
+      if (sel) {
         sel.innerHTML = optsHtml;
         sel.style.display = ALL_EMPRESAS.length > 0 ? 'inline-block' : 'none';
-      });
-
-      const themeBtn = document.getElementById('btn-open-theme-editor');
-      if (themeBtn) {
-        themeBtn.style.display = ACTIVE_EMPRESA ? 'inline-flex' : 'none';
       }
     }
 
@@ -3037,94 +3039,6 @@
         window.location.href = base;
       } else {
         window.location.href = base + encodeURIComponent(val);
-      }
-    }
-
-    function openEmpresaThemeDrawer() {
-      if (!IS_MASTER_LOGGED || !ACTIVE_EMPRESA) return;
-      const th = parseEmpresaThemePublic(ACTIVE_EMPRESA);
-      ACTIVE_EMPRESA_SAVED_THEME = Object.assign({}, th);
-
-      document.getElementById('live-emp-primary').value = th.primary;
-      document.getElementById('live-emp-accent').value = th.accent;
-      document.getElementById('live-emp-header-style').value = th.headerStyle;
-      document.getElementById('live-emp-page-bg').value = th.pageBg;
-
-      const clearWrap = document.getElementById('live-emp-banner-clear-wrap');
-      const clearChk = document.getElementById('live-emp-clear-banner');
-      if (clearChk) clearChk.checked = false;
-      if (clearWrap) clearWrap.style.display = ACTIVE_EMPRESA.Banner_URL ? 'flex' : 'none';
-
-      document.getElementById('empresa-theme-drawer').classList.add('open');
-    }
-
-    function setLiveThemeField(id, hex) {
-      const el = document.getElementById(id);
-      if (el) el.value = hex;
-      previewLiveEmpresaTheme();
-    }
-
-    function previewLiveEmpresaTheme() {
-      if (!ACTIVE_EMPRESA) return;
-      const draftTheme = {
-        primary: document.getElementById('live-emp-primary').value,
-        accent: document.getElementById('live-emp-accent').value,
-        headerStyle: document.getElementById('live-emp-header-style').value,
-        pageBg: document.getElementById('live-emp-page-bg').value
-      };
-      const clearBanner = Boolean(document.getElementById('live-emp-clear-banner') && document.getElementById('live-emp-clear-banner').checked);
-      applyEmpresaVisualTheme(ACTIVE_EMPRESA, draftTheme, clearBanner);
-    }
-
-    function closeEmpresaThemeDrawer(revertChanges) {
-      document.getElementById('empresa-theme-drawer').classList.remove('open');
-      if (revertChanges && ACTIVE_EMPRESA && ACTIVE_EMPRESA_SAVED_THEME) {
-        applyEmpresaVisualTheme(ACTIVE_EMPRESA, ACTIVE_EMPRESA_SAVED_THEME, false);
-      }
-    }
-
-    async function saveLiveEmpresaTheme() {
-      if (!IS_MASTER_LOGGED || !ACTIVE_EMPRESA) return;
-      const btn = document.getElementById('btn-save-live-theme');
-      const origTxt = btn ? btn.textContent : 'Guardar Cambios';
-      const newTheme = {
-        primary: document.getElementById('live-emp-primary').value,
-        accent: document.getElementById('live-emp-accent').value,
-        headerStyle: document.getElementById('live-emp-header-style').value,
-        pageBg: document.getElementById('live-emp-page-bg').value
-      };
-      const clearBanner = Boolean(document.getElementById('live-emp-clear-banner') && document.getElementById('live-emp-clear-banner').checked);
-
-      if (btn) { btn.disabled = true; btn.textContent = 'Guardando...'; }
-      try {
-        const res = await fetch(APPS_SCRIPT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            email: MASTER_EMAIL,
-            token: MASTER_TOKEN,
-            action: 'update_empresa_theme',
-            slug: ACTIVE_EMPRESA.Slug,
-            tema_json: JSON.stringify(newTheme),
-            clear_banner: clearBanner
-          })
-        });
-        const data = await res.json();
-        if (data && data.ok) {
-          ACTIVE_EMPRESA.Color = newTheme.primary;
-          ACTIVE_EMPRESA.Tema_JSON = data.tema_json || JSON.stringify(newTheme);
-          if (clearBanner) ACTIVE_EMPRESA.Banner_URL = '';
-          ACTIVE_EMPRESA_SAVED_THEME = Object.assign({}, newTheme);
-          applyEmpresaVisualTheme(ACTIVE_EMPRESA, newTheme, false);
-          closeEmpresaThemeDrawer(false);
-          showViewerToast('¡Colores y apariencia del perfil guardados!');
-        } else {
-          showViewerToast('Error: ' + ((data && data.error) || 'No se pudo guardar'));
-        }
-      } catch (err) {
-        showViewerToast('Error de conexión al guardar la paleta');
-      } finally {
-        if (btn) { btn.disabled = false; btn.textContent = origTxt; }
       }
     }
 
@@ -3171,8 +3085,7 @@
 
       // Aplicar paleta personalizada y cabecera limpia blanca por defecto
       const savedTh = parseEmpresaThemePublic(emp);
-      ACTIVE_EMPRESA_SAVED_THEME = Object.assign({}, savedTh);
-      applyEmpresaVisualTheme(emp, savedTh, false);
+      applyEmpresaVisualTheme(emp, savedTh);
 
       document.getElementById('empresa-hero-title').textContent = emp.Nombre;
       const bioEl = document.getElementById('empresa-hero-bio');
@@ -3371,7 +3284,16 @@
       return isPortraitMobile ? 92 : 105;
     }
 
-    function showPreloader(title, bgUrl, customLogoUrl, agencyName) {
+    function applyPreloaderColors(primaryHex, accentHex) {
+      const box = document.getElementById('tour-preloader');
+      if (!box) return;
+      const p = /^#[0-9A-Fa-f]{6}$/.test(primaryHex || '') ? primaryHex : '#0A1931';
+      const a = /^#[0-9A-Fa-f]{6}$/.test(accentHex || '') ? accentHex : (p.toUpperCase() === '#0A1931' ? '#1D4ED8' : deriveAccentFromPrimary(p));
+      box.style.setProperty('--preload-primary', p);
+      box.style.setProperty('--preload-accent', a);
+    }
+
+    function showPreloader(title, bgUrl, customLogoUrl, agencyName, primaryColor, accentColor) {
       clearInterval(preloadTimer);
       const box = document.getElementById('tour-preloader');
       const bg = document.getElementById('tour-preloader-bg');
@@ -3381,6 +3303,14 @@
       const agencyEl = document.getElementById('preload-agency-name');
 
       const cleanCustomLogo = normalizeGitHubUrl(customLogoUrl || '');
+      applyPreloaderColors(primaryColor, accentColor);
+
+      if (cleanCustomLogo && (!primaryColor || primaryColor.toUpperCase() === '#0A1931')) {
+        extractPaletteFromLogoUrlAsync(cleanCustomLogo).then(pal => {
+          if (pal) applyPreloaderColors(pal.primary, pal.accent);
+        });
+      }
+
       if (logoEl) {
         logoEl.style.display = '';
         logoEl.onerror = () => {
@@ -3394,10 +3324,11 @@
         logoEl.alt = agencyName || title || 'IRE';
       }
 
+      // Si hay logo propio de la empresa/proyecto, no repetir el nombre en texto debajo del logo
       if (agencyEl) {
         const cleanAgency = String(agencyName || '').trim();
         const cleanTitle = String(title || '').trim();
-        if (cleanAgency && cleanAgency.toLowerCase() !== cleanTitle.toLowerCase()) {
+        if (!cleanCustomLogo && cleanAgency && cleanAgency.toLowerCase() !== cleanTitle.toLowerCase()) {
           agencyEl.textContent = cleanAgency;
           agencyEl.style.display = 'block';
         } else {
@@ -3487,16 +3418,32 @@
       const effectiveLogo = projLogo || empLogo || '';
       const effectiveAgencyName = projAgency || empName || '';
       const effectiveInfo = projInfo || empInfo || '';
+      let empAccent = '';
+      if (linkedEmp && linkedEmp.Tema_JSON) {
+        try {
+          const parsedT2 = JSON.parse(linkedEmp.Tema_JSON);
+          if (parsedT2 && /^#[0-9A-Fa-f]{6}$/.test(parsedT2.accent || '')) empAccent = parsedT2.accent;
+        } catch (e) {}
+      }
       const hasCustomProjColor = /^#[0-9A-Fa-f]{6}$/.test(projColor) && projColor.toUpperCase() !== '#0A1931';
-      const effectiveColor = hasCustomProjColor
+      let effectiveColor = hasCustomProjColor
         ? projColor
         : (/^#[0-9A-Fa-f]{6}$/.test(empColor) ? empColor : (projColor || '#0A1931'));
+      const cleanEffLogo = normalizeGitHubUrl(effectiveLogo);
+      if (effectiveColor.toUpperCase() === '#0A1931' && cleanEffLogo && LOGO_PALETTE_CACHE[cleanEffLogo]) {
+        effectiveColor = LOGO_PALETTE_CACHE[cleanEffLogo].primary;
+        empAccent = LOGO_PALETTE_CACHE[cleanEffLogo].accent;
+      }
+      const effectiveAccent = hasCustomProjColor
+        ? deriveAccentFromPrimary(effectiveColor)
+        : (empAccent || (effectiveColor.toUpperCase() === '#0A1931' ? '#1D4ED8' : deriveAccentFromPrimary(effectiveColor)));
 
       return {
         logoUrl: effectiveLogo,
         agencyName: effectiveAgencyName,
         info: effectiveInfo,
         pdfColor: effectiveColor,
+        accentColor: effectiveAccent,
         linkedEmp: linkedEmp
       };
     }
@@ -3595,7 +3542,7 @@
 
       const thumbUrl = normalizeGitHubUrl(proj.Miniatura_2D || proj.Imagen_360);
       const effBrand = resolveProjectBranding(proj);
-      showPreloader(proj.Nombre, thumbUrl, effBrand.logoUrl, effBrand.agencyName);
+      showPreloader(proj.Nombre, thumbUrl, effBrand.logoUrl, effBrand.agencyName, effBrand.pdfColor, effBrand.accentColor);
 
       try {
         const base = getCleanSiteBase();
@@ -4483,7 +4430,11 @@
 
     async function drawPdfBrandedHeader(doc, proj, subtitleText, todayStr) {
       const pageW = doc.internal.pageSize.getWidth();
-      const brand = resolveProjectBranding(proj);
+      let brand = resolveProjectBranding(proj);
+      if (brand.logoUrl && brand.pdfColor.toUpperCase() === '#0A1931') {
+        await extractPaletteFromLogoUrlAsync(brand.logoUrl);
+        brand = resolveProjectBranding(proj);
+      }
       const accentRgb = hexToRgbArray(brand.pdfColor, [10, 25, 49]);
       const isDark = String(proj.PDF_Tema || 'claro').trim().toLowerCase() === 'oscuro';
       const cleanLoc = formatCleanProjectLocation(proj);

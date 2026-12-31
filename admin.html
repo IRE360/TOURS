@@ -124,11 +124,6 @@
     }
     .btn-new-project:hover { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
 
-    .btn-publish-toggle {
-      padding: 9px 15px; border-radius: 10px; border: none; font-size: 0.82rem; font-weight: 800; cursor: pointer;
-    }
-    .btn-publish-draft { background: #FEF3C7; color: #92400E; border: 1.5px solid #F59E0B; }
-    .btn-publish-live { background: #DCFCE7; color: #166534; border: 1.5px solid #10B981; }
     .vis-select {
       padding: 9px 13px; border-radius: 10px; font-size: 0.82rem; font-weight: 800; cursor: pointer; outline: none;
     }
@@ -413,16 +408,6 @@
     .btn-expand-pano:hover { background: var(--cobalt); border-color: var(--sky); }
     .btn-expand-pano svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.2; fill: none; }
 
-    .btn-fix-cam-overlay {
-      position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 40;
-      background: rgba(10, 25, 49, 0.88); backdrop-filter: blur(6px); color: #fff;
-      border: 1.5px solid var(--sky); border-radius: 999px;
-      padding: 9px 18px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 8px 22px rgba(0,0,0,0.45);
-    }
-    .btn-fix-cam-overlay:hover { background: var(--cobalt); }
-    .btn-fix-cam-overlay svg { width: 15px; height: 15px; stroke: var(--sky); stroke-width: 2.2; fill: none; }
-
     .editor-grid.expanded-mode {
       position: fixed; inset: 0; z-index: 550; background: #0A1931;
       grid-template-columns: 1fr 370px; gap: 0; padding: 0;
@@ -639,6 +624,53 @@
       .pano-shell { height: 340px; }
       .preview-device-btns { display: none; }
     }
+
+    /* PESTAÑA UNIFICADA DE CONFIGURACIÓN Y MARCA (1 SOLO BOTÓN GUARDAR) */
+    .cfg-shell { padding: 0; overflow: visible; }
+    .cfg-sticky-bar {
+      position: sticky; top: 10px; z-index: 60;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
+      border: 1.5px solid #BFDBFE; border-radius: 14px;
+      padding: 14px 20px; margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+    }
+    .cfg-sticky-info h3 { font-size: 1.08rem; font-weight: 900; color: var(--navy); }
+    .cfg-sticky-info p { font-size: 0.79rem; color: var(--slate-600); margin-top: 2px; }
+    .cfg-dirty-pill {
+      display: none; background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B;
+      padding: 5px 11px; border-radius: 999px; font-size: 0.75rem; font-weight: 800;
+    }
+    .btn-save-master {
+      background: var(--cobalt); color: #fff; border: none; padding: 11px 22px;
+      border-radius: 11px; font-weight: 800; font-size: 0.88rem; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 6px 18px rgba(29, 78, 216, 0.28); transition: background 0.2s, transform 0.15s;
+    }
+    .btn-save-master:hover { background: var(--cobalt-hover); transform: translateY(-1px); }
+    .btn-save-master:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+    .cfg-card {
+      background: #fff; border: 1px solid var(--slate-200); border-radius: 16px;
+      padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+    }
+    .cfg-card-hdr {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--slate-100);
+    }
+    .cfg-card-title {
+      display: flex; align-items: center; gap: 9px; font-size: 0.96rem; font-weight: 800; color: var(--navy); flex-wrap: wrap;
+    }
+    .cfg-card-title svg { width: 18px; height: 18px; stroke: var(--cobalt); fill: none; stroke-width: 2.2; flex-shrink: 0; }
+    .cfg-grid-2 { display: grid; grid-template-columns: 1.18fr 0.92fr; gap: 20px; align-items: start; }
+    .cfg-grid-3 { display: grid; grid-template-columns: 1.1fr 0.85fr 1.05fr; gap: 14px; align-items: end; }
+    .cfg-grid-3.gestor-cols { grid-template-columns: 1.15fr 0.85fr; }
+    .auto-palette-strip {
+      background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 11px;
+      padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    @media (max-width: 960px) {
+      .cfg-grid-2, .cfg-grid-3, .cfg-grid-3.gestor-cols { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -715,6 +747,7 @@
       <div class="tabs">
         <button id="tab-lotes" class="tab-btn active" onclick="switchTab('lotes')">Disponibilidad de Lotes</button>
         <button id="tab-galeria" class="tab-btn" onclick="switchTab('galeria')">Galería 2D</button>
+        <button id="tab-config" class="tab-btn" onclick="switchTab('config')">Configuración y Marca</button>
         <button id="tab-escenas" class="tab-btn" style="display:none;" onclick="switchTab('escenas')">Escenas 360° (Admin)</button>
         <button id="tab-rotulos" class="tab-btn" style="display:none;" onclick="switchTab('rotulos')">Navegación y Puntos (Admin)</button>
       </div>
@@ -759,426 +792,6 @@
       </div>
     </div>
 
-    <div id="settings-bar" class="settings-bar gestor-layout">
-      <div class="settings-field-group">
-        <label class="settings-field-label">
-          <svg viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"></path><circle cx="12" cy="11" r="2.2"></circle></svg>
-          <span>Enlace de Ubicación (Google Maps)</span>
-        </label>
-        <input type="url" id="proj-maps-url" class="cell-input" placeholder="https://maps.app.goo.gl/..." />
-      </div>
-
-      <div class="settings-field-group">
-        <label class="settings-field-label">
-          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-          <span>WhatsApp Principal del Proyecto</span>
-        </label>
-        <input type="tel" id="proj-whatsapp" class="cell-input" placeholder="Ej. 50499209833" />
-      </div>
-
-      <div id="settings-editors-wrap" class="settings-field-group" style="display:none;">
-        <label class="settings-field-label">
-          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-          <span>Correos de Gestores Autorizados (quitar un correo revoca todo acceso)</span>
-        </label>
-        <input type="text" id="proj-editors-email" class="cell-input" placeholder="gestor1@gmail.com, gestor2@gmail.com" />
-      </div>
-
-      <button id="btn-save-settings" class="btn-save-row" style="height:36px;" onclick="saveProjectSettings()">Guardar Configuración</button>
-      <div class="settings-toggle-row">
-        <label class="settings-inline-switch">
-          <input type="checkbox" id="proj-show-sold-price" onchange="toggleShowSoldPriceSetting(this)" />
-          <span>Mostrar precio al público en lotes <strong>Vendidos</strong></span>
-          <span id="sold-price-hint-tag" class="settings-hint-tag">Oculto por defecto (recomendado)</span>
-        </label>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span style="font-size:0.77rem;font-weight:800;color:var(--navy);">Modalidad de Precio:</span>
-          <select id="proj-mod-precio" class="cell-input" style="width:auto;font-weight:700;" onchange="toggleModPrecioLegendInput()">
-            <option value="terreno">Solo Terreno</option>
-            <option value="terreno_casa">Incluye Terreno + Casa</option>
-          </select>
-          <input type="text" id="proj-leyenda-precio" class="cell-input" style="width:255px;display:none;" placeholder="Ej. Incluye terreno + Casa Modelo Base" />
-        </div>
-      </div>
-    </div>
-
-    <!-- PANEL PERFILES DE INMOBILIARIA / EMPRESA (PLECA /empresa — SOLO SUPER-ADMIN) -->
-    <div id="empresas-panel" class="pdf-brand-card" style="display:none;">
-      <div class="pdf-brand-header" onclick="toggleEmpresasPanel()">
-        <div class="pdf-brand-title">
-          <svg viewBox="0 0 24 24"><path d="M3 21h18"></path><path d="M5 21V7l8-4v18"></path><path d="M19 21V11l-6-4"></path><path d="M9 9h.01M9 13h.01M9 17h.01"></path></svg>
-          <span>Perfiles y Portafolios por Inmobiliaria / Desarrolladora (<code>/nombre-empresa</code>)</span>
-          <span id="empresas-active-pill" class="pdf-status-pill pdf-status-off">Sin vincular</span>
-        </div>
-        <span id="emp-panel-chevron" style="font-size:0.78rem;font-weight:700;color:var(--cobalt);">Configurar ▼</span>
-      </div>
-
-      <div class="empresas-body">
-        <div>
-          <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:11px;padding:11px 13px;margin-bottom:12px;">
-            <div style="font-size:0.8rem;font-weight:800;color:var(--navy);margin-bottom:6px;">Vincular Proyecto Activo a una Inmobiliaria / Desarrolladora</div>
-            <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
-              <select id="proj-empresa-select" class="form-ctrl" style="flex:1;min-width:180px;">
-                <option value="">— Sin perfil de empresa asignado —</option>
-              </select>
-              <button id="btn-link-proj-empresa" type="button" class="btn-save-row" onclick="saveProjectEmpresaLink()">Vincular</button>
-              <button type="button" class="btn-demo-eliseum" onclick="createDemoEliseumProfile()" title="Crea el perfil demo Inmobiliaria Elíseum y le asigna este proyecto">
-                <span>★ Crear Demo Elíseum</span>
-              </button>
-            </div>
-          </div>
-
-          <div style="font-size:0.81rem;font-weight:800;color:var(--navy);margin-bottom:6px;">Perfiles de Inmobiliarias Creados:</div>
-          <div id="empresas-list" class="emp-list">
-            <div style="font-size:0.77rem;color:var(--slate-500);">Aún no hay perfiles de empresa creados.</div>
-          </div>
-        </div>
-
-        <div style="background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:8px;">
-          <div style="font-size:0.82rem;font-weight:800;color:var(--navy);" id="emp-form-title">Crear / Editar Perfil de Inmobiliaria</div>
-          <input type="hidden" id="emp-orig-slug" value="" />
-
-          <div class="two-cols">
-            <div>
-              <label class="field-lbl">Nombre de la Empresa *</label>
-              <input type="text" id="emp-nombre" class="form-ctrl" placeholder="Ej. Inmobiliaria Elíseum" oninput="autoFillEmpresaSlugPreview()" />
-            </div>
-            <div>
-              <label class="field-lbl">Enlace corto (después de /)</label>
-              <input type="text" id="emp-slug" class="form-ctrl" placeholder="Ej. eliseum" />
-            </div>
-          </div>
-
-          <div class="two-cols">
-            <div>
-              <label class="field-lbl">WhatsApp de la Empresa</label>
-              <input type="tel" id="emp-wa" class="form-ctrl" placeholder="Ej. 50499209833" />
-            </div>
-            <div>
-              <label class="field-lbl">Ciudad / Sitio Web (opcional)</label>
-              <input type="text" id="emp-web" class="form-ctrl" placeholder="San Pedro Sula • eliseum.hn" />
-            </div>
-          </div>
-
-          <div>
-            <label class="field-lbl">Presentación Breve (1 o 2 líneas bajo su nombre)</label>
-            <textarea id="emp-bio" class="form-ctrl" rows="2" placeholder="Desarrollos residenciales exclusivos y asesoría patrimonial en la zona norte."></textarea>
-          </div>
-
-          <div class="two-cols" style="align-items:start;">
-            <div>
-              <label class="field-lbl">Logo de la Empresa</label>
-              <input type="hidden" id="emp-logo-url" value="" />
-              <label class="upload-zone" style="padding:8px;font-size:0.75rem;">
-                <span id="emp-logo-lbl">Subir Logo PNG/JPG</span>
-                <input type="file" accept="image/*" style="display:none;" onchange="handleEmpresaMediaUpload(this, 'logo')" />
-              </label>
-            </div>
-            <div>
-              <label class="field-lbl">Banner Portada (Opcional — sin portada usa cabecera limpia)</label>
-              <input type="hidden" id="emp-banner-url" value="" />
-              <div style="display:flex;gap:5px;align-items:center;">
-                <label class="upload-zone" style="padding:8px;font-size:0.75rem;flex:1;">
-                  <span id="emp-banner-lbl">Subir Portada</span>
-                  <input type="file" accept="image/*" style="display:none;" onchange="handleEmpresaMediaUpload(this, 'banner')" />
-                </label>
-                <button id="btn-emp-clear-banner" type="button" class="btn-logout" style="padding:7px 8px;font-size:0.7rem;display:none;" onclick="clearEmpresaBanner()">Quitar</button>
-              </div>
-            </div>
-          </div>
-
-          <div style="background:#fff;border:1px solid var(--slate-200);border-radius:10px;padding:10px 11px;display:flex;flex-direction:column;gap:8px;">
-            <div style="font-size:0.75rem;font-weight:800;color:var(--navy);">Paleta de Colores del Perfil (Personalizable por Empresa)</div>
-            <div class="two-cols">
-              <div>
-                <label class="field-lbl">Color Principal (Marca / Botones)</label>
-                <div style="display:flex;align-items:center;gap:6px;">
-                  <input type="color" id="emp-color" class="pdf-color-input" value="#0A1931" />
-                  <span style="font-size:0.7rem;color:var(--slate-500);">Títulos y tarjetas</span>
-                </div>
-              </div>
-              <div>
-                <label class="field-lbl">Color de Acento (CTA / Contacto)</label>
-                <div style="display:flex;align-items:center;gap:6px;">
-                  <input type="color" id="emp-accent-color" class="pdf-color-input" value="#10B981" />
-                  <span style="font-size:0.7rem;color:var(--slate-500);">Botón WhatsApp</span>
-                </div>
-              </div>
-            </div>
-            <div class="two-cols">
-              <div>
-                <label class="field-lbl">Fondo de Cabecera (sin portada)</label>
-                <select id="emp-header-style" class="form-ctrl" style="padding:7px 9px;font-size:0.79rem;">
-                  <option value="blanco">Blanco limpio (Recomendado)</option>
-                  <option value="tinte">Tinte suave de marca</option>
-                  <option value="oscuro">Oscuro corporativo</option>
-                </select>
-              </div>
-              <div>
-                <label class="field-lbl">Fondo General de Página</label>
-                <div style="display:flex;align-items:center;gap:5px;">
-                  <input type="color" id="emp-page-bg" class="pdf-color-input" value="#F8FAFC" />
-                  <button type="button" class="color-swatch-btn" style="background:#FFFFFF;" title="Blanco puro" onclick="document.getElementById('emp-page-bg').value='#FFFFFF'"></button>
-                  <button type="button" class="color-swatch-btn" style="background:#F8FAFC;" title="Gris perla" onclick="document.getElementById('emp-page-bg').value='#F8FAFC'"></button>
-                  <button type="button" class="color-swatch-btn" style="background:#FAF9F6;" title="Arena suave" onclick="document.getElementById('emp-page-bg').value='#FAF9F6'"></button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.76rem;font-weight:700;color:var(--navy);cursor:pointer;">
-            <input type="checkbox" id="emp-assign-current" checked style="accent-color:var(--cobalt);" />
-            <span>Asignar proyecto activo a esta empresa</span>
-          </label>
-
-          <div style="display:flex;gap:8px;margin-top:2px;">
-            <button id="btn-save-empresa" type="button" class="btn-save-row" style="flex:1.6;padding:9px 12px;" onclick="saveEmpresaProfile()">Guardar Perfil de Empresa</button>
-            <button type="button" class="btn-logout" style="flex:0.7;" onclick="clearEmpresaForm()">Limpiar</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- PANEL CATÁLOGO DE MODELOS DE CASA, APARTAMENTOS Y EXTRAS -->
-    <div id="modelos-panel" class="pdf-brand-card">
-      <div class="pdf-brand-header" onclick="toggleModelosPanel()">
-        <div class="pdf-brand-title">
-          <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path><path d="M10 20v-6h4v6"></path></svg>
-          <span>Catálogo de Modelos de Vivienda, Apartamentos y Extras / Upgrades</span>
-          <span id="modelos-count-pill" class="pdf-status-pill pdf-status-off">0 modelos (oculto)</span>
-        </div>
-        <span id="mod-panel-chevron" style="font-size:0.78rem;font-weight:700;color:var(--cobalt);">Configurar ▼</span>
-      </div>
-
-      <div class="modelos-body">
-        <div>
-          <p style="font-size:0.75rem;color:var(--slate-600);margin-bottom:8px;line-height:1.45;">
-            Si agregas modelos aquí, en el visor 360° aparecerá sutilmente el botón <strong>Modelos</strong> y dentro de cada lote disponible el comprador podrá cotizar <strong>Terreno + Modelo de Casa</strong>. Si está en 0, no aparece nada.
-          </p>
-          <div id="modelos-list" class="mod-list">
-            <div style="font-size:0.77rem;color:var(--slate-500);">Este proyecto aún no tiene modelos registrados.</div>
-          </div>
-        </div>
-
-        <div style="background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:8px;">
-          <div style="font-size:0.82rem;font-weight:800;color:var(--navy);">Agregar / Editar Modelo o Extra</div>
-          <input type="hidden" id="mod-orig-id" value="" />
-
-          <div class="two-cols">
-            <div>
-              <label class="field-lbl">Nombre del Modelo *</label>
-              <input type="text" id="mod-nombre" class="form-ctrl" placeholder="Ej. Casa Modelo Bari" />
-            </div>
-            <div>
-              <label class="field-lbl">Categoría</label>
-              <select id="mod-categoria" class="form-ctrl">
-                <option value="Casa">Casa</option>
-                <option value="Apartamento">Apartamento</option>
-                <option value="Extra">Extra / Upgrade (Garaje, Closet)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="two-cols">
-            <div>
-              <label class="field-lbl">Construcción (m²)</label>
-              <input type="number" step="0.01" id="mod-area" class="form-ctrl" placeholder="Ej. 100" oninput="updateModeloUnitPreview()" />
-            </div>
-            <div>
-              <label class="field-lbl">Precio Base <span id="mod-unit-lbl" style="font-weight:600;color:var(--cobalt);"></span></label>
-              <input type="number" step="1" id="mod-precio" class="form-ctrl" placeholder="Ej. 65000" oninput="updateModeloUnitPreview()" />
-            </div>
-          </div>
-
-          <div>
-            <label class="field-lbl">Descripción / Especificaciones</label>
-            <textarea id="mod-desc" class="form-ctrl" rows="2" placeholder="Ej. 3 habitaciones, 2 baños, sala-comedor, cocina con top de granito."></textarea>
-          </div>
-
-          <div>
-            <label class="field-lbl">Escena 360° Interior Vinculada (Opcional)</label>
-            <select id="mod-escena-int" class="form-ctrl">
-              <option value="">Ninguna (solo renders / fotos 2D)</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="field-lbl">Renders o Fotografías del Modelo</label>
-            <label class="upload-zone" style="padding:9px;font-size:0.77rem;">
-              Subir Renders / Plantas (JPG o PNG)
-              <input type="file" id="mod-files-input" accept="image/*" multiple style="display:none;" onchange="handleModeloPhotosUpload(this)" />
-            </label>
-            <div id="mod-thumbs" class="thumbs-list"></div>
-            <input type="hidden" id="mod-fotos-urls" value="" />
-          </div>
-
-          <div style="display:flex;gap:8px;">
-            <button id="btn-save-modelo" type="button" class="btn-save-row" style="flex:1.6;padding:9px 12px;" onclick="saveModeloItem()">Guardar Modelo</button>
-            <button type="button" class="btn-logout" style="flex:0.7;" onclick="clearModeloForm()">Limpiar</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- PANEL COMERCIAL: ASESORES (ENLACES POR VENDEDOR), CALCULADORA DE CUOTAS Y AGENDA -->
-    <div id="commercial-tools-panel" class="pdf-brand-card">
-      <div class="pdf-brand-header" onclick="toggleCommercialToolsPanel()">
-        <div class="pdf-brand-title">
-          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-          <span>Equipo de Asesores (Enlaces por Vendedor), Calculadora de Cuotas y Agenda</span>
-          <span id="asesores-count-pill" class="pdf-status-pill pdf-status-on">0 asesores</span>
-        </div>
-        <span id="comm-panel-chevron" style="font-size:0.78rem;font-weight:700;color:var(--cobalt);">Configurar ▼</span>
-      </div>
-
-      <div class="comm-tools-body">
-        <div>
-          <div style="font-size:0.82rem;font-weight:800;color:var(--navy);margin-bottom:8px;">Enlaces Personalizados por Vendedor (<code>?asesor=nombre</code>)</div>
-          <p style="font-size:0.75rem;color:var(--slate-600);margin-bottom:10px;line-height:1.45;">
-            Cada asesor comparte su enlace único del mismo tour 360°. Automáticamente los botones de WhatsApp, Agenda y Fichas PDF salen a nombre y teléfono de ese asesor.
-          </p>
-
-          <input type="hidden" id="as-orig-slug" value="" />
-          <div class="two-cols" style="margin-bottom:7px;">
-            <div>
-              <label class="field-lbl">Nombre del Asesor *</label>
-              <input type="text" id="as-nombre" class="form-ctrl" placeholder="Ej. María López" />
-            </div>
-            <div>
-              <label class="field-lbl">WhatsApp del Asesor *</label>
-              <input type="tel" id="as-wa" class="form-ctrl" placeholder="Ej. 50498887777" />
-            </div>
-          </div>
-          <div class="two-cols" style="margin-bottom:8px;">
-            <div>
-              <label class="field-lbl">Cargo / Rol (opcional)</label>
-              <input type="text" id="as-cargo" class="form-ctrl" placeholder="Asesor de Ventas" />
-            </div>
-            <div>
-              <label class="field-lbl">Enlace Agenda / Calendly (opcional)</label>
-              <input type="url" id="as-agenda" class="form-ctrl" placeholder="https://calendly.com/..." />
-            </div>
-          </div>
-          <div style="display:flex;gap:8px;">
-            <button id="btn-save-asesor" type="button" class="btn-save-row" style="flex:1.5;padding:9px 12px;" onclick="saveAsesor()">Agregar / Guardar Asesor</button>
-            <button type="button" class="btn-logout" style="flex:0.7;" onclick="clearAsesorForm()">Limpiar</button>
-          </div>
-
-          <div id="asesores-list" class="asesor-list">
-            <div style="font-size:0.77rem;color:var(--slate-500);">Aún no hay asesores registrados en este proyecto.</div>
-          </div>
-        </div>
-
-        <div style="background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:9px;">
-          <div style="font-size:0.82rem;font-weight:800;color:var(--navy);">Calculadora de Prima / Cuota y Agenda</div>
-          <label class="pdf-switch-row" style="margin-bottom:0;padding:8px 10px;font-size:0.78rem;">
-            <input type="checkbox" id="calc-activo-chk" />
-            <span>Mostrar simulador de Prima y Cuota Mensual (apagado por defecto)</span>
-          </label>
-
-          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;">
-            <div>
-              <label class="field-lbl">Prima (%)</label>
-              <input type="number" id="calc-prima-pct" class="form-ctrl" value="20" min="0" max="90" step="1" />
-            </div>
-            <div>
-              <label class="field-lbl">Tasa anual (%)</label>
-              <input type="number" id="calc-tasa-anual" class="form-ctrl" value="10" min="0" max="40" step="0.25" />
-            </div>
-            <div>
-              <label class="field-lbl">Plazo (años)</label>
-              <input type="number" id="calc-plazo-anios" class="form-ctrl" value="10" min="1" max="40" step="1" />
-            </div>
-          </div>
-
-          <div>
-            <label class="field-lbl">Enlace de Agenda Externa (Opcional — Calendly / Google Calendar)</label>
-            <input type="url" id="proj-agenda-url" class="form-ctrl" placeholder="Si queda vacío, el botón de agendar no se muestra al cliente" />
-          </div>
-
-          <button id="btn-save-comm-tools" type="button" class="btn-save-row" style="padding:10px;" onclick="saveCommercialToolsSettings()">Guardar Calculadora y Agenda</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- PANEL FICHA PDF, MARCA DE INMOBILIARIA Y VISTA CENITAL (SOLO SUPER-ADMIN) -->
-    <div id="pdf-brand-panel" class="pdf-brand-card" style="display:none;">
-      <div class="pdf-brand-header" onclick="togglePdfBrandPanel()">
-        <div class="pdf-brand-title">
-          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-          <span>Logo del Proyecto (Carga 360° y PDF), Marca Inmobiliaria y Mapa Cenital</span>
-          <span id="pdf-status-pill" class="pdf-status-pill pdf-status-off">Desactivado</span>
-        </div>
-        <span id="pdf-panel-chevron" style="font-size:0.78rem;font-weight:700;color:var(--cobalt);">Configurar ▼</span>
-      </div>
-
-      <div class="pdf-brand-body">
-        <div>
-          <label class="pdf-switch-row">
-            <input type="checkbox" id="pdf-activo-chk" onchange="updatePdfPillPreview()" />
-            <span>Activar botones de Ficha PDF (Individual y Total) en este proyecto</span>
-          </label>
-          <div style="margin-bottom:9px;">
-            <label class="field-lbl">Nombre de la Inmobiliaria / Desarrolladora</label>
-            <input type="text" id="pdf-inm-nombre" class="form-ctrl" placeholder="Ej. Inmuebles y Más" />
-          </div>
-          <div>
-            <label class="field-lbl">Datos de Contacto / Eslogan en la Ficha PDF</label>
-            <textarea id="pdf-inm-info" class="form-ctrl" rows="2" placeholder="Ej. Tel: +504 9999-0000 • ventas@inmueblesymas.com • www.inmueblesymas.com"></textarea>
-          </div>
-          <div class="two-cols" style="margin-top:9px;">
-            <div>
-              <label class="field-lbl">Estilo de Encabezado PDF</label>
-              <select id="pdf-tema-select" class="form-ctrl">
-                <option value="claro">Claro (Blanco — Recomendado)</option>
-                <option value="oscuro">Oscuro (Color de marca)</option>
-              </select>
-            </div>
-            <div>
-              <label class="field-lbl">Color Principal del PDF</label>
-              <div class="pdf-color-row">
-                <input type="color" id="pdf-color-picker" class="pdf-color-input" value="#0A1931" oninput="syncPdfColorSwatches(this.value)" />
-                <button type="button" class="color-swatch-btn" style="background:#0A1931;" title="Azul Marino IRE" data-hex="#0A1931" onclick="setPdfPresetColor('#0A1931')"></button>
-                <button type="button" class="color-swatch-btn" style="background:#1D4ED8;" title="Azul Cobalto" data-hex="#1D4ED8" onclick="setPdfPresetColor('#1D4ED8')"></button>
-                <button type="button" class="color-swatch-btn" style="background:#0F766E;" title="Verde Residencial" data-hex="#0F766E" onclick="setPdfPresetColor('#0F766E')"></button>
-                <button type="button" class="color-swatch-btn" style="background:#1F2937;" title="Carbón Elegante" data-hex="#1F2937" onclick="setPdfPresetColor('#1F2937')"></button>
-                <button type="button" class="color-swatch-btn" style="background:#9A3412;" title="Terracota" data-hex="#9A3412" onclick="setPdfPresetColor('#9A3412')"></button>
-                <button type="button" class="color-swatch-btn" style="background:#881337;" title="Vino Corporativo" data-hex="#881337" onclick="setPdfPresetColor('#881337')"></button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <label class="field-lbl">Logotipo de la Residencial / Inmobiliaria (Pantalla de Carga 360° y PDF)</label>
-          <div id="agency-logo-preview-box" class="agency-logo-preview" style="display:none;">
-            <img id="agency-logo-preview-img" src="" alt="Logo Inmobiliaria" />
-          </div>
-          <input type="hidden" id="pdf-inm-logo" value="" />
-          <label class="upload-zone" style="padding:10px;font-size:0.78rem;">
-            Subir Logo de la Inmobiliaria
-            <input type="file" id="pdf-logo-file" accept="image/*" style="display:none;" onchange="handleAgencyLogoUpload(this)">
-          </label>
-          <div style="display:flex;gap:8px;margin-top:8px;">
-            <button type="button" class="btn-logout" style="flex:1;font-size:0.74rem;" onclick="clearAgencyLogo()">Quitar Logo</button>
-            <button id="btn-save-pdf-brand" type="button" class="btn-save-row" style="flex:1.6;" onclick="savePdfBrandSettings()">Guardar Ficha PDF</button>
-          </div>
-          <div style="font-size:0.71rem;color:var(--slate-500);margin-top:7px;line-height:1.4;">
-            <strong>Prioridad automática de logo:</strong> 1) Logo propio subido aquí → 2) Si lo dejas vacío, hereda el logo y color de la Empresa vinculada → 3) Respaldo IRE.
-          </div>
-        </div>
-
-        <div>
-          <label class="field-lbl">Mapa Cenital Automático para Fichas PDF</label>
-          <div id="cenital-thumb-box" class="cenital-thumb-box">
-            <span>Sin vista cenital configurada.<br>Apunta hacia abajo en el mapa de Lotes o Escenas y pulsa "Fijar Vista Cenital PDF".</span>
-          </div>
-          <div id="cenital-meta-lbl" style="font-size:0.71rem;color:var(--slate-500);margin-bottom:7px;">Los colores de los lotes se dibujan en vivo al descargar cada PDF.</div>
-          <button type="button" class="btn-drive-bandeja" style="padding:7px 10px;font-size:0.76rem;" onclick="previewSavedZenithalWithLiveLots()">Ver Vista Cenital con Lotes en Vivo</button>
-        </div>
-      </div>
-    </div>
-
     <!-- PESTAÑA 1: DISPONIBILIDAD DE LOTES -->
     <div id="view-lotes" class="panel-box">
       <div class="panel-header">
@@ -1191,9 +804,9 @@
       <div id="unplaced-tray" class="unplaced-tray">
         <div class="unplaced-top">
           <span id="unplaced-lbl">Lotes pendientes por ubicar en el mapa (haz clic en una parcela para colocar el lote activo):</span>
-          <div style="display:flex;gap:8px;">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
             <button id="btn-series-mode" class="btn-save-row" style="background:var(--cobalt);" onclick="toggleSeriesPlacement()">Ubicar en Serie: ACTIVO</button>
-            <button id="btn-save-positions" class="btn-bulk-save" style="padding:7px 14px;font-size:0.78rem;" onclick="saveAllLotsBulk()">Guardar Posiciones</button>
+            <span style="font-size:0.74rem;color:var(--slate-600);">Al terminar pulsa "Guardar Todos los Cambios" abajo</span>
           </div>
         </div>
         <div id="unplaced-chips" class="unplaced-chips"></div>
@@ -1207,12 +820,6 @@
             <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
             <span>Expandir</span>
           </button>
-          <div id="lots-cenital-bar" class="pano-bottom-actions" style="display:none;">
-            <button id="btn-fix-cenital-lots" type="button" class="btn-pano-action zenithal-btn" onclick="captureZenithalFromViewer(lotsViewer, LOTS_ACTIVE_SCENE, 'btn-fix-cenital-lots')">
-              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="12" cy="12" r="3"></circle></svg>
-              <span>Fijar Vista Cenital PDF</span>
-            </button>
-          </div>
           <div id="admin-pano-lots"></div>
         </div>
 
@@ -1422,6 +1029,392 @@
       </div>
     </div>
 
+    <!-- PESTAÑA 2.5: CONFIGURACIÓN UNIFICADA Y MARCA (1 SOLO BOTÓN GUARDAR) -->
+    <div id="view-config" class="cfg-shell" style="display:none;">
+      <div class="cfg-sticky-bar">
+        <div class="cfg-sticky-info">
+          <h3>Configuración General, Marca y Herramientas</h3>
+          <p>Modifica cualquier ajuste, marca, PDF, asesor o modelo aquí abajo y guárdalo todo junto con un solo clic.</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span id="config-dirty-pill" class="cfg-dirty-pill">Cambios pendientes de guardar</span>
+          <button id="btn-save-all-config" type="button" class="btn-save-master" onclick="saveUnifiedProjectConfig()">
+            Guardar Configuración
+          </button>
+        </div>
+      </div>
+
+      <!-- 1. DATOS GENERALES Y MODALIDAD DE PRECIO -->
+      <div class="cfg-card">
+        <div class="cfg-card-hdr">
+          <div class="cfg-card-title">
+            <svg viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"></path><circle cx="12" cy="11" r="2.2"></circle></svg>
+            <span>Datos de Contacto, Accesos y Modalidad de Precio</span>
+          </div>
+        </div>
+
+        <div id="cfg-general-grid" class="cfg-grid-3">
+          <div class="settings-field-group">
+            <label class="settings-field-label"><span>Enlace de Ubicación (Google Maps)</span></label>
+            <input type="url" id="proj-maps-url" class="cell-input" placeholder="https://maps.app.goo.gl/..." oninput="markConfigDirty(true)" />
+          </div>
+          <div class="settings-field-group">
+            <label class="settings-field-label"><span>WhatsApp Principal del Proyecto</span></label>
+            <input type="tel" id="proj-whatsapp" class="cell-input" placeholder="Ej. 50499209833" oninput="markConfigDirty(true)" />
+          </div>
+          <div id="settings-editors-wrap" class="settings-field-group" style="display:none;">
+            <label class="settings-field-label"><span>Correos de Gestores Autorizados (quitar revoca acceso)</span></label>
+            <input type="text" id="proj-editors-email" class="cell-input" placeholder="gestor1@gmail.com, gestor2@gmail.com" oninput="markConfigDirty(true)" />
+          </div>
+        </div>
+
+        <div class="settings-toggle-row" style="margin-top:14px;">
+          <label class="settings-inline-switch">
+            <input type="checkbox" id="proj-show-sold-price" onchange="onShowSoldPriceChanged(this)" />
+            <span>Mostrar precio al público en lotes <strong>Vendidos</strong></span>
+            <span id="sold-price-hint-tag" class="settings-hint-tag">Oculto por defecto (recomendado)</span>
+          </label>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:0.78rem;font-weight:800;color:var(--navy);">Modalidad de Precio:</span>
+            <select id="proj-mod-precio" class="cell-input" style="width:auto;font-weight:700;" onchange="toggleModPrecioLegendInput(); markConfigDirty(true);">
+              <option value="terreno">Solo Terreno</option>
+              <option value="terreno_casa">Incluye Terreno + Casa</option>
+            </select>
+            <input type="text" id="proj-leyenda-precio" class="cell-input" style="width:255px;display:none;" placeholder="Ej. Incluye terreno + Casa Modelo Base" oninput="markConfigDirty(true)" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. MARCA / INMOBILIARIA, PORTAFOLIO (/empresa) Y FICHA PDF UNIFICADOS (SOLO SUPER-ADMIN) -->
+      <div id="unified-brand-panel" class="cfg-card" style="display:none;">
+        <div class="cfg-card-hdr">
+          <div class="cfg-card-title">
+            <svg viewBox="0 0 24 24"><path d="M3 21h18"></path><path d="M5 21V7l8-4v18"></path><path d="M19 21V11l-6-4"></path></svg>
+            <span>Marca / Inmobiliaria, Vitrina (<code>/empresa</code>) y Ficha PDF</span>
+            <span id="empresas-active-pill" class="pdf-status-pill pdf-status-off">Proyecto individual</span>
+            <span id="pdf-status-pill" class="pdf-status-pill pdf-status-off">PDF Desactivado</span>
+          </div>
+          <button type="button" class="btn-demo-eliseum" onclick="createDemoEliseumProfile()" title="Crea o actualiza el demo Inmobiliaria Elíseum en 1 clic">
+            <span>★ Crear Demo Elíseum</span>
+          </button>
+        </div>
+
+        <div class="cfg-grid-2">
+          <!-- Columna Izquierda: Marca / Empresa con Paleta Automática del Logo -->
+          <div style="display:flex;flex-direction:column;gap:11px;">
+            <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:11px;padding:11px 13px;">
+              <label class="field-lbl" style="color:var(--navy);margin-bottom:5px;">Inmobiliaria o Marca Vinculada a este Proyecto</label>
+              <select id="proj-empresa-select" class="form-ctrl" style="font-weight:700;" onchange="onUnifiedBrandSelectChange(this.value)">
+                <option value="">— Sin empresa vinculada (usar marca individual o IRE) —</option>
+                <option value="__NEW__">+ Crear nueva Marca / Inmobiliaria...</option>
+              </select>
+            </div>
+
+            <!-- Caja de Empresa (visible cuando se elige una empresa existente o + Crear nueva) -->
+            <div id="brand-empresa-box" style="display:none;background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:14px;flex-direction:column;gap:10px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <span id="emp-form-title" style="font-size:0.83rem;font-weight:800;color:var(--navy);">Datos de la Inmobiliaria / Marca</span>
+                <div id="emp-quick-actions" style="display:none;gap:5px;flex-wrap:wrap;">
+                  <button type="button" class="btn-mini" style="background:var(--emerald-dark);color:#fff;" onclick="copyActiveEmpresaUrl()">Copiar enlace</button>
+                  <button type="button" class="btn-mini" style="background:var(--navy);color:#fff;" onclick="openActiveEmpresaUrl()">Abrir vitrina</button>
+                  <button type="button" class="btn-mini" style="background:#FEE2E2;color:#B91C1C;" onclick="deleteActiveEmpresaFromSelect()">Eliminar marca</button>
+                </div>
+              </div>
+              <input type="hidden" id="emp-orig-slug" value="" />
+
+              <div class="two-cols">
+                <div>
+                  <label class="field-lbl">Nombre de la Inmobiliaria *</label>
+                  <input type="text" id="emp-nombre" class="form-ctrl" placeholder="Ej. Inmobiliaria Elysium" oninput="autoFillEmpresaSlugPreview(); markConfigDirty(true);" />
+                </div>
+                <div>
+                  <label class="field-lbl">Enlace corto (después de /)</label>
+                  <input type="text" id="emp-slug" class="form-ctrl" placeholder="Ej. elysium" oninput="markConfigDirty(true)" />
+                </div>
+              </div>
+
+              <label class="pdf-switch-row" style="margin-bottom:0;padding:9px 11px;font-size:0.77rem;">
+                <input type="checkbox" id="emp-portfolio-active" checked onchange="markConfigDirty(true)" />
+                <span>Activar vitrina pública (<code>/nombre-empresa</code>) — puedes apagarlo si solo tiene 1 proyecto</span>
+              </label>
+
+              <div class="two-cols">
+                <div>
+                  <label class="field-lbl">WhatsApp de la Empresa</label>
+                  <input type="tel" id="emp-wa" class="form-ctrl" placeholder="Ej. 50499209833" oninput="markConfigDirty(true)" />
+                </div>
+                <div>
+                  <label class="field-lbl">Ciudad / Web / Datos en PDF</label>
+                  <input type="text" id="emp-web" class="form-ctrl" placeholder="Puerto Cortés • elysium.hn" oninput="markConfigDirty(true)" />
+                </div>
+              </div>
+
+              <div>
+                <label class="field-lbl">Presentación Breve (1 o 2 líneas en su vitrina)</label>
+                <textarea id="emp-bio" class="form-ctrl" rows="2" placeholder="Desarrollos residenciales con visualización aérea interactiva en 360°." oninput="markConfigDirty(true)"></textarea>
+              </div>
+
+              <div class="two-cols" style="align-items:start;">
+                <div>
+                  <label class="field-lbl">Logo de la Empresa (extrae paleta automática)</label>
+                  <div id="emp-logo-preview-box" class="agency-logo-preview" style="display:none;">
+                    <img id="emp-logo-preview-img" src="" alt="Logo Empresa" />
+                  </div>
+                  <input type="hidden" id="emp-logo-url" value="" />
+                  <label class="upload-zone" style="padding:9px;font-size:0.76rem;">
+                    <span id="emp-logo-lbl">Subir Logo PNG / JPG</span>
+                    <input type="file" accept="image/*" style="display:none;" onchange="handleEmpresaMediaUpload(this, 'logo')" />
+                  </label>
+                </div>
+                <div>
+                  <label class="field-lbl">Portada Opcional (vacío = blanco limpio)</label>
+                  <input type="hidden" id="emp-banner-url" value="" />
+                  <div style="display:flex;gap:5px;align-items:center;">
+                    <label class="upload-zone" style="padding:9px;font-size:0.76rem;flex:1;">
+                      <span id="emp-banner-lbl">Subir Portada</span>
+                      <input type="file" accept="image/*" style="display:none;" onchange="handleEmpresaMediaUpload(this, 'banner')" />
+                    </label>
+                    <button id="btn-emp-clear-banner" type="button" class="btn-logout" style="padding:7px 8px;font-size:0.7rem;display:none;" onclick="clearEmpresaBanner()">Quitar</button>
+                  </div>
+                  <select id="emp-header-style" class="form-ctrl" style="margin-top:7px;padding:6px 8px;font-size:0.76rem;" onchange="markConfigDirty(true)">
+                    <option value="blanco">Cabecera blanca limpia (Recomendado)</option>
+                    <option value="tinte">Cabecera con tinte suave del logo</option>
+                    <option value="oscuro">Cabecera oscura corporativa</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="auto-palette-strip">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <input type="color" id="emp-color" class="pdf-color-input" value="#0A1931" title="Color principal extraído del logo" onchange="onManualBrandColorTweak()" />
+                  <input type="hidden" id="emp-accent-color" value="#10B981" />
+                  <div>
+                    <div style="font-size:0.75rem;font-weight:800;color:var(--navy);">Color Maestro (Carga 360°, PDF y Vitrina)</div>
+                    <div id="emp-palette-status" style="font-size:0.69rem;color:var(--slate-500);">Se detecta automáticamente al subir el logo</div>
+                  </div>
+                </div>
+                <button type="button" class="btn-mini" style="background:#EFF6FF;color:var(--cobalt);border:1px solid #BFDBFE;" onclick="reExtractEmpresaLogoPalette()">Auto-detectar del logo</button>
+              </div>
+
+              <label id="override-proj-logo-toggle-wrap" style="display:inline-flex;align-items:center;gap:7px;font-size:0.75rem;font-weight:700;color:var(--slate-600);cursor:pointer;">
+                <input type="checkbox" id="chk-override-proj-logo" onchange="toggleProjectBrandOverrideBox()" style="accent-color:var(--cobalt);" />
+                <span>Esta residencial usa un logo propio distinto al de la inmobiliaria</span>
+              </label>
+            </div>
+
+            <!-- Caja de Marca Individual del Proyecto (visible si no hay empresa vinculada o si se marca override) -->
+            <div id="proj-individual-brand-box" style="background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:9px;">
+              <div id="proj-ind-brand-title" style="font-size:0.82rem;font-weight:800;color:var(--navy);">Logo y Marca Individual de este Proyecto (Opcional)</div>
+              <div class="two-cols">
+                <div>
+                  <label class="field-lbl">Nombre de la Residencial / Marca</label>
+                  <input type="text" id="pdf-inm-nombre" class="form-ctrl" placeholder="Ej. Residencial Las Palmas" oninput="markConfigDirty(true)" />
+                </div>
+                <div>
+                  <label class="field-lbl">Color en Carga 360° y PDF</label>
+                  <div style="display:flex;align-items:center;gap:7px;">
+                    <input type="color" id="pdf-color-picker" class="pdf-color-input" value="#0A1931" onchange="markConfigDirty(true)" />
+                    <span style="font-size:0.7rem;color:var(--slate-500);">Auto-extraído al subir logo</span>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <label class="field-lbl">Datos de Contacto / Eslogan en Ficha PDF</label>
+                <input type="text" id="pdf-inm-info" class="form-ctrl" placeholder="Ej. Tel: +504 9999-0000 • ventas@proyecto.com" oninput="markConfigDirty(true)" />
+              </div>
+              <div>
+                <div id="agency-logo-preview-box" class="agency-logo-preview" style="display:none;">
+                  <img id="agency-logo-preview-img" src="" alt="Logo Proyecto" />
+                </div>
+                <input type="hidden" id="pdf-inm-logo" value="" />
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <label class="upload-zone" style="padding:9px;font-size:0.76rem;flex:1;">
+                    Subir Logo Propio del Proyecto (PNG / JPG)
+                    <input type="file" id="pdf-logo-file" accept="image/*" style="display:none;" onchange="handleAgencyLogoUpload(this)" />
+                  </label>
+                  <button type="button" class="btn-logout" style="font-size:0.74rem;" onclick="clearAgencyLogo()">Quitar Logo</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Ficha PDF y Mapa Cenital Automático -->
+          <div style="background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:11px;">
+            <div style="font-size:0.83rem;font-weight:800;color:var(--navy);">Fichas PDF Automáticas y Plano Cenital</div>
+
+            <label class="pdf-switch-row" style="margin-bottom:0;">
+              <input type="checkbox" id="pdf-activo-chk" onchange="updatePdfPillPreview(); markConfigDirty(true);" />
+              <span>Activar botones de Ficha PDF (Individual y Reporte del Proyecto)</span>
+            </label>
+
+            <div>
+              <label class="field-lbl">Estilo de Encabezado del PDF</label>
+              <select id="pdf-tema-select" class="form-ctrl" onchange="markConfigDirty(true)">
+                <option value="claro">Claro / Blanco limpio (Recomendado)</option>
+                <option value="oscuro">Oscuro (Fondo con el color del logo)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="field-lbl">Mapa Cenital Automático para Fichas PDF</label>
+              <div id="cenital-thumb-box" class="cenital-thumb-box">
+                <span>Sin vista cenital configurada.<br>Fíjala en un clic desde la pestaña Escenas 360°.</span>
+              </div>
+              <div id="cenital-meta-lbl" style="font-size:0.71rem;color:var(--slate-500);margin-bottom:8px;">Los colores de disponibilidad se dibujan en vivo al descargar cada PDF.</div>
+              <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                <button type="button" class="btn-drive-bandeja" style="flex:1;padding:8px 10px;font-size:0.75rem;" onclick="previewSavedZenithalWithLiveLots()">Previsualizar Cenital</button>
+                <button type="button" class="btn-logout" style="padding:8px 10px;font-size:0.75rem;color:var(--navy);" onclick="switchTab('escenas')">Ir a Escenas 360° →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. EQUIPO DE ASESORES, CALCULADORA DE CUOTAS Y AGENDA -->
+      <div id="commercial-tools-panel" class="cfg-card">
+        <div class="cfg-card-hdr">
+          <div class="cfg-card-title">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            <span>Equipo de Asesores (<code>?asesor=nombre</code>), Calculadora y Agenda</span>
+            <span id="asesores-count-pill" class="pdf-status-pill pdf-status-off">0 asesores</span>
+          </div>
+        </div>
+
+        <div class="cfg-grid-2">
+          <div>
+            <p style="font-size:0.75rem;color:var(--slate-600);margin-bottom:9px;line-height:1.45;">
+              Agrega asesores a la lista y luego pulsa <strong>Guardar Configuración</strong> arriba. Cada asesor tendrá su enlace propio con su WhatsApp directo.
+            </p>
+            <input type="hidden" id="as-orig-slug" value="" />
+            <div class="two-cols" style="margin-bottom:7px;">
+              <div>
+                <label class="field-lbl">Nombre del Asesor *</label>
+                <input type="text" id="as-nombre" class="form-ctrl" placeholder="Ej. María López" />
+              </div>
+              <div>
+                <label class="field-lbl">WhatsApp del Asesor *</label>
+                <input type="tel" id="as-wa" class="form-ctrl" placeholder="Ej. 50498887777" />
+              </div>
+            </div>
+            <div class="two-cols" style="margin-bottom:8px;">
+              <div>
+                <label class="field-lbl">Cargo / Rol (opcional)</label>
+                <input type="text" id="as-cargo" class="form-ctrl" placeholder="Asesor de Ventas" />
+              </div>
+              <div>
+                <label class="field-lbl">Agenda / Calendly (opcional)</label>
+                <input type="url" id="as-agenda" class="form-ctrl" placeholder="https://calendly.com/..." />
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button id="btn-stage-asesor" type="button" class="btn-save-row" style="flex:1.5;padding:8px 12px;background:var(--navy);" onclick="stageAsesorInList()">+ Añadir / Actualizar en Lista</button>
+              <button type="button" class="btn-logout" style="flex:0.7;" onclick="clearAsesorForm()">Limpiar</button>
+            </div>
+
+            <div id="asesores-list" class="asesor-list"></div>
+          </div>
+
+          <div style="background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;">
+            <div style="font-size:0.83rem;font-weight:800;color:var(--navy);">Simulador de Cuotas y Agenda Externa</div>
+            <label class="pdf-switch-row" style="margin-bottom:0;padding:8px 10px;font-size:0.78rem;">
+              <input type="checkbox" id="calc-activo-chk" onchange="markConfigDirty(true)" />
+              <span>Mostrar simulador de Prima y Cuota Mensual en los lotes</span>
+            </label>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;">
+              <div>
+                <label class="field-lbl">Prima (%)</label>
+                <input type="number" id="calc-prima-pct" class="form-ctrl" value="20" min="0" max="90" step="1" oninput="markConfigDirty(true)" />
+              </div>
+              <div>
+                <label class="field-lbl">Tasa anual (%)</label>
+                <input type="number" id="calc-tasa-anual" class="form-ctrl" value="10" min="0" max="40" step="0.25" oninput="markConfigDirty(true)" />
+              </div>
+              <div>
+                <label class="field-lbl">Plazo (años)</label>
+                <input type="number" id="calc-plazo-anios" class="form-ctrl" value="10" min="1" max="40" step="1" oninput="markConfigDirty(true)" />
+              </div>
+            </div>
+            <div>
+              <label class="field-lbl">Enlace de Agenda General (Opcional — Calendly / Google Calendar)</label>
+              <input type="url" id="proj-agenda-url" class="form-ctrl" placeholder="Vacío = botón de agendar oculto" oninput="markConfigDirty(true)" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. CATÁLOGO DE MODELOS DE VIVIENDA, APARTAMENTOS Y EXTRAS -->
+      <div id="modelos-panel" class="cfg-card">
+        <div class="cfg-card-hdr">
+          <div class="cfg-card-title">
+            <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path><path d="M10 20v-6h4v6"></path></svg>
+            <span>Catálogo de Modelos de Vivienda, Apartamentos y Extras</span>
+            <span id="modelos-count-pill" class="pdf-status-pill pdf-status-off">0 modelos (oculto)</span>
+          </div>
+        </div>
+
+        <div class="cfg-grid-2">
+          <div>
+            <p style="font-size:0.75rem;color:var(--slate-600);margin-bottom:9px;line-height:1.45;">
+              Si la lista queda en 0, el botón <strong>Modelos</strong> permanece oculto en el visor 360°. Al añadir o quitar modelos aquí, confirma con <strong>Guardar Configuración</strong> arriba.
+            </p>
+            <div id="modelos-list" class="mod-list"></div>
+          </div>
+
+          <div style="background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;">
+            <div style="font-size:0.82rem;font-weight:800;color:var(--navy);">Preparar Modelo o Extra</div>
+            <input type="hidden" id="mod-orig-id" value="" />
+            <div class="two-cols">
+              <div>
+                <label class="field-lbl">Nombre del Modelo *</label>
+                <input type="text" id="mod-nombre" class="form-ctrl" placeholder="Ej. Casa Modelo Bari" />
+              </div>
+              <div>
+                <label class="field-lbl">Categoría</label>
+                <select id="mod-categoria" class="form-ctrl">
+                  <option value="Casa">Casa</option>
+                  <option value="Apartamento">Apartamento</option>
+                  <option value="Extra">Extra / Upgrade (Garaje, Piscina)</option>
+                </select>
+              </div>
+            </div>
+            <div class="two-cols">
+              <div>
+                <label class="field-lbl">Construcción (m²)</label>
+                <input type="number" step="0.01" id="mod-area" class="form-ctrl" placeholder="Ej. 100" oninput="updateModeloUnitPreview()" />
+              </div>
+              <div>
+                <label class="field-lbl">Precio Base <span id="mod-unit-lbl" style="font-weight:600;color:var(--cobalt);"></span></label>
+                <input type="number" step="1" id="mod-precio" class="form-ctrl" placeholder="Ej. 65000" oninput="updateModeloUnitPreview()" />
+              </div>
+            </div>
+            <div>
+              <label class="field-lbl">Descripción / Especificaciones</label>
+              <textarea id="mod-desc" class="form-ctrl" rows="2" placeholder="Ej. 3 habitaciones, 2 baños, sala-comedor, cocina con granito."></textarea>
+            </div>
+            <div>
+              <label class="field-lbl">Escena 360° Interior Vinculada (Opcional)</label>
+              <select id="mod-escena-int" class="form-ctrl">
+                <option value="">Ninguna (solo renders / fotos 2D)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-lbl">Renders o Plantas 2D (JPG / PNG)</label>
+              <label class="upload-zone" style="padding:9px;font-size:0.77rem;">
+                Subir Renders / Plantas 2D
+                <input type="file" id="mod-files-input" accept="image/*" multiple style="display:none;" onchange="handleModeloPhotosUpload(this)" />
+              </label>
+              <div id="mod-thumbs" class="thumbs-list"></div>
+              <input type="hidden" id="mod-fotos-urls" value="" />
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button id="btn-stage-modelo" type="button" class="btn-save-row" style="flex:1.6;padding:9px 12px;background:var(--navy);" onclick="stageModeloInList()">+ Añadir / Actualizar en Lista</button>
+              <button type="button" class="btn-logout" style="flex:0.7;" onclick="clearModeloForm()">Limpiar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- PESTAÑA 3: GESTOR VISUAL DE ESCENAS 360° Y CÁMARA INICIAL (ADMIN IRE) -->
     <div id="view-escenas" class="panel-box" style="display:none;">
       <div class="panel-header">
@@ -1473,11 +1466,8 @@
               Subir Panorámica 360° desde PC o Teléfono (sin comprimir)
               <input type="file" id="sc-file-input" accept="image/*" style="display:none;" onchange="handleScenePanoUpload(this)">
             </label>
-            <button id="btn-replace-bandeja-scene" type="button" class="btn-replace-bandeja" style="margin-top:8px;" onclick="openBandejaModal('replace_scene')">
-              Reemplazar Esfera de Esta Escena desde Bandeja_360 (conserva lotes)
-            </button>
-            <button type="button" class="btn-drive-bandeja" style="margin-top:6px;" onclick="openBandejaModal('scene')">
-              Importar como Escena Nueva desde Bandeja_360 (Drive)
+            <button id="btn-smart-bandeja" type="button" class="btn-replace-bandeja" style="margin-top:8px;" onclick="openSmartBandejaForScenes()">
+              Elegir de Bandeja_360 en Drive (Reemplaza esfera conservando lotes)
             </button>
             <input type="url" id="sc-img-url" class="form-ctrl" style="margin-top:7px;" placeholder="O pega enlace directo (GitHub / Drive)...">
           </div>
@@ -1655,40 +1645,6 @@
         <select id="np-empresa-slug" class="form-ctrl">
           <option value="">— Sin perfil de empresa (solo catálogo IRE) —</option>
         </select>
-      </div>
-
-      <div style="background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:9px;">
-        <div style="font-size:0.8rem;font-weight:800;color:var(--navy);">Identidad de la Residencial / Inmobiliaria (Pantalla de Carga 360° y Ficha PDF)</div>
-
-        <div>
-          <label class="field-lbl">Nombre de la Inmobiliaria o Residencial (opcional)</label>
-          <input type="text" id="np-inm-nombre" class="form-ctrl" placeholder="Ej. Inmuebles y Más / Brisas del Bosque" />
-        </div>
-
-        <div>
-          <label class="field-lbl">Logo de la Residencial / Inmobiliaria (PNG / JPG sin comprimir)</label>
-          <div id="np-logo-preview-box" class="agency-logo-preview" style="display:none;">
-            <img id="np-logo-preview-img" src="" alt="Vista previa logo" />
-          </div>
-          <input type="hidden" id="np-inm-logo" value="" />
-          <div style="display:flex;gap:8px;align-items:center;">
-            <label class="upload-zone" style="padding:9px;font-size:0.78rem;flex:1;">
-              Subir Logo (se usará al cargar el 360° y en el PDF)
-              <input type="file" id="np-logo-file" accept="image/*" style="display:none;" onchange="handleNewProjectLogoUpload(this)">
-            </label>
-            <button id="np-btn-clear-logo" type="button" class="btn-logout" style="display:none;font-size:0.74rem;" onclick="clearNewProjectLogo()">Quitar</button>
-          </div>
-        </div>
-
-        <div>
-          <label class="field-lbl">Datos de Contacto / Eslogan para Ficha PDF (opcional)</label>
-          <input type="text" id="np-inm-info" class="form-ctrl" placeholder="Ej. Tel: +504 9999-0000 • ventas@inmueblesymas.com" />
-        </div>
-
-        <label class="pdf-switch-row" style="margin-bottom:0;padding:8px 10px;font-size:0.78rem;">
-          <input type="checkbox" id="np-pdf-activo" />
-          <span>Activar botones de Ficha PDF (Individual y Total) desde el inicio</span>
-        </label>
       </div>
 
       <button id="btn-create-proj-submit" class="btn-login-primary" onclick="submitNewProject()">Crear Proyecto en Borrador</button>
@@ -2093,57 +2049,12 @@
       document.getElementById('np-editor').value = '';
       document.getElementById('np-wa').value = '';
       document.getElementById('np-maps').value = '';
-      document.getElementById('np-inm-nombre').value = '';
-      document.getElementById('np-inm-logo').value = '';
-      document.getElementById('np-inm-info').value = '';
-      document.getElementById('np-pdf-activo').checked = false;
-      document.getElementById('np-logo-preview-img').src = '';
-      document.getElementById('np-logo-preview-box').style.display = 'none';
-      document.getElementById('np-btn-clear-logo').style.display = 'none';
       const npEmpSel = document.getElementById('np-empresa-slug');
       if (npEmpSel) {
         npEmpSel.innerHTML = '<option value="">— Sin perfil de empresa (solo catálogo IRE) —</option>' +
           ALL_EMPRESAS.map(e => `<option value="${e.Slug}">${e.Nombre} (/${e.Slug})</option>`).join('');
       }
       document.getElementById('new-project-modal').style.display = 'flex';
-    }
-
-    async function handleNewProjectLogoUpload(input) {
-      const file = (input.files || [])[0];
-      if (!file) return;
-      const sizeMB = file.size / (1024 * 1024);
-      showToast('Subiendo logo de la residencial / inmobiliaria en calidad original...');
-      try {
-        const prepared = sizeMB <= 8 ? await readFileOriginalBase64(file) : await emergencyResizeUltraHD(file);
-        const ext = (file.type === 'image/png') ? 'png' : 'jpg';
-        const res = await apiCall({
-          action: 'upload_media',
-          proyecto_id: 'nuevo',
-          category: 'Branding',
-          filename: 'logo_proyecto_' + Date.now() + '.' + ext,
-          mimetype: prepared.mimetype,
-          base64: prepared.base64
-        });
-        if (res.ok && res.url) {
-          document.getElementById('np-inm-logo').value = res.url;
-          document.getElementById('np-logo-preview-img').src = normalizeGitHubUrl(res.url);
-          document.getElementById('np-logo-preview-box').style.display = 'flex';
-          document.getElementById('np-btn-clear-logo').style.display = 'inline-block';
-          showToast('Logo cargado. Se guardará en la carpeta del proyecto al crearlo.');
-        } else {
-          showToast('Error al subir logo: ' + (res.error || ''));
-        }
-      } catch (err) {
-        showToast('Error leyendo logo: ' + err.message);
-      }
-      input.value = '';
-    }
-
-    function clearNewProjectLogo() {
-      document.getElementById('np-inm-logo').value = '';
-      document.getElementById('np-logo-preview-img').src = '';
-      document.getElementById('np-logo-preview-box').style.display = 'none';
-      document.getElementById('np-btn-clear-logo').style.display = 'none';
     }
 
     function closeNewProjectModal() {
@@ -2245,11 +2156,8 @@
           editor_email: document.getElementById('np-editor').value.trim(),
           whatsapp: document.getElementById('np-wa').value.trim(),
           maps_url: document.getElementById('np-maps').value.trim(),
-          inmobiliaria_nombre: document.getElementById('np-inm-nombre').value.trim(),
-          inmobiliaria_logo: document.getElementById('np-inm-logo').value.trim(),
-          inmobiliaria_info: document.getElementById('np-inm-info').value.trim(),
-          pdf_activo: document.getElementById('np-pdf-activo').checked ? 'SI' : 'NO',
           empresa_slug: (document.getElementById('np-empresa-slug') && document.getElementById('np-empresa-slug').value) || '',
+          pdf_activo: ((document.getElementById('np-empresa-slug') && document.getElementById('np-empresa-slug').value) ? 'SI' : 'NO'),
           estado: 'Borrador'
         });
 
@@ -2450,11 +2358,9 @@
         document.getElementById('tab-rotulos').style.display = 'inline-block';
         document.getElementById('btn-open-new-proj').style.display = 'inline-block';
         document.getElementById('settings-editors-wrap').style.display = 'flex';
-        document.getElementById('settings-bar').classList.remove('gestor-layout');
-        document.getElementById('pdf-brand-panel').style.display = 'block';
-        document.getElementById('empresas-panel').style.display = 'block';
+        document.getElementById('cfg-general-grid').classList.remove('gestor-cols');
+        document.getElementById('unified-brand-panel').style.display = 'block';
         document.getElementById('btn-tutorial-top').style.display = 'inline-flex';
-        document.getElementById('lots-cenital-bar').style.display = 'flex';
         updatePublishToggleUI();
       } else {
         document.getElementById('tab-escenas').style.display = 'none';
@@ -2462,11 +2368,9 @@
         document.getElementById('btn-open-new-proj').style.display = 'none';
         document.getElementById('proj-visibility-select').style.display = 'none';
         document.getElementById('settings-editors-wrap').style.display = 'none';
-        document.getElementById('settings-bar').classList.add('gestor-layout');
-        document.getElementById('pdf-brand-panel').style.display = 'none';
-        document.getElementById('empresas-panel').style.display = 'none';
+        document.getElementById('cfg-general-grid').classList.add('gestor-cols');
+        document.getElementById('unified-brand-panel').style.display = 'none';
         document.getElementById('btn-tutorial-top').style.display = ADMIN_TUTORIAL_URL ? 'inline-flex' : 'none';
-        document.getElementById('lots-cenital-bar').style.display = 'none';
       }
     }
 
@@ -2519,9 +2423,9 @@
       if (modPrecioSel) modPrecioSel.value = String(CURRENT_PROJ.Modalidad_Precio || 'terreno').trim().toLowerCase() === 'terreno_casa' ? 'terreno_casa' : 'terreno';
       if (leyPrecioInp) leyPrecioInp.value = String(CURRENT_PROJ.Leyenda_Precio || '').trim();
       toggleModPrecioLegendInput();
+      markConfigDirty(false);
       if (USER_ROLE === 'superadmin') {
         document.getElementById('proj-editors-email').value = String(CURRENT_PROJ.Editor_Email || '').trim();
-        populatePdfBrandFields();
       }
 
       const sheetBanner = document.getElementById('client-sheet-banner');
@@ -2639,12 +2543,13 @@
         : [];
 
       if (USER_ROLE === 'superadmin') {
-        renderEmpresasPanelUI();
+        populateUnifiedBrandAndPdfUI();
       }
       populateModeloSceneDropdown();
       renderModelosList();
       populateCommercialToolsFields();
       renderAsesoresList();
+      markConfigDirty(false);
       updateKpiBar();
       renderUnplacedLotsTray();
       renderLotsScenesBar();
@@ -2656,6 +2561,14 @@
         populateDestSceneDropdown();
         renderRotulosTab();
       }
+    }
+
+    let CONFIG_IS_DIRTY = false;
+
+    function markConfigDirty(isDirty) {
+      CONFIG_IS_DIRTY = Boolean(isDirty);
+      const pill = document.getElementById('config-dirty-pill');
+      if (pill) pill.style.display = CONFIG_IS_DIRTY ? 'inline-block' : 'none';
     }
 
     function updateSoldPriceHintTag(isOn) {
@@ -2672,85 +2585,154 @@
       }
     }
 
-    async function toggleShowSoldPriceSetting(chk) {
-      if (!CURRENT_PROJ) return;
-      const isOn = Boolean(chk.checked);
-      const flag = isOn ? 'SI' : 'NO';
-      updateSoldPriceHintTag(isOn);
-      chk.disabled = true;
-      showToast(isOn ? 'Habilitando precio en lotes vendidos...' : 'Ocultando precio en lotes vendidos...');
-      try {
-        const res = await apiCall({
-          action: 'update_project_settings',
-          proyecto_id: CURRENT_PROJ.ID,
-          mostrar_precio_vendido: flag
-        });
-        if (res.ok) {
-          CURRENT_PROJ.Mostrar_Precio_Vendido = flag;
-          showToast(isOn ? 'Los lotes vendidos ahora mostrarán su precio al público' : 'Precios de lotes vendidos ocultados al público (siguen visibles en tu panel)');
-        } else {
-          chk.checked = !isOn;
-          updateSoldPriceHintTag(!isOn);
-          showToast('Error: ' + (res.error || 'No se pudo actualizar'));
-        }
-      } finally {
-        chk.disabled = false;
-      }
+    function onShowSoldPriceChanged(chk) {
+      updateSoldPriceHintTag(Boolean(chk && chk.checked));
+      markConfigDirty(true);
     }
 
-    async function saveProjectSettings() {
-      if (!CURRENT_PROJ) return;
-      const mapsUrl = document.getElementById('proj-maps-url').value.trim();
-      const whatsapp = document.getElementById('proj-whatsapp').value.trim();
-      const showSoldChk = document.getElementById('proj-show-sold-price');
-      const showSoldFlag = (showSoldChk && showSoldChk.checked) ? 'SI' : 'NO';
-      const modPrecio = (document.getElementById('proj-mod-precio') && document.getElementById('proj-mod-precio').value) || 'terreno';
-      const leyPrecio = (document.getElementById('proj-leyenda-precio') && document.getElementById('proj-leyenda-precio').value.trim()) || '';
-      const payload = {
-        action: 'update_project_settings',
-        proyecto_id: CURRENT_PROJ.ID,
-        maps_url: mapsUrl,
-        whatsapp: whatsapp,
-        mostrar_precio_vendido: showSoldFlag,
-        modalidad_precio: modPrecio,
-        leyenda_precio: leyPrecio
+    // ---- EXTRACCIÓN AUTOMÁTICA DE PALETA DE COLORES DESDE EL LOGOTIPO ----
+    function rgbToHslAdmin(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0;
+      const l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+          case g: h = (b - r) / d + 2; break;
+          case b: h = (r - g) / d + 4; break;
+        }
+        h /= 6;
+      }
+      return [h, s, l];
+    }
+
+    function hslToHexAdmin(h, s, l) {
+      const hue2rgb = (p, q, t) => {
+        if (t < 0) t += 1;
+        if (t > 1) t -= 1;
+        if (t < 1/6) return p + (q - p) * 6 * t;
+        if (t < 1/2) return q;
+        if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+        return p;
       };
-      if (USER_ROLE === 'superadmin') {
-        payload.editor_email = document.getElementById('proj-editors-email').value.trim();
+      let r, g, b;
+      if (s === 0) {
+        r = g = b = l;
+      } else {
+        const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+        const p = 2 * l - q;
+        r = hue2rgb(p, q, h + 1/3);
+        g = hue2rgb(p, q, h);
+        b = hue2rgb(p, q, h - 1/3);
       }
+      const toHex = x => Math.round(Math.max(0, Math.min(255, x * 255))).toString(16).padStart(2, '0');
+      return `#${toHex(r)}${toHex(g)}${toHex(b)}`.toUpperCase();
+    }
 
-      await runWithTimer('btn-save-settings', 'Guardando', async () => {
-        const res = await apiCall(payload);
-        if (res.ok) {
-          CURRENT_PROJ.Maps_URL = mapsUrl;
-          CURRENT_PROJ.WhatsApp = whatsapp.replace(/\D/g, '');
-          CURRENT_PROJ.Mostrar_Precio_Vendido = showSoldFlag;
-          CURRENT_PROJ.Modalidad_Precio = modPrecio;
-          CURRENT_PROJ.Leyenda_Precio = leyPrecio;
-          updateSoldPriceHintTag(showSoldFlag === 'SI');
-          if (USER_ROLE === 'superadmin') {
-            CURRENT_PROJ.Editor_Email = payload.editor_email;
+    function deriveAccentHexAdmin(primaryHex) {
+      const m = String(primaryHex || '').trim().match(/^#([0-9a-fA-F]{6})$/);
+      if (!m) return '#10B981';
+      const n = parseInt(m[1], 16);
+      const [h, s, l] = rgbToHslAdmin((n >> 16) & 255, (n >> 8) & 255, n & 255);
+      if (s < 0.08) return hslToHexAdmin(h, 0, Math.min(0.46, l + 0.14));
+      return hslToHexAdmin(h, Math.min(0.9, s * 1.12), Math.min(0.48, Math.max(0.32, l + 0.08)));
+    }
+
+    function extractPaletteFromImageAdmin(imgEl) {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 64; c.height = 64;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(imgEl, 0, 0, 64, 64);
+        const data = ctx.getImageData(0, 0, 64, 64).data;
+        const bins = Array.from({ length: 24 }, () => ({ w: 0, r: 0, g: 0, b: 0 }));
+        let chromCount = 0, validCount = 0;
+        let darkR = 0, darkG = 0, darkB = 0, darkW = 0;
+
+        for (let i = 0; i < data.length; i += 4) {
+          const a = data[i + 3];
+          if (a < 110) continue;
+          const r = data[i], g = data[i + 1], b = data[i + 2];
+          if (r > 236 && g > 236 && b > 236) continue;
+          validCount++;
+          const [h, s, l] = rgbToHslAdmin(r, g, b);
+          if (s >= 0.14 && l >= 0.10 && l <= 0.86) {
+            const bIdx = Math.floor(h * 24) % 24;
+            const weight = (0.35 + s) * (a / 255);
+            bins[bIdx].w += weight;
+            bins[bIdx].r += r * weight;
+            bins[bIdx].g += g * weight;
+            bins[bIdx].b += b * weight;
+            chromCount++;
+          } else if (l >= 0.06 && l <= 0.65) {
+            darkR += r; darkG += g; darkB += b; darkW++;
           }
-          showToast(res.message || 'Configuración del proyecto y accesos actualizados');
-        } else {
-          showToast('Error: ' + (res.error || 'No se pudo guardar'));
         }
-      });
+
+        let avgR = 10, avgG = 25, avgB = 49;
+        if (chromCount > 0 && chromCount >= validCount * 0.03) {
+          let bestIdx = 0;
+          for (let k = 1; k < 24; k++) {
+            if (bins[k].w > bins[bestIdx].w) bestIdx = k;
+          }
+          const prev = (bestIdx + 23) % 24, next = (bestIdx + 1) % 24;
+          const totW = bins[bestIdx].w + bins[prev].w * 0.5 + bins[next].w * 0.5;
+          avgR = (bins[bestIdx].r + bins[prev].r * 0.5 + bins[next].r * 0.5) / totW;
+          avgG = (bins[bestIdx].g + bins[prev].g * 0.5 + bins[next].g * 0.5) / totW;
+          avgB = (bins[bestIdx].b + bins[prev].b * 0.5 + bins[next].b * 0.5) / totW;
+        } else if (darkW > 0) {
+          avgR = darkR / darkW; avgG = darkG / darkW; avgB = darkB / darkW;
+        } else {
+          return null;
+        }
+
+        const [h, s, l] = rgbToHslAdmin(avgR, avgG, avgB);
+        const primL = Math.min(0.42, Math.max(0.18, l));
+        const primS = s < 0.08 ? s : Math.min(0.86, Math.max(0.24, s));
+        const primary = hslToHexAdmin(h, primS, primL);
+        const accent = deriveAccentHexAdmin(primary);
+        return { primary, accent };
+      } catch (e) {
+        return null;
+      }
     }
 
-    // =========================================================================
-    // CONFIGURACIÓN DE FICHA PDF, MARCA DE INMOBILIARIA Y VISTA CENITAL
-    // =========================================================================
-    // =========================================================================
-    // EQUIPO DE ASESORES (ENLACES POR VENDEDOR), CALCULADORA Y AGENDA
-    // =========================================================================
-    function toggleCommercialToolsPanel() {
-      const card = document.getElementById('commercial-tools-panel');
-      const chev = document.getElementById('comm-panel-chevron');
-      const isOpen = card.classList.toggle('open');
-      if (chev) chev.textContent = isOpen ? 'Ocultar ▲' : 'Configurar ▼';
+    async function extractPaletteFromFileOrUrlAdmin(fileOrUrl) {
+      try {
+        let objUrl = '';
+        let revoke = false;
+        if (typeof fileOrUrl === 'string') {
+          const resp = await fetch(normalizeGitHubUrl(fileOrUrl), { mode: 'cors' });
+          if (!resp.ok) return null;
+          const blob = await resp.blob();
+          objUrl = URL.createObjectURL(blob);
+          revoke = true;
+        } else if (fileOrUrl instanceof Blob) {
+          objUrl = URL.createObjectURL(fileOrUrl);
+          revoke = true;
+        } else {
+          return null;
+        }
+        try {
+          const im = await new Promise((res, rej) => {
+            const img = new Image();
+            img.onload = () => res(img);
+            img.onerror = rej;
+            img.src = objUrl;
+          });
+          return extractPaletteFromImageAdmin(im);
+        } finally {
+          if (revoke) URL.revokeObjectURL(objUrl);
+        }
+      } catch (e) {
+        return null;
+      }
     }
 
+    // ---- ASESORES Y CALCULADORA (EN MEMORIA -> GUARDADO CON BOTÓN MAESTRO) ----
     function populateCommercialToolsFields() {
       if (!CURRENT_PROJ) return;
       const calcOn = String(CURRENT_PROJ.Calc_Activo || 'NO').trim().toUpperCase() === 'SI';
@@ -2760,6 +2742,12 @@
       document.getElementById('calc-plazo-anios').value = CURRENT_PROJ.Calc_Plazo_Anios !== undefined && CURRENT_PROJ.Calc_Plazo_Anios !== '' ? Number(CURRENT_PROJ.Calc_Plazo_Anios) : 10;
       document.getElementById('proj-agenda-url').value = String(CURRENT_PROJ.Agenda_URL || '').trim();
       clearAsesorForm();
+    }
+
+    function slugifyLocalAdmin(str) {
+      return String(str || '').trim().toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
     }
 
     function getAsesorShareUrl(slug) {
@@ -2778,7 +2766,7 @@
       }
       if (!box) return;
       if (!PROJ_ASESORES.length) {
-        box.innerHTML = '<div style="font-size:0.77rem;color:var(--slate-500);padding:6px 2px;">Aún no hay asesores registrados. Agrega el primero arriba para generar su enlace único.</div>';
+        box.innerHTML = '<div style="font-size:0.76rem;color:var(--slate-500);padding:6px 2px;">Sin asesores individuales registrados.</div>';
         return;
       }
 
@@ -2795,7 +2783,7 @@
               <button type="button" class="btn-mini" style="background:var(--emerald-dark);color:#fff;" onclick="copyAsesorLink('${safeSlug}')">Copiar Enlace</button>
               <button type="button" class="btn-mini" style="background:var(--navy);color:#fff;" onclick="openAsesorLink('${safeSlug}')">Abrir</button>
               <button type="button" class="btn-mini" style="background:var(--cobalt);color:#fff;" onclick="editAsesor('${safeSlug}')">Editar</button>
-              <button type="button" class="btn-mini" style="background:#FEE2E2;color:#B91C1C;" onclick="deleteAsesor('${safeSlug}')">Borrar</button>
+              <button type="button" class="btn-mini" style="background:#FEE2E2;color:#B91C1C;" onclick="removeStagedAsesor('${safeSlug}')">Quitar</button>
             </div>
           </div>
         `;
@@ -2821,66 +2809,61 @@
       document.getElementById('as-nombre').focus();
     }
 
-    async function saveAsesor() {
-      if (!CURRENT_PROJ) return;
+    function stageAsesorInList(silentIfEmpty) {
       const origSlug = document.getElementById('as-orig-slug').value.trim();
       const nombre = document.getElementById('as-nombre').value.trim();
       const whatsapp = document.getElementById('as-wa').value.trim().replace(/\D/g, '');
-      const cargo = document.getElementById('as-cargo').value.trim();
+      const cargo = document.getElementById('as-cargo').value.trim() || 'Asesor de Ventas';
       const agendaUrl = document.getElementById('as-agenda').value.trim();
 
+      if (!nombre && !whatsapp) {
+        if (!silentIfEmpty) showToast('Ingresa el nombre y WhatsApp del asesor.');
+        return false;
+      }
       if (!nombre || !whatsapp) {
-        showToast('Ingresa el nombre y el número de WhatsApp del asesor.');
-        return;
+        if (!silentIfEmpty) showToast('Completa tanto el nombre como el WhatsApp del asesor.');
+        return false;
       }
 
-      await runWithTimer('btn-save-asesor', 'Guardando', async () => {
-        const res = await apiCall({
-          action: 'save_asesor',
-          proyecto_id: CURRENT_PROJ.ID,
-          original_slug: origSlug,
-          nombre: nombre,
-          whatsapp: whatsapp,
-          cargo: cargo,
-          agenda_url: agendaUrl
-        });
-        if (res.ok) {
-          showToast(res.message || 'Asesor guardado');
-          clearAsesorForm();
-          await selectProject(CURRENT_PROJ.ID);
-        } else {
-          showToast('Error: ' + (res.error || 'No se pudo guardar el asesor'));
+      if (origSlug) {
+        const existing = PROJ_ASESORES.find(x => x.Slug === origSlug);
+        if (existing) {
+          existing.Nombre = nombre;
+          existing.WhatsApp = whatsapp;
+          existing.Cargo = cargo;
+          existing.Agenda_URL = agendaUrl;
         }
-      });
+      } else {
+        let baseSlug = slugifyLocalAdmin(nombre) || ('asesor-' + Date.now());
+        let finalSlug = baseSlug;
+        let sfx = 2;
+        while (PROJ_ASESORES.some(x => x.Slug.toLowerCase() === finalSlug)) {
+          finalSlug = baseSlug + '-' + sfx;
+          sfx++;
+        }
+        PROJ_ASESORES.push({ Slug: finalSlug, Nombre: nombre, WhatsApp: whatsapp, Cargo: cargo, Agenda_URL: agendaUrl });
+      }
+
+      clearAsesorForm();
+      renderAsesoresList();
+      markConfigDirty(true);
+      if (!silentIfEmpty) showToast('Asesor listo en la lista. Pulsa "Guardar Configuración" arriba para confirmar.');
+      return true;
     }
 
-    async function deleteAsesor(slug) {
-      const a = PROJ_ASESORES.find(x => x.Slug === slug);
-      if (!confirm(`¿Eliminar al asesor "${a ? a.Nombre : slug}" y desactivar su enlace personalizado?`)) return;
-      showToast('Eliminando asesor...');
-      const res = await apiCall({
-        action: 'delete_asesor',
-        proyecto_id: CURRENT_PROJ.ID,
-        slug: slug
-      });
-      if (res.ok) {
-        showToast('Asesor eliminado');
-        await selectProject(CURRENT_PROJ.ID);
-      } else {
-        showToast('Error: ' + (res.error || ''));
-      }
+    function removeStagedAsesor(slug) {
+      PROJ_ASESORES = PROJ_ASESORES.filter(x => x.Slug !== slug);
+      renderAsesoresList();
+      markConfigDirty(true);
+      showToast('Asesor quitado de la lista. Pulsa "Guardar Configuración" arriba para confirmar.');
     }
 
     function copyAsesorLink(slug) {
       const url = getAsesorShareUrl(slug);
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(() => {
-          showToast('Enlace del asesor copiado: ' + url);
-        }).catch(() => {
-          prompt('Copia el enlace personalizado del asesor:', url);
-        });
+        navigator.clipboard.writeText(url).then(() => showToast('Enlace del asesor copiado: ' + url)).catch(() => prompt('Copia el enlace:', url));
       } else {
-        prompt('Copia el enlace personalizado del asesor:', url);
+        prompt('Copia el enlace:', url);
       }
     }
 
@@ -2889,92 +2872,31 @@
       if (url) window.open(url, '_blank');
     }
 
-    async function saveCommercialToolsSettings() {
-      if (!CURRENT_PROJ) return;
-      const calcActivo = document.getElementById('calc-activo-chk').checked ? 'SI' : 'NO';
-      const prima = Number(document.getElementById('calc-prima-pct').value || 20);
-      const tasa = Number(document.getElementById('calc-tasa-anual').value || 10);
-      const plazo = Number(document.getElementById('calc-plazo-anios').value || 10);
-      const agendaUrl = document.getElementById('proj-agenda-url').value.trim();
-
-      await runWithTimer('btn-save-comm-tools', 'Guardando', async () => {
-        const res = await apiCall({
-          action: 'update_project_settings',
-          proyecto_id: CURRENT_PROJ.ID,
-          calc_activo: calcActivo,
-          calc_prima_pct: prima,
-          calc_tasa_anual: tasa,
-          calc_plazo_anios: plazo,
-          agenda_url: agendaUrl
-        });
-        if (res.ok) {
-          CURRENT_PROJ.Calc_Activo = calcActivo;
-          CURRENT_PROJ.Calc_Prima_Pct = prima;
-          CURRENT_PROJ.Calc_Tasa_Anual = tasa;
-          CURRENT_PROJ.Calc_Plazo_Anios = plazo;
-          CURRENT_PROJ.Agenda_URL = agendaUrl;
-          showToast('Calculadora de cuotas y enlace de agenda guardados');
-        } else {
-          showToast('Error: ' + (res.error || 'No se pudo guardar'));
-        }
-      });
-    }
-
-    function togglePdfBrandPanel() {
-      const card = document.getElementById('pdf-brand-panel');
-      const chev = document.getElementById('pdf-panel-chevron');
-      const isOpen = card.classList.toggle('open');
-      if (chev) chev.textContent = isOpen ? 'Ocultar ▲' : 'Configurar ▼';
-    }
-
     function updatePdfPillPreview() {
       const on = document.getElementById('pdf-activo-chk').checked;
       const pill = document.getElementById('pdf-status-pill');
       if (!pill) return;
-      pill.textContent = on ? 'Activo en PDF' : 'Desactivado';
+      pill.textContent = on ? 'PDF Activo' : 'PDF Desactivado';
       pill.className = 'pdf-status-pill ' + (on ? 'pdf-status-on' : 'pdf-status-off');
-    }
-
-    function populatePdfBrandFields() {
-      if (!CURRENT_PROJ) return;
-      const isOn = String(CURRENT_PROJ.PDF_Activo || 'NO').trim().toUpperCase() === 'SI';
-      document.getElementById('pdf-activo-chk').checked = isOn;
-      updatePdfPillPreview();
-
-      document.getElementById('pdf-inm-nombre').value = String(CURRENT_PROJ.Inmobiliaria_Nombre || '').trim();
-      document.getElementById('pdf-inm-info').value = String(CURRENT_PROJ.Inmobiliaria_Info || '').trim();
-      const logoUrl = String(CURRENT_PROJ.Inmobiliaria_Logo || '').trim();
-      document.getElementById('pdf-inm-logo').value = logoUrl;
-      const pdfColor = /^#[0-9A-Fa-f]{6}$/.test(String(CURRENT_PROJ.PDF_Color || '').trim())
-        ? String(CURRENT_PROJ.PDF_Color).trim()
-        : '#0A1931';
-      const pdfTema = String(CURRENT_PROJ.PDF_Tema || 'claro').trim().toLowerCase() === 'oscuro' ? 'oscuro' : 'claro';
-      const colorInp = document.getElementById('pdf-color-picker');
-      const temaSel = document.getElementById('pdf-tema-select');
-      if (colorInp) colorInp.value = pdfColor;
-      if (temaSel) temaSel.value = pdfTema;
-      syncPdfColorSwatches(pdfColor);
-      renderAgencyLogoPreview(logoUrl);
-      renderCenitalThumbBox();
-    }
-
-    function setPdfPresetColor(hex) {
-      const inp = document.getElementById('pdf-color-picker');
-      if (inp) inp.value = hex;
-      syncPdfColorSwatches(hex);
-    }
-
-    function syncPdfColorSwatches(hex) {
-      const norm = String(hex || '').trim().toUpperCase();
-      document.querySelectorAll('.color-swatch-btn').forEach(btn => {
-        const bHex = String(btn.getAttribute('data-hex') || '').toUpperCase();
-        btn.classList.toggle('active', bHex === norm);
-      });
     }
 
     function renderAgencyLogoPreview(url) {
       const box = document.getElementById('agency-logo-preview-box');
       const img = document.getElementById('agency-logo-preview-img');
+      if (!box || !img) return;
+      if (url) {
+        img.src = normalizeGitHubUrl(url);
+        box.style.display = 'flex';
+      } else {
+        img.src = '';
+        box.style.display = 'none';
+      }
+    }
+
+    function renderEmpresaLogoPreview(url) {
+      const box = document.getElementById('emp-logo-preview-box');
+      const img = document.getElementById('emp-logo-preview-img');
+      if (!box || !img) return;
       if (url) {
         img.src = normalizeGitHubUrl(url);
         box.style.display = 'flex';
@@ -2987,6 +2909,7 @@
     function renderCenitalThumbBox() {
       const box = document.getElementById('cenital-thumb-box');
       const meta = document.getElementById('cenital-meta-lbl');
+      if (!box || !meta) return;
       const cenUrl = String((CURRENT_PROJ && CURRENT_PROJ.Cenital_URL) || '').trim();
       const cenCfgRaw = String((CURRENT_PROJ && CURRENT_PROJ.Cenital_Config) || '').trim();
       if (cenUrl) {
@@ -2998,8 +2921,8 @@
           meta.textContent = 'Vista cenital guardada. Los lotes se dibujan en vivo al generar PDF.';
         }
       } else {
-        box.innerHTML = '<span>Sin vista cenital configurada.<br>Apunta hacia abajo en el mapa de Lotes o Escenas y pulsa "Fijar Vista Cenital PDF".</span>';
-        meta.textContent = 'Los colores de los lotes se dibujan en vivo al descargar cada PDF.';
+        box.innerHTML = '<span>Sin vista cenital configurada.<br>Fíjala en un clic desde la pestaña Escenas 360°.</span>';
+        meta.textContent = 'Los colores de disponibilidad se dibujan en vivo al descargar cada PDF.';
       }
     }
 
@@ -3007,8 +2930,9 @@
       const file = (input.files || [])[0];
       if (!file || !CURRENT_PROJ) return;
       const sizeMB = file.size / (1024 * 1024);
-      showToast('Subiendo logo de la inmobiliaria en calidad original...');
+      showToast('Subiendo logo del proyecto y detectando su paleta de colores...');
       try {
+        const pal = await extractPaletteFromFileOrUrlAdmin(file);
         const prepared = sizeMB <= 8 ? await readFileOriginalBase64(file) : await emergencyResizeUltraHD(file);
         const ext = (file.type === 'image/png') ? 'png' : 'jpg';
         const res = await apiCall({
@@ -3022,7 +2946,11 @@
         if (res.ok && res.url) {
           document.getElementById('pdf-inm-logo').value = res.url;
           renderAgencyLogoPreview(res.url);
-          showToast('Logo cargado. Pulsa "Guardar Ficha PDF" para aplicarlo.');
+          if (pal && pal.primary) {
+            document.getElementById('pdf-color-picker').value = pal.primary;
+          }
+          markConfigDirty(true);
+          showToast('Logo cargado con paleta automática. Pulsa "Guardar Configuración" arriba.');
         } else {
           showToast('Error al subir logo: ' + (res.error || ''));
         }
@@ -3035,42 +2963,8 @@
     function clearAgencyLogo() {
       document.getElementById('pdf-inm-logo').value = '';
       renderAgencyLogoPreview('');
-      showToast('Logo quitado. Pulsa "Guardar Ficha PDF" para confirmar.');
-    }
-
-    async function savePdfBrandSettings() {
-      if (!CURRENT_PROJ || USER_ROLE !== 'superadmin') return;
-      const pdfActivo = document.getElementById('pdf-activo-chk').checked ? 'SI' : 'NO';
-      const inmNombre = document.getElementById('pdf-inm-nombre').value.trim();
-      const inmInfo = document.getElementById('pdf-inm-info').value.trim();
-      const inmLogo = document.getElementById('pdf-inm-logo').value.trim();
-      const pdfColor = (document.getElementById('pdf-color-picker') && document.getElementById('pdf-color-picker').value) || '#0A1931';
-      const pdfTema = (document.getElementById('pdf-tema-select') && document.getElementById('pdf-tema-select').value) || 'claro';
-
-      await runWithTimer('btn-save-pdf-brand', 'Guardando', async () => {
-        const res = await apiCall({
-          action: 'update_project_settings',
-          proyecto_id: CURRENT_PROJ.ID,
-          pdf_activo: pdfActivo,
-          inmobiliaria_nombre: inmNombre,
-          inmobiliaria_info: inmInfo,
-          inmobiliaria_logo: inmLogo,
-          pdf_color: pdfColor,
-          pdf_tema: pdfTema
-        });
-        if (res.ok) {
-          CURRENT_PROJ.PDF_Activo = pdfActivo;
-          CURRENT_PROJ.Inmobiliaria_Nombre = inmNombre;
-          CURRENT_PROJ.Inmobiliaria_Info = inmInfo;
-          CURRENT_PROJ.Inmobiliaria_Logo = inmLogo;
-          CURRENT_PROJ.PDF_Color = pdfColor;
-          CURRENT_PROJ.PDF_Tema = pdfTema;
-          updatePdfPillPreview();
-          showToast('Configuración de Ficha PDF, color y encabezado guardada');
-        } else {
-          showToast('Error: ' + (res.error || 'No se pudo guardar'));
-        }
-      });
+      markConfigDirty(true);
+      showToast('Logo individual quitado (heredará de la empresa vinculada o IRE). Pulsa "Guardar Configuración".');
     }
 
     // Proyección rectilínea exacta desde equirectangular 360° a canvas 2D (sin manchas CORS de WebGL)
@@ -3319,12 +3213,18 @@
     }
 
     function switchTab(tab) {
-      ['lotes', 'galeria', 'escenas', 'rotulos'].forEach(k => {
+      ['lotes', 'galeria', 'config', 'escenas', 'rotulos'].forEach(k => {
         const tb = document.getElementById('tab-' + k);
         const vw = document.getElementById('view-' + k);
         if (tb) tb.classList.toggle('active', tab === k);
         if (vw) vw.style.display = tab === k ? 'block' : 'none';
       });
+
+      const sheetBanner = document.getElementById('client-sheet-banner');
+      if (sheetBanner) {
+        const hasUrl = Boolean(CURRENT_PROJ && String(CURRENT_PROJ.Client_Sheet_URL || '').trim());
+        sheetBanner.style.display = (hasUrl && (tab === 'lotes' || tab === 'config')) ? 'flex' : 'none';
+      }
 
       if (tab === 'lotes') setTimeout(initLotsViewer, 100);
       if (tab === 'galeria') setTimeout(initGalleryViewer, 100);
@@ -3385,6 +3285,11 @@
           ebChk.checked = (sc.En_Barra !== 'NO');
         }
       }
+      const sbBtn = document.getElementById('btn-smart-bandeja');
+      if (sbBtn) {
+        sbBtn.className = 'btn-replace-bandeja';
+        sbBtn.textContent = `Elegir de Bandeja_360 en Drive (Reemplaza "${sc.Nombre}" conservando lotes)`;
+      }
     }
 
     function selectSceneForEditing(sceneId) {
@@ -3410,7 +3315,17 @@
         ebWrap.style.display = 'flex';
         ebChk.checked = true;
       }
+      const sbBtn = document.getElementById('btn-smart-bandeja');
+      if (sbBtn) {
+        sbBtn.className = 'btn-drive-bandeja';
+        sbBtn.textContent = 'Elegir de Bandeja_360 en Drive (Importar como escena nueva)';
+      }
       document.getElementById('sc-nombre').focus();
+    }
+
+    function openSmartBandejaForScenes() {
+      const isNew = document.getElementById('sc-edit-id').value === '__NEW__';
+      openBandejaModal(isNew ? 'scene' : 'replace_scene');
     }
 
     function initScenesViewer() {
@@ -4121,6 +4036,7 @@
       if (!PROJ_LOTES.length) return;
       const updates = PROJ_LOTES.map((lot, idx) => ({
         lote: lot.Lote,
+        bloque: document.getElementById(`blk-${idx}`) ? document.getElementById(`blk-${idx}`).value.trim() : (lot.Bloque || ''),
         area_m2: Number(document.getElementById(`m2-${idx}`).value || 0),
         area_v2: Number(document.getElementById(`v2-${idx}`).value || 0),
         precio: Number(document.getElementById(`price-${idx}`).value || 0),
@@ -4141,6 +4057,7 @@
 
         if (res.ok) {
           updates.forEach((u, idx) => {
+            PROJ_LOTES[idx].Bloque = u.bloque;
             PROJ_LOTES[idx].Area_m2 = u.area_m2;
             PROJ_LOTES[idx].Area_v2 = u.area_v2;
             PROJ_LOTES[idx].Precio = u.precio;
@@ -4178,7 +4095,7 @@
         return `
           <tr id="lot-row-${idx}">
             <td><strong>Lote ${l.Lote}</strong></td>
-            <td>${l.Bloque || '—'}</td>
+            <td><input type="text" id="blk-${idx}" class="cell-input" style="width:60px;" value="${l.Bloque || ''}" placeholder="—" oninput="markRowDirty(${idx})"></td>
             <td>
               <div style="display:flex;gap:4px;align-items:center;">
                 <input type="number" step="0.01" id="m2-${idx}" class="cell-input ${warnArea}" style="width:70px;" value="${l.Area_m2}" oninput="onTableAreaInput(${idx}, 'm2')"> <span style="font-size:0.72rem;color:var(--slate-500);">m²</span>
@@ -4209,6 +4126,7 @@
 
     async function saveLotRow(idx, btnEl) {
       const lot = PROJ_LOTES[idx];
+      const bloque = document.getElementById(`blk-${idx}`) ? document.getElementById(`blk-${idx}`).value.trim() : (lot.Bloque || '');
       const estado = document.getElementById(`st-${idx}`).value;
       const precio = Number(document.getElementById(`price-${idx}`).value || 0);
       const area_m2 = Number(document.getElementById(`m2-${idx}`).value || 0);
@@ -4221,6 +4139,7 @@
           action: 'update_lote',
           proyecto_id: CURRENT_PROJ.ID,
           lote: lot.Lote,
+          bloque: bloque,
           estado: estado,
           precio: precio,
           area_m2: area_m2,
@@ -4229,6 +4148,7 @@
           descripcion: descripcion
         });
         if (res.ok) {
+          lot.Bloque = bloque;
           lot.Estado = estado;
           lot.Precio = precio;
           lot.Area_m2 = area_m2;
@@ -5027,14 +4947,7 @@
       }
     }
 
-    // ---- PERFILES Y PORTAFOLIOS DE INMOBILIARIA / EMPRESA (/slug) ----
-    function toggleEmpresasPanel() {
-      const card = document.getElementById('empresas-panel');
-      const chev = document.getElementById('emp-panel-chevron');
-      const isOpen = card.classList.toggle('open');
-      if (chev) chev.textContent = isOpen ? 'Ocultar ▲' : 'Configurar ▼';
-    }
-
+    // ---- MARCA / INMOBILIARIA UNIFICADA + MODELOS EN MEMORIA + GUARDADO MAESTRO ----
     function getCleanSiteRootUrl() {
       const raw = window.location.href.split('?')[0].split('#')[0];
       return raw.replace(/admin[^/]*\.html$/i, '').replace(/index[^/]*\.html$/i, '');
@@ -5048,130 +4961,196 @@
       const orig = document.getElementById('emp-orig-slug').value;
       if (orig) return;
       const nom = document.getElementById('emp-nombre').value.trim();
-      const s = nom.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-      document.getElementById('emp-slug').value = s;
-    }
-
-    function renderEmpresasPanelUI() {
-      const sel = document.getElementById('proj-empresa-select');
-      const pill = document.getElementById('empresas-active-pill');
-      const listBox = document.getElementById('empresas-list');
-      if (!sel || !listBox) return;
-
-      const curEmpSlug = String((CURRENT_PROJ && CURRENT_PROJ.Empresa_Slug) || '').trim().toLowerCase();
-      sel.innerHTML = '<option value="">— Sin perfil de empresa asignado —</option>' +
-        ALL_EMPRESAS.map(e => `<option value="${e.Slug}" ${e.Slug.toLowerCase() === curEmpSlug ? 'selected' : ''}>${e.Nombre} (/${e.Slug})</option>`).join('');
-
-      const activeEmp = ALL_EMPRESAS.find(e => e.Slug.toLowerCase() === curEmpSlug);
-      if (pill) {
-        if (activeEmp) {
-          pill.textContent = '/' + activeEmp.Slug;
-          pill.className = 'pdf-status-pill pdf-status-on';
-        } else {
-          pill.textContent = `${ALL_EMPRESAS.length} ${ALL_EMPRESAS.length === 1 ? 'empresa' : 'empresas'}`;
-          pill.className = 'pdf-status-pill ' + (ALL_EMPRESAS.length > 0 ? 'pdf-status-on' : 'pdf-status-off');
-        }
-      }
-
-      if (!ALL_EMPRESAS.length) {
-        listBox.innerHTML = '<div style="font-size:0.77rem;color:var(--slate-500);padding:6px 2px;">No hay perfiles creados aún. Pulsa <strong>★ Crear Demo Elíseum</strong> arriba para generar tu primer portafolio de demostración en 1 clic.</div>';
-        return;
-      }
-
-      listBox.innerHTML = ALL_EMPRESAS.map(emp => {
-        const safeSlug = emp.Slug.replace(/'/g, "\\'");
-        const countProjs = PROJECTS.filter(p => String(p.Empresa_Slug || '').trim().toLowerCase() === emp.Slug.toLowerCase()).length;
-        return `
-          <div class="emp-card">
-            <div class="asesor-meta">
-              <strong>${emp.Nombre}</strong> <span style="font-size:0.71rem;color:var(--slate-500);">• ${countProjs} proy.</span><br>
-              <span class="asesor-slug-code">/${emp.Slug}</span>
-            </div>
-            <div class="asesor-actions">
-              <button type="button" class="btn-mini" style="background:var(--emerald-dark);color:#fff;" onclick="copyEmpresaUrl('${safeSlug}')">Copiar /${emp.Slug}</button>
-              <button type="button" class="btn-mini" style="background:var(--navy);color:#fff;" onclick="openEmpresaUrl('${safeSlug}')">Abrir</button>
-              <button type="button" class="btn-mini" style="background:var(--cobalt);color:#fff;" onclick="editEmpresaProfile('${safeSlug}')">Editar</button>
-              <button type="button" class="btn-mini" style="background:#FEE2E2;color:#B91C1C;" onclick="deleteEmpresaProfile('${safeSlug}')">Borrar</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function copyEmpresaUrl(slug) {
-      const url = getEmpresaPrettyUrl(slug);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(() => showToast('Enlace de empresa copiado: ' + url)).catch(() => prompt('Copia el enlace del perfil:', url));
-      } else {
-        prompt('Copia el enlace del perfil:', url);
-      }
-    }
-
-    function openEmpresaUrl(slug) {
-      window.open(getEmpresaPrettyUrl(slug), '_blank');
+      document.getElementById('emp-slug').value = slugifyLocalAdmin(nom);
     }
 
     function parseEmpresaThemeAdmin(emp) {
       const defPrimary = (emp && /^#[0-9A-Fa-f]{6}$/.test(emp.Color)) ? emp.Color : '#0A1931';
       let parsed = {};
       try { if (emp && emp.Tema_JSON) parsed = JSON.parse(emp.Tema_JSON); } catch (e) {}
+      const primary = /^#[0-9A-Fa-f]{6}$/.test(parsed.primary || '') ? parsed.primary : defPrimary;
+      const accent = /^#[0-9A-Fa-f]{6}$/.test(parsed.accent || '') ? parsed.accent : deriveAccentHexAdmin(primary);
       return {
-        primary: /^#[0-9A-Fa-f]{6}$/.test(parsed.primary || '') ? parsed.primary : defPrimary,
-        accent: /^#[0-9A-Fa-f]{6}$/.test(parsed.accent || '') ? parsed.accent : '#10B981',
+        primary: primary,
+        accent: accent,
         headerStyle: ['blanco', 'tinte', 'oscuro'].includes(String(parsed.headerStyle || '').toLowerCase()) ? String(parsed.headerStyle).toLowerCase() : 'blanco',
-        pageBg: /^#[0-9A-Fa-f]{6}$/.test(parsed.pageBg || '') ? parsed.pageBg : '#F8FAFC'
+        pageBg: /^#[0-9A-Fa-f]{6}$/.test(parsed.pageBg || '') ? parsed.pageBg : '#F8FAFC',
+        portfolioActive: parsed.portfolioActive !== false
       };
     }
 
-    function clearEmpresaBanner() {
-      document.getElementById('emp-banner-url').value = '';
-      document.getElementById('emp-banner-lbl').textContent = 'Subir Portada';
-      const btn = document.getElementById('btn-emp-clear-banner');
-      if (btn) btn.style.display = 'none';
-      showToast('Portada quitada. Pulsa "Guardar Perfil de Empresa" para confirmar.');
-    }
-
-    function clearEmpresaForm() {
+    function clearEmpresaFormFields() {
       document.getElementById('emp-orig-slug').value = '';
       document.getElementById('emp-nombre').value = '';
       document.getElementById('emp-slug').value = '';
-      document.getElementById('emp-wa').value = '';
-      document.getElementById('emp-web').value = '';
+      document.getElementById('emp-portfolio-active').checked = true;
+      document.getElementById('emp-wa').value = (CURRENT_PROJ && CURRENT_PROJ.WhatsApp) || '';
+      document.getElementById('emp-web').value = (CURRENT_PROJ && CURRENT_PROJ.Ubicacion) || '';
       document.getElementById('emp-bio').value = '';
       document.getElementById('emp-logo-url').value = '';
       document.getElementById('emp-banner-url').value = '';
-      document.getElementById('emp-logo-lbl').textContent = 'Subir Logo PNG/JPG';
+      renderEmpresaLogoPreview('');
+      document.getElementById('emp-logo-lbl').textContent = 'Subir Logo PNG / JPG';
       document.getElementById('emp-banner-lbl').textContent = 'Subir Portada';
-      const cb = document.getElementById('btn-emp-clear-banner');
-      if (cb) cb.style.display = 'none';
+      document.getElementById('btn-emp-clear-banner').style.display = 'none';
       document.getElementById('emp-color').value = '#0A1931';
-      document.getElementById('emp-accent-color').value = '#10B981';
+      document.getElementById('emp-accent-color').value = '#1D4ED8';
       document.getElementById('emp-header-style').value = 'blanco';
-      document.getElementById('emp-page-bg').value = '#F8FAFC';
-      document.getElementById('emp-form-title').textContent = 'Crear / Editar Perfil de Inmobiliaria';
+      document.getElementById('emp-palette-status').textContent = 'Sube el logo para extraer su color automáticamente';
+      document.getElementById('emp-quick-actions').style.display = 'none';
     }
 
-    function editEmpresaProfile(slug) {
-      const emp = ALL_EMPRESAS.find(e => e.Slug === slug);
-      if (!emp) return;
+    function fillEmpresaFormFields(emp) {
+      if (!emp) { clearEmpresaFormFields(); return; }
       const th = parseEmpresaThemeAdmin(emp);
       document.getElementById('emp-orig-slug').value = emp.Slug;
-      document.getElementById('emp-nombre').value = emp.Nombre;
-      document.getElementById('emp-slug').value = emp.Slug;
+      document.getElementById('emp-nombre').value = emp.Nombre || '';
+      document.getElementById('emp-slug').value = emp.Slug || '';
+      document.getElementById('emp-portfolio-active').checked = th.portfolioActive !== false;
       document.getElementById('emp-wa').value = emp.WhatsApp || '';
       document.getElementById('emp-web').value = emp.Ubicacion_Web || '';
       document.getElementById('emp-bio').value = emp.Bio || '';
       document.getElementById('emp-logo-url').value = emp.Logo_URL || '';
       document.getElementById('emp-banner-url').value = emp.Banner_URL || '';
-      document.getElementById('emp-logo-lbl').textContent = emp.Logo_URL ? 'Logo cargado ✓' : 'Subir Logo PNG/JPG';
+      renderEmpresaLogoPreview(emp.Logo_URL || '');
+      document.getElementById('emp-logo-lbl').textContent = emp.Logo_URL ? 'Cambiar Logo ✓' : 'Subir Logo PNG / JPG';
       document.getElementById('emp-banner-lbl').textContent = emp.Banner_URL ? 'Portada cargada ✓' : 'Subir Portada';
-      const cb = document.getElementById('btn-emp-clear-banner');
-      if (cb) cb.style.display = emp.Banner_URL ? 'inline-block' : 'none';
+      document.getElementById('btn-emp-clear-banner').style.display = emp.Banner_URL ? 'inline-block' : 'none';
       document.getElementById('emp-color').value = th.primary;
       document.getElementById('emp-accent-color').value = th.accent;
       document.getElementById('emp-header-style').value = th.headerStyle;
-      document.getElementById('emp-page-bg').value = th.pageBg;
-      document.getElementById('emp-form-title').textContent = `Editando Perfil: ${emp.Nombre}`;
+      document.getElementById('emp-palette-status').textContent = `Color activo: ${th.primary.toUpperCase()}`;
+      document.getElementById('emp-quick-actions').style.display = 'flex';
+    }
+
+    function toggleProjectBrandOverrideBox() {
+      const selVal = document.getElementById('proj-empresa-select').value;
+      const hasEmpresaMode = Boolean(selVal);
+      const overrideOn = document.getElementById('chk-override-proj-logo').checked;
+      const indBox = document.getElementById('proj-individual-brand-box');
+      const titleEl = document.getElementById('proj-ind-brand-title');
+      if (!indBox) return;
+
+      if (!hasEmpresaMode) {
+        indBox.style.display = 'flex';
+        if (titleEl) titleEl.textContent = 'Logo y Marca Individual de este Proyecto (Opcional)';
+      } else if (overrideOn) {
+        indBox.style.display = 'flex';
+        if (titleEl) titleEl.textContent = 'Logo Exclusivo de esta Residencial (Reemplaza al de la Inmobiliaria en este tour)';
+      } else {
+        indBox.style.display = 'none';
+      }
+    }
+
+    function populateUnifiedBrandAndPdfUI() {
+      if (!CURRENT_PROJ) return;
+      const sel = document.getElementById('proj-empresa-select');
+      const pill = document.getElementById('empresas-active-pill');
+      const curEmpSlug = String(CURRENT_PROJ.Empresa_Slug || '').trim().toLowerCase();
+
+      if (sel) {
+        sel.innerHTML = '<option value="">— Sin empresa vinculada (usar marca individual o IRE) —</option>' +
+          ALL_EMPRESAS.map(e => {
+            const cnt = PROJECTS.filter(p => String(p.Empresa_Slug || '').trim().toLowerCase() === e.Slug.toLowerCase()).length;
+            return `<option value="${e.Slug}" ${e.Slug.toLowerCase() === curEmpSlug ? 'selected' : ''}>${e.Nombre} (/${e.Slug} • ${cnt} proy.)</option>`;
+          }).join('') +
+          '<option value="__NEW__">+ Crear nueva Marca / Inmobiliaria...</option>';
+      }
+
+      const isPdfOn = String(CURRENT_PROJ.PDF_Activo || 'NO').trim().toUpperCase() === 'SI';
+      document.getElementById('pdf-activo-chk').checked = isPdfOn;
+      updatePdfPillPreview();
+      document.getElementById('pdf-tema-select').value = String(CURRENT_PROJ.PDF_Tema || 'claro').trim().toLowerCase() === 'oscuro' ? 'oscuro' : 'claro';
+
+      const projLogo = String(CURRENT_PROJ.Inmobiliaria_Logo || '').trim();
+      const projInmNom = String(CURRENT_PROJ.Inmobiliaria_Nombre || '').trim();
+      const projInmInfo = String(CURRENT_PROJ.Inmobiliaria_Info || '').trim();
+      const projColor = /^#[0-9A-Fa-f]{6}$/.test(String(CURRENT_PROJ.PDF_Color || '').trim()) ? String(CURRENT_PROJ.PDF_Color).trim() : '#0A1931';
+
+      document.getElementById('pdf-inm-nombre').value = projInmNom;
+      document.getElementById('pdf-inm-info').value = projInmInfo;
+      document.getElementById('pdf-inm-logo').value = projLogo;
+      document.getElementById('pdf-color-picker').value = projColor;
+      renderAgencyLogoPreview(projLogo);
+      renderCenitalThumbBox();
+
+      const activeEmp = ALL_EMPRESAS.find(e => e.Slug.toLowerCase() === curEmpSlug) || null;
+      const empBox = document.getElementById('brand-empresa-box');
+      if (activeEmp) {
+        if (pill) {
+          pill.textContent = `Marca: /${activeEmp.Slug}`;
+          pill.className = 'pdf-status-pill pdf-status-on';
+        }
+        if (empBox) empBox.style.display = 'flex';
+        document.getElementById('emp-form-title').textContent = `Editando Marca Vinculada: ${activeEmp.Nombre}`;
+        fillEmpresaFormFields(activeEmp);
+        document.getElementById('chk-override-proj-logo').checked = Boolean(projLogo);
+      } else {
+        if (pill) {
+          pill.textContent = 'Proyecto individual';
+          pill.className = 'pdf-status-pill pdf-status-off';
+        }
+        if (empBox) empBox.style.display = 'none';
+        document.getElementById('chk-override-proj-logo').checked = false;
+      }
+      toggleProjectBrandOverrideBox();
+    }
+
+    function onUnifiedBrandSelectChange(val) {
+      markConfigDirty(true);
+      const empBox = document.getElementById('brand-empresa-box');
+      if (!val) {
+        if (empBox) empBox.style.display = 'none';
+        toggleProjectBrandOverrideBox();
+        return;
+      }
+      if (empBox) empBox.style.display = 'flex';
+      if (val === '__NEW__') {
+        document.getElementById('emp-form-title').textContent = 'Nueva Marca / Inmobiliaria para este Proyecto';
+        clearEmpresaFormFields();
+        document.getElementById('chk-override-proj-logo').checked = false;
+        document.getElementById('emp-nombre').focus();
+      } else {
+        const found = ALL_EMPRESAS.find(e => e.Slug === val);
+        if (found) {
+          document.getElementById('emp-form-title').textContent = `Editando Marca Vinculada: ${found.Nombre}`;
+          fillEmpresaFormFields(found);
+        }
+      }
+      toggleProjectBrandOverrideBox();
+    }
+
+    function onManualBrandColorTweak() {
+      const p = document.getElementById('emp-color').value;
+      document.getElementById('emp-accent-color').value = deriveAccentHexAdmin(p);
+      document.getElementById('emp-palette-status').textContent = `Color ajustado: ${p.toUpperCase()}`;
+      markConfigDirty(true);
+    }
+
+    async function reExtractEmpresaLogoPalette() {
+      const logoUrl = document.getElementById('emp-logo-url').value.trim();
+      if (!logoUrl) {
+        showToast('Sube primero el logotipo de la empresa para extraer su color.');
+        return;
+      }
+      const pal = await extractPaletteFromFileOrUrlAdmin(logoUrl);
+      if (pal) {
+        document.getElementById('emp-color').value = pal.primary;
+        document.getElementById('emp-accent-color').value = pal.accent;
+        document.getElementById('emp-palette-status').textContent = `Extraído del logo: ${pal.primary}`;
+        markConfigDirty(true);
+        showToast(`Paleta extraída del logo (${pal.primary}). Pulsa "Guardar Configuración" arriba.`);
+      } else {
+        showToast('No se pudo extraer un color dominante distinto del blanco.');
+      }
+    }
+
+    function clearEmpresaBanner() {
+      document.getElementById('emp-banner-url').value = '';
+      document.getElementById('emp-banner-lbl').textContent = 'Subir Portada';
+      document.getElementById('btn-emp-clear-banner').style.display = 'none';
+      markConfigDirty(true);
+      showToast('Portada quitada (usará cabecera limpia). Pulsa "Guardar Configuración" arriba.');
     }
 
     async function handleEmpresaMediaUpload(input, kind) {
@@ -5182,6 +5161,7 @@
       const urlId = kind === 'logo' ? 'emp-logo-url' : 'emp-banner-url';
       document.getElementById(lblId).textContent = 'Subiendo...';
       try {
+        const pal = (kind === 'logo') ? await extractPaletteFromFileOrUrlAdmin(file) : null;
         const prepared = sizeMB <= 8 ? await readFileOriginalBase64(file) : await emergencyResizeUltraHD(file);
         const ext = file.type === 'image/png' ? 'png' : 'jpg';
         const res = await apiCall({
@@ -5194,12 +5174,21 @@
         });
         if (res.ok && res.url) {
           document.getElementById(urlId).value = res.url;
-          document.getElementById(lblId).textContent = kind === 'logo' ? 'Logo cargado ✓' : 'Portada cargada ✓';
-          if (kind === 'banner') {
-            const cb = document.getElementById('btn-emp-clear-banner');
-            if (cb) cb.style.display = 'inline-block';
+          document.getElementById(lblId).textContent = kind === 'logo' ? 'Cambiar Logo ✓' : 'Portada cargada ✓';
+          if (kind === 'logo') {
+            renderEmpresaLogoPreview(res.url);
+            if (pal && pal.primary) {
+              document.getElementById('emp-color').value = pal.primary;
+              document.getElementById('emp-accent-color').value = pal.accent;
+              document.getElementById('emp-palette-status').textContent = `Extraído del logo: ${pal.primary}`;
+            }
+          } else {
+            document.getElementById('btn-emp-clear-banner').style.display = 'inline-block';
           }
-          showToast('Imagen subida. Pulsa "Guardar Perfil de Empresa".');
+          markConfigDirty(true);
+          showToast(kind === 'logo'
+            ? 'Logo cargado y paleta extraída automáticamente. Pulsa "Guardar Configuración" arriba.'
+            : 'Portada cargada. Pulsa "Guardar Configuración" arriba.');
         } else {
           document.getElementById(lblId).textContent = 'Error al subir';
           showToast('Error: ' + (res.error || ''));
@@ -5210,71 +5199,31 @@
       input.value = '';
     }
 
-    async function saveEmpresaProfile() {
-      const nombre = document.getElementById('emp-nombre').value.trim();
-      if (!nombre) {
-        showToast('Escribe el nombre de la empresa o inmobiliaria.');
-        return;
+    function copyActiveEmpresaUrl() {
+      const slug = document.getElementById('emp-orig-slug').value || document.getElementById('emp-slug').value.trim();
+      if (!slug) return;
+      const url = getEmpresaPrettyUrl(slug);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast('Enlace copiado: ' + url)).catch(() => prompt('Copia el enlace:', url));
+      } else {
+        prompt('Copia el enlace:', url);
       }
-      const assignCurrent = document.getElementById('emp-assign-current').checked && CURRENT_PROJ ? CURRENT_PROJ.ID : '';
-
-      await runWithTimer('btn-save-empresa', 'Guardando perfil', async () => {
-        const res = await apiCall({
-          action: 'save_empresa_admin',
-          original_slug: document.getElementById('emp-orig-slug').value.trim(),
-          slug: document.getElementById('emp-slug').value.trim(),
-          nombre: nombre,
-          logo_url: document.getElementById('emp-logo-url').value.trim(),
-          banner_url: document.getElementById('emp-banner-url').value.trim(),
-          bio: document.getElementById('emp-bio').value.trim(),
-          whatsapp: document.getElementById('emp-wa').value.trim(),
-          ubicacion_web: document.getElementById('emp-web').value.trim(),
-          color: document.getElementById('emp-color').value,
-          tema_json: JSON.stringify({
-            primary: document.getElementById('emp-color').value,
-            accent: document.getElementById('emp-accent-color').value,
-            headerStyle: document.getElementById('emp-header-style').value,
-            pageBg: document.getElementById('emp-page-bg').value
-          }),
-          assign_project_id: assignCurrent
-        });
-        if (res.ok) {
-          if (assignCurrent && CURRENT_PROJ) CURRENT_PROJ.Empresa_Slug = res.slug;
-          clearEmpresaForm();
-          showToast(res.message || 'Perfil guardado');
-          if (CURRENT_PROJ) await selectProject(CURRENT_PROJ.ID);
-        } else {
-          showToast('Error: ' + (res.error || 'No se pudo guardar'));
-        }
-      });
     }
 
-    async function saveProjectEmpresaLink() {
-      if (!CURRENT_PROJ) return;
-      const slug = document.getElementById('proj-empresa-select').value;
-      await runWithTimer('btn-link-proj-empresa', 'Vinculando', async () => {
-        const res = await apiCall({
-          action: 'update_project_settings',
-          proyecto_id: CURRENT_PROJ.ID,
-          empresa_slug: slug
-        });
-        if (res.ok) {
-          CURRENT_PROJ.Empresa_Slug = slug;
-          renderEmpresasPanelUI();
-          showToast(slug ? `Proyecto vinculado al perfil /${slug}` : 'Proyecto desvinculado del perfil de empresa');
-        } else {
-          showToast('Error: ' + (res.error || ''));
-        }
-      });
+    function openActiveEmpresaUrl() {
+      const slug = document.getElementById('emp-orig-slug').value || document.getElementById('emp-slug').value.trim();
+      if (slug) window.open(getEmpresaPrettyUrl(slug), '_blank');
     }
 
-    async function deleteEmpresaProfile(slug) {
-      if (!confirm(`¿Eliminar el perfil de empresa "/${slug}"? Sus proyectos seguirán activos en el catálogo general.`)) return;
-      showToast('Eliminando perfil...');
+    async function deleteActiveEmpresaFromSelect() {
+      const slug = document.getElementById('emp-orig-slug').value.trim();
+      if (!slug) return;
+      if (!confirm(`¿Eliminar la marca "/${slug}"? Sus proyectos seguirán activos en el catálogo principal.`)) return;
+      showToast('Eliminando perfil de marca...');
       const res = await apiCall({ action: 'delete_empresa_admin', slug: slug });
       if (res.ok) {
         PROJECTS.forEach(p => { if (String(p.Empresa_Slug || '').toLowerCase() === slug.toLowerCase()) p.Empresa_Slug = ''; });
-        showToast(res.message || 'Perfil eliminado');
+        showToast(res.message || 'Marca eliminada');
         if (CURRENT_PROJ) await selectProject(CURRENT_PROJ.ID);
       } else {
         showToast('Error: ' + (res.error || ''));
@@ -5283,7 +5232,6 @@
 
     async function createDemoEliseumProfile() {
       if (!CURRENT_PROJ) return;
-      // Generar emblema limpio PNG en canvas para Inmobiliaria Elíseum para que tenga logo propio inmediato
       const c = document.createElement('canvas');
       c.width = 480; c.height = 160;
       const ctx = c.getContext('2d');
@@ -5307,7 +5255,7 @@
       ctx.fillText('GRUPO INMOBILIARIO', 164, 108);
       const pngBase64 = c.toDataURL('image/png').split(',')[1];
 
-      showToast('Creando demo Inmobiliaria Elíseum y subiendo su emblema...');
+      showToast('Creando demo Inmobiliaria Elíseum...');
       let logoUrl = '';
       const up = await apiCall({
         action: 'upload_media',
@@ -5330,28 +5278,22 @@
         bio: 'Desarrollos residenciales de alta plusvalía y asesoría patrimonial con visualización aérea interactiva en 360°.',
         whatsapp: CURRENT_PROJ.WhatsApp || '50499209833',
         ubicacion_web: CURRENT_PROJ.Ubicacion || 'Cortés, Honduras',
-        color: '#0A1931',
-        tema_json: JSON.stringify({ primary: '#0A1931', accent: '#10B981', headerStyle: 'blanco', pageBg: '#F8FAFC' }),
+        color: '#10274C',
+        tema_json: JSON.stringify({ primary: '#10274C', accent: '#1D4ED8', headerStyle: 'blanco', pageBg: '#F8FAFC', portfolioActive: true }),
         assign_project_id: CURRENT_PROJ.ID
       });
 
       if (res.ok) {
         CURRENT_PROJ.Empresa_Slug = res.slug;
         await selectProject(CURRENT_PROJ.ID);
-        showToast('¡Demo Inmobiliaria Elíseum creado (/eliseum) con tu proyecto activo vinculado!');
+        switchTab('config');
+        showToast('¡Demo Inmobiliaria Elíseum creado (/eliseum) y vinculado!');
       } else {
         showToast('Error al crear demo: ' + (res.error || ''));
       }
     }
 
-    // ---- CATÁLOGO DE MODELOS (CASAS, APARTAMENTOS Y EXTRAS) ----
-    function toggleModelosPanel() {
-      const card = document.getElementById('modelos-panel');
-      const chev = document.getElementById('mod-panel-chevron');
-      const isOpen = card.classList.toggle('open');
-      if (chev) chev.textContent = isOpen ? 'Ocultar ▲' : 'Configurar ▼';
-    }
-
+    // ---- CATÁLOGO DE MODELOS (EN MEMORIA -> GUARDADO CON BOTÓN MAESTRO) ----
     function populateModeloSceneDropdown() {
       const sel = document.getElementById('mod-escena-int');
       if (!sel) return;
@@ -5416,7 +5358,8 @@
           }
         } catch (e) {}
       }
-      showToast('Imagen(es) listas. Pulsa "Guardar Modelo".');
+      markConfigDirty(true);
+      showToast('Render(s) cargados. Pulsa "+ Añadir / Actualizar en Lista" o directo "Guardar Configuración" arriba.');
       input.value = '';
     }
 
@@ -5444,7 +5387,7 @@
       }
       if (!box) return;
       if (!PROJ_MODELOS.length) {
-        box.innerHTML = '<div style="font-size:0.77rem;color:var(--slate-500);padding:6px 2px;">Sin modelos registrados. La pestaña de Modelos permanece oculta para mantener limpia la vista del comprador.</div>';
+        box.innerHTML = '<div style="font-size:0.76rem;color:var(--slate-500);padding:6px 2px;">Sin modelos registrados (pestaña Modelos oculta al público).</div>';
         return;
       }
 
@@ -5466,7 +5409,7 @@
             </div>
             <div class="asesor-actions">
               <button type="button" class="btn-mini" style="background:var(--cobalt);color:#fff;" onclick="editModeloItem('${safeId}')">Editar</button>
-              <button type="button" class="btn-mini" style="background:#FEE2E2;color:#B91C1C;" onclick="deleteModeloItem('${safeId}')">Borrar</button>
+              <button type="button" class="btn-mini" style="background:#FEE2E2;color:#B91C1C;" onclick="removeStagedModelo('${safeId}')">Quitar</button>
             </div>
           </div>
         `;
@@ -5488,51 +5431,197 @@
       renderModeloThumbs();
     }
 
-    async function saveModeloItem() {
-      if (!CURRENT_PROJ) return;
+    function stageModeloInList(silentIfEmpty) {
+      const origId = document.getElementById('mod-orig-id').value.trim();
       const nombre = document.getElementById('mod-nombre').value.trim();
       if (!nombre) {
-        showToast('Ingresa el nombre del modelo o extra.');
-        return;
+        if (!silentIfEmpty) showToast('Escribe el nombre del modelo o extra.');
+        return false;
+      }
+      const cat = document.getElementById('mod-categoria').value;
+      const area = Number(document.getElementById('mod-area').value || 0);
+      const precio = Number(document.getElementById('mod-precio').value || 0);
+      const desc = document.getElementById('mod-desc').value.trim();
+      const escInt = document.getElementById('mod-escena-int').value;
+      const fotos = document.getElementById('mod-fotos-urls').value.trim();
+
+      if (origId) {
+        const existing = PROJ_MODELOS.find(x => x.Modelo_ID === origId);
+        if (existing) {
+          existing.Nombre = nombre;
+          existing.Categoria = cat;
+          existing.Area_m2 = area;
+          existing.Precio = precio;
+          existing.Descripcion = desc;
+          existing.Escena_Interior_ID = escInt;
+          existing.Fotos_URL = fotos;
+        }
+      } else {
+        let baseId = slugifyLocalAdmin(nombre) || ('modelo-' + Date.now());
+        let finalId = baseId;
+        let sfx = 2;
+        while (PROJ_MODELOS.some(x => x.Modelo_ID.toLowerCase() === finalId)) {
+          finalId = baseId + '-' + sfx;
+          sfx++;
+        }
+        PROJ_MODELOS.push({
+          Modelo_ID: finalId,
+          Nombre: nombre,
+          Categoria: cat,
+          Area_m2: area,
+          Precio: precio,
+          Fotos_URL: fotos,
+          Descripcion: desc,
+          Escena_Interior_ID: escInt
+        });
       }
 
-      await runWithTimer('btn-save-modelo', 'Guardando', async () => {
-        const res = await apiCall({
-          action: 'save_modelo',
-          proyecto_id: CURRENT_PROJ.ID,
-          original_id: document.getElementById('mod-orig-id').value.trim(),
-          nombre: nombre,
-          categoria: document.getElementById('mod-categoria').value,
-          area_m2: Number(document.getElementById('mod-area').value || 0),
-          precio: Number(document.getElementById('mod-precio').value || 0),
-          descripcion: document.getElementById('mod-desc').value.trim(),
-          escena_interior_id: document.getElementById('mod-escena-int').value,
-          fotos_url: document.getElementById('mod-fotos-urls').value.trim()
-        });
-        if (res.ok) {
-          showToast(res.message || 'Modelo guardado');
-          clearModeloForm();
-          await selectProject(CURRENT_PROJ.ID);
-        } else {
-          showToast('Error: ' + (res.error || 'No se pudo guardar'));
-        }
-      });
+      clearModeloForm();
+      renderModelosList();
+      markConfigDirty(true);
+      if (!silentIfEmpty) showToast('Modelo listo en la lista. Pulsa "Guardar Configuración" arriba para confirmar.');
+      return true;
     }
 
-    async function deleteModeloItem(modId) {
-      if (!confirm('¿Eliminar este modelo del catálogo del proyecto?')) return;
-      showToast('Eliminando modelo...');
-      const res = await apiCall({
-        action: 'delete_modelo',
-        proyecto_id: CURRENT_PROJ.ID,
-        modelo_id: modId
-      });
-      if (res.ok) {
-        showToast('Modelo eliminado');
-        await selectProject(CURRENT_PROJ.ID);
-      } else {
-        showToast('Error: ' + (res.error || ''));
+    function removeStagedModelo(modId) {
+      PROJ_MODELOS = PROJ_MODELOS.filter(x => x.Modelo_ID !== modId);
+      renderModelosList();
+      markConfigDirty(true);
+      showToast('Modelo quitado de la lista. Pulsa "Guardar Configuración" arriba para confirmar.');
+    }
+
+    // ---- BOTÓN ÚNICO MAESTRO: GUARDAR TODA LA CONFIGURACIÓN DE ESTA PESTAÑA ----
+    async function saveUnifiedProjectConfig() {
+      if (!CURRENT_PROJ) return;
+
+      if (document.getElementById('as-nombre').value.trim() && document.getElementById('as-wa').value.trim()) {
+        stageAsesorInList(true);
       }
+      if (document.getElementById('mod-nombre').value.trim()) {
+        stageModeloInList(true);
+      }
+
+      const effectiveSuper = (USER_ROLE === 'superadmin' && !SIMULATE_GESTOR_MODE);
+      const mapsUrl = document.getElementById('proj-maps-url').value.trim();
+      const whatsapp = document.getElementById('proj-whatsapp').value.trim();
+      const showSoldFlag = document.getElementById('proj-show-sold-price').checked ? 'SI' : 'NO';
+      const modPrecio = document.getElementById('proj-mod-precio').value || 'terreno';
+      const leyPrecio = document.getElementById('proj-leyenda-precio').value.trim();
+
+      const calcActivo = document.getElementById('calc-activo-chk').checked ? 'SI' : 'NO';
+      const calcPrima = Number(document.getElementById('calc-prima-pct').value || 20);
+      const calcTasa = Number(document.getElementById('calc-tasa-anual').value || 10);
+      const calcPlazo = Number(document.getElementById('calc-plazo-anios').value || 10);
+      const agendaUrl = document.getElementById('proj-agenda-url').value.trim();
+
+      const payload = {
+        action: 'save_unified_project_config',
+        proyecto_id: CURRENT_PROJ.ID,
+        maps_url: mapsUrl,
+        whatsapp: whatsapp,
+        mostrar_precio_vendido: showSoldFlag,
+        modalidad_precio: modPrecio,
+        leyenda_precio: leyPrecio,
+        calc_activo: calcActivo,
+        calc_prima_pct: calcPrima,
+        calc_tasa_anual: calcTasa,
+        calc_plazo_anios: calcPlazo,
+        agenda_url: agendaUrl,
+        asesores_list: PROJ_ASESORES,
+        modelos_list: PROJ_MODELOS
+      };
+
+      if (effectiveSuper) {
+        payload.editor_email = document.getElementById('proj-editors-email').value.trim();
+        payload.pdf_activo = document.getElementById('pdf-activo-chk').checked ? 'SI' : 'NO';
+        payload.pdf_tema = document.getElementById('pdf-tema-select').value || 'claro';
+
+        const empSelVal = document.getElementById('proj-empresa-select').value;
+        if (empSelVal) {
+          const empNombre = document.getElementById('emp-nombre').value.trim();
+          if (!empNombre) {
+            showToast('Escribe el nombre de la Inmobiliaria / Marca o selecciona "Sin empresa vinculada".');
+            document.getElementById('emp-nombre').focus();
+            return;
+          }
+          const empPrimary = document.getElementById('emp-color').value || '#0A1931';
+          const empAccent = document.getElementById('emp-accent-color').value || deriveAccentHexAdmin(empPrimary);
+          const empHeaderStyle = document.getElementById('emp-header-style').value || 'blanco';
+          const empPortActive = document.getElementById('emp-portfolio-active').checked;
+
+          payload.empresa_data = {
+            original_slug: document.getElementById('emp-orig-slug').value.trim(),
+            slug: document.getElementById('emp-slug').value.trim(),
+            nombre: empNombre,
+            logo_url: document.getElementById('emp-logo-url').value.trim(),
+            banner_url: document.getElementById('emp-banner-url').value.trim(),
+            bio: document.getElementById('emp-bio').value.trim(),
+            whatsapp: document.getElementById('emp-wa').value.trim(),
+            ubicacion_web: document.getElementById('emp-web').value.trim(),
+            color: empPrimary,
+            tema_json: JSON.stringify({
+              primary: empPrimary,
+              accent: empAccent,
+              headerStyle: empHeaderStyle,
+              pageBg: '#F8FAFC',
+              portfolioActive: empPortActive
+            })
+          };
+
+          const useOverride = document.getElementById('chk-override-proj-logo').checked;
+          if (useOverride) {
+            payload.inmobiliaria_nombre = document.getElementById('pdf-inm-nombre').value.trim();
+            payload.inmobiliaria_info = document.getElementById('pdf-inm-info').value.trim();
+            payload.inmobiliaria_logo = document.getElementById('pdf-inm-logo').value.trim();
+            payload.pdf_color = document.getElementById('pdf-color-picker').value || empPrimary;
+          } else {
+            payload.inmobiliaria_nombre = '';
+            payload.inmobiliaria_info = '';
+            payload.inmobiliaria_logo = '';
+            payload.pdf_color = '#0A1931';
+          }
+        } else {
+          payload.empresa_slug = '';
+          payload.inmobiliaria_nombre = document.getElementById('pdf-inm-nombre').value.trim();
+          payload.inmobiliaria_info = document.getElementById('pdf-inm-info').value.trim();
+          payload.inmobiliaria_logo = document.getElementById('pdf-inm-logo').value.trim();
+          payload.pdf_color = document.getElementById('pdf-color-picker').value || '#0A1931';
+        }
+      }
+
+      await runWithTimer('btn-save-all-config', 'Guardando todo', async () => {
+        const res = await apiCall(payload);
+        if (res.ok) {
+          CURRENT_PROJ.Maps_URL = mapsUrl;
+          CURRENT_PROJ.WhatsApp = whatsapp.replace(/\D/g, '');
+          CURRENT_PROJ.Mostrar_Precio_Vendido = showSoldFlag;
+          CURRENT_PROJ.Modalidad_Precio = modPrecio;
+          CURRENT_PROJ.Leyenda_Precio = leyPrecio;
+          CURRENT_PROJ.Calc_Activo = calcActivo;
+          CURRENT_PROJ.Calc_Prima_Pct = calcPrima;
+          CURRENT_PROJ.Calc_Tasa_Anual = calcTasa;
+          CURRENT_PROJ.Calc_Plazo_Anios = calcPlazo;
+          CURRENT_PROJ.Agenda_URL = agendaUrl;
+
+          if (effectiveSuper) {
+            CURRENT_PROJ.Editor_Email = payload.editor_email;
+            CURRENT_PROJ.PDF_Activo = payload.pdf_activo;
+            CURRENT_PROJ.PDF_Tema = payload.pdf_tema;
+            CURRENT_PROJ.Empresa_Slug = res.empresa_slug !== undefined ? res.empresa_slug : (payload.empresa_slug || '');
+            CURRENT_PROJ.Inmobiliaria_Nombre = payload.inmobiliaria_nombre || '';
+            CURRENT_PROJ.Inmobiliaria_Info = payload.inmobiliaria_info || '';
+            CURRENT_PROJ.Inmobiliaria_Logo = payload.inmobiliaria_logo || '';
+            CURRENT_PROJ.PDF_Color = payload.pdf_color || '#0A1931';
+          }
+
+          markConfigDirty(false);
+          await selectProject(CURRENT_PROJ.ID);
+          switchTab('config');
+          showToast(res.message || '¡Toda la configuración se guardó correctamente!');
+        } else {
+          showToast('Error: ' + (res.error || 'No se pudo guardar la configuración'));
+        }
+      });
     }
 
     // ---- VIDEO-TUTORIAL EMBEBIDO PARA GESTORES ----

@@ -242,6 +242,24 @@
       font-size: 0.76rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
     }
     .btn-demo-eliseum:hover { color: #fff; border-color: #fff; }
+    .btn-preview-gestor {
+      background: #FEF3C7; color: #92400E; border: 1.5px solid #F59E0B;
+      padding: 7px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 800;
+      cursor: pointer; display: none; align-items: center; gap: 6px;
+    }
+    .btn-preview-gestor:hover { background: #F59E0B; color: #fff; }
+    .btn-preview-gestor svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.2; fill: none; }
+    .gestor-preview-banner {
+      display: none; background: linear-gradient(90deg, #92400E 0%, #B45309 100%);
+      color: #FFFBEB; padding: 10px 22px; font-size: 0.83rem; font-weight: 700;
+      align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      border-bottom: 1px solid #F59E0B;
+    }
+    .btn-exit-gestor-sim {
+      background: #FFFFFF; color: #92400E; border: none; padding: 6px 13px;
+      border-radius: 8px; font-size: 0.78rem; font-weight: 800; cursor: pointer;
+    }
+    .btn-exit-gestor-sim:hover { background: #FEF3C7; }
 
     .pano-bottom-actions {
       position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 40;
@@ -641,6 +659,10 @@
         <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
         <span>Tutorial</span>
       </button>
+      <button id="btn-preview-gestor" type="button" class="btn-preview-gestor" onclick="toggleGestorPreview(true)">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        <span>Ver como Gestor</span>
+      </button>
       <button class="btn-preview-client" onclick="openClientPreview()">
         <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
         <span>Ver como Cliente</span>
@@ -650,6 +672,11 @@
       <button class="btn-logout" onclick="logout()">Cerrar sesión</button>
     </div>
   </header>
+
+  <div id="gestor-preview-banner" class="gestor-preview-banner">
+    <span>Vista Previa: Modo Gestor — Así ve exactamente este panel un cliente o gestor autorizado (solo sus proyectos y herramientas permitidas).</span>
+    <button type="button" class="btn-exit-gestor-sim" onclick="toggleGestorPreview(false)">← Volver a Modo Admin IRE</button>
+  </div>
 
   <div id="login-screen" class="login-wrap">
     <div class="login-card">
@@ -838,7 +865,7 @@
             <textarea id="emp-bio" class="form-ctrl" rows="2" placeholder="Desarrollos residenciales exclusivos y asesoría patrimonial en la zona norte."></textarea>
           </div>
 
-          <div class="two-cols" style="align-items:center;">
+          <div class="two-cols" style="align-items:start;">
             <div>
               <label class="field-lbl">Logo de la Empresa</label>
               <input type="hidden" id="emp-logo-url" value="" />
@@ -848,25 +875,61 @@
               </label>
             </div>
             <div>
-              <label class="field-lbl">Banner Fondo (Opcional)</label>
+              <label class="field-lbl">Banner Portada (Opcional — sin portada usa cabecera limpia)</label>
               <input type="hidden" id="emp-banner-url" value="" />
-              <label class="upload-zone" style="padding:8px;font-size:0.75rem;">
-                <span id="emp-banner-lbl">Subir Portada</span>
-                <input type="file" accept="image/*" style="display:none;" onchange="handleEmpresaMediaUpload(this, 'banner')" />
-              </label>
+              <div style="display:flex;gap:5px;align-items:center;">
+                <label class="upload-zone" style="padding:8px;font-size:0.75rem;flex:1;">
+                  <span id="emp-banner-lbl">Subir Portada</span>
+                  <input type="file" accept="image/*" style="display:none;" onchange="handleEmpresaMediaUpload(this, 'banner')" />
+                </label>
+                <button id="btn-emp-clear-banner" type="button" class="btn-logout" style="padding:7px 8px;font-size:0.7rem;display:none;" onclick="clearEmpresaBanner()">Quitar</button>
+              </div>
             </div>
           </div>
 
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-            <div style="display:flex;align-items:center;gap:7px;">
-              <label class="field-lbl" style="margin:0;">Color Marca:</label>
-              <input type="color" id="emp-color" class="pdf-color-input" value="#0A1931" />
+          <div style="background:#fff;border:1px solid var(--slate-200);border-radius:10px;padding:10px 11px;display:flex;flex-direction:column;gap:8px;">
+            <div style="font-size:0.75rem;font-weight:800;color:var(--navy);">Paleta de Colores del Perfil (Personalizable por Empresa)</div>
+            <div class="two-cols">
+              <div>
+                <label class="field-lbl">Color Principal (Marca / Botones)</label>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <input type="color" id="emp-color" class="pdf-color-input" value="#0A1931" />
+                  <span style="font-size:0.7rem;color:var(--slate-500);">Títulos y tarjetas</span>
+                </div>
+              </div>
+              <div>
+                <label class="field-lbl">Color de Acento (CTA / Contacto)</label>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <input type="color" id="emp-accent-color" class="pdf-color-input" value="#10B981" />
+                  <span style="font-size:0.7rem;color:var(--slate-500);">Botón WhatsApp</span>
+                </div>
+              </div>
             </div>
-            <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.76rem;font-weight:700;color:var(--navy);cursor:pointer;">
-              <input type="checkbox" id="emp-assign-current" checked style="accent-color:var(--cobalt);" />
-              <span>Asignar proyecto activo a esta empresa</span>
-            </label>
+            <div class="two-cols">
+              <div>
+                <label class="field-lbl">Fondo de Cabecera (sin portada)</label>
+                <select id="emp-header-style" class="form-ctrl" style="padding:7px 9px;font-size:0.79rem;">
+                  <option value="blanco">Blanco limpio (Recomendado)</option>
+                  <option value="tinte">Tinte suave de marca</option>
+                  <option value="oscuro">Oscuro corporativo</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-lbl">Fondo General de Página</label>
+                <div style="display:flex;align-items:center;gap:5px;">
+                  <input type="color" id="emp-page-bg" class="pdf-color-input" value="#F8FAFC" />
+                  <button type="button" class="color-swatch-btn" style="background:#FFFFFF;" title="Blanco puro" onclick="document.getElementById('emp-page-bg').value='#FFFFFF'"></button>
+                  <button type="button" class="color-swatch-btn" style="background:#F8FAFC;" title="Gris perla" onclick="document.getElementById('emp-page-bg').value='#F8FAFC'"></button>
+                  <button type="button" class="color-swatch-btn" style="background:#FAF9F6;" title="Arena suave" onclick="document.getElementById('emp-page-bg').value='#FAF9F6'"></button>
+                </div>
+              </div>
+            </div>
           </div>
+
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.76rem;font-weight:700;color:var(--navy);cursor:pointer;">
+            <input type="checkbox" id="emp-assign-current" checked style="accent-color:var(--cobalt);" />
+            <span>Asignar proyecto activo a esta empresa</span>
+          </label>
 
           <div style="display:flex;gap:8px;margin-top:2px;">
             <button id="btn-save-empresa" type="button" class="btn-save-row" style="flex:1.6;padding:9px 12px;" onclick="saveEmpresaProfile()">Guardar Perfil de Empresa</button>
@@ -1579,6 +1642,13 @@
         <input type="url" id="np-maps" class="form-ctrl" placeholder="https://maps.app.goo.gl/..." />
       </div>
 
+      <div>
+        <label class="field-lbl">Vincular a Perfil de Inmobiliaria / Desarrolladora (opcional)</label>
+        <select id="np-empresa-slug" class="form-ctrl">
+          <option value="">— Sin perfil de empresa (solo catálogo IRE) —</option>
+        </select>
+      </div>
+
       <div style="background:var(--slate-50);border:1px solid var(--slate-200);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:9px;">
         <div style="font-size:0.8rem;font-weight:800;color:var(--navy);">Identidad de la Residencial / Inmobiliaria (Pantalla de Carga 360° y Ficha PDF)</div>
 
@@ -1736,6 +1806,7 @@
     let ALL_EMPRESAS = [];
     let PROJ_MODELOS = [];
     let ADMIN_TUTORIAL_URL = '';
+    let SIMULATE_GESTOR_MODE = false;
     let PENDING_YAW_SHIFT = 0;
     let ACTIVE_SCENE = 'principal';
     let LOTS_ACTIVE_SCENE = 'principal';
@@ -1938,7 +2009,7 @@
 
     function updatePublishToggleUI() {
       const sel = document.getElementById('proj-visibility-select');
-      if (!sel || USER_ROLE !== 'superadmin' || !CURRENT_PROJ) return;
+      if (!sel || USER_ROLE !== 'superadmin' || SIMULATE_GESTOR_MODE || !CURRENT_PROJ) { if (sel) sel.style.display = 'none'; return; }
       sel.style.display = 'inline-block';
       const stLow = String(CURRENT_PROJ.Estado || 'Borrador').trim().toLowerCase();
       if (stLow === 'activo') {
@@ -2021,6 +2092,11 @@
       document.getElementById('np-logo-preview-img').src = '';
       document.getElementById('np-logo-preview-box').style.display = 'none';
       document.getElementById('np-btn-clear-logo').style.display = 'none';
+      const npEmpSel = document.getElementById('np-empresa-slug');
+      if (npEmpSel) {
+        npEmpSel.innerHTML = '<option value="">— Sin perfil de empresa (solo catálogo IRE) —</option>' +
+          ALL_EMPRESAS.map(e => `<option value="${e.Slug}">${e.Nombre} (/${e.Slug})</option>`).join('');
+      }
       document.getElementById('new-project-modal').style.display = 'flex';
     }
 
@@ -2165,6 +2241,7 @@
           inmobiliaria_logo: document.getElementById('np-inm-logo').value.trim(),
           inmobiliaria_info: document.getElementById('np-inm-info').value.trim(),
           pdf_activo: document.getElementById('np-pdf-activo').checked ? 'SI' : 'NO',
+          empresa_slug: (document.getElementById('np-empresa-slug') && document.getElementById('np-empresa-slug').value) || '',
           estado: 'Borrador'
         });
 
@@ -2327,27 +2404,10 @@
       document.getElementById('workspace').style.display = 'block';
       document.getElementById('user-chip').style.display = 'flex';
       document.getElementById('user-email-lbl').textContent = USER_EMAIL;
-      document.getElementById('role-badge').textContent = USER_ROLE === 'superadmin' ? 'Admin IRE' : 'Gestor';
-
       if (USER_ROLE === 'superadmin') {
-        document.getElementById('tab-escenas').style.display = 'inline-block';
-        document.getElementById('tab-rotulos').style.display = 'inline-block';
-        document.getElementById('btn-open-new-proj').style.display = 'inline-block';
-        document.getElementById('settings-editors-wrap').style.display = 'flex';
-        document.getElementById('settings-bar').classList.remove('gestor-layout');
-        document.getElementById('pdf-brand-panel').style.display = 'block';
-        document.getElementById('empresas-panel').style.display = 'block';
-        document.getElementById('btn-tutorial-top').style.display = 'inline-flex';
-        document.getElementById('lots-cenital-bar').style.display = 'flex';
         buildIconPickerGrid();
-      } else {
-        document.getElementById('settings-editors-wrap').style.display = 'none';
-        document.getElementById('settings-bar').classList.add('gestor-layout');
-        document.getElementById('pdf-brand-panel').style.display = 'none';
-        document.getElementById('empresas-panel').style.display = 'none';
-        document.getElementById('btn-tutorial-top').style.display = ADMIN_TUTORIAL_URL ? 'inline-flex' : 'none';
-        document.getElementById('lots-cenital-bar').style.display = 'none';
       }
+      applyRoleVisibilityUI();
 
       renderProjectSelectOptions();
       const urlParams = new URLSearchParams(window.location.search);
@@ -2363,6 +2423,57 @@
       if (openCreate === '1' && USER_ROLE === 'superadmin') {
         openNewProjectModal();
       }
+    }
+
+    function applyRoleVisibilityUI() {
+      const effectiveSuper = (USER_ROLE === 'superadmin' && !SIMULATE_GESTOR_MODE);
+      const badge = document.getElementById('role-badge');
+      const banner = document.getElementById('gestor-preview-banner');
+      const btnSim = document.getElementById('btn-preview-gestor');
+
+      if (badge) {
+        badge.textContent = SIMULATE_GESTOR_MODE ? 'Gestor (Vista Previa)' : (USER_ROLE === 'superadmin' ? 'Admin IRE' : 'Gestor');
+      }
+      if (banner) banner.style.display = SIMULATE_GESTOR_MODE ? 'flex' : 'none';
+      if (btnSim) btnSim.style.display = (USER_ROLE === 'superadmin' && !SIMULATE_GESTOR_MODE) ? 'inline-flex' : 'none';
+
+      if (effectiveSuper) {
+        document.getElementById('tab-escenas').style.display = 'inline-block';
+        document.getElementById('tab-rotulos').style.display = 'inline-block';
+        document.getElementById('btn-open-new-proj').style.display = 'inline-block';
+        document.getElementById('settings-editors-wrap').style.display = 'flex';
+        document.getElementById('settings-bar').classList.remove('gestor-layout');
+        document.getElementById('pdf-brand-panel').style.display = 'block';
+        document.getElementById('empresas-panel').style.display = 'block';
+        document.getElementById('btn-tutorial-top').style.display = 'inline-flex';
+        document.getElementById('lots-cenital-bar').style.display = 'flex';
+        updatePublishToggleUI();
+      } else {
+        document.getElementById('tab-escenas').style.display = 'none';
+        document.getElementById('tab-rotulos').style.display = 'none';
+        document.getElementById('btn-open-new-proj').style.display = 'none';
+        document.getElementById('proj-visibility-select').style.display = 'none';
+        document.getElementById('settings-editors-wrap').style.display = 'none';
+        document.getElementById('settings-bar').classList.add('gestor-layout');
+        document.getElementById('pdf-brand-panel').style.display = 'none';
+        document.getElementById('empresas-panel').style.display = 'none';
+        document.getElementById('btn-tutorial-top').style.display = ADMIN_TUTORIAL_URL ? 'inline-flex' : 'none';
+        document.getElementById('lots-cenital-bar').style.display = 'none';
+      }
+    }
+
+    function toggleGestorPreview(enable) {
+      if (USER_ROLE !== 'superadmin') return;
+      SIMULATE_GESTOR_MODE = Boolean(enable);
+      if (SIMULATE_GESTOR_MODE) {
+        const escVis = document.getElementById('view-escenas').style.display !== 'none';
+        const rotVis = document.getElementById('view-rotulos').style.display !== 'none';
+        if (escVis || rotVis) switchTab('lotes');
+      }
+      applyRoleVisibilityUI();
+      showToast(SIMULATE_GESTOR_MODE
+        ? 'Vista previa de Gestor activada: así ven el panel tus clientes.'
+        : 'Regresaste a tu modo completo Admin IRE.');
     }
 
     function logout() {
@@ -2496,7 +2607,8 @@
               Bio: String(r.cells[4] || '').trim(),
               WhatsApp: String(r.cells[5] || '').trim(),
               Color: String(r.cells[6] || '#0A1931').trim(),
-              Ubicacion_Web: String(r.cells[7] || '').trim()
+              Ubicacion_Web: String(r.cells[7] || '').trim(),
+              Tema_JSON: String(r.cells[8] || '').trim()
             }))
         : [];
 
@@ -4972,6 +5084,26 @@
       window.open(getEmpresaPrettyUrl(slug), '_blank');
     }
 
+    function parseEmpresaThemeAdmin(emp) {
+      const defPrimary = (emp && /^#[0-9A-Fa-f]{6}$/.test(emp.Color)) ? emp.Color : '#0A1931';
+      let parsed = {};
+      try { if (emp && emp.Tema_JSON) parsed = JSON.parse(emp.Tema_JSON); } catch (e) {}
+      return {
+        primary: /^#[0-9A-Fa-f]{6}$/.test(parsed.primary || '') ? parsed.primary : defPrimary,
+        accent: /^#[0-9A-Fa-f]{6}$/.test(parsed.accent || '') ? parsed.accent : '#10B981',
+        headerStyle: ['blanco', 'tinte', 'oscuro'].includes(String(parsed.headerStyle || '').toLowerCase()) ? String(parsed.headerStyle).toLowerCase() : 'blanco',
+        pageBg: /^#[0-9A-Fa-f]{6}$/.test(parsed.pageBg || '') ? parsed.pageBg : '#F8FAFC'
+      };
+    }
+
+    function clearEmpresaBanner() {
+      document.getElementById('emp-banner-url').value = '';
+      document.getElementById('emp-banner-lbl').textContent = 'Subir Portada';
+      const btn = document.getElementById('btn-emp-clear-banner');
+      if (btn) btn.style.display = 'none';
+      showToast('Portada quitada. Pulsa "Guardar Perfil de Empresa" para confirmar.');
+    }
+
     function clearEmpresaForm() {
       document.getElementById('emp-orig-slug').value = '';
       document.getElementById('emp-nombre').value = '';
@@ -4983,13 +5115,19 @@
       document.getElementById('emp-banner-url').value = '';
       document.getElementById('emp-logo-lbl').textContent = 'Subir Logo PNG/JPG';
       document.getElementById('emp-banner-lbl').textContent = 'Subir Portada';
+      const cb = document.getElementById('btn-emp-clear-banner');
+      if (cb) cb.style.display = 'none';
       document.getElementById('emp-color').value = '#0A1931';
+      document.getElementById('emp-accent-color').value = '#10B981';
+      document.getElementById('emp-header-style').value = 'blanco';
+      document.getElementById('emp-page-bg').value = '#F8FAFC';
       document.getElementById('emp-form-title').textContent = 'Crear / Editar Perfil de Inmobiliaria';
     }
 
     function editEmpresaProfile(slug) {
       const emp = ALL_EMPRESAS.find(e => e.Slug === slug);
       if (!emp) return;
+      const th = parseEmpresaThemeAdmin(emp);
       document.getElementById('emp-orig-slug').value = emp.Slug;
       document.getElementById('emp-nombre').value = emp.Nombre;
       document.getElementById('emp-slug').value = emp.Slug;
@@ -5000,7 +5138,12 @@
       document.getElementById('emp-banner-url').value = emp.Banner_URL || '';
       document.getElementById('emp-logo-lbl').textContent = emp.Logo_URL ? 'Logo cargado ✓' : 'Subir Logo PNG/JPG';
       document.getElementById('emp-banner-lbl').textContent = emp.Banner_URL ? 'Portada cargada ✓' : 'Subir Portada';
-      document.getElementById('emp-color').value = /^#[0-9A-Fa-f]{6}$/.test(emp.Color) ? emp.Color : '#0A1931';
+      const cb = document.getElementById('btn-emp-clear-banner');
+      if (cb) cb.style.display = emp.Banner_URL ? 'inline-block' : 'none';
+      document.getElementById('emp-color').value = th.primary;
+      document.getElementById('emp-accent-color').value = th.accent;
+      document.getElementById('emp-header-style').value = th.headerStyle;
+      document.getElementById('emp-page-bg').value = th.pageBg;
       document.getElementById('emp-form-title').textContent = `Editando Perfil: ${emp.Nombre}`;
     }
 
@@ -5025,6 +5168,10 @@
         if (res.ok && res.url) {
           document.getElementById(urlId).value = res.url;
           document.getElementById(lblId).textContent = kind === 'logo' ? 'Logo cargado ✓' : 'Portada cargada ✓';
+          if (kind === 'banner') {
+            const cb = document.getElementById('btn-emp-clear-banner');
+            if (cb) cb.style.display = 'inline-block';
+          }
           showToast('Imagen subida. Pulsa "Guardar Perfil de Empresa".');
         } else {
           document.getElementById(lblId).textContent = 'Error al subir';
@@ -5056,6 +5203,12 @@
           whatsapp: document.getElementById('emp-wa').value.trim(),
           ubicacion_web: document.getElementById('emp-web').value.trim(),
           color: document.getElementById('emp-color').value,
+          tema_json: JSON.stringify({
+            primary: document.getElementById('emp-color').value,
+            accent: document.getElementById('emp-accent-color').value,
+            headerStyle: document.getElementById('emp-header-style').value,
+            pageBg: document.getElementById('emp-page-bg').value
+          }),
           assign_project_id: assignCurrent
         });
         if (res.ok) {
@@ -5146,11 +5299,12 @@
         slug: 'eliseum',
         nombre: 'Inmobiliaria Elíseum',
         logo_url: logoUrl || (existingEliseum ? existingEliseum.Logo_URL : ''),
-        banner_url: CURRENT_PROJ.Miniatura_2D || CURRENT_PROJ.Imagen_360 || '',
+        banner_url: '',
         bio: 'Desarrollos residenciales de alta plusvalía y asesoría patrimonial con visualización aérea interactiva en 360°.',
         whatsapp: CURRENT_PROJ.WhatsApp || '50499209833',
         ubicacion_web: CURRENT_PROJ.Ubicacion || 'Cortés, Honduras',
         color: '#0A1931',
+        tema_json: JSON.stringify({ primary: '#0A1931', accent: '#10B981', headerStyle: 'blanco', pageBg: '#F8FAFC' }),
         assign_project_id: CURRENT_PROJ.ID
       });
 

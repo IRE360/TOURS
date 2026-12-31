@@ -735,6 +735,36 @@
     .btn-icon-top:hover { background: var(--cobalt); border-color: rgba(255,255,255,0.55); }
     .btn-icon-top svg { width: 16px; height: 16px; stroke: #E2E8F0; stroke-width: 2.1; fill: none; display: block; }
 
+    /* MENÚ DESPLEGABLE LIMPIO (3 RAYITAS) EN VISOR 360° */
+    .viewer-menu-wrap { position: relative; display: inline-flex; }
+    .btn-viewer-menu {
+      background: rgba(10, 25, 49, 0.9); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.28);
+      padding: 8px 13px; border-radius: 10px; font-weight: 700; font-size: 0.81rem; cursor: pointer;
+      backdrop-filter: blur(6px); display: inline-flex; align-items: center; gap: 7px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-viewer-menu:hover, .viewer-menu-wrap.open .btn-viewer-menu {
+      background: var(--cobalt); border-color: var(--sky);
+    }
+    .btn-viewer-menu svg { width: 16px; height: 16px; stroke: #FFFFFF; stroke-width: 2.2; fill: none; flex-shrink: 0; }
+    .viewer-menu-dropdown {
+      display: none; position: absolute; top: calc(100% + 8px); left: 0; min-width: 242px; z-index: 260;
+      background: rgba(10, 25, 49, 0.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.36); border-radius: 14px; padding: 6px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5); flex-direction: column; gap: 3px;
+    }
+    .viewer-menu-wrap.open .viewer-menu-dropdown { display: flex; }
+    .vm-item {
+      width: 100%; background: transparent; border: none; color: #F1F5F9; text-decoration: none;
+      padding: 10px 12px; border-radius: 9px; font-size: 0.82rem; font-weight: 700;
+      display: flex; align-items: center; gap: 10px; cursor: pointer; text-align: left;
+      transition: background 0.16s, color 0.16s;
+    }
+    .vm-item:hover { background: rgba(56, 189, 248, 0.18); color: #FFFFFF; }
+    .vm-item:disabled { opacity: 0.6; cursor: not-allowed; }
+    .vm-item svg { width: 16px; height: 16px; stroke: var(--sky); stroke-width: 2.1; fill: none; flex-shrink: 0; }
+    .vm-sep { height: 1px; background: rgba(255,255,255,0.12); margin: 3px 6px; }
+
     .empresa-proj-switcher {
       display: none; background: rgba(10, 25, 49, 0.9); color: #FFFFFF;
       border: 1px solid rgba(56, 189, 248, 0.5); padding: 7px 11px; border-radius: 10px;
@@ -1187,6 +1217,10 @@
       }
       .btn-icon-top { padding: 5px 6px; }
       .btn-icon-top svg { width: 12.5px; height: 12.5px; }
+      .btn-viewer-menu { padding: 5px 8px; font-size: 0.64rem; border-radius: 8px; gap: 4px; background: rgba(10, 25, 49, 0.78); }
+      .btn-viewer-menu svg { width: 13px; height: 13px; }
+      .viewer-menu-dropdown { left: auto; right: 0; min-width: 220px; }
+      .vm-item { font-size: 0.77rem; padding: 9px 10px; }
       .empresa-proj-switcher { padding: 4px 7px; font-size: 0.62rem; max-width: 135px; border-radius: 8px; }
       .modelos-lbl-full { display: none; }
       .modelos-lbl-short { display: inline; }
@@ -1647,13 +1681,6 @@
     <div class="viewer-topbar">
       <div class="topbar-left-group">
         <button class="btn-back" onclick="exitViewer()" data-i18n="v_back">← Catálogo</button>
-        <button class="btn-vr" onclick="enterVRMode()" title="Vista VR / Lentes VR" aria-label="Vista VR">
-          <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="3"></rect><circle cx="8" cy="12" r="2.1"></circle><circle cx="16" cy="12" r="2.1"></circle><path d="M10.5 15l1.5-1.5 1.5 1.5"></path></svg>
-        </button>
-        <a id="btn-maps-top" class="btn-maps-top" href="#" target="_blank" rel="noopener" style="display:none;">
-          <svg viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"></path><circle cx="12" cy="11" r="2.2"></circle></svg>
-          <span data-i18n="v_maps">Ubicación</span>
-        </a>
         <button id="btn-search-lots-top" type="button" class="btn-search-lots-top" onclick="toggleLotFinderDrawer()">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>
           <span class="search-lbl-full" data-i18n="v_search_lots">Buscar Lote</span><span class="search-lbl-short" data-i18n="v_search_lots_short">Lotes</span>
@@ -1662,17 +1689,37 @@
           <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path><path d="M10 20v-6h4v6"></path></svg>
           <span id="btn-modelos-full" class="modelos-lbl-full">Modelos</span><span id="btn-modelos-short" class="modelos-lbl-short">Modelos</span>
         </button>
-        <button id="btn-proj-pdf-top" type="button" class="btn-pdf-top" style="display:none;" onclick="downloadFullProjectPdf()">
-          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><polyline points="9 15 12 18 15 15"></polyline></svg>
-          <span id="btn-proj-pdf-txt" class="pdf-lbl-full" data-i18n="v_proj_pdf">Ficha Proyecto PDF</span><span id="btn-proj-pdf-short" class="pdf-lbl-short" data-i18n="v_proj_pdf_short">PDF</span>
-        </button>
         <select id="v-empresa-proj-switcher" class="empresa-proj-switcher" onchange="if(this.value) openProject(this.value)" title="Cambiar entre proyectos de esta desarrolladora"></select>
-        <button id="btn-share-top" type="button" class="btn-icon-top" onclick="shareCurrentTour()" title="Compartir enlace de este tour 360°" aria-label="Compartir">
-          <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
-        </button>
-        <button id="btn-clean-view" type="button" class="btn-icon-top" onclick="toggleCleanPresentationMode(true)" title="Modo Presentación Limpia (ocultar botones)" aria-label="Modo Limpio">
-          <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-        </button>
+
+        <div id="viewer-menu-wrap" class="viewer-menu-wrap">
+          <button id="btn-viewer-menu" type="button" class="btn-viewer-menu" onclick="toggleViewerMenu(event)" aria-label="Menú de herramientas">
+            <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            <span data-i18n="v_menu">Menú</span>
+          </button>
+          <div id="viewer-menu-dropdown" class="viewer-menu-dropdown">
+            <a id="btn-maps-top" class="vm-item" href="#" target="_blank" rel="noopener" style="display:none;" onclick="closeViewerMenu()">
+              <svg viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"></path><circle cx="12" cy="11" r="2.2"></circle></svg>
+              <span data-i18n="v_menu_maps">Ubicación (Google Maps)</span>
+            </a>
+            <button id="btn-proj-pdf-top" type="button" class="vm-item" style="display:none;" onclick="closeViewerMenu(); downloadFullProjectPdf()">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><polyline points="9 15 12 18 15 15"></polyline></svg>
+              <span id="btn-proj-pdf-txt" data-i18n="v_menu_pdf">Descargar Ficha Proyecto (PDF)</span>
+            </button>
+            <button id="btn-share-top" type="button" class="vm-item" onclick="closeViewerMenu(); shareCurrentTour()">
+              <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+              <span data-i18n="v_menu_share">Compartir enlace del tour</span>
+            </button>
+            <div class="vm-sep"></div>
+            <button id="btn-vr-menu" type="button" class="vm-item" onclick="closeViewerMenu(); enterVRMode()">
+              <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="3"></rect><circle cx="8" cy="12" r="2.1"></circle><circle cx="16" cy="12" r="2.1"></circle><path d="M10.5 15l1.5-1.5 1.5 1.5"></path></svg>
+              <span data-i18n="v_menu_vr">Ver en Lentes VR</span>
+            </button>
+            <button id="btn-clean-view" type="button" class="vm-item" onclick="closeViewerMenu(); toggleCleanPresentationMode(true)">
+              <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              <span data-i18n="v_menu_clean">Modo Presentación Limpia</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       <div class="legend-bar">
@@ -1956,6 +2003,12 @@
         combo_total_lbl: 'Inversión estimada total:',
         combo_none_opt: 'Solo terreno (sin modelo seleccionado)',
         footer_back_ire: 'Explorar plataforma y más desarrollos en IRE →',
+        v_menu: 'Menú',
+        v_menu_maps: 'Ubicación (Google Maps)',
+        v_menu_pdf: 'Descargar Ficha Proyecto (PDF)',
+        v_menu_share: 'Compartir enlace del tour',
+        v_menu_vr: 'Ver en Lentes VR',
+        v_menu_clean: 'Modo Presentación Limpia',
         st_avail: 'Disponible',
         st_res: 'Reservado',
         st_sold: 'Vendido',
@@ -2060,6 +2113,12 @@
         combo_total_lbl: 'Estimated combined total:',
         combo_none_opt: 'Land only (no building model selected)',
         footer_back_ire: 'Explore platform & more developments on IRE →',
+        v_menu: 'Menu',
+        v_menu_maps: 'Location (Google Maps)',
+        v_menu_pdf: 'Download Project Sheet (PDF)',
+        v_menu_share: 'Share tour link',
+        v_menu_vr: 'View in VR Headset',
+        v_menu_clean: 'Clean Presentation Mode',
         st_avail: 'Available',
         st_res: 'Reserved',
         st_sold: 'Sold',
@@ -2762,7 +2821,8 @@
             Nombre: String(r[2] || '').trim(),
             Imagen_360: String(r[3] || '').trim(),
             Init_Pitch: r[4] !== '' ? Number(r[4]) : -10,
-            Init_Yaw: r[5] !== '' ? Number(r[5]) : 0
+            Init_Yaw: r[5] !== '' ? Number(r[5]) : 0,
+            En_Barra: String(r[6] || 'SI').trim().toUpperCase() === 'NO' ? 'NO' : 'SI'
           }));
 
         const validAsesHeader = rawAsesores.length > 0 && String(rawAsesores[0][1] || '').trim().toLowerCase() === 'slug';
@@ -3400,6 +3460,68 @@
       return u;
     }
 
+    function resolveProjectBranding(proj) {
+      const empSlug = String((proj && proj.Empresa_Slug) || '').trim().toLowerCase();
+      const linkedEmp = empSlug
+        ? (ALL_EMPRESAS.find(e => e.Slug.toLowerCase() === empSlug) ||
+           (ACTIVE_EMPRESA && ACTIVE_EMPRESA.Slug.toLowerCase() === empSlug ? ACTIVE_EMPRESA : null))
+        : null;
+
+      const projLogo = String((proj && proj.Inmobiliaria_Logo) || '').trim();
+      const projAgency = String((proj && proj.Inmobiliaria_Nombre) || '').trim();
+      const projInfo = String((proj && proj.Inmobiliaria_Info) || '').trim();
+      const projColor = String((proj && proj.PDF_Color) || '').trim();
+
+      const empLogo = linkedEmp ? String(linkedEmp.Logo_URL || '').trim() : '';
+      const empName = linkedEmp ? String(linkedEmp.Nombre || '').trim() : '';
+      const empInfo = linkedEmp ? String(linkedEmp.Ubicacion_Web || '').trim() : '';
+      let empColor = linkedEmp ? String(linkedEmp.Color || '').trim() : '';
+      if (linkedEmp && linkedEmp.Tema_JSON) {
+        try {
+          const parsedT = JSON.parse(linkedEmp.Tema_JSON);
+          if (parsedT && /^#[0-9A-Fa-f]{6}$/.test(parsedT.primary || '')) empColor = parsedT.primary;
+        } catch (e) {}
+      }
+
+      // Prioridad 1: Logo/Marca propio del proyecto -> Prioridad 2: Empresa vinculada -> Prioridad 3: IRE
+      const effectiveLogo = projLogo || empLogo || '';
+      const effectiveAgencyName = projAgency || empName || '';
+      const effectiveInfo = projInfo || empInfo || '';
+      const hasCustomProjColor = /^#[0-9A-Fa-f]{6}$/.test(projColor) && projColor.toUpperCase() !== '#0A1931';
+      const effectiveColor = hasCustomProjColor
+        ? projColor
+        : (/^#[0-9A-Fa-f]{6}$/.test(empColor) ? empColor : (projColor || '#0A1931'));
+
+      return {
+        logoUrl: effectiveLogo,
+        agencyName: effectiveAgencyName,
+        info: effectiveInfo,
+        pdfColor: effectiveColor,
+        linkedEmp: linkedEmp
+      };
+    }
+
+    function toggleViewerMenu(ev) {
+      if (ev) ev.stopPropagation();
+      const wrap = document.getElementById('viewer-menu-wrap');
+      if (!wrap) return;
+      const opening = !wrap.classList.contains('open');
+      if (opening) closeLotFinderDrawer();
+      wrap.classList.toggle('open', opening);
+    }
+
+    function closeViewerMenu() {
+      const wrap = document.getElementById('viewer-menu-wrap');
+      if (wrap) wrap.classList.remove('open');
+    }
+
+    document.addEventListener('click', (ev) => {
+      const wrap = document.getElementById('viewer-menu-wrap');
+      if (wrap && wrap.classList.contains('open') && !wrap.contains(ev.target)) {
+        wrap.classList.remove('open');
+      }
+    });
+
     function openProject(projectId) {
       const proj = ALL_PROJECTS_RAW.find(p => p.ID === projectId) || ALL_PROJECTS.find(p => p.ID === projectId);
       if (!proj) return;
@@ -3420,10 +3542,11 @@
       document.getElementById('viewer-screen').style.display = 'block';
       populateLotFinderFilters(proj);
 
+      closeViewerMenu();
       const mapsBtn = document.getElementById('btn-maps-top');
       if (proj.Maps_URL && proj.Maps_URL.trim() !== '') {
         mapsBtn.href = proj.Maps_URL.trim();
-        mapsBtn.style.display = 'inline-flex';
+        mapsBtn.style.display = 'flex';
       } else {
         mapsBtn.style.display = 'none';
       }
@@ -3433,7 +3556,7 @@
       const projPdfBtn = document.getElementById('btn-proj-pdf-top');
       if (projPdfBtn) {
         const pdfOn = String(proj.PDF_Activo || 'NO').trim().toUpperCase() === 'SI';
-        projPdfBtn.style.display = pdfOn ? 'inline-flex' : 'none';
+        projPdfBtn.style.display = pdfOn ? 'flex' : 'none';
       }
 
       // Botón sutil de Modelos (solo visible si el proyecto tiene modelos)
@@ -3471,7 +3594,8 @@
       }
 
       const thumbUrl = normalizeGitHubUrl(proj.Miniatura_2D || proj.Imagen_360);
-      showPreloader(proj.Nombre, thumbUrl, proj.Inmobiliaria_Logo, proj.Inmobiliaria_Nombre);
+      const effBrand = resolveProjectBranding(proj);
+      showPreloader(proj.Nombre, thumbUrl, effBrand.logoUrl, effBrand.agencyName);
 
       try {
         const base = getCleanSiteBase();
@@ -3485,12 +3609,12 @@
       const scenesConfig = {};
       const extraScenes = ALL_ESCENAS.filter(e => String(e.Proyecto_ID || '').trim() === proj.ID);
 
-      scenesConfig['principal'] = buildSceneConfig(proj, 'principal', t('aerial_view'), proj.Imagen_360, proj.Init_Pitch, proj.Init_Yaw);
+      scenesConfig['principal'] = buildSceneConfig(proj, 'principal', t('aerial_view'), proj.Imagen_360, proj.Init_Pitch, proj.Init_Yaw, true);
 
       extraScenes.forEach(sc => {
         const scId = String(sc.Escena_ID || '').trim();
         if (scId) {
-          scenesConfig[scId] = buildSceneConfig(proj, scId, sc.Nombre || scId, sc.Imagen_360, sc.Init_Pitch, sc.Init_Yaw);
+          scenesConfig[scId] = buildSceneConfig(proj, scId, sc.Nombre || scId, sc.Imagen_360, sc.Init_Pitch, sc.Init_Yaw, sc.En_Barra !== 'NO');
         }
       });
 
@@ -3633,10 +3757,11 @@
       return hotSpots;
     }
 
-    function buildSceneConfig(proj, sceneId, title, imgUrl, pitch, yaw) {
+    function buildSceneConfig(proj, sceneId, title, imgUrl, pitch, yaw, showInStrip) {
       const baseHfov = getResponsiveHfov();
       return {
         title: title,
+        showInStrip: showInStrip !== false,
         type: 'equirectangular',
         panorama: getOptimalPanoramaUrl(imgUrl),
         pitch: Number(pitch || -25),
@@ -3651,12 +3776,17 @@
     function renderSceneStrip(scenesConfig, activeId) {
       const strip = document.getElementById('scenes-strip');
       const ids = Object.keys(scenesConfig);
-      if (ids.length <= 1) {
+      const visibleIds = ids.filter(id => scenesConfig[id].showInStrip !== false);
+      const inHiddenInterior = !visibleIds.includes(activeId);
+
+      // Si solo existe la vista aérea en barra y estamos en ella, no mostrar barra innecesaria.
+      // Si entramos a un interior oculto, mostramos solo las vistas principales (como Vista Aérea) para volver en 1 toque.
+      if (visibleIds.length <= 1 && !inHiddenInterior) {
         strip.style.display = 'none';
         return;
       }
       strip.style.display = 'flex';
-      strip.innerHTML = ids.map(id => `
+      strip.innerHTML = visibleIds.map(id => `
         <div class="scene-thumb-card ${id === activeId ? 'active' : ''}" onclick="smoothTransitionToScene('${id}')">
           <img src="${scenesConfig[id].panorama}" alt="${scenesConfig[id].title}">
           <div class="scene-thumb-label">${scenesConfig[id].title}</div>
@@ -4051,6 +4181,7 @@
 
     // ---- BUSCADOR RÁPIDO DE LOTES CON CÁMARA TELEDIRIGIDA ----
     function toggleLotFinderDrawer() {
+      closeViewerMenu();
       const dr = document.getElementById('lot-finder-drawer');
       if (!dr) return;
       const isOpen = dr.classList.toggle('open');
@@ -4344,25 +4475,26 @@
     }
 
     function hasDistinctAgencyName(proj) {
-      const ag = String((proj && proj.Inmobiliaria_Nombre) || '').trim();
+      const b = resolveProjectBranding(proj);
+      const ag = String(b.agencyName || '').trim();
       const pr = String((proj && proj.Nombre) || '').trim();
       return Boolean(ag && ag.toLowerCase() !== pr.toLowerCase());
     }
 
     async function drawPdfBrandedHeader(doc, proj, subtitleText, todayStr) {
       const pageW = doc.internal.pageSize.getWidth();
-      const accentRgb = hexToRgbArray(proj.PDF_Color, [10, 25, 49]);
+      const brand = resolveProjectBranding(proj);
+      const accentRgb = hexToRgbArray(brand.pdfColor, [10, 25, 49]);
       const isDark = String(proj.PDF_Tema || 'claro').trim().toLowerCase() === 'oscuro';
       const cleanLoc = formatCleanProjectLocation(proj);
 
-      const brandName = (proj.Inmobiliaria_Nombre && proj.Inmobiliaria_Nombre.trim())
-        ? proj.Inmobiliaria_Nombre.trim().toUpperCase()
+      const brandName = brand.agencyName
+        ? brand.agencyName.toUpperCase()
         : proj.Nombre.toUpperCase();
-      const brandInfo = (proj.Inmobiliaria_Info && proj.Inmobiliaria_Info.trim())
-        ? proj.Inmobiliaria_Info.trim()
-        : cleanLoc;
+      const brandInfo = brand.info || cleanLoc;
 
-      const hasLogo = Boolean(proj.Inmobiliaria_Logo && proj.Inmobiliaria_Logo.trim());
+      const effectiveLogoUrl = brand.logoUrl || GLOBAL_BRAND_LOGO_URL;
+      const hasLogo = Boolean(effectiveLogoUrl && effectiveLogoUrl.trim());
       const maxTxtW = hasLogo ? (pageW - 72) : (pageW - 32);
 
       if (isDark) {
@@ -4421,7 +4553,7 @@
       }
 
       if (hasLogo) {
-        const logoDataUrl = await fetchImageAsDataUrl(proj.Inmobiliaria_Logo);
+        const logoDataUrl = await fetchImageAsDataUrl(effectiveLogoUrl);
         if (logoDataUrl) {
           try {
             const tmpImg = await new Promise((res, rej) => {
@@ -4690,13 +4822,11 @@
       const proj = currentProject;
       const btn = document.getElementById('btn-proj-pdf-top');
       const txtEl = document.getElementById('btn-proj-pdf-txt');
-      const shortEl = document.getElementById('btn-proj-pdf-short');
       const origTxt = txtEl ? txtEl.textContent : '';
-      const origShort = shortEl ? shortEl.textContent : '';
 
       if (btn) btn.disabled = true;
       if (txtEl) txtEl.textContent = CURRENT_LANG === 'es' ? 'Generando PDF...' : 'Building PDF...';
-      if (shortEl) shortEl.textContent = '...';
+      showViewerToast(CURRENT_LANG === 'es' ? 'Generando Ficha del Proyecto en PDF...' : 'Building Project PDF...');
 
       try {
         const jsPDFCtor = window.jspdf && window.jspdf.jsPDF;
@@ -4915,7 +5045,6 @@
       } finally {
         if (btn) btn.disabled = false;
         if (txtEl) txtEl.textContent = origTxt;
-        if (shortEl) shortEl.textContent = origShort;
       }
     }
 
@@ -5036,6 +5165,7 @@
       const vs = document.getElementById('viewer-screen');
       if (!vs) return;
       if (enable) {
+        closeViewerMenu();
         closeLotFinderDrawer();
         vs.classList.add('clean-presentation-mode');
       } else {
@@ -5175,6 +5305,7 @@
       clearTimeout(quickHintTimer);
       hideSceneSwitchIndicator();
       exitVRMode();
+      closeViewerMenu();
       toggleCleanPresentationMode(false);
       closeModelosModal();
       document.getElementById('viewer-screen').style.display = 'none';

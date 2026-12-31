@@ -1163,6 +1163,9 @@
             <button type="button" class="btn-logout" style="flex:1;font-size:0.74rem;" onclick="clearAgencyLogo()">Quitar Logo</button>
             <button id="btn-save-pdf-brand" type="button" class="btn-save-row" style="flex:1.6;" onclick="savePdfBrandSettings()">Guardar Ficha PDF</button>
           </div>
+          <div style="font-size:0.71rem;color:var(--slate-500);margin-top:7px;line-height:1.4;">
+            <strong>Prioridad automática de logo:</strong> 1) Logo propio subido aquí → 2) Si lo dejas vacío, hereda el logo y color de la Empresa vinculada → 3) Respaldo IRE.
+          </div>
         </div>
 
         <div>
@@ -1458,6 +1461,11 @@
             <label class="field-lbl">Nombre de la Escena (ej. Portón de Entrada, Calle Principal)</label>
             <input type="text" id="sc-nombre" class="form-ctrl" placeholder="Ej. Portón de Entrada">
           </div>
+
+          <label id="sc-en-barra-wrap" class="pdf-switch-row" style="margin-bottom:0;padding:8px 10px;font-size:0.76rem;">
+            <input type="checkbox" id="sc-en-barra" checked />
+            <span>Mostrar en la barra inferior del tour (desactívalo para interiores de casa/apto)</span>
+          </label>
 
           <div>
             <label class="field-lbl">Panorámica 360° en Calidad Original</label>
@@ -2571,7 +2579,7 @@
         }));
 
       PROJ_ESCENAS = [
-        { Escena_ID: 'principal', Nombre: 'Vista Aérea (Principal)', Imagen_360: CURRENT_PROJ.Imagen_360, Pitch: Number(CURRENT_PROJ.Init_Pitch !== undefined ? CURRENT_PROJ.Init_Pitch : -25), Yaw: Number(CURRENT_PROJ.Init_Yaw || 0) },
+        { Escena_ID: 'principal', Nombre: 'Vista Aérea (Principal)', Imagen_360: CURRENT_PROJ.Imagen_360, Pitch: Number(CURRENT_PROJ.Init_Pitch !== undefined ? CURRENT_PROJ.Init_Pitch : -25), Yaw: Number(CURRENT_PROJ.Init_Yaw || 0), En_Barra: 'SI' },
         ...rawEscenas
           .filter(r => r.rowNumber > 1 && String(r.cells[0]).trim() === CURRENT_PROJ.ID)
           .map(r => ({
@@ -2579,7 +2587,8 @@
             Nombre: String(r.cells[2] || r.cells[1]).trim(),
             Imagen_360: String(r.cells[3] || '').trim(),
             Pitch: Number(r.cells[4] || -10),
-            Yaw: Number(r.cells[5] || 0)
+            Yaw: Number(r.cells[5] || 0),
+            En_Barra: String(r.cells[6] || 'SI').trim().toUpperCase() === 'NO' ? 'NO' : 'SI'
           }))
       ];
 
@@ -3337,7 +3346,7 @@
           <div class="scene-mgr-card ${isActive ? 'active' : ''}">
             <div class="scene-mgr-thumb" onclick="selectSceneForEditing('${sc.Escena_ID}')">
               <img src="${thumb}" alt="${sc.Nombre}">
-              <span class="scene-mgr-tag">${isMain ? 'Principal' : 'Escena'}</span>
+              <span class="scene-mgr-tag">${isMain ? 'Principal' : (sc.En_Barra === 'NO' ? 'Interior (Oculta)' : 'En barra')}</span>
             </div>
             <div class="scene-mgr-body">
               <div class="scene-mgr-title" title="${sc.Nombre}">${sc.Nombre}</div>
@@ -3365,6 +3374,17 @@
         ? 'Editando Vista Aérea Principal'
         : `Editando Escena: ${sc.Nombre}`;
       document.getElementById('btn-del-scene').style.display = sc.Escena_ID === 'principal' ? 'none' : 'inline-block';
+      const ebWrap = document.getElementById('sc-en-barra-wrap');
+      const ebChk = document.getElementById('sc-en-barra');
+      if (ebWrap && ebChk) {
+        if (sc.Escena_ID === 'principal') {
+          ebWrap.style.display = 'none';
+          ebChk.checked = true;
+        } else {
+          ebWrap.style.display = 'flex';
+          ebChk.checked = (sc.En_Barra !== 'NO');
+        }
+      }
     }
 
     function selectSceneForEditing(sceneId) {
@@ -3384,6 +3404,12 @@
       document.getElementById('sc-img-url').value = '';
       document.getElementById('sc-mode-pill').textContent = 'Nueva Escena 360° (sube o importa de Drive)';
       document.getElementById('btn-del-scene').style.display = 'none';
+      const ebWrap = document.getElementById('sc-en-barra-wrap');
+      const ebChk = document.getElementById('sc-en-barra');
+      if (ebWrap && ebChk) {
+        ebWrap.style.display = 'flex';
+        ebChk.checked = true;
+      }
       document.getElementById('sc-nombre').focus();
     }
 
@@ -3546,7 +3572,8 @@
           nombre: nombre,
           imagen_360: imgUrl,
           init_pitch: pitch,
-          init_yaw: yaw
+          init_yaw: yaw,
+          en_barra: (document.getElementById('sc-en-barra') && !document.getElementById('sc-en-barra').checked) ? 'NO' : 'SI'
         });
         if (res.ok) {
           if (escenaId === 'principal' && imgUrl) CURRENT_PROJ.Imagen_360 = imgUrl;
